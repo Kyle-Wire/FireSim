@@ -1,0 +1,8 @@
+GeoMAC 3.35 h  mapped 221.7 model [195.2, 174.0, 194.5] overlap [0.195, 0.207, 0.195]
+NASA FEDS 6.95 h  mapped 165.8 model [345.0, 307.2, 345.1] overlap [0.276, 0.301, 0.278]
+GeoMAC 9.45 h  mapped 285.1 model [435.3, 393.1, 430.9] overlap [0.235, 0.242, 0.251]
+NASA FEDS 20.08 h  mapped 331.1 model [1075.3, 1028.0, 1041.9] overlap [0.26, 0.272, 0.265]
+hourly [(0, 0.0), (1, 5.1), (2, 98.3), (3, 170.7), (4, 216.6), (5, 250.1), (6, 294.8), (7, 334.4), (8, 366.7), (9, 402.5), (10, 443.7), (11, 486.1), (12, 541.4), (13, 607.4), (14, 689.4), (15, 765.7), (16, 827.4), (17, 882.8), (18, 940.5), (19, 996.6), (20, 1044.9), (21, 1087.9), (22, 1123.6), (23, 1155.6), (24, 1185.3)]
+fit {'perimeter': 'NASA FEDS', 'hours': 20.083333333333332, 'building_ratio': 1.9153477874257419, 'area_ratio': 3.7387492522533665, 'score_a8': 5.654097039679108, 'bits_per_building': 1.9011055121840308, 'bits_same_fire_rate': 0.9925641309974034, 'area_seeds': [0, 1, 2], 'building_seeds': 3, 'note': 'protocol A8 with the last in-window outline as fit outline (A19); area part from 3 saved seed(s), building part from all 3'}
+rescore rc=0
+{"run": "camp_M3_24h_hrrr_g0_road0_E0_C2_ens3", "seeds": 3, "torching_cell_hours": 2198931, "range": {"u10_kmh": [5.0, 32.0], "cbd": [0.12, 0.48], "effm": [7.0, 12.0]}, "share_outside_any": 1.0, "share_outside": {"u10_kmh": 0.213, "cbd": 0.498, "effm": 1.0}, "share_below": {"u10_kmh": 0.008, "cbd": 0.498, "effm": 1.0}}
