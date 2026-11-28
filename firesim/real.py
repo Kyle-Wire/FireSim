@@ -216,12 +216,12 @@ class Fire:
                 F = road_gate(F, self.thin, self.l_cross)
             if self.l_hold is not None and h >= getattr(self, "hold_from", 0):   # A22: a weak edge is held for this hour (A24: after the wind event)
                 weak = (F["rate"] > 0) & ~(F["flame"] >= self.l_hold)
-                F["rate"] = np.where(weak, 0.0, F["rate"]); F["fli"] = np.where(weak, 0.0, F["fli"]); F["fli_ember"] = np.where(weak, 0.0, F["fli_ember"]); F["kind"] = np.where(weak, 0, F["kind"])
+                F["rate"] = np.where(weak, 0.0, F["rate"]); F["fli"] = np.where(weak, 0.0, F["fli"]); F["fli_ember"] = np.where(weak, 0.0, F["fli_ember"]); F["hpa_ember"] = np.where(weak, 0.0, F["hpa_ember"]); F["kind"] = np.where(weak, 0, F["kind"])
             if len(self._coarse) >= 4:
                 self._coarse.pop(next(iter(self._coarse)))
             f32 = lambda a: np.asarray(a).astype(np.float32)
             self._coarse[key] = dict(rate=F["rate"], heading=F["heading"], lb=F["lb"], kind=F["kind"], flame=F["flame"],
-                                     fli=f32(F["fli"]), fli_ember=f32(F["fli_ember"]), wind=f32(sp), wind_to=f32(to))
+                                     fli=f32(F["fli"]), fli_ember=f32(F["fli_ember"]), hpa_ember=f32(F["hpa_ember"]), wind=f32(sp), wind_to=f32(to))
             if self.ember_level is not None:
                 es, et = self.wind(h, 1.0, wind_turn, self.ember_level)
                 self._coarse[key].update(ewind=f32(es), ewind_to=f32(et))

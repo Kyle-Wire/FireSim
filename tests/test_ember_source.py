@@ -39,3 +39,27 @@ def test_spot_counts_from_fli_n_distance_from_fli():
         sp(0.0, 1.0, arr, None, r, c); n[name] = sp.n_thrown
     lam = 1e-3 * 30.0 ** 2
     assert abs(n["fli"] - lam * 50) < 6 * np.sqrt(lam * 50) and abs(n["fuel"] - lam * 5) < 6 * np.sqrt(lam * 5)
+
+
+def test_e2_heat_per_area_has_no_rate():
+    for u in (12.0, 20.0, 30.0):
+        F = cell("cruz05c", u)
+        assert F["hpa_ember"][0, 0] * F["rate"][0, 0] / 60.0 == pytest.approx(F["fli"][0, 0], rel=1e-6)
+        assert F["hpa_ember"][0, 0] * F["rate_surface"][0, 0] / 60.0 == pytest.approx(F["fli_ember"][0, 0], rel=1e-6)
+    a, b = cell("r91", 12.0, fuel=165), cell("r91", 30.0, fuel=165)
+    if a["kind"][0, 0] == b["kind"][0, 0] == 3:          # both fully crowned: same fuel burned, so the same E2 count however fast
+        assert a["hpa_ember"][0, 0] == pytest.approx(b["hpa_ember"][0, 0], rel=1e-6)
+
+
+def test_e2_count_independent_of_rate_and_equals_e1_at_r_ref():
+    F = cell("cruz05c", 20.0); r_ref = float(F["rate_surface"][0, 0])
+    sh = (40, 40); b = np.ones(sh, bool); arr = np.full(sh, np.inf); arr[20, 5] = 0.0; r, c = np.array([20]), np.array([5])
+    e1 = np.full(sh, F["fli_ember"][0, 0]); e2 = np.full(sh, F["hpa_ember"][0, 0] * r_ref / 60.0)
+    assert np.allclose(e1, e2)
+    n = []
+    for fli in (np.full(sh, 3000.0), np.full(sh, 90000.0)):            # two spread rates, same fuel: same count
+        sp = Spot(30.0, fli, np.full(sh, 10.0), np.zeros(sh), b, seed=7, gen=1e-3, fli_n=e2, gate_fli=True)
+        sp(0.0, 1.0, arr, None, r, c); n.append(sp.n_thrown)
+    assert n[0] == n[1]
+    sp = Spot(30.0, np.full(sh, 400.0), np.full(sh, 10.0), np.zeros(sh), b, seed=7, gen=1e-3, fli_n=e2, gate_fli=True)
+    sp(0.0, 1.0, arr, None, r, c); assert sp.n_thrown == 0                # gate on the actual intensity
