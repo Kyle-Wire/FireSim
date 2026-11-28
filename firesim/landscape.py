@@ -83,7 +83,7 @@ def fields(fuel_number, moist, wind_20ft, wind_to, slope_tan, upslope, canopy_co
     hpa_si = hpa * BTU_FT2_TO_KJ_M2
     fli = hpa_si * rate / 60.0                              # kW/m
     kind = np.where(rate > 0, 1, 0)
-    r_final = rate.copy(); i_final = fli.copy()
+    r_final = rate.copy(); i_final = fli.copy(); i_ember = fli.copy()
     if crown and cbd is not None and cbh is not None:
         cbd_a, cbh_a = bc(cbd), bc(cbh)
         has = (cbd_a > 0) & (cbh_a > 0) & (rate > 0)
@@ -129,10 +129,13 @@ def fields(fuel_number, moist, wind_20ft, wind_to, slope_tan, upslope, canopy_co
         r_final = np.maximum(r_final, rate)
         load = cbd_a * np.maximum(ch - cbh_a, 0.0)
         i_final = np.where(torch, (hpa_si + load * H_CANOPY * cfb) * r_final / 60.0, fli)
+        # A27: the same fuel (surface plus the canopy fraction burned) at the surface rate: embers per burned area scale with
+        # the fuel consumed (Thompson et al. 2022, Fire Technol. 58:1617, firebrands per kg of canopy fuel consumed), not with the crown rate
+        i_ember = np.where(torch, (hpa_si + load * H_CANOPY * cfb) * rate / 60.0, fli)
         kind = np.where(active, 3, np.where(torch & (cfb > 0), 2, kind))
     flame = 0.45 * np.power(np.maximum(i_final / 3.4613, 0.0), 0.46) * FT     # Byram, surface form (GTR-371 sec. 4.5)
     return dict(rate=r_final, heading=heading, lb=lb, flame=flame, fli=i_final, kind=kind, r0=r0 * FT, midflame=Umid,
-                rate_surface=rate)
+                rate_surface=rate, fli_ember=i_ember)
 
 
 def thin_barriers(fuel_number, codes=(91, 99)):
@@ -159,4 +162,5 @@ def road_gate(F, thin, l_cross):
     F is the dict from fields() run on the filled fuel map; rate, fli and kind are edited in place."""
     shut = thin & ~(F["flame"] >= l_cross)
     F["rate"] = np.where(shut, 0.0, F["rate"]); F["fli"] = np.where(shut, 0.0, F["fli"]); F["kind"] = np.where(shut, 0, F["kind"])
+    if "fli_ember" in F: F["fli_ember"] = np.where(shut, 0.0, F["fli_ember"])
     return F

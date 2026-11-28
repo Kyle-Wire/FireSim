@@ -26,6 +26,7 @@ ap.add_argument("--ember-wind", default="surface", choices=["surface", "80", "85
 ap.add_argument("--loft-mw", type=float, default=20.0, help="protocol A11, with --ember-wind blend: fireline intensity (MW/m) at which embers ride the 850 hPa wind fully")
 ap.add_argument("--windsim", nargs="+", help="protocol A15, wind option W3: WindSim terrain_wind.npz files (one per inflow bearing); needs --wind hrrr")
 ap.add_argument("--crown-rate", default="r91", choices=("r91", "cruz05", "cruz05c"), help="protocol A25: crown fire rate once a cell torches; r91 = Rothermel 1991 with Scott and Reinhardt (default), cruz05 = Cruz, Alexander and Wakimoto 2005 (setting C1); cruz05c = A26 setting C2, conifer timber only, inputs held to the fitted range")
+ap.add_argument("--ember-source", default="fli", choices=("fli", "fuel"), help="protocol A27: what sets how many embers a burned cell throws; fli = its fireline intensity (default), fuel = the fuel it consumes at the surface rate (Thompson et al. 2022)")
 ap.add_argument("--hold-flame", type=float, help="protocol A22 held-edge rule H2: flame length (m) under which a cell does not carry fire in that hour; omitted = rule off")
 ap.add_argument("--hold-after-event", action="store_true", help="protocol A24 rule H3: --hold-flame only from the end of the wind event (A17's cut on the HRRR box wind)")
 ap.add_argument("--road-cross", type=float, help="protocol A8 road rule R1: flame length (m) at which thin road lines burn; omitted = rule off")
@@ -89,7 +90,8 @@ for seed in range(a.seeds):
     else:
         st = Structures(bx, by, barea, fire.cell, seed=seed, **params.get("houses", {}))
         sp = Spot(fire.cell, fire.lookup("fli", **kw), *ewind,
-                  burnable, seed=seed, structures=st, **ekw, **params.get("embers", {}))
+                  burnable, seed=seed, structures=st, **ekw, **params.get("embers", {}),
+                  fli_n=fire.lookup("fli_ember", **kw) if a.ember_source == "fuel" else None)
     live = {}                                              # the arrival so far, kept for a partial result if the cap stops seed 0
     def watched(t0_, t1_, arr_, phi_, r_, c_, sp=sp, state={"h": -1}):
         live.update(arr=arr_, t=t1_, embers=int(sp.n_thrown), spots=int(sp.n_spots))
@@ -123,7 +125,7 @@ for seed in range(a.seeds):
                     else:
                         outl.append(dict(source=name, hours=mins / 60, reached=False))
                 json.dump(dict(stopped=str(e), stop_hours=tz / 60, seed=0, embers=live["embers"], spot_fires=live["spots"], hourly=live.get("hourly", []),
-                               outlines=outl, commit=commit, crown_rate=a.crown_rate, hold_flame=a.hold_flame, hold_from=getattr(fire, "hold_from", None), cell=fire.cell, wind_source=a.wind, gust_share=a.gust_share, wind_scale=a.wind_scale), open(os.path.join(a.out, "result_partial.json"), "w"), indent=1)
+                               outlines=outl, commit=commit, crown_rate=a.crown_rate, ember_source=a.ember_source, hold_flame=a.hold_flame, hold_from=getattr(fire, "hold_from", None), cell=fire.cell, wind_source=a.wind, gust_share=a.gust_share, wind_scale=a.wind_scale), open(os.path.join(a.out, "result_partial.json"), "w"), indent=1)
                 print("partial result for seed 0 written (result_partial.json, arrival_seed0_partial.npz)", flush=True)
             raise SystemExit("no seed finished; seed 0 partial written")
         stopped = f"{e}; scored on the {seed} seed(s) that finished, {a.seeds} were asked for"; a.seeds = seed
@@ -158,7 +160,7 @@ for mins, dr, dc in fire.detections():                     # A11 first-night che
     det.append(dict(hours=round(mins / 60, 2), detections=int(len(dr)), share_on_modelled_fire=float(near.mean()), model_km2=float(b.sum() * fire.res ** 2 / 1e6)))
     print("detections", det[-1], flush=True)
 res = dict(fire=fire.cfg["name"], role=fire.cfg["role"], candidate=a.candidate, firesim=__version__, commit=commit, dirty=dirty, seeds=a.seeds, stopped_early=stopped,
-           hours=T / 60, cell=fire.cell, wind_scale=a.wind_scale, wind_source=a.wind, gust_share=a.gust_share, road_cross=a.road_cross, hold_flame=a.hold_flame, hold_from=getattr(fire, 'hold_from', None), crown_rate=a.crown_rate, windsim=[os.path.basename(os.path.dirname(os.path.dirname(os.path.abspath(p)))) for p in a.windsim] if a.windsim else None,
+           hours=T / 60, cell=fire.cell, wind_scale=a.wind_scale, wind_source=a.wind, gust_share=a.gust_share, road_cross=a.road_cross, hold_flame=a.hold_flame, hold_from=getattr(fire, 'hold_from', None), crown_rate=a.crown_rate, ember_source=a.ember_source, windsim=[os.path.basename(os.path.dirname(os.path.dirname(os.path.abspath(p)))) for p in a.windsim] if a.windsim else None,
            windsim_hours=dict(used=fire._ws.hours_used, kept_hrrr=fire._ws.hours_kept) if a.windsim else None, ember_wind=a.ember_wind, loft_mw=a.loft_mw if blend else None, hrrr_vs_stations=wind_check, params=params, convergence_deg=fire.convergence,
            weather=[dict(hour=h, temp_f=fire.met[h][0], rh=fire.met[h][1], stick=fire.met[h][2], moist=fire.moist[h]) for h in range(fire.hours)],
            runs=stats, perimeters=per, detections=det, seconds=round(time.time() - t_start, 1))

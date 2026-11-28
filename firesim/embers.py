@@ -35,7 +35,7 @@ class Spot:
     downwind that always ignites (sandbox case S7). structures: optional `Structures`.
     """
 
-    def __init__(self, cell, fli, wind, wind_to, burnable, seed=0, step_min=60.0, fixed=None, structures=None, aloft=None, i_loft=None, **kw):
+    def __init__(self, cell, fli, wind, wind_to, burnable, seed=0, step_min=60.0, fixed=None, structures=None, aloft=None, i_loft=None, fli_n=None, **kw):
         bad = set(kw) - set(PRIORS)
         if bad:
             raise TypeError(f"unknown ember parameters {bad}")
@@ -45,6 +45,8 @@ class Spot:
         sh = self.burnable.shape
         f3 = lambda v: v if callable(v) else (np.broadcast_to(np.asarray(v, np.float64), (1,) + sh) if np.ndim(v) < 3 else np.asarray(v, np.float64))
         self.fli, self.wind, self.wdir = f3(fli), f3(wind), f3(wind_to)
+        # protocol A27: fli_n, when given, is the intensity that sets how many embers a cell throws (fli still sets how far)
+        self.fli_n = None if fli_n is None else f3(fli_n)
         # protocol A11, option EP: (speed, direction) of the wind aloft and the intensity (MW/m) at which an ember
         # rides it fully; below that the ember's wind is a vector blend with weight (I / i_loft)^(2/3)
         self.aloft = None if aloft is None else (f3(aloft[0]), f3(aloft[1])); self.i_loft = i_loft
@@ -91,7 +93,8 @@ class Spot:
         if self.fixed is not None:
             self.emit(rows, cols, arr[rows, cols], i_mw, np.ones(len(rows), int))
         elif p["gen"] > 0 and len(rows):
-            lam = np.where(i_mw * 1000.0 >= p["fli_min"], p["gen"] * i_mw * self.cell ** 2, 0.0)
+            i_n = i_mw if self.fli_n is None else self._s(t0, self.fli_n)[rows, cols] / 1000.0
+            lam = np.where(i_n * 1000.0 >= p["fli_min"], p["gen"] * i_n * self.cell ** 2, 0.0)
             self.emit(rows, cols, arr[rows, cols], i_mw, self.rng.poisson(lam))
         if self.st is not None:
             self.st.step(t0, t1, rows, cols, i_mw)

@@ -140,6 +140,10 @@ def main():
     hrrr_path = os.path.join(fire.dir, "weather", "hrrr_f00.npz")
     if res["wind_source"] == "hrrr":
         fire.use_hrrr(gust_share=res["gust_share"])
+    if res.get("crown_rate", "r91") != "r91":                   # A27: tables from runs with another crown rate or the hold use the run's own fields
+        fire.use_crown_rate(res["crown_rate"])
+    if res.get("hold_flame") is not None:
+        fire.use_hold(res["hold_flame"], res.get("hold_from") or 0)
     T = res["hours"] * 60.0
     a30 = np.load(os.path.join(a.run, "arrival_seed0.npz"))["arrival_min"].astype(np.float64)
     obs, t_end = observed_arrival(fire, T)
@@ -173,6 +177,25 @@ def main():
         fmax = np.maximum(fmax, fire.coarse(h, wind_scale=res.get("wind_scale", 1.0), crown=False)["fli"][R, C])
     out.update(t12_fli_max=fmax, t12_cbh=np.asarray(fire.cbh)[R, C], t12_cbd=np.asarray(fire.cbd)[R, C])
     out["t12_fbfm"] = np.asarray(fire.fuel)[R, C].astype(np.int16)      # A26: Scott and Burgan fuel model at each point
+    # A27: how many more embers the model threw upwind of each point because the crown rate, not the fuel burned, set the
+    # number: per 30 m cell ln(fli / fli_ember) in the hour the model arrived there (0 where it did not crown), summed upwind
+    # along the window-mean 20 ft wind with weight exp(-x / L), as the ember column
+    xg = np.zeros((fire.ny30, fire.nx30)); ok_ = np.isfinite(a30) & (a30 <= t_end); hh = np.floor(np.where(ok_, a30, 0.0) / 60.0).astype(int)
+    for h in np.unique(hh[ok_]):
+        F_ = fire.coarse(int(min(h, fire.hours - 1)), wind_scale=res.get("wind_scale", 1.0)); m_ = ok_ & (hh == h)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            v_ = np.where((F_["fli"] > 0) & (F_["fli_ember"] > 0), np.log(np.maximum(F_["fli"], 1e-9) / np.maximum(F_["fli_ember"], 1e-9)), 0.0)
+        xg[m_] = v_[m_]
+    ux = np.zeros(len(R)); uy = np.zeros(len(R))
+    for h in range(fire.hours):
+        sp_, a_ = fire.wind(h); ux += sp_[R, C] * np.cos(a_[R, C]); uy += sp_[R, C] * np.sin(a_[R, C])
+    ang = np.arctan2(uy, ux)
+    xs = np.arange(fire.res, 3 * max(EMBER_L) + fire.res, fire.res)
+    rr = np.clip(np.rint(R[:, None] - xs[None, :] * np.sin(ang)[:, None] / fire.res), 0, fire.ny30 - 1).astype(int)
+    cc = np.clip(np.rint(C[:, None] - xs[None, :] * np.cos(ang)[:, None] / fire.res), 0, fire.nx30 - 1).astype(int)
+    up = xg[rr, cc]
+    out["t12_ember_xs"] = np.stack([(up * np.exp(-xs / L)).sum(1) / np.exp(-xs / L).sum() for L in EMBER_L], 1)
+    out["t12_ember_xs_here"] = xg[R, C]
     out.update(t12_row=R, t12_col=C, t12_t_obs=obs[R, C], t12_t_mod=a30[R, C], t12_bld100=near[R, C])
     # ---- T3: 300 m blocks with at least 5 scored buildings
     from scipy.spatial import cKDTree
