@@ -14,6 +14,7 @@ import argparse
 import json
 import os
 import sys
+from datetime import timedelta
 
 import numpy as np
 
@@ -22,6 +23,22 @@ from firesim.landscape import thin_barriers  # noqa: E402
 from firesim.real import Fire  # noqa: E402
 
 EMBER_L = (100.0, 300.0, 1000.0, 3000.0)
+
+
+def solar_elevation(lat, lon, t_utc):
+    """Sun elevation (deg, no refraction) from the NOAA GML "General Solar Position Calculations" equations
+    (fractional year, equation of time, declination, true solar time, hour angle). t_utc: aware datetime in UTC."""
+    import math
+    doy = t_utc.timetuple().tm_yday; hr = t_utc.hour + t_utc.minute / 60.0 + t_utc.second / 3600.0
+    leap = 366 if (t_utc.year % 4 == 0 and (t_utc.year % 100 != 0 or t_utc.year % 400 == 0)) else 365
+    g = 2 * math.pi / leap * (doy - 1 + (hr - 12) / 24)
+    eqt = 229.18 * (0.000075 + 0.001868 * math.cos(g) - 0.032077 * math.sin(g) - 0.014615 * math.cos(2 * g) - 0.040849 * math.sin(2 * g))
+    dec = (0.006918 - 0.399912 * math.cos(g) + 0.070257 * math.sin(g) - 0.006758 * math.cos(2 * g) + 0.000907 * math.sin(2 * g)
+           - 0.002697 * math.cos(3 * g) + 0.00148 * math.sin(3 * g))
+    tst = hr * 60 + eqt + 4 * lon                             # minutes, UTC so no time-zone term
+    ha = math.radians(tst / 4 - 180); la = math.radians(lat)
+    cz = math.sin(la) * math.sin(dec) + math.cos(la) * math.cos(dec) * math.cos(ha)
+    return 90.0 - math.degrees(math.acos(max(-1.0, min(1.0, cz))))
 GAP_D = (3.0, 5.0, 7.5, 10.0, 15.0, 20.0, 30.0)
 GROUPS = {"grass": (101, 109), "shrub": (121, 149), "timber": (161, 204), "nonburn": (91, 99)}   # Scott and Burgan 2005 fuel model numbers
 
@@ -206,6 +223,27 @@ def main():
         upm = xm[rr, cc]
         out["t12_ember_mass"] = np.stack([(upm * np.exp(-xs / L)).sum(1) / np.exp(-xs / L).sum() for L in EMBER_L], 1)
         out["t12_ember_mass_here"] = xm[R, C]
+    # A29: at each point in the model's arrival hour (0 where the model did not arrive): c2 = the C2 rate set the spread
+    # (a torching conifer-timber cell, A26, whose rate is above its surface rate); cbd_lift = 0.19 ln(clip(CBD, 0.12, 0.48) / CBD)
+    # there; night = sun below -0.833 deg at the hour's midpoint at the box centre (NOAA GML "General Solar Position
+    # Calculations" equations, solar_elevation below); u850_ratio = ln(U850 / U10) at the point.
+    from firesim.landscape import CONIFER_TIMBER
+    lon_c, lat_c = 0.5 * (fire.cfg["box"][0] + fire.cfg["box"][2]), 0.5 * (fire.cfg["box"][1] + fire.cfg["box"][3])
+    c2c = np.zeros(len(R)); lift = np.zeros(len(R)); night = np.zeros(len(R)); u85 = np.zeros(len(R))
+    conif = np.isin(np.asarray(fire.fuel)[R, C], CONIFER_TIMBER); cbd_p = np.asarray(fire.cbd)[R, C]
+    for h in np.unique(hm[hm >= 0]):
+        ii = hm == h; F_ = fire.coarse(int(h), wind_scale=res.get("wind_scale", 1.0))
+        with np.errstate(divide="ignore", invalid="ignore"):
+            rs_ = np.where(F_["hpa_ember"] > 0, 60.0 * F_["fli_ember"] / F_["hpa_ember"], 0.0)
+        on = (res.get("crown_rate") == "cruz05c") & (F_["kind"][R[ii], C[ii]] >= 2) & conif[ii] & (F_["rate"][R[ii], C[ii]] > rs_[R[ii], C[ii]] * (1 + 1e-6))
+        c2c[ii] = on
+        with np.errstate(divide="ignore", invalid="ignore"):
+            lift[ii] = np.where(on & (cbd_p[ii] > 0), 0.19 * np.log(np.clip(cbd_p[ii], 0.12, 0.48) / np.maximum(cbd_p[ii], 1e-9)), 0.0)
+        night[ii] = float(solar_elevation(lat_c, lon_c, fire.t0 + timedelta(hours=float(h) + 0.5)) < -0.833)
+        if "t12_u850_all" in out:
+            u8 = fire.wind(int(h), level="850")[0][R[ii], C[ii]]; u1 = fire.wind(int(h))[0][R[ii], C[ii]] * 1.15
+            u85[ii] = np.log(np.maximum(u8, 0.1) / np.maximum(u1, 0.1))
+    out.update(t12_c2=c2c, t12_cbd_lift=lift, t12_night=night, t12_u850_ratio=u85, t12_cc_pt=np.asarray(fire.cc, float)[R, C])
     out.update(t12_row=R, t12_col=C, t12_t_obs=obs[R, C], t12_t_mod=a30[R, C], t12_bld100=near[R, C])
     # ---- T3: 300 m blocks with at least 5 scored buildings
     from scipy.spatial import cKDTree
