@@ -1,0 +1,26 @@
+{
+ "r_ref_m_min": 10.552,
+ "per_fire": {
+  "camp_2018": {
+   "n": 1191980,
+   "median": 3.507,
+   "seeds": 3
+  },
+  "tubbs_2017": {
+   "n": 156690,
+   "median": 4.084,
+   "seeds": 1
+  },
+  "marshall_2021": {
+   "n": 128693,
+   "median": 21.902,
+   "seeds": 3
+  },
+  "east_troublesome_2020": {
+   "n": 319092,
+   "median": 4.22,
+   "seeds": 3
+  }
+ },
+ "rule": "weighted median of R_surface (60 fli_ember / hpa_ember) over burned cell-hours (each seed, cell's arrival hour, inside the run window) with fli >= 500 kW/m; each fire's cells weight 1/n_fire"
+}
