@@ -1,0 +1,6 @@
+NASA FEDS 2.95 h  mapped 19.9 model [15.4, 16.3, 13.3] overlap [0.406, 0.4, 0.439]
+NASA FEDS 15.27 h (after window: model end state) mapped 25.3 model [59.0, 59.6, 57.9] overlap [0.274, 0.273, 0.278]
+hourly [(0, 0.1), (1, 6.1), (2, 11.0), (3, 15.2), (4, 18.8), (5, 22.0), (6, 24.2), (7, 26.2), (8, 30.1), (9, 36.5), (10, 44.0), (11, 50.0), (12, 53.9), (13, 56.9), (14, 58.8)]
+fit {'perimeter': 'NASA FEDS', 'hours': 2.95, 'building_ratio': 1.5069952512778637, 'area_ratio': 0.882761939868405, 'score_a8': 2.389757191146269, 'bits_per_building': 0.6284438395029257, 'bits_same_fire_rate': 0.4170177968178956, 'area_seeds': [0, 1, 2], 'building_seeds': 3, 'note': 'protocol A8 with the last in-window outline as fit outline (A19); area part from 3 saved seed(s), building part from all 3'}
+rescore rc=0
+{"run": "marshall_M3_14h_hrrr_g0_road0_E0_C2_ens3", "seeds": 3, "torching_cell_hours": 5324, "range": {"u10_kmh": [5.0, 32.0], "cbd": [0.12, 0.48], "effm": [7.0, 12.0]}, "share_outside_any": 0.996, "share_outside": {"u10_kmh": 0.359, "cbd": 0.996, "effm": 0.652}, "share_below": {"u10_kmh": 0.032, "cbd": 0.996, "effm": 0.652}}
