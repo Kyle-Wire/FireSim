@@ -134,6 +134,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cfg"); ap.add_argument("data"); ap.add_argument("run"); ap.add_argument("--out", required=True)
     ap.add_argument("--step", type=int, default=10, help="lattice step in 30 m cells (10 = 300 m)")
+    ap.add_argument("--r-ref", type=float, help="protocol A28: R_ref (m/min); adds t12_ember_mass = upwind ln(I_n,E2 / I_n,E1)")
     a = ap.parse_args()
     res = json.load(open(os.path.join(a.run, "result.json")))
     fire = Fire(a.cfg, a.data, res["cell"])
@@ -181,10 +182,15 @@ def main():
     # number: per 30 m cell ln(fli / fli_ember) in the hour the model arrived there (0 where it did not crown), summed upwind
     # along the window-mean 20 ft wind with weight exp(-x / L), as the ember column
     xg = np.zeros((fire.ny30, fire.nx30)); ok_ = np.isfinite(a30) & (a30 <= t_end); hh = np.floor(np.where(ok_, a30, 0.0) / 60.0).astype(int)
+    xm = np.zeros((fire.ny30, fire.nx30))                       # A28: ln(I_n,E2 / I_n,E1) = ln(R_ref / R_surface), 0 under fli_min
     for h in np.unique(hh[ok_]):
         F_ = fire.coarse(int(min(h, fire.hours - 1)), wind_scale=res.get("wind_scale", 1.0)); m_ = ok_ & (hh == h)
         with np.errstate(divide="ignore", invalid="ignore"):
             v_ = np.where((F_["fli"] > 0) & (F_["fli_ember"] > 0), np.log(np.maximum(F_["fli"], 1e-9) / np.maximum(F_["fli_ember"], 1e-9)), 0.0)
+            if a.r_ref:
+                w_ = np.where((F_["fli"] >= 500.0) & (F_["fli_ember"] > 0) & (F_["hpa_ember"] > 0),
+                              np.log(np.maximum(F_["hpa_ember"], 1e-9) * a.r_ref / 60.0 / np.maximum(F_["fli_ember"], 1e-9)), 0.0)
+                xm[m_] = w_[m_]
         xg[m_] = v_[m_]
     ux = np.zeros(len(R)); uy = np.zeros(len(R))
     for h in range(fire.hours):
@@ -196,6 +202,10 @@ def main():
     up = xg[rr, cc]
     out["t12_ember_xs"] = np.stack([(up * np.exp(-xs / L)).sum(1) / np.exp(-xs / L).sum() for L in EMBER_L], 1)
     out["t12_ember_xs_here"] = xg[R, C]
+    if a.r_ref:
+        upm = xm[rr, cc]
+        out["t12_ember_mass"] = np.stack([(upm * np.exp(-xs / L)).sum(1) / np.exp(-xs / L).sum() for L in EMBER_L], 1)
+        out["t12_ember_mass_here"] = xm[R, C]
     out.update(t12_row=R, t12_col=C, t12_t_obs=obs[R, C], t12_t_mod=a30[R, C], t12_bld100=near[R, C])
     # ---- T3: 300 m blocks with at least 5 scored buildings
     from scipy.spatial import cKDTree
