@@ -1,0 +1,189 @@
+{
+ "fire": "Marshall 2021",
+ "run": "marshall_M3_14h_hrrr_g0_road0_E0_H3E1_ens3",
+ "protocol": "A19 rescore: outline times from the config as it now stands; no model rerun",
+ "config": "fires/marshall_2021.json",
+ "run_seeds": 3,
+ "arrival_seeds_saved": [
+  0,
+  1,
+  2
+ ],
+ "hours": 14.0,
+ "perimeters": [
+  {
+   "source": "NASA FEDS",
+   "hours": 2.95,
+   "after_window": false,
+   "observed_km2": 19.854,
+   "model_km2": [
+    15.0597,
+    13.0842,
+    15.693299999999999
+   ],
+   "jaccard": [
+    0.41188673751637794,
+    0.4491387843991289,
+    0.4077915597376675
+   ],
+   "model_km2_mean": 14.6124,
+   "jaccard_mean": 0.42293902721772475
+  },
+  {
+   "source": "NASA FEDS",
+   "hours": 15.27,
+   "after_window": true,
+   "observed_km2": 25.262999999999998,
+   "model_km2": [
+    25.173,
+    23.959799999999998,
+    26.807399999999998
+   ],
+   "jaccard": [
+    0.45098648438713684,
+    0.46650935807368477,
+    0.4342092216162618
+   ],
+   "model_km2_mean": 25.313399999999998,
+   "jaccard_mean": 0.4505683546923611
+  }
+ ],
+ "hourly": [
+  {
+   "hour": 0,
+   "model_km2": [
+    0.07289999999999999,
+    0.07289999999999999,
+    0.07289999999999999
+   ]
+  },
+  {
+   "hour": 1,
+   "model_km2": [
+    5.6349,
+    5.9022,
+    6.3477
+   ]
+  },
+  {
+   "hour": 2,
+   "model_km2": [
+    10.1439,
+    9.0918,
+    10.7928
+   ]
+  },
+  {
+   "hour": 3,
+   "model_km2": [
+    15.2595,
+    13.3353,
+    15.9561
+   ]
+  },
+  {
+   "hour": 4,
+   "model_km2": [
+    18.6201,
+    17.2593,
+    20.6964
+   ]
+  },
+  {
+   "hour": 5,
+   "model_km2": [
+    22.6161,
+    21.3426,
+    24.381
+   ]
+  },
+  {
+   "hour": 6,
+   "model_km2": [
+    25.1496,
+    23.9121,
+    26.766
+   ]
+  },
+  {
+   "hour": 7,
+   "model_km2": [
+    25.159499999999998,
+    23.9409,
+    26.7939
+   ]
+  },
+  {
+   "hour": 8,
+   "model_km2": [
+    25.1712,
+    23.9589,
+    26.807399999999998
+   ]
+  },
+  {
+   "hour": 9,
+   "model_km2": [
+    25.173,
+    23.9589,
+    26.807399999999998
+   ]
+  },
+  {
+   "hour": 10,
+   "model_km2": [
+    25.173,
+    23.9589,
+    26.807399999999998
+   ]
+  },
+  {
+   "hour": 11,
+   "model_km2": [
+    25.173,
+    23.9589,
+    26.807399999999998
+   ]
+  },
+  {
+   "hour": 12,
+   "model_km2": [
+    25.173,
+    23.959799999999998,
+    26.807399999999998
+   ]
+  },
+  {
+   "hour": 13,
+   "model_km2": [
+    25.173,
+    23.959799999999998,
+    26.807399999999998
+   ]
+  },
+  {
+   "hour": 14,
+   "model_km2": [
+    25.173,
+    23.959799999999998,
+    26.807399999999998
+   ]
+  }
+ ],
+ "fit": {
+  "perimeter": "NASA FEDS",
+  "hours": 2.95,
+  "building_ratio": 1.0837773754438302,
+  "area_ratio": 0.870330612384682,
+  "score_a8": 1.9541079878285124,
+  "bits_per_building": 0.45195445334866735,
+  "bits_same_fire_rate": 0.4170177968178956,
+  "area_seeds": [
+   0,
+   1,
+   2
+  ],
+  "building_seeds": 3,
+  "note": "protocol A8 with the last in-window outline as fit outline (A19); area part from 3 saved seed(s), building part from all 3"
+ }
+}

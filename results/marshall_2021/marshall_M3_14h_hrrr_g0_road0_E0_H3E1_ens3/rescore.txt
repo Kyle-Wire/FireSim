@@ -1,0 +1,5 @@
+NASA FEDS 2.95 h  mapped 19.9 model [15.1, 13.1, 15.7] overlap [0.412, 0.449, 0.408]
+NASA FEDS 15.27 h (after window: model end state) mapped 25.3 model [25.2, 24.0, 26.8] overlap [0.451, 0.467, 0.434]
+hourly [(0, 0.1), (1, 6.0), (2, 10.0), (3, 14.9), (4, 18.9), (5, 22.8), (6, 25.3), (7, 25.3), (8, 25.3), (9, 25.3), (10, 25.3), (11, 25.3), (12, 25.3), (13, 25.3), (14, 25.3)]
+fit {'perimeter': 'NASA FEDS', 'hours': 2.95, 'building_ratio': 1.0837773754438302, 'area_ratio': 0.870330612384682, 'score_a8': 1.9541079878285124, 'bits_per_building': 0.45195445334866735, 'bits_same_fire_rate': 0.4170177968178956, 'area_seeds': [0, 1, 2], 'building_seeds': 3, 'note': 'protocol A8 with the last in-window outline as fit outline (A19); area part from 3 saved seed(s), building part from all 3'}
+rescore rc=0
