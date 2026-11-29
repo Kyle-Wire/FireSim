@@ -23,6 +23,7 @@ from firesim.landscape import thin_barriers  # noqa: E402
 from firesim.real import Fire  # noqa: E402
 
 EMBER_L = (100.0, 300.0, 1000.0, 3000.0)
+EMBER_FAR = (1000.0, 3000.0, 6000.0, 10000.0)             # A31: far-reach weights (m)
 
 
 def solar_elevation(lat, lon, t_utc):
@@ -200,8 +201,10 @@ def main():
     # along the window-mean 20 ft wind with weight exp(-x / L), as the ember column
     xg = np.zeros((fire.ny30, fire.nx30)); ok_ = np.isfinite(a30) & (a30 <= t_end); hh = np.floor(np.where(ok_, a30, 0.0) / 60.0).astype(int)
     xm = np.zeros((fire.ny30, fire.nx30))                       # A28: ln(I_n,E2 / I_n,E1) = ln(R_ref / R_surface), 0 under fli_min
+    xcr = np.zeros((fire.ny30, fire.nx30))                      # A31: 1 where the model torched the cell (kind >= 2) in the hour it arrived
     for h in np.unique(hh[ok_]):
         F_ = fire.coarse(int(min(h, fire.hours - 1)), wind_scale=res.get("wind_scale", 1.0)); m_ = ok_ & (hh == h)
+        xcr[m_] = (F_["kind"] >= 2)[m_]
         with np.errstate(divide="ignore", invalid="ignore"):
             v_ = np.where((F_["fli"] > 0) & (F_["fli_ember"] > 0), np.log(np.maximum(F_["fli"], 1e-9) / np.maximum(F_["fli_ember"], 1e-9)), 0.0)
             if a.r_ref:
@@ -219,6 +222,19 @@ def main():
     up = xg[rr, cc]
     out["t12_ember_xs"] = np.stack([(up * np.exp(-xs / L)).sum(1) / np.exp(-xs / L).sum() for L in EMBER_L], 1)
     out["t12_ember_xs_here"] = xg[R, C]
+    # A31: far reach. Canopy upwind (as `ember`) and the share of cells the model torched upwind, both along the same
+    # window-mean wind with weight exp(-x / L), L = 1, 3, 6, 10 km (EMBER_FAR, in meta as ember_far_L)
+    xf = np.arange(fire.res, 3 * max(EMBER_FAR) + fire.res, fire.res); out_f = {}
+    for name, grid in (("t12_ember_far", (np.asarray(fire.cbd) > 0).astype(float)), ("t12_crown_far", xcr)):
+        acc = np.zeros((len(R), len(EMBER_FAR))); wsum = np.array([np.exp(-xf / L).sum() for L in EMBER_FAR])
+        for k0 in range(0, len(xf), 200):                       # in blocks of 200 steps to keep memory small
+            xk = xf[k0:k0 + 200]
+            r_ = np.clip(np.rint(R[:, None] - xk[None, :] * np.sin(ang)[:, None] / fire.res), 0, fire.ny30 - 1).astype(int)
+            c_ = np.clip(np.rint(C[:, None] - xk[None, :] * np.cos(ang)[:, None] / fire.res), 0, fire.nx30 - 1).astype(int)
+            v = grid[r_, c_]
+            acc += np.stack([(v * np.exp(-xk / L)).sum(1) for L in EMBER_FAR], 1)
+        out_f[name] = acc / wsum
+    out.update(out_f)
     if a.r_ref:
         upm = xm[rr, cc]
         out["t12_ember_mass"] = np.stack([(upm * np.exp(-xs / L)).sum(1) / np.exp(-xs / L).sum() for L in EMBER_L], 1)
@@ -263,7 +279,7 @@ def main():
     out.update(t3_n=nb[ok], t3_obs=mean(label.astype(float)), t3_mod=mean(p_model), t3_bld100=mean(near[b30r, b30c]),
                t3_gap=np.stack([mean((nn < d).astype(float)) for d in GAP_D], 1), t3_block3km=(br // 100) * 1000 + bc // 100)
     meta = dict(fire=fire.cfg["name"], run=os.path.basename(os.path.normpath(a.run)), firesim_commit=res.get("commit"), hours=res["hours"],
-                t_end_min=t_end, step_m=s * fire.res, points=int(len(R)), blocks=int(ok.sum()), ember_L=EMBER_L, gap_d=GAP_D,
+                t_end_min=t_end, step_m=s * fire.res, points=int(len(R)), blocks=int(ok.sum()), ember_L=EMBER_L, ember_far_L=EMBER_FAR, gap_d=GAP_D,
                 outlines=[p[0] for p in fire.perimeters() if p[0] <= T + 1e-6], passes=[d[0] for d in fire.detections()],
                 has_850="t12_u850_all" in out, has_700="t12_u700_all" in out, has_model_terrain="t12_dz_model" in out,
                 wind_event_cut_hour=int(cut), box_u10=[round(float(v), 2) for v in box10])
