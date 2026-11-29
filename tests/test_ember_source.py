@@ -63,3 +63,17 @@ def test_e2_count_independent_of_rate_and_equals_e1_at_r_ref():
     assert n[0] == n[1]
     sp = Spot(30.0, np.full(sh, 400.0), np.full(sh, 10.0), np.zeros(sh), b, seed=7, gen=1e-3, fli_n=e2, gate_fli=True)
     sp(0.0, 1.0, arr, None, r, c); assert sp.n_thrown == 0                # gate on the actual intensity
+
+
+def test_e3_switch_at_cut():
+    from firesim.embers import switch_at
+    sh = (40, 40); b = np.ones(sh, bool); r, c = np.array([20]), np.array([5])
+    fli = lambda s: np.full(sh, 50000.0); fe = lambda s: np.full(sh, 5000.0)
+    f = switch_at(6, fli, fe)
+    assert f(0)[0, 0] == 50000.0 and f(5)[0, 0] == 50000.0 and f(6)[0, 0] == 5000.0 and f(20)[0, 0] == 5000.0
+    counts = {}
+    for name, t0, fn in [("e3_before", 5 * 60.0, f), ("e0_before", 5 * 60.0, None), ("e3_after", 7 * 60.0, f), ("e1_after", 7 * 60.0, fe)]:
+        arr = np.full(sh, np.inf); arr[20, 5] = t0
+        sp = Spot(30.0, fli, np.full(sh, 10.0), np.zeros(sh), b, seed=11, gen=1e-3, **({} if fn is None else dict(fli_n=fn)))
+        sp(t0, t0 + 1.0, arr, None, r, c); counts[name] = sp.n_thrown
+    assert counts["e3_before"] == counts["e0_before"] and counts["e3_after"] == counts["e1_after"]

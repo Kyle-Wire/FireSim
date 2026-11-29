@@ -26,6 +26,13 @@ PRIORS = dict(
 )
 
 
+def switch_at(cut, before, after):
+    """Protocol A31 setting E3: a field of the slice number (hour) that is `before` until hour `cut` and `after` from it on.
+    before/after: functions of the slice number, as Spot's fli and fli_n arguments."""
+    cut = int(cut)
+    return lambda s: before(s) if int(s) < cut else after(s)
+
+
 class Spot:
     """Callback for `levelset.arrival(spot=...)`.
 
