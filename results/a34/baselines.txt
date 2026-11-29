@@ -1,0 +1,40 @@
+== marshall_2021 final 24.6 km2; fit 2.95 h
+   a_no_spread {'a8_area': 1.387, 'a8_building': 1.56, 'houses_lit': 70.97, 'auc': 0.5, 'a8': 2.948}
+       NASA FEDS 2.95 h ratio 0.0 overlap 0.0
+       NASA FEDS 15.27 h ratio 0.0 overlap 0.0
+   c_circle {'a8_area': 1.524, 'a8_building': 1.0, 'houses_lit': 1196.0, 'auc': 0.5, 'a8': 2.524}
+       NASA FEDS 2.95 h ratio 0.262 overlap 0.068
+       NASA FEDS 15.27 h ratio 0.974 overlap 0.124
+   b_climatology_houses {'a8_building': 1.0, 'houses_lit': 1196.0, 'auc': 0.5}
+== tubbs_2017 final 149.0 km2; fit 42.983333333333334 h
+   a_no_spread {'a8_area': 1.386, 'outside_5h5': 0.0, 'a8_building': 1.928, 'houses_lit': 164.16, 'auc': 0.5, 'a8': 3.314}
+       GeoMAC 35.25 h ratio 0.0 overlap 0.0
+       GeoMAC 40.9 h ratio 0.0 overlap 0.0
+       GeoMAC 42.98 h ratio 0.0 overlap 0.0
+   c_circle {'a8_area': 2.066, 'outside_5h5': 0.254, 'a8_building': 1.0, 'houses_lit': 5185.0, 'auc': 0.5, 'a8': 3.066}
+       GeoMAC 35.25 h ratio 1.106 overlap 0.132
+       GeoMAC 40.9 h ratio 1.132 overlap 0.178
+       GeoMAC 42.98 h ratio 1.161 overlap 0.181
+   b_climatology_houses {'a8_building': 1.0, 'houses_lit': 5185.0, 'auc': 0.5}
+== east_troublesome_2020 final 784.4 km2; fit 36.833333333333336 h
+   a_no_spread {'a8_area': 1.845, 'a8_building': 1.692, 'houses_lit': 28.24, 'auc': 0.5, 'a8': 3.537}
+       NASA FEDS 12.32 h ratio 0.213 overlap 0.213
+       NASA FEDS 23.68 h ratio 0.17 overlap 0.17
+       NASA FEDS 36.83 h ratio 0.166 overlap 0.166
+   c_circle {'a8_area': 1.715, 'a8_building': 1.0, 'houses_lit': 618.0, 'auc': 0.5, 'a8': 2.715}
+       NASA FEDS 12.32 h ratio 0.541 overlap 0.323
+       NASA FEDS 23.68 h ratio 0.673 overlap 0.392
+       NASA FEDS 36.83 h ratio 0.93 overlap 0.427
+   b_climatology_houses {'a8_building': 1.0, 'houses_lit': 618.0, 'auc': 0.5}
+== camp_2018 final 620.5 km2; fit 20.083333333333332 h
+   a_no_spread {'a8_area': 1.677, 'a8_building': 4.244, 'houses_lit': 149.74, 'auc': 0.5, 'a8': 5.921}
+       GeoMAC 3.35 h ratio 0.0 overlap 0.0
+       NASA FEDS 6.95 h ratio 0.0 overlap 0.0
+       GeoMAC 9.45 h ratio 0.0 overlap 0.0
+       NASA FEDS 20.08 h ratio 0.0 overlap 0.0
+   c_circle {'a8_area': 3.005, 'a8_building': 1.0, 'houses_lit': 16493.0, 'auc': 0.5, 'a8': 4.005}
+       GeoMAC 3.35 h ratio 0.391 overlap 0.068
+       NASA FEDS 6.95 h ratio 1.084 overlap 0.131
+       GeoMAC 9.45 h ratio 0.857 overlap 0.098
+       NASA FEDS 20.08 h ratio 1.568 overlap 0.176
+   b_climatology_houses {'a8_building': 1.0, 'houses_lit': 16493.0, 'auc': 0.5}

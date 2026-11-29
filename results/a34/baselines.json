@@ -1,0 +1,292 @@
+{
+ "marshall_2021": {
+  "fire": "marshall_2021",
+  "fit_hours": 2.95,
+  "start_cells": 1,
+  "final_km2": 24.6222,
+  "run_window_h": 14.0,
+  "baselines": {
+   "a_no_spread": {
+    "perimeters": [
+     {
+      "source": "NASA FEDS",
+      "hours": 2.95,
+      "ratio": 4.533091568449683e-05,
+      "overlap": 4.533091568449683e-05
+     },
+     {
+      "source": "NASA FEDS",
+      "hours": 15.27,
+      "ratio": 3.562522265764161e-05,
+      "overlap": 3.562522265764161e-05
+     }
+    ],
+    "a8_area": 1.3872227010896592,
+    "a8_building": 1.560367112014575,
+    "houses_lit": 70.97,
+    "auc": 0.5,
+    "a8": 2.9475898131042344
+   },
+   "c_circle": {
+    "perimeters": [
+     {
+      "source": "NASA FEDS",
+      "hours": 2.95,
+      "ratio": 0.2615593834995467,
+      "overlap": 0.06828912517753637
+     },
+     {
+      "source": "NASA FEDS",
+      "hours": 15.27,
+      "ratio": 0.9739935874599216,
+      "overlap": 0.1241631162507608
+     }
+    ],
+    "a8_area": 1.5240143330705926,
+    "a8_building": 1.0,
+    "houses_lit": 1196.0,
+    "auc": 0.5,
+    "a8": 2.5240143330705926
+   },
+   "b_climatology_houses": {
+    "a8_building": 1.0,
+    "houses_lit": 1196.0,
+    "auc": 0.5
+   }
+  },
+  "houses": {
+   "n": 14194,
+   "destroyed_observed": 1196
+  }
+ },
+ "tubbs_2017": {
+  "fire": "tubbs_2017",
+  "fit_hours": 42.983333333333334,
+  "start_cells": 1,
+  "final_km2": 148.9509,
+  "run_window_h": 44.0,
+  "baselines": {
+   "a_no_spread": {
+    "perimeters": [
+     {
+      "source": "GeoMAC",
+      "hours": 35.25,
+      "ratio": 8.345155637152633e-06,
+      "overlap": 8.345155637152633e-06
+     },
+     {
+      "source": "GeoMAC",
+      "hours": 40.9,
+      "ratio": 7.3552126391973994e-06,
+      "overlap": 7.3552126391973994e-06
+     },
+     {
+      "source": "GeoMAC",
+      "hours": 42.98,
+      "ratio": 7.181534837625497e-06,
+      "overlap": 7.181534837625497e-06
+     }
+    ],
+    "a8_area": 1.385975865985089,
+    "outside_5h5": 0.0,
+    "a8_building": 1.9278612610790673,
+    "houses_lit": 164.16,
+    "auc": 0.5,
+    "a8": 3.313837127064156
+   },
+   "c_circle": {
+    "perimeters": [
+     {
+      "source": "GeoMAC",
+      "hours": 35.25,
+      "ratio": 1.1064591504631562,
+      "overlap": 0.1320772487531843
+     },
+     {
+      "source": "GeoMAC",
+      "hours": 40.9,
+      "ratio": 1.1315700436899632,
+      "overlap": 0.1779453307590692
+     },
+     {
+      "source": "GeoMAC",
+      "hours": 42.98,
+      "ratio": 1.1610818264079399,
+      "overlap": 0.18087352352548758
+     }
+    ],
+    "a8_area": 2.0658163784120247,
+    "outside_5h5": 0.2544944906243959,
+    "a8_building": 1.0,
+    "houses_lit": 5185.0,
+    "auc": 0.5,
+    "a8": 3.0658163784120247
+   },
+   "b_climatology_houses": {
+    "a8_building": 1.0,
+    "houses_lit": 5185.0,
+    "auc": 0.5
+   }
+  },
+  "houses": {
+   "n": 32832,
+   "destroyed_observed": 5185
+  }
+ },
+ "east_troublesome_2020": {
+  "fire": "east_troublesome_2020",
+  "fit_hours": 36.833333333333336,
+  "start_cells": 136669,
+  "final_km2": 784.3545,
+  "run_window_h": 43.0,
+  "baselines": {
+   "a_no_spread": {
+    "perimeters": [
+     {
+      "source": "NASA FEDS",
+      "hours": 12.32,
+      "ratio": 0.21291123622461855,
+      "overlap": 0.21291123622461855
+     },
+     {
+      "source": "NASA FEDS",
+      "hours": 23.68,
+      "ratio": 0.16987011372817104,
+      "overlap": 0.16987011372817104
+     },
+     {
+      "source": "NASA FEDS",
+      "hours": 36.83,
+      "ratio": 0.16596436603504136,
+      "overlap": 0.16596436603504136
+     }
+    ],
+    "a8_area": 1.8447034262771635,
+    "a8_building": 1.6918708397701665,
+    "houses_lit": 28.240000000000002,
+    "auc": 0.5,
+    "a8": 3.53657426604733
+   },
+   "c_circle": {
+    "perimeters": [
+     {
+      "source": "NASA FEDS",
+      "hours": 12.32,
+      "ratio": 0.5408081557112724,
+      "overlap": 0.32287839412133706
+     },
+     {
+      "source": "NASA FEDS",
+      "hours": 23.68,
+      "ratio": 0.6729252377105214,
+      "overlap": 0.3923953467922557
+     },
+     {
+      "source": "NASA FEDS",
+      "hours": 36.83,
+      "ratio": 0.9303763036075989,
+      "overlap": 0.42707707721187277
+     }
+    ],
+    "a8_area": 1.7147633148902222,
+    "a8_building": 1.0,
+    "houses_lit": 618.0,
+    "auc": 0.5,
+    "a8": 2.714763314890222
+   },
+   "b_climatology_houses": {
+    "a8_building": 1.0,
+    "houses_lit": 618.0,
+    "auc": 0.5
+   }
+  },
+  "houses": {
+   "n": 5648,
+   "destroyed_observed": 618
+  }
+ },
+ "camp_2018": {
+  "fire": "camp_2018",
+  "fit_hours": 20.083333333333332,
+  "start_cells": 1,
+  "final_km2": 620.4726,
+  "run_window_h": 24.0,
+  "baselines": {
+   "a_no_spread": {
+    "perimeters": [
+     {
+      "source": "GeoMAC",
+      "hours": 3.35,
+      "ratio": 4.05987503704636e-06,
+      "overlap": 4.05987503704636e-06
+     },
+     {
+      "source": "NASA FEDS",
+      "hours": 6.95,
+      "ratio": 5.429677531451407e-06,
+      "overlap": 5.429677531451407e-06
+     },
+     {
+      "source": "GeoMAC",
+      "hours": 9.45,
+      "ratio": 3.156456057396997e-06,
+      "overlap": 3.156456057396997e-06
+     },
+     {
+      "source": "NASA FEDS",
+      "hours": 20.08,
+      "ratio": 2.718425487957375e-06,
+      "overlap": 2.718425487957375e-06
+     }
+    ],
+    "a8_area": 1.676797584868373,
+    "a8_building": 4.244444158060807,
+    "houses_lit": 149.74,
+    "auc": 0.5,
+    "a8": 5.92124174292918
+   },
+   "c_circle": {
+    "perimeters": [
+     {
+      "source": "GeoMAC",
+      "hours": 3.35,
+      "ratio": 0.3906574155647489,
+      "overlap": 0.06801174841920156
+     },
+     {
+      "source": "NASA FEDS",
+      "hours": 6.95,
+      "ratio": 1.0840025410890848,
+      "overlap": 0.1305560628464715
+     },
+     {
+      "source": "GeoMAC",
+      "hours": 9.45,
+      "ratio": 0.8568073709561852,
+      "overlap": 0.09773402029920711
+     },
+     {
+      "source": "NASA FEDS",
+      "hours": 20.08,
+      "ratio": 1.5682786929810253,
+      "overlap": 0.17612780504079492
+     }
+    ],
+    "a8_area": 3.0048659962310684,
+    "a8_building": 1.0,
+    "houses_lit": 16493.0,
+    "auc": 0.5,
+    "a8": 4.004865996231068
+   },
+   "b_climatology_houses": {
+    "a8_building": 1.0,
+    "houses_lit": 16493.0,
+    "auc": 0.5
+   }
+  },
+  "houses": {
+   "n": 29948,
+   "destroyed_observed": 16493
+  }
+ }
+}

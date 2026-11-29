@@ -138,12 +138,13 @@ if __name__ == "__main__":
         cl = {fz: clauses(fz, v["e0"], v["cand"], v["cand"]["per_seed"][i]) for fz, v in R.items()}
         seeds.append(dict(seed=i, passes=rule(cl), clauses=cl))
     for fz, v in R.items():
-        ps = v["cand"]["per_seed"]
-        v["spread"] = dict(ratio=[spread([d["ratio"][k] for d in ps]) for k in range(len(v["cand"]["perimeters"]))],
-                           overlap=[spread([d["overlap"][k] for d in ps]) for k in range(len(v["cand"]["perimeters"]))],
-                           a8=spread([d.get("a8") for d in ps]), a8_building=spread([d.get("a8_building") for d in ps]),
-                           a8_area=spread([d.get("a8_area") for d in ps]), houses_lit=spread([d.get("houses_lit") for d in ps]),
-                           auc=spread([d.get("auc") for d in ps]), outside_5h5=spread([d.get("outside_5h5") for d in ps]))
+        def spreads(run):
+            ps = run["per_seed"]; n = len(run["perimeters"])
+            return dict(ratio=[spread([d["ratio"][k] for d in ps]) for k in range(n)], overlap=[spread([d["overlap"][k] for d in ps]) for k in range(n)],
+                        a8=spread([d.get("a8") for d in ps]), a8_building=spread([d.get("a8_building") for d in ps]),
+                        a8_area=spread([d.get("a8_area") for d in ps]), houses_lit=spread([d.get("houses_lit") for d in ps]),
+                        auc=spread([d.get("auc") for d in ps]), outside_5h5=spread([d.get("outside_5h5") for d in ps]))
+        v["spread"] = spreads(v["cand"]); v["spread_e0"] = spreads(v["e0"])
         v["seeds_passing_fire_clauses"] = sum(all(s["clauses"][fz][k] for k in ("last_ratio", "et_toward", "first_time", "a8_not_worse_01")) for s in seeds)  # A8-better counts across fires
     out = dict(protocol="A33 seed spread and A27-A32 keep rule against E0", ensemble=dict(passes=rule(ens), clauses=ens),
                single_seeds=dict(n=ns, passing=sum(bool(s["passes"]) for s in seeds), seeds=seeds), fires=R)
