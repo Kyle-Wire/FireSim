@@ -1,0 +1,7 @@
+GeoMAC 3.35 h  mapped 221.7 model [63.9, 92.1, 87.9] overlap [0.139, 0.134, 0.094]
+NASA FEDS 6.95 h  mapped 165.8 model [171.9, 185.9, 190.6] overlap [0.29, 0.285, 0.262]
+GeoMAC 9.45 h  mapped 285.1 model [206.5, 221.8, 227.4] overlap [0.24, 0.245, 0.23]
+NASA FEDS 20.08 h  mapped 331.1 model [440.6, 461.8, 464.8] overlap [0.436, 0.414, 0.429]
+hourly [(0, 0.0), (1, 0.5), (2, 13.3), (3, 56.8), (4, 112.4), (5, 141.8), (6, 164.1), (7, 183.7), (8, 197.6), (9, 212.0), (10, 226.7), (11, 239.7), (12, 257.6), (13, 283.0), (14, 319.2), (15, 350.2), (16, 370.4), (17, 390.0), (18, 409.9), (19, 432.4), (20, 454.2), (21, 473.4), (22, 491.6), (23, 507.0), (24, 520.7)]
+fit {'perimeter': 'NASA FEDS', 'hours': 20.083333333333332, 'building_ratio': 1.6612947473492758, 'area_ratio': 1.4475250938668076, 'score_a8': 3.1088198412160835, 'bits_per_building': 1.6489415772332847, 'bits_same_fire_rate': 0.9925641309974034, 'area_seeds': [0, 1, 2], 'building_seeds': 3, 'note': 'protocol A8 with the last in-window outline as fit outline (A19); area part from 3 saved seed(s), building part from all 3'}
+rescore rc=0
