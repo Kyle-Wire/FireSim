@@ -1,0 +1,147 @@
+{
+ "East Troublesome 2020 (run of 21-23 Oct)": {
+  "burnable_cells": 3254816,
+  "ads_mapped_burnable": 2021680,
+  "rule_found": 1882343,
+  "no_rule": 139337,
+  "fuel_model_changed": 1263089,
+  "changed_share_of_burnable": 0.38807,
+  "tsd_over_10y_put_in_oldest_class": 1695298,
+  "severity_cells": {
+   "low": 262430,
+   "moderate": 1026242,
+   "high": 593671
+  },
+  "tsd_class_cells": {
+   "1": 0,
+   "2": 11,
+   "3": 1882332
+  },
+  "from_to": {
+   "183->121": 694979,
+   "165->121": 177533,
+   "165->122": 119428,
+   "161->121": 96274,
+   "122->161": 53322,
+   "165->183": 28298,
+   "183->122": 27206,
+   "122->121": 23083,
+   "165->161": 18210,
+   "183->161": 5251
+  },
+  "rules_used": 990,
+  "ads_polygons": 8146,
+  "ads_years": [
+   2000,
+   2020
+  ],
+  "fbfm40_file": "landfire/LF2016_FBFM40.tif"
+ },
+ "Camp 2018": {
+  "burnable_cells": 3028685,
+  "ads_mapped_burnable": 86663,
+  "rule_found": 70859,
+  "no_rule": 15804,
+  "fuel_model_changed": 21062,
+  "changed_share_of_burnable": 0.00695,
+  "tsd_over_10y_put_in_oldest_class": 491,
+  "severity_cells": {
+   "low": 68604,
+   "moderate": 2235,
+   "high": 20
+  },
+  "tsd_class_cells": {
+   "1": 0,
+   "2": 56696,
+   "3": 14163
+  },
+  "from_to": {
+   "165->187": 11146,
+   "186->189": 5410,
+   "165->189": 1366,
+   "182->183": 1201,
+   "189->186": 418,
+   "184->186": 304,
+   "122->186": 154,
+   "184->183": 138,
+   "184->122": 117,
+   "186->187": 92
+  },
+  "rules_used": 804,
+  "ads_polygons": 471,
+  "ads_years": [
+   2000,
+   2018
+  ],
+  "fbfm40_file": "landfire/LF2016_FBFM40.tif"
+ },
+ "Tubbs 2017": {
+  "burnable_cells": 1987113,
+  "ads_mapped_burnable": 59,
+  "rule_found": 36,
+  "no_rule": 23,
+  "fuel_model_changed": 5,
+  "changed_share_of_burnable": 0.0,
+  "tsd_over_10y_put_in_oldest_class": 0,
+  "severity_cells": {
+   "low": 36,
+   "moderate": 0,
+   "high": 0
+  },
+  "tsd_class_cells": {
+   "1": 0,
+   "2": 3,
+   "3": 33
+  },
+  "from_to": {
+   "165->187": 2,
+   "188->189": 2,
+   "122->187": 1
+  },
+  "rules_used": 21,
+  "ads_polygons": 17,
+  "ads_years": [
+   2000,
+   2017
+  ],
+  "fbfm40_file": "landfire/LF2016_FBFM40.tif"
+ },
+ "Marshall 2021": {
+  "burnable_cells": 245707,
+  "ads_mapped_burnable": 4847,
+  "rule_found": 4355,
+  "no_rule": 492,
+  "fuel_model_changed": 1126,
+  "changed_share_of_burnable": 0.00458,
+  "tsd_over_10y_put_in_oldest_class": 2296,
+  "severity_cells": {
+   "low": 2747,
+   "moderate": 1594,
+   "high": 14
+  },
+  "tsd_class_cells": {
+   "1": 0,
+   "2": 8,
+   "3": 4347
+  },
+  "from_to": {
+   "122->161": 864,
+   "188->142": 82,
+   "122->121": 61,
+   "165->161": 40,
+   "165->188": 23,
+   "165->122": 10,
+   "165->183": 7,
+   "161->102": 7,
+   "183->165": 6,
+   "122->165": 4
+  },
+  "rules_used": 198,
+  "ads_polygons": 62,
+  "ads_years": [
+   2000,
+   2021
+  ],
+  "fbfm40_file": "landfire/LF2020_FBFM40.tif"
+ }
+}

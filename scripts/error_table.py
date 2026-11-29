@@ -156,6 +156,8 @@ def main():
     a = ap.parse_args()
     res = json.load(open(os.path.join(a.run, "result.json")))
     fire = Fire(a.cfg, a.data, res["cell"])
+    if res.get("fuel_disturbance"):                              # A32: the run's own fuels
+        fire.use_fuel_disturbance(res["fuel_disturbance"], a.data)
     hrrr_path = os.path.join(fire.dir, "weather", "hrrr_f00.npz")
     if res["wind_source"] == "hrrr":
         fire.use_hrrr(gust_share=res["gust_share"])

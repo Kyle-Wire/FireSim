@@ -22,6 +22,8 @@ def main():
     rp = os.path.join(run, "result.json")
     res = json.load(open(rp if os.path.exists(rp) else os.path.join(run, "result_partial.json")))   # a run stopped inside seed 0
     fire = Fire(cfg, data, res["cell"])
+    if res.get("fuel_disturbance"):                              # A32
+        fire.use_fuel_disturbance(res["fuel_disturbance"], data)
     if res["wind_source"] == "hrrr":
         fire.use_hrrr(gust_share=res["gust_share"])
     if res.get("crown_rate", "r91") != "r91":

@@ -75,6 +75,20 @@ class Fire:
         from `from_hour` on (the end of the wind event, scripts/wind_event.py); never in the ignition hour."""
         self.l_hold = float(l_hold); self.hold_from = max(int(from_hour), 1 if from_hour else 0); self._cache = {}; self._coarse = {}
 
+    def use_fuel_disturbance(self, kind, data_root):
+        """Protocol A32 setting F1: "ads" puts LANDFIRE's insect-and-disease fuel rules on the cells the USFS aerial
+        detection survey maps as mountain pine beetle mortality (firesim/ads.py, firesim/fuel_disturbance.py).
+        Call before use_roads. Returns the counts of what changed."""
+        if kind != "ads":
+            raise ValueError(kind)
+        from .ads import mortality
+        from .fuel_disturbance import apply
+        M = mortality(self, data_root)
+        self.fuel, self.cc, self.ch, self.cbh, self.cbd, st = apply(self, data_root, M)
+        self.fuel_road = self.fuel; self.fuel_disturbance = kind; self._cache = {}; self._coarse = {}
+        st.update(ads_polygons=M["polygons"], ads_years=[M["years"][0], M["years"][-1]])
+        return st
+
     def use_crown_rate(self, name):
         """Protocol A25 setting C1: "cruz05" uses the Cruz et al. 2005 crown fire rate once a cell torches."""
         self.crown_rate = str(name); self._cache = {}; self._coarse = {}
