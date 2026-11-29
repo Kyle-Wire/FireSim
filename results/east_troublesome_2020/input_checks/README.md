@@ -51,3 +51,17 @@ python scripts/input_check_wind.py results/east_troublesome_2020/input_checks/wi
 - RAWS readings at 20 ft are multiplied by 1.15. Every ratio is therefore the same at 10 m and at 20 ft.
 - The padded HRRR file gives the same values at the five stations inside FireSim's crop.
 - Each station's numbers are split into 21 Oct 18Z – 22 Oct 06Z and 22 Oct 06Z – 18Z.
+
+## USFS aerial detection survey (mountain pine beetle): `ads_beetle.json`, `ads_beetle.png`
+
+```
+Z=/vsizip/<FireSim>/data/_national/usfs_ids
+python scripts/input_check_ads.py results/east_troublesome_2020/input_checks $Z/CONUS_Region2_AllYears.gdb.zip@fires/east_troublesome_2020.json@2020-10-23T10:00:00Z $Z/CONUS_Region5_AllYears.gdb.zip@fires/camp_2018.json $Z/CONUS_Region5_AllYears.gdb.zip@fires/tubbs_2017.json $Z/CONUS_Region2_AllYears.gdb.zip@fires/marshall_2021.json
+```
+
+- Source: USDA Forest Service, Forest Health Protection and its partners, IDS damage areas, all years for Region 2 and Region 5. The download is described in `data/_national/usfs_ids/README.md`, and both files are in the data manifest.
+- Mortality polygons are burned onto the 30 m fuel grid, one raster per survey year. Where polygons overlap, the highest severity is kept.
+- Severity is taken as ADS records it:
+  - LEGACY_TPA: dead trees per acre, in the sketch-map surveys.
+  - PERCENT_MID: percent of trees affected, in the digital surveys from about 2016.
+- Sketch-map polygons are coarse. They include unaffected trees inside them, and the dataset carries no accuracy assessment.

@@ -1,0 +1,1993 @@
+{
+ "made_utc": "2026-11-29T16:59Z",
+ "source": {
+  "product": "USDA Forest Service, Forest Health Protection and its partners: Insect and Disease Detection Survey (IDS), damage areas",
+  "download": "https://www.fs.usda.gov/foresthealth/docs/IDS_Data_for_Download/CONUS_Region{2,5}_AllYears.gdb.zip, listed at https://www.fs.usda.gov/science-technology/data-tools-products/fhp-mapping-reporting/detection-surveys",
+  "citation": "USDA Forest Service, Forest Health Protection and its partners (the citation the data's disclaimer asks for)",
+  "licence": "US federal government work (public domain, 17 U.S.C. 105); the ADS disclaimer: no accuracy assessment has been done; FHP is not responsible for missing or inaccurate data",
+  "severity": "LEGACY_TPA = dead trees per acre (surveys before the digital mobile sketch-mapping system, to about 2015); PERCENT_MID = middle of the percent-of-trees-affected class (DMSM surveys, about 2016 on)"
+ },
+ "fires": {
+  "east_troublesome_2020": {
+   "config": "east_troublesome_2020.json",
+   "gdb": "CONUS_Region2_AllYears.gdb.zip",
+   "layer": "DAMAGE_AREAS_FLAT_AllYears_CONUS_Rgn2",
+   "years": [
+    2000,
+    2020
+   ],
+   "polygons_in_box": 14340,
+   "mortality_polygons": 14132,
+   "mpb_mortality_polygons": 8146,
+   "mortality_agents_in_box": {
+    "mountain pine beetle": 8146,
+    "spruce beetle": 2437,
+    "subalpine fir mortality complex": 2432,
+    "five-needle pine decline": 578,
+    "western balsam bark beetle": 367,
+    "pine engraver": 40,
+    "aspen defoliation": 36,
+    "sudden aspen decline": 35
+   },
+   "fuels": "LF2016",
+   "areas": {
+    "run_growth": {
+     "cells": 686815,
+     "km2": 618.1,
+     "by_year": {
+      "2000": {
+       "mpb_share": 0.0315,
+       "mpb_km2": 19.47,
+       "mpb_tpa_median": 0.74,
+       "mpb_tpa_mean": 1.67,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.03664
+      },
+      "2001": {
+       "mpb_share": 0.04746,
+       "mpb_km2": 29.34,
+       "mpb_tpa_median": 1.72,
+       "mpb_tpa_mean": 2.25,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.05979
+      },
+      "2002": {
+       "mpb_share": 0.06013,
+       "mpb_km2": 37.17,
+       "mpb_tpa_median": 1.0,
+       "mpb_tpa_mean": 1.8,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.07207
+      },
+      "2003": {
+       "mpb_share": 0.09636,
+       "mpb_km2": 59.56,
+       "mpb_tpa_median": 1.0,
+       "mpb_tpa_mean": 2.23,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.11084
+      },
+      "2004": {
+       "mpb_share": 0.264,
+       "mpb_km2": 163.19,
+       "mpb_tpa_median": 3.0,
+       "mpb_tpa_mean": 2.63,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.27388
+      },
+      "2005": {
+       "mpb_share": 0.31803,
+       "mpb_km2": 196.58,
+       "mpb_tpa_median": 1.0,
+       "mpb_tpa_mean": 1.79,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.32519
+      },
+      "2006": {
+       "mpb_share": 0.42691,
+       "mpb_km2": 263.89,
+       "mpb_tpa_median": 7.0,
+       "mpb_tpa_mean": 7.78,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.4386
+      },
+      "2007": {
+       "mpb_share": 0.34863,
+       "mpb_km2": 215.5,
+       "mpb_tpa_median": 3.0,
+       "mpb_tpa_mean": 5.27,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.34877
+      },
+      "2008": {
+       "mpb_share": 0.18052,
+       "mpb_km2": 111.58,
+       "mpb_tpa_median": 5.0,
+       "mpb_tpa_mean": 5.97,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.18162
+      },
+      "2009": {
+       "mpb_share": 0.16216,
+       "mpb_km2": 100.24,
+       "mpb_tpa_median": 5.0,
+       "mpb_tpa_mean": 5.94,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.17481
+      },
+      "2010": {
+       "mpb_share": 0.01385,
+       "mpb_km2": 8.56,
+       "mpb_tpa_median": 5.0,
+       "mpb_tpa_mean": 4.89,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.02419
+      },
+      "2011": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.026
+      },
+      "2012": {
+       "mpb_share": 4e-05,
+       "mpb_km2": 0.03,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": 13.5,
+       "all_agents_share": 0.02882
+      },
+      "2013": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.03604
+      },
+      "2014": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.03896
+      },
+      "2015": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.04692
+      },
+      "2016": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.04995
+      },
+      "2017": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.03413
+      },
+      "2018": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.03456
+      },
+      "2019": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.0233
+      },
+      "2020": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00817
+      }
+     },
+     "mpb_ever_share": 0.7366,
+     "all_agents_ever_share": 0.7988,
+     "mpb_first_year": 2000,
+     "mpb_peak_year": 2006,
+     "mpb_first_year_of_cells": {
+      "2000": 0.043,
+      "2001": 0.046,
+      "2002": 0.042,
+      "2003": 0.075,
+      "2004": 0.225,
+      "2005": 0.189,
+      "2006": 0.191,
+      "2007": 0.107,
+      "2008": 0.056,
+      "2009": 0.02,
+      "2010": 0.006,
+      "2012": 0.0
+     },
+     "mpb_years_mapped_per_cell_median": 2.0,
+     "mpb_cumulative_tpa_median_where_mapped": 10.0,
+     "lodgepole_cells": 346294,
+     "lodgepole_mpb_ever_share": 0.9012,
+     "lodgepole_mpb_by_year_share": {
+      "2000": 0.0423,
+      "2001": 0.0692,
+      "2002": 0.0854,
+      "2003": 0.1306,
+      "2004": 0.3482,
+      "2005": 0.4419,
+      "2006": 0.5958,
+      "2007": 0.4525,
+      "2008": 0.2316,
+      "2009": 0.2193,
+      "2010": 0.0159,
+      "2012": 0.0
+     },
+     "fuel_lodgepole_mpb_mapped": {
+      "cells": 312088,
+      "groups": {
+       "TL": 0.8,
+       "TU": 0.185,
+       "SH": 0.0,
+       "GR": 0.005,
+       "GS": 0.011,
+       "NB": 0.0
+      },
+      "top_fbfm40": {
+       "183": 0.798,
+       "165": 0.185,
+       "122": 0.011,
+       "101": 0.005
+      },
+      "canopy_share": 0.999,
+      "cbd_med": 0.08,
+      "cbh_med": 1.0,
+      "cc_med": 0.45
+     },
+     "fuel_lodgepole_not_mapped": {
+      "cells": 34206,
+      "groups": {
+       "TL": 0.697,
+       "TU": 0.239,
+       "SH": 0.0,
+       "GR": 0.013,
+       "GS": 0.05
+      },
+      "top_fbfm40": {
+       "183": 0.697,
+       "165": 0.239,
+       "122": 0.05,
+       "101": 0.013
+      },
+      "canopy_share": 0.999,
+      "cbd_med": 0.08,
+      "cbh_med": 1.0,
+      "cc_med": 0.45
+     },
+     "fuel_lodgepole_cumulative_tpa_ge_20": {
+      "cells": 82113,
+      "groups": {
+       "TL": 0.81,
+       "TU": 0.185,
+       "SH": 0.0,
+       "GR": 0.0,
+       "GS": 0.004
+      },
+      "top_fbfm40": {
+       "183": 0.81,
+       "165": 0.185,
+       "122": 0.004,
+       "181": 0.001
+      },
+      "canopy_share": 0.999,
+      "cbd_med": 0.08,
+      "cbh_med": 1.0,
+      "cc_med": 0.45
+     },
+     "fuel_mpb_mapped": {
+      "cells": 505937,
+      "groups": {
+       "TL": 0.543,
+       "TU": 0.368,
+       "SH": 0.006,
+       "GR": 0.027,
+       "GS": 0.053,
+       "NB": 0.004
+      },
+      "top_fbfm40": {
+       "183": 0.531,
+       "165": 0.205,
+       "161": 0.163,
+       "122": 0.05
+      },
+      "canopy_share": 0.956,
+      "cbd_med": 0.08,
+      "cbh_med": 1.0,
+      "cc_med": 0.45
+     },
+     "fuel_not_mapped": {
+      "cells": 180878,
+      "groups": {
+       "TL": 0.202,
+       "TU": 0.358,
+       "SH": 0.03,
+       "GR": 0.118,
+       "GS": 0.191,
+       "NB": 0.1
+      },
+      "top_fbfm40": {
+       "165": 0.191,
+       "183": 0.188,
+       "122": 0.186,
+       "161": 0.167
+      },
+      "canopy_share": 0.621,
+      "cbd_med": 0.08,
+      "cbh_med": 0.7,
+      "cc_med": 0.45
+     }
+    },
+    "final_perimeter": {
+     "cells": 871505,
+     "km2": 784.4,
+     "by_year": {
+      "2000": {
+       "mpb_share": 0.03883,
+       "mpb_km2": 30.46,
+       "mpb_tpa_median": 1.06,
+       "mpb_tpa_mean": 2.8,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.04419
+      },
+      "2001": {
+       "mpb_share": 0.06068,
+       "mpb_km2": 47.6,
+       "mpb_tpa_median": 2.0,
+       "mpb_tpa_mean": 4.21,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.07284
+      },
+      "2002": {
+       "mpb_share": 0.07768,
+       "mpb_km2": 60.93,
+       "mpb_tpa_median": 2.0,
+       "mpb_tpa_mean": 2.82,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.08897
+      },
+      "2003": {
+       "mpb_share": 0.11607,
+       "mpb_km2": 91.04,
+       "mpb_tpa_median": 1.15,
+       "mpb_tpa_mean": 4.56,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.13199
+      },
+      "2004": {
+       "mpb_share": 0.2936,
+       "mpb_km2": 230.29,
+       "mpb_tpa_median": 3.0,
+       "mpb_tpa_mean": 2.7,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.30106
+      },
+      "2005": {
+       "mpb_share": 0.33812,
+       "mpb_km2": 265.21,
+       "mpb_tpa_median": 1.0,
+       "mpb_tpa_mean": 2.07,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.34842
+      },
+      "2006": {
+       "mpb_share": 0.43472,
+       "mpb_km2": 340.98,
+       "mpb_tpa_median": 5.0,
+       "mpb_tpa_mean": 7.32,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.44363
+      },
+      "2007": {
+       "mpb_share": 0.33643,
+       "mpb_km2": 263.88,
+       "mpb_tpa_median": 3.0,
+       "mpb_tpa_mean": 5.03,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.34067
+      },
+      "2008": {
+       "mpb_share": 0.18724,
+       "mpb_km2": 146.86,
+       "mpb_tpa_median": 5.0,
+       "mpb_tpa_mean": 6.31,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.1895
+      },
+      "2009": {
+       "mpb_share": 0.18822,
+       "mpb_km2": 147.64,
+       "mpb_tpa_median": 5.0,
+       "mpb_tpa_mean": 5.77,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.20218
+      },
+      "2010": {
+       "mpb_share": 0.02501,
+       "mpb_km2": 19.61,
+       "mpb_tpa_median": 5.0,
+       "mpb_tpa_mean": 6.68,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.03527
+      },
+      "2011": {
+       "mpb_share": 0.0083,
+       "mpb_km2": 6.51,
+       "mpb_tpa_median": 5.0,
+       "mpb_tpa_mean": 10.9,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.03255
+      },
+      "2012": {
+       "mpb_share": 0.00053,
+       "mpb_km2": 0.42,
+       "mpb_tpa_median": 23.58,
+       "mpb_tpa_mean": 23.58,
+       "mpb_pct_median": 40.0,
+       "all_agents_share": 0.02535
+      },
+      "2013": {
+       "mpb_share": 2e-05,
+       "mpb_km2": 0.02,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": 7.0,
+       "all_agents_share": 0.03182
+      },
+      "2014": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.03243
+      },
+      "2015": {
+       "mpb_share": 0.00012,
+       "mpb_km2": 0.09,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": 7.0,
+       "all_agents_share": 0.04218
+      },
+      "2016": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.04156
+      },
+      "2017": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.0275
+      },
+      "2018": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.02717
+      },
+      "2019": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.0175
+      },
+      "2020": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00597
+      }
+     },
+     "mpb_ever_share": 0.7656,
+     "all_agents_ever_share": 0.8207,
+     "mpb_first_year": 2000,
+     "mpb_peak_year": 2006,
+     "mpb_first_year_of_cells": {
+      "2000": 0.051,
+      "2001": 0.049,
+      "2002": 0.048,
+      "2003": 0.072,
+      "2004": 0.226,
+      "2005": 0.189,
+      "2006": 0.177,
+      "2007": 0.098,
+      "2008": 0.056,
+      "2009": 0.028,
+      "2010": 0.005,
+      "2011": 0.0,
+      "2012": 0.0
+     },
+     "mpb_years_mapped_per_cell_median": 3.0,
+     "mpb_cumulative_tpa_median_where_mapped": 11.0,
+     "lodgepole_cells": 445419,
+     "lodgepole_mpb_ever_share": 0.9083,
+     "lodgepole_mpb_by_year_share": {
+      "2000": 0.0493,
+      "2001": 0.0805,
+      "2002": 0.1013,
+      "2003": 0.1495,
+      "2004": 0.3632,
+      "2005": 0.449,
+      "2006": 0.5914,
+      "2007": 0.4418,
+      "2008": 0.2419,
+      "2009": 0.241,
+      "2010": 0.0266,
+      "2011": 0.0059,
+      "2012": 0.0,
+      "2013": 0.0,
+      "2015": 0.0
+     },
+     "fuel_lodgepole_mpb_mapped": {
+      "cells": 404564,
+      "groups": {
+       "TL": 0.803,
+       "TU": 0.182,
+       "SH": 0.0,
+       "GR": 0.005,
+       "GS": 0.01,
+       "NB": 0.0
+      },
+      "top_fbfm40": {
+       "183": 0.802,
+       "165": 0.182,
+       "122": 0.01,
+       "101": 0.005
+      },
+      "canopy_share": 0.999,
+      "cbd_med": 0.08,
+      "cbh_med": 1.0,
+      "cc_med": 0.45
+     },
+     "fuel_lodgepole_not_mapped": {
+      "cells": 40855,
+      "groups": {
+       "TL": 0.707,
+       "TU": 0.232,
+       "SH": 0.0,
+       "GR": 0.013,
+       "GS": 0.047
+      },
+      "top_fbfm40": {
+       "183": 0.707,
+       "165": 0.23,
+       "122": 0.047,
+       "101": 0.013
+      },
+      "canopy_share": 0.999,
+      "cbd_med": 0.08,
+      "cbh_med": 1.0,
+      "cc_med": 0.45
+     },
+     "fuel_lodgepole_cumulative_tpa_ge_20": {
+      "cells": 111472,
+      "groups": {
+       "TL": 0.818,
+       "TU": 0.175,
+       "SH": 0.0,
+       "GR": 0.001,
+       "GS": 0.006
+      },
+      "top_fbfm40": {
+       "183": 0.817,
+       "165": 0.175,
+       "122": 0.006,
+       "101": 0.001
+      },
+      "canopy_share": 1.0,
+      "cbd_med": 0.08,
+      "cbh_med": 1.0,
+      "cc_med": 0.45
+     },
+     "fuel_mpb_mapped": {
+      "cells": 667249,
+      "groups": {
+       "TL": 0.536,
+       "TU": 0.376,
+       "SH": 0.006,
+       "GR": 0.027,
+       "GS": 0.052,
+       "NB": 0.004
+      },
+      "top_fbfm40": {
+       "183": 0.528,
+       "165": 0.206,
+       "161": 0.17,
+       "122": 0.05
+      },
+      "canopy_share": 0.958,
+      "cbd_med": 0.08,
+      "cbh_med": 1.0,
+      "cc_med": 0.45
+     },
+     "fuel_not_mapped": {
+      "cells": 204256,
+      "groups": {
+       "TL": 0.218,
+       "TU": 0.369,
+       "SH": 0.029,
+       "GR": 0.106,
+       "GS": 0.21,
+       "NB": 0.068
+      },
+      "top_fbfm40": {
+       "122": 0.205,
+       "183": 0.204,
+       "165": 0.19,
+       "161": 0.179
+      },
+      "canopy_share": 0.651,
+      "cbd_med": 0.08,
+      "cbh_med": 0.8,
+      "cc_med": 0.45
+     }
+    },
+    "box": {
+     "cells": 5357079,
+     "km2": 4821.4,
+     "by_year": {
+      "2000": {
+       "mpb_share": 0.01264,
+       "mpb_km2": 60.96,
+       "mpb_tpa_median": 1.01,
+       "mpb_tpa_mean": 3.12,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.01702
+      },
+      "2001": {
+       "mpb_share": 0.02125,
+       "mpb_km2": 102.43,
+       "mpb_tpa_median": 2.0,
+       "mpb_tpa_mean": 4.29,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.03261
+      },
+      "2002": {
+       "mpb_share": 0.02911,
+       "mpb_km2": 140.34,
+       "mpb_tpa_median": 1.01,
+       "mpb_tpa_mean": 2.38,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.03727
+      },
+      "2003": {
+       "mpb_share": 0.04486,
+       "mpb_km2": 216.3,
+       "mpb_tpa_median": 2.0,
+       "mpb_tpa_mean": 4.2,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.07546
+      },
+      "2004": {
+       "mpb_share": 0.09225,
+       "mpb_km2": 444.77,
+       "mpb_tpa_median": 3.0,
+       "mpb_tpa_mean": 2.88,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.10412
+      },
+      "2005": {
+       "mpb_share": 0.12163,
+       "mpb_km2": 586.4,
+       "mpb_tpa_median": 0.56,
+       "mpb_tpa_mean": 1.84,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.14534
+      },
+      "2006": {
+       "mpb_share": 0.16357,
+       "mpb_km2": 788.65,
+       "mpb_tpa_median": 7.0,
+       "mpb_tpa_mean": 7.5,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.18921
+      },
+      "2007": {
+       "mpb_share": 0.18783,
+       "mpb_km2": 905.61,
+       "mpb_tpa_median": 5.0,
+       "mpb_tpa_mean": 5.33,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.20613
+      },
+      "2008": {
+       "mpb_share": 0.17764,
+       "mpb_km2": 856.49,
+       "mpb_tpa_median": 10.0,
+       "mpb_tpa_mean": 7.17,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.19388
+      },
+      "2009": {
+       "mpb_share": 0.14363,
+       "mpb_km2": 692.48,
+       "mpb_tpa_median": 5.0,
+       "mpb_tpa_mean": 6.67,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.1592
+      },
+      "2010": {
+       "mpb_share": 0.05847,
+       "mpb_km2": 281.89,
+       "mpb_tpa_median": 5.0,
+       "mpb_tpa_mean": 6.36,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.07826
+      },
+      "2011": {
+       "mpb_share": 0.05054,
+       "mpb_km2": 243.67,
+       "mpb_tpa_median": 10.0,
+       "mpb_tpa_mean": 15.79,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.07692
+      },
+      "2012": {
+       "mpb_share": 0.01435,
+       "mpb_km2": 69.17,
+       "mpb_tpa_median": 2.27,
+       "mpb_tpa_mean": 3.37,
+       "mpb_pct_median": 7.0,
+       "all_agents_share": 0.03626
+      },
+      "2013": {
+       "mpb_share": 0.01217,
+       "mpb_km2": 58.69,
+       "mpb_tpa_median": 3.51,
+       "mpb_tpa_mean": 3.88,
+       "mpb_pct_median": 7.0,
+       "all_agents_share": 0.03862
+      },
+      "2014": {
+       "mpb_share": 0.00075,
+       "mpb_km2": 3.6,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": 2.0,
+       "all_agents_share": 0.04227
+      },
+      "2015": {
+       "mpb_share": 3e-05,
+       "mpb_km2": 0.15,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": 7.0,
+       "all_agents_share": 0.03383
+      },
+      "2016": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.03726
+      },
+      "2017": {
+       "mpb_share": 5e-05,
+       "mpb_km2": 0.24,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": 7.0,
+       "all_agents_share": 0.01493
+      },
+      "2018": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.0242
+      },
+      "2019": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.01423
+      },
+      "2020": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00716
+      }
+     },
+     "mpb_ever_share": 0.4439,
+     "all_agents_ever_share": 0.5129,
+     "mpb_first_year": 2000,
+     "mpb_peak_year": 2007,
+     "mpb_first_year_of_cells": {
+      "2000": 0.028,
+      "2001": 0.031,
+      "2002": 0.032,
+      "2003": 0.052,
+      "2004": 0.122,
+      "2005": 0.133,
+      "2006": 0.14,
+      "2007": 0.168,
+      "2008": 0.143,
+      "2009": 0.104,
+      "2010": 0.024,
+      "2011": 0.017,
+      "2012": 0.003,
+      "2013": 0.002,
+      "2014": 0.0,
+      "2017": 0.0
+     },
+     "mpb_years_mapped_per_cell_median": 2.0,
+     "mpb_cumulative_tpa_median_where_mapped": 11.25,
+     "lodgepole_cells": 1354433,
+     "lodgepole_mpb_ever_share": 0.8167,
+     "lodgepole_mpb_by_year_share": {
+      "2000": 0.0274,
+      "2001": 0.0497,
+      "2002": 0.0655,
+      "2003": 0.1022,
+      "2004": 0.2116,
+      "2005": 0.3014,
+      "2006": 0.3998,
+      "2007": 0.3925,
+      "2008": 0.3178,
+      "2009": 0.2854,
+      "2010": 0.0937,
+      "2011": 0.0724,
+      "2012": 0.0289,
+      "2013": 0.0267,
+      "2014": 0.0018,
+      "2015": 0.0,
+      "2017": 0.0
+     },
+     "fuel_lodgepole_mpb_mapped": {
+      "cells": 1106210,
+      "groups": {
+       "TL": 0.743,
+       "TU": 0.244,
+       "SH": 0.0,
+       "GR": 0.002,
+       "GS": 0.011,
+       "NB": 0.0
+      },
+      "top_fbfm40": {
+       "183": 0.741,
+       "165": 0.243,
+       "122": 0.011,
+       "101": 0.002
+      },
+      "canopy_share": 0.999,
+      "cbd_med": 0.08,
+      "cbh_med": 1.0,
+      "cc_med": 0.45
+     },
+     "fuel_lodgepole_not_mapped": {
+      "cells": 248223,
+      "groups": {
+       "TL": 0.67,
+       "TU": 0.282,
+       "SH": 0.001,
+       "GR": 0.003,
+       "GS": 0.044
+      },
+      "top_fbfm40": {
+       "183": 0.667,
+       "165": 0.279,
+       "122": 0.044,
+       "101": 0.003
+      },
+      "canopy_share": 0.999,
+      "cbd_med": 0.08,
+      "cbh_med": 1.0,
+      "cc_med": 0.45
+     },
+     "fuel_lodgepole_cumulative_tpa_ge_20": {
+      "cells": 342642,
+      "groups": {
+       "TL": 0.774,
+       "TU": 0.215,
+       "SH": 0.0,
+       "GR": 0.001,
+       "GS": 0.01,
+       "NB": 0.0
+      },
+      "top_fbfm40": {
+       "183": 0.773,
+       "165": 0.213,
+       "122": 0.01,
+       "181": 0.001
+      },
+      "canopy_share": 1.0,
+      "cbd_med": 0.08,
+      "cbh_med": 1.0,
+      "cc_med": 0.45
+     },
+     "fuel_mpb_mapped": {
+      "cells": 2377866,
+      "groups": {
+       "TL": 0.416,
+       "TU": 0.483,
+       "SH": 0.005,
+       "GR": 0.024,
+       "GS": 0.061,
+       "NB": 0.011
+      },
+      "top_fbfm40": {
+       "183": 0.394,
+       "165": 0.305,
+       "161": 0.178,
+       "122": 0.057
+      },
+      "canopy_share": 0.948,
+      "cbd_med": 0.08,
+      "cbh_med": 0.8,
+      "cc_med": 0.45
+     },
+     "fuel_not_mapped": {
+      "cells": 2979213,
+      "groups": {
+       "TL": 0.115,
+       "TU": 0.272,
+       "SH": 0.055,
+       "GR": 0.121,
+       "GS": 0.226,
+       "NB": 0.211
+      },
+      "top_fbfm40": {
+       "122": 0.187,
+       "165": 0.168,
+       "161": 0.104,
+       "183": 0.093
+      },
+      "canopy_share": 0.449,
+      "cbd_med": 0.08,
+      "cbh_med": 0.7,
+      "cc_med": 0.45
+     }
+    }
+   }
+  },
+  "camp_2018": {
+   "config": "camp_2018.json",
+   "gdb": "CONUS_Region5_AllYears.gdb.zip",
+   "layer": "DAMAGE_AREAS_FLAT_AllYears_CONUS_Rgn5",
+   "years": [
+    2000,
+    2018
+   ],
+   "polygons_in_box": 4814,
+   "mortality_polygons": 4580,
+   "mpb_mortality_polygons": 471,
+   "mortality_agents_in_box": {
+    "western pine beetle": 1919,
+    "fir engraver": 1437,
+    "mountain pine beetle": 471,
+    "bark beetles": 321,
+    "flatheaded fir borer": 232,
+    "multi-agent \"complexes\"": 46,
+    "unknown": 36,
+    "ips engraver beetles": 23
+   },
+   "fuels": "LF2016",
+   "areas": {
+    "final_perimeter": {
+     "cells": 689414,
+     "km2": 620.5,
+     "by_year": {
+      "2000": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00046
+      },
+      "2001": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.01693
+      },
+      "2002": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.09961
+      },
+      "2003": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.05589
+      },
+      "2004": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00265
+      },
+      "2006": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00063
+      },
+      "2007": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00025
+      },
+      "2008": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": 3.24,
+       "mpb_tpa_mean": 3.24,
+       "mpb_pct_median": null,
+       "all_agents_share": 5e-05
+      },
+      "2009": {
+       "mpb_share": 2e-05,
+       "mpb_km2": 0.01,
+       "mpb_tpa_median": 1.44,
+       "mpb_tpa_mean": 1.96,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00641
+      },
+      "2010": {
+       "mpb_share": 2e-05,
+       "mpb_km2": 0.02,
+       "mpb_tpa_median": 1.4,
+       "mpb_tpa_mean": 1.58,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00305
+      },
+      "2011": {
+       "mpb_share": 0.00057,
+       "mpb_km2": 0.35,
+       "mpb_tpa_median": 1.43,
+       "mpb_tpa_mean": 1.43,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.01108
+      },
+      "2012": {
+       "mpb_share": 0.00057,
+       "mpb_km2": 0.35,
+       "mpb_tpa_median": 1.44,
+       "mpb_tpa_mean": 1.21,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00163
+      },
+      "2013": {
+       "mpb_share": 0.00062,
+       "mpb_km2": 0.39,
+       "mpb_tpa_median": 1.0,
+       "mpb_tpa_mean": 2.21,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00416
+      },
+      "2014": {
+       "mpb_share": 0.00082,
+       "mpb_km2": 0.51,
+       "mpb_tpa_median": 1.43,
+       "mpb_tpa_mean": 1.43,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00954
+      },
+      "2015": {
+       "mpb_share": 0.00385,
+       "mpb_km2": 2.39,
+       "mpb_tpa_median": 5.0,
+       "mpb_tpa_mean": 4.03,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.01518
+      },
+      "2016": {
+       "mpb_share": 0.00941,
+       "mpb_km2": 5.84,
+       "mpb_tpa_median": 5.0,
+       "mpb_tpa_mean": 4.54,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.03372
+      },
+      "2017": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.01871
+      },
+      "2018": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.01267
+      }
+     },
+     "mpb_ever_share": 0.0158,
+     "all_agents_ever_share": 0.2155,
+     "mpb_first_year": 2009,
+     "mpb_peak_year": 2016,
+     "mpb_first_year_of_cells": {
+      "2008": 0.0,
+      "2009": 0.001,
+      "2010": 0.002,
+      "2011": 0.036,
+      "2012": 0.036,
+      "2013": 0.039,
+      "2014": 0.046,
+      "2015": 0.244,
+      "2016": 0.596
+     },
+     "mpb_years_mapped_per_cell_median": 1.0,
+     "mpb_cumulative_tpa_median_where_mapped": 5.0,
+     "fuel_mpb_mapped": {
+      "cells": 10872,
+      "groups": {
+       "TL": 0.301,
+       "TU": 0.619,
+       "SH": 0.019,
+       "GR": 0.008,
+       "GS": 0.017,
+       "NB": 0.036
+      },
+      "top_fbfm40": {
+       "165": 0.617,
+       "186": 0.113,
+       "188": 0.057,
+       "184": 0.047
+      },
+      "canopy_share": 0.942,
+      "cbd_med": 0.16,
+      "cbh_med": 1.3,
+      "cc_med": 0.65
+     },
+     "fuel_not_mapped": {
+      "cells": 678542,
+      "groups": {
+       "TL": 0.219,
+       "TU": 0.37,
+       "SH": 0.08,
+       "GR": 0.179,
+       "GS": 0.111,
+       "NB": 0.042
+      },
+      "top_fbfm40": {
+       "165": 0.358,
+       "102": 0.172,
+       "186": 0.137,
+       "122": 0.084
+      },
+      "canopy_share": 0.706,
+      "cbd_med": 0.08,
+      "cbh_med": 1.0,
+      "cc_med": 0.45
+     }
+    },
+    "box": {
+     "cells": 5052775,
+     "km2": 4547.5,
+     "by_year": {
+      "2000": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00075
+      },
+      "2001": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.03877
+      },
+      "2002": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.0674
+      },
+      "2003": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.07841
+      },
+      "2004": {
+       "mpb_share": 0.00012,
+       "mpb_km2": 0.53,
+       "mpb_tpa_median": 0.5,
+       "mpb_tpa_mean": 0.54,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.02273
+      },
+      "2005": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.0089
+      },
+      "2006": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00046
+      },
+      "2007": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00015
+      },
+      "2008": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": 3.24,
+       "mpb_tpa_mean": 3.24,
+       "mpb_pct_median": null,
+       "all_agents_share": 8e-05
+      },
+      "2009": {
+       "mpb_share": 2e-05,
+       "mpb_km2": 0.08,
+       "mpb_tpa_median": 1.44,
+       "mpb_tpa_mean": 1.91,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00335
+      },
+      "2010": {
+       "mpb_share": 1e-05,
+       "mpb_km2": 0.06,
+       "mpb_tpa_median": 1.4,
+       "mpb_tpa_mean": 1.97,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.01209
+      },
+      "2011": {
+       "mpb_share": 0.00043,
+       "mpb_km2": 1.98,
+       "mpb_tpa_median": 1.43,
+       "mpb_tpa_mean": 1.63,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00905
+      },
+      "2012": {
+       "mpb_share": 0.00251,
+       "mpb_km2": 11.41,
+       "mpb_tpa_median": 1.0,
+       "mpb_tpa_mean": 1.2,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00433
+      },
+      "2013": {
+       "mpb_share": 0.00031,
+       "mpb_km2": 1.4,
+       "mpb_tpa_median": 1.43,
+       "mpb_tpa_mean": 1.99,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00195
+      },
+      "2014": {
+       "mpb_share": 0.00092,
+       "mpb_km2": 4.17,
+       "mpb_tpa_median": 1.0,
+       "mpb_tpa_mean": 1.13,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00873
+      },
+      "2015": {
+       "mpb_share": 0.00132,
+       "mpb_km2": 6.0,
+       "mpb_tpa_median": 3.27,
+       "mpb_tpa_mean": 3.65,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.01189
+      },
+      "2016": {
+       "mpb_share": 0.01263,
+       "mpb_km2": 57.44,
+       "mpb_tpa_median": 5.0,
+       "mpb_tpa_mean": 3.4,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.04365
+      },
+      "2017": {
+       "mpb_share": 0.00065,
+       "mpb_km2": 2.96,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": 7.0,
+       "all_agents_share": 0.02059
+      },
+      "2018": {
+       "mpb_share": 0.00104,
+       "mpb_km2": 4.73,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": 7.0,
+       "all_agents_share": 0.03159
+      }
+     },
+     "mpb_ever_share": 0.0196,
+     "all_agents_ever_share": 0.2181,
+     "mpb_first_year": 2004,
+     "mpb_peak_year": 2016,
+     "mpb_first_year_of_cells": {
+      "2004": 0.006,
+      "2008": 0.0,
+      "2009": 0.001,
+      "2010": 0.001,
+      "2011": 0.022,
+      "2012": 0.128,
+      "2013": 0.015,
+      "2014": 0.046,
+      "2015": 0.067,
+      "2016": 0.637,
+      "2017": 0.024,
+      "2018": 0.053
+     },
+     "mpb_years_mapped_per_cell_median": 1.0,
+     "mpb_cumulative_tpa_median_where_mapped": 1.43,
+     "fuel_mpb_mapped": {
+      "cells": 98930,
+      "groups": {
+       "TL": 0.225,
+       "TU": 0.703,
+       "SH": 0.011,
+       "GR": 0.007,
+       "GS": 0.044,
+       "NB": 0.01
+      },
+      "top_fbfm40": {
+       "165": 0.696,
+       "186": 0.106,
+       "122": 0.042,
+       "184": 0.035
+      },
+      "canopy_share": 0.968,
+      "cbd_med": 0.12,
+      "cbh_med": 1.3,
+      "cc_med": 0.65
+     },
+     "fuel_not_mapped": {
+      "cells": 4953845,
+      "groups": {
+       "TL": 0.198,
+       "TU": 0.31,
+       "SH": 0.047,
+       "GR": 0.197,
+       "GS": 0.114,
+       "NB": 0.135
+      },
+      "top_fbfm40": {
+       "165": 0.299,
+       "102": 0.179,
+       "186": 0.135,
+       "122": 0.089
+      },
+      "canopy_share": 0.639,
+      "cbd_med": 0.08,
+      "cbh_med": 1.3,
+      "cc_med": 0.45
+     }
+    }
+   }
+  },
+  "tubbs_2017": {
+   "config": "tubbs_2017.json",
+   "gdb": "CONUS_Region5_AllYears.gdb.zip",
+   "layer": "DAMAGE_AREAS_FLAT_AllYears_CONUS_Rgn5",
+   "years": [
+    2000,
+    2017
+   ],
+   "polygons_in_box": 1720,
+   "mortality_polygons": 1627,
+   "mpb_mortality_polygons": 17,
+   "mortality_agents_in_box": {
+    "sudden oak death": 467,
+    "flatheaded fir borer": 343,
+    "western pine beetle": 255,
+    "unknown": 162,
+    "California flatheaded borer": 147,
+    "bark beetles": 70,
+    "ips engraver beetles": 63,
+    "multi-agent \"complexes\"": 39
+   },
+   "fuels": "LF2016",
+   "areas": {
+    "final_perimeter": {
+     "cells": 165501,
+     "km2": 149.0,
+     "by_year": {
+      "2006": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00327
+      },
+      "2007": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00247
+      },
+      "2008": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00121
+      },
+      "2009": {
+       "mpb_share": 2e-05,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": 1.19,
+       "mpb_tpa_mean": 1.19,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.0015
+      },
+      "2010": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00019
+      },
+      "2011": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00014
+      },
+      "2012": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00227
+      },
+      "2013": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00317
+      },
+      "2014": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00048
+      },
+      "2015": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00425
+      },
+      "2016": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00028
+      }
+     },
+     "mpb_ever_share": 0.0,
+     "all_agents_ever_share": 0.0174,
+     "mpb_first_year": 2009,
+     "mpb_peak_year": 2009,
+     "mpb_first_year_of_cells": {
+      "2009": 1.0
+     },
+     "mpb_years_mapped_per_cell_median": 1.0,
+     "mpb_cumulative_tpa_median_where_mapped": 1.19,
+     "fuel_mpb_mapped": {
+      "cells": 4,
+      "groups": {
+       "GR": 1.0
+      },
+      "top_fbfm40": {
+       "102": 1.0
+      },
+      "canopy_share": 0.0,
+      "cbd_med": null,
+      "cbh_med": null,
+      "cc_med": null
+     },
+     "fuel_not_mapped": {
+      "cells": 165497,
+      "groups": {
+       "TL": 0.264,
+       "TU": 0.362,
+       "SH": 0.062,
+       "GR": 0.173,
+       "GS": 0.036,
+       "NB": 0.103,
+       "SB": 0.0
+      },
+      "top_fbfm40": {
+       "165": 0.326,
+       "102": 0.164,
+       "184": 0.077,
+       "91": 0.072
+      },
+      "canopy_share": 0.671,
+      "cbd_med": 0.08,
+      "cbh_med": 2.3,
+      "cc_med": 0.55
+     }
+    },
+    "box": {
+     "cells": 2568100,
+     "km2": 2311.3,
+     "by_year": {
+      "2006": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00529
+      },
+      "2007": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00459
+      },
+      "2008": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00155
+      },
+      "2009": {
+       "mpb_share": 2e-05,
+       "mpb_km2": 0.05,
+       "mpb_tpa_median": 1.19,
+       "mpb_tpa_mean": 1.35,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.0011
+      },
+      "2010": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.0003
+      },
+      "2011": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00028
+      },
+      "2012": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00163
+      },
+      "2013": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00717
+      },
+      "2014": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": 1.43,
+       "mpb_tpa_mean": 1.43,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00117
+      },
+      "2015": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.01823
+      },
+      "2016": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00185
+      },
+      "2017": {
+       "mpb_share": 0.0,
+       "mpb_km2": 0.0,
+       "mpb_tpa_median": null,
+       "mpb_tpa_mean": null,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00156
+      }
+     },
+     "mpb_ever_share": 0.0,
+     "all_agents_ever_share": 0.0352,
+     "mpb_first_year": 2009,
+     "mpb_peak_year": 2009,
+     "mpb_first_year_of_cells": {
+      "2009": 0.951,
+      "2014": 0.049
+     },
+     "mpb_years_mapped_per_cell_median": 1.0,
+     "mpb_cumulative_tpa_median_where_mapped": 1.19,
+     "fuel_mpb_mapped": {
+      "cells": 61,
+      "groups": {
+       "TL": 0.131,
+       "TU": 0.525,
+       "SH": 0.213,
+       "GR": 0.082,
+       "GS": 0.016,
+       "NB": 0.033
+      },
+      "top_fbfm40": {
+       "165": 0.475,
+       "141": 0.098,
+       "142": 0.066,
+       "102": 0.066
+      },
+      "canopy_share": 0.639,
+      "cbd_med": 0.11,
+      "cbh_med": 2.0,
+      "cc_med": 0.55
+     },
+     "fuel_not_mapped": {
+      "cells": 2568039,
+      "groups": {
+       "TL": 0.168,
+       "TU": 0.237,
+       "SH": 0.086,
+       "GR": 0.201,
+       "GS": 0.081,
+       "NB": 0.225,
+       "SB": 0.001
+      },
+      "top_fbfm40": {
+       "165": 0.215,
+       "102": 0.18,
+       "93": 0.12,
+       "91": 0.095
+      },
+      "canopy_share": 0.452,
+      "cbd_med": 0.08,
+      "cbh_med": 2.3,
+      "cc_med": 0.55
+     }
+    }
+   }
+  },
+  "marshall_2021": {
+   "config": "marshall_2021.json",
+   "gdb": "CONUS_Region2_AllYears.gdb.zip",
+   "layer": "DAMAGE_AREAS_FLAT_AllYears_CONUS_Rgn2",
+   "years": [
+    2000,
+    2020
+   ],
+   "polygons_in_box": 87,
+   "mortality_polygons": 82,
+   "mpb_mortality_polygons": 62,
+   "mortality_agents_in_box": {
+    "mountain pine beetle": 62,
+    "pine engraver": 12,
+    "Douglas-fir engraver": 4,
+    "Douglas-fir beetle": 3,
+    "subalpine fir mortality complex": 1
+   },
+   "fuels": "LF2020",
+   "areas": {
+    "final_perimeter": {
+     "cells": 27358,
+     "km2": 24.6,
+     "by_year": {},
+     "mpb_ever_share": 0.0,
+     "all_agents_ever_share": 0.0,
+     "mpb_first_year": null,
+     "mpb_peak_year": null,
+     "mpb_first_year_of_cells": {},
+     "mpb_years_mapped_per_cell_median": null,
+     "mpb_cumulative_tpa_median_where_mapped": null,
+     "fuel_mpb_mapped": {
+      "cells": 0
+     },
+     "fuel_not_mapped": {
+      "cells": 27358,
+      "groups": {
+       "TL": 0.027,
+       "TU": 0.039,
+       "SH": 0.017,
+       "GR": 0.67,
+       "GS": 0.046,
+       "NB": 0.201
+      },
+      "top_fbfm40": {
+       "102": 0.615,
+       "91": 0.185,
+       "101": 0.055,
+       "161": 0.039
+      },
+      "canopy_share": 0.083,
+      "cbd_med": 0.01,
+      "cbh_med": 10.0,
+      "cc_med": 0.35
+     }
+    },
+    "box": {
+     "cells": 1003163,
+     "km2": 902.8,
+     "by_year": {
+      "2000": {
+       "mpb_share": 0.00148,
+       "mpb_km2": 1.34,
+       "mpb_tpa_median": 0.2,
+       "mpb_tpa_mean": 0.38,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00148
+      },
+      "2001": {
+       "mpb_share": 4e-05,
+       "mpb_km2": 0.04,
+       "mpb_tpa_median": 1.01,
+       "mpb_tpa_mean": 1.01,
+       "mpb_pct_median": null,
+       "all_agents_share": 4e-05
+      },
+      "2003": {
+       "mpb_share": 0.00132,
+       "mpb_km2": 1.2,
+       "mpb_tpa_median": 0.16,
+       "mpb_tpa_mean": 0.38,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00161
+      },
+      "2004": {
+       "mpb_share": 4e-05,
+       "mpb_km2": 0.04,
+       "mpb_tpa_median": 0.53,
+       "mpb_tpa_mean": 0.93,
+       "mpb_pct_median": null,
+       "all_agents_share": 8e-05
+      },
+      "2005": {
+       "mpb_share": 4e-05,
+       "mpb_km2": 0.04,
+       "mpb_tpa_median": 1.0,
+       "mpb_tpa_mean": 1.0,
+       "mpb_pct_median": null,
+       "all_agents_share": 5e-05
+      },
+      "2006": {
+       "mpb_share": 2e-05,
+       "mpb_km2": 0.02,
+       "mpb_tpa_median": 2.11,
+       "mpb_tpa_mean": 1.37,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00153
+      },
+      "2007": {
+       "mpb_share": 1e-05,
+       "mpb_km2": 0.01,
+       "mpb_tpa_median": 1.11,
+       "mpb_tpa_mean": 1.11,
+       "mpb_pct_median": null,
+       "all_agents_share": 1e-05
+      },
+      "2008": {
+       "mpb_share": 2e-05,
+       "mpb_km2": 0.01,
+       "mpb_tpa_median": 0.44,
+       "mpb_tpa_mean": 0.47,
+       "mpb_pct_median": null,
+       "all_agents_share": 2e-05
+      },
+      "2009": {
+       "mpb_share": 0.00034,
+       "mpb_km2": 0.31,
+       "mpb_tpa_median": 0.08,
+       "mpb_tpa_mean": 0.14,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00058
+      },
+      "2010": {
+       "mpb_share": 0.00156,
+       "mpb_km2": 1.41,
+       "mpb_tpa_median": 0.03,
+       "mpb_tpa_mean": 0.04,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00156
+      },
+      "2011": {
+       "mpb_share": 0.00325,
+       "mpb_km2": 2.93,
+       "mpb_tpa_median": 5.0,
+       "mpb_tpa_mean": 4.36,
+       "mpb_pct_median": null,
+       "all_agents_share": 0.00325
+      },
+      "2012": {
+       "mpb_share": 4e-05,
+       "mpb_km2": 0.04,
+       "mpb_tpa_median": 3.05,
+       "mpb_tpa_mean": 3.7,
+       "mpb_pct_median": null,
+       "all_agents_share": 4e-05
+      },
+      "2016": {
+       "mpb_share": 1e-05,
+       "mpb_km2": 0.01,
+       "mpb_tpa_median": 1.96,
+       "mpb_tpa_mean": 1.96,
+       "mpb_pct_median": null,
+       "all_agents_share": 1e-05
+      }
+     },
+     "mpb_ever_share": 0.0073,
+     "all_agents_ever_share": 0.0092,
+     "mpb_first_year": 2000,
+     "mpb_peak_year": 2011,
+     "mpb_first_year_of_cells": {
+      "2000": 0.202,
+      "2001": 0.006,
+      "2003": 0.177,
+      "2004": 0.006,
+      "2005": 0.002,
+      "2006": 0.002,
+      "2007": 0.001,
+      "2008": 0.002,
+      "2009": 0.046,
+      "2010": 0.212,
+      "2011": 0.337,
+      "2012": 0.005,
+      "2016": 0.001
+     },
+     "mpb_years_mapped_per_cell_median": 1.0,
+     "mpb_cumulative_tpa_median_where_mapped": 1.0,
+     "fuel_mpb_mapped": {
+      "cells": 7357,
+      "groups": {
+       "TL": 0.122,
+       "TU": 0.564,
+       "SH": 0.03,
+       "GR": 0.043,
+       "GS": 0.238,
+       "NB": 0.004
+      },
+      "top_fbfm40": {
+       "165": 0.536,
+       "122": 0.227,
+       "188": 0.115,
+       "102": 0.041
+      },
+      "canopy_share": 0.948,
+      "cbd_med": 0.11,
+      "cbh_med": 0.3,
+      "cc_med": 0.45
+     },
+     "fuel_not_mapped": {
+      "cells": 995806,
+      "groups": {
+       "TL": 0.055,
+       "TU": 0.112,
+       "SH": 0.01,
+       "GR": 0.346,
+       "GS": 0.1,
+       "NB": 0.377
+      },
+      "top_fbfm40": {
+       "102": 0.298,
+       "91": 0.292,
+       "165": 0.092,
+       "122": 0.073
+      },
+      "canopy_share": 0.231,
+      "cbd_med": 0.08,
+      "cbh_med": 0.3,
+      "cc_med": 0.45
+     }
+    }
+   }
+  }
+ }
+}
