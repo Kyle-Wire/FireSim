@@ -1,0 +1,30 @@
+== marshall_2021: E0 marshall_M3_14h_hrrr_g0_road0_E0_ens3 (3 seeds) -> marshall_M3_14h_hrrr_g0_road0_E0_H3E3F1_ens8 (8 seeds)
+  NASA FEDS 2.95 h: ratio 0.68 -> 0.71 [0.59 0.71 0.81], overlap 0.461 -> 0.445 [0.418 0.452 0.480]
+  NASA FEDS 15.27 h (after window): ratio 2.35 -> 0.98 [0.93 0.97 1.07], overlap 0.272 -> 0.475 [0.435 0.477 0.501]
+  A8 2.451 (b 1.719, a 0.732) -> 1.656 (b 0.907, a 0.749); single seeds A8 [2.458, 2.773, 3.472] b [1.578, 1.909, 2.604] a [0.785, 0.917, 1.023]
+  houses n 14194, destroyed 1196: lit 2570 -> 1739 [1447, 1698, 2185]; AUC 0.837 -> 0.879 [0.726, 0.761, 0.781]
+  clauses (ensemble) {'last_ratio': True, 'et_toward': True, 'first_time': True, 'a8_better': True, 'a8_not_worse_01': True} ; seeds passing this fire's clauses 1 of 8
+== tubbs_2017: E0 tubbs_M3_44h_g0_road0_E0_v2 (2 seeds) -> tubbs_M3_44h_hrrr_g0_road0_E0_H3E3F1_ens8 (8 seeds)
+  GeoMAC 35.25 h: ratio 1.98 -> 1.63 [1.55 1.61 1.85], overlap 0.401 -> 0.470 [0.422 0.478 0.487]
+  GeoMAC 40.9 h: ratio 1.85 -> 1.44 [1.36 1.42 1.63], overlap 0.472 -> 0.576 [0.515 0.585 0.598]
+  GeoMAC 42.98 h: ratio 1.86 -> 1.41 [1.34 1.39 1.59], overlap 0.437 -> 0.544 [0.488 0.552 0.564]
+  A8 4.130 (b 2.579, a 1.550) -> 2.575 (b 1.700, a 0.875); single seeds A8 [3.519, 3.885, 5.412] b [2.583, 2.94, 4.174] a [0.911, 0.961, 1.237]
+  houses n 32832, destroyed 5185: lit 11619 -> 10402 [9046, 9955, 13536]; AUC 0.753 -> 0.811 [0.682, 0.73, 0.753]
+  5.5 h outside-share 0.180 -> 0.177 [0.163, 0.172, 0.2]
+  clauses (ensemble) {'last_ratio': True, 'et_toward': True, 'first_time': True, 'a8_better': True, 'a8_not_worse_01': True} ; seeds passing this fire's clauses 5 of 8
+== east_troublesome_2020: E0 et_M3_43h_hrrr_g0_road0_E0_ens3 (3 seeds) -> et_M3_43h_hrrr_g0_road0_E0_H3E3F1_ens8 (8 seeds)
+  NASA FEDS 12.32 h: ratio 0.29 -> 0.38 [0.36 0.37 0.41], overlap 0.272 -> 0.342 [0.329 0.339 0.366]
+  NASA FEDS 23.68 h: ratio 0.30 -> 0.45 [0.43 0.44 0.47], overlap 0.256 -> 0.380 [0.361 0.377 0.407]
+  NASA FEDS 36.83 h: ratio 0.36 -> 0.51 [0.49 0.50 0.54], overlap 0.277 -> 0.407 [0.389 0.404 0.437]
+  A8 3.493 (b 1.822, a 1.670) -> 3.024 (b 1.725, a 1.299); single seeds A8 [3.123, 3.221, 3.33] b [1.787, 1.798, 1.89] a [1.333, 1.414, 1.448]
+  houses n 5648, destroyed 618: lit 74 -> 103 [84, 95, 133]; AUC 0.498 -> 0.530 [0.508, 0.515, 0.53]
+  clauses (ensemble) {'last_ratio': True, 'et_toward': True, 'first_time': True, 'a8_better': True, 'a8_not_worse_01': True} ; seeds passing this fire's clauses 8 of 8
+== camp_2018: E0 camp_M3_24h_hrrr_g0_road0_E0_ens3_a19 (3 seeds) -> camp_M3_24h_hrrr_g0_road0_E0_F1_ens8 (8 seeds)
+  GeoMAC 3.35 h: ratio 0.34 -> 0.35 [0.26 0.37 0.42], overlap 0.106 -> 0.127 [0.094 0.135 0.144]
+  NASA FEDS 6.95 h: ratio 1.08 -> 1.07 [1.01 1.07 1.15], overlap 0.283 -> 0.284 [0.262 0.286 0.297]
+  GeoMAC 9.45 h: ratio 0.75 -> 0.75 [0.70 0.74 0.80], overlap 0.242 -> 0.244 [0.230 0.244 0.260]
+  NASA FEDS 20.08 h: ratio 1.33 -> 1.35 [1.30 1.35 1.40], overlap 0.440 -> 0.432 [0.414 0.429 0.473]
+  A8 3.020 (b 1.637, a 1.383) -> 2.745 (b 1.400, a 1.345); single seeds A8 [3.839, 3.998, 4.041] b [2.362, 2.399, 2.427] a [1.411, 1.595, 1.666]
+  houses n 29948, destroyed 16493: lit 14172 -> 14225 [14038, 14256, 14370]; AUC 0.753 -> 0.765 [0.69, 0.694, 0.699]
+  clauses (ensemble) {'last_ratio': True, 'et_toward': True, 'first_time': True, 'a8_better': True, 'a8_not_worse_01': True} ; seeds passing this fire's clauses 0 of 8
+RULE ensemble: True | single seeds passing the whole rule: 0 of 8
