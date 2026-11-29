@@ -17,7 +17,7 @@ over 10 years put in the oldest class (3). The rules set no canopy value (9999),
 | Marshall | 245,707 | 4,847 | 4,355 | 1,126 | 0.46 % | 2,296 |
 
 - East Troublesome, main changes: TL3 → GS1 695k cells, TU5 → GS1 178k, TU5 → GS2 119k, TU1 → GS1 96k, GS2 → TU1 53k.
-  90 % of the changed cells peaked in 2003-2009, so their time since disturbance (11-17 years) is over LANDFIRE's oldest
+  90 % of the cells with a rule peaked in 2009 or earlier, so their time since disturbance (over 10 years) is past LANDFIRE's oldest
   class and was put in it.
 - Camp is over A32's 0.5 % line (mostly low severity, TU5 → TL7 and TL6 → TL9), so it is re-run with F1.
 - Marshall reads LF 2020 fuels; F1's rules and EVT/EVC/EVH are LF 2016's, so its count is approximate. It is under the line.
