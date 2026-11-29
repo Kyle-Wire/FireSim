@@ -17,6 +17,12 @@ A = json.load(open(os.path.join(ra, "result.json"))); B = json.load(open(os.path
 SAME = ("fire", "candidate", "commit", "cell", "wind_source", "gust_share", "road_cross", "hold_flame", "hold_from", "crown_rate",
         "fuel_disturbance", "ember_source", "ember_cut", "r_ref", "ember_wind", "hours")
 bad = [k for k in SAME if A.get(k) != B.get(k)]
+if bad == ["commit"]:                       # the chain pushes results between the halves; the model code must be the same
+    import subprocess
+    here = os.path.dirname(os.path.abspath(__file__))
+    d = subprocess.run(["git", "diff", "--quiet", A["commit"], B["commit"], "--", "firesim", "scripts/run_fire.py", "scripts/wind_event.py"], cwd=here)
+    assert d.returncode == 0, f"model code differs between {A['commit'][:7]} and {B['commit'][:7]}"
+    bad = []
 assert not bad, f"runs differ in {bad}"
 os.makedirs(out, exist_ok=True)
 seeds = []
