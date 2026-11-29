@@ -1,0 +1,590 @@
+{
+ "fire": "East Troublesome 2020 (run of 21-23 Oct)",
+ "made_utc": "2026-11-29T16:50Z",
+ "fuels": {
+  "version": "LF 2016 Remap (LF 2.0.0), marked 'fallback' in landfire/VERSION.md",
+  "layers": {
+   "fbfm40": "landfire/LF2016_FBFM40.tif",
+   "cc": "landfire/LF2016_CC.tif",
+   "ch": "landfire/LF2016_CH.tif",
+   "cbh": "landfire/LF2016_CBH.tif",
+   "cbd": "landfire/LF2016_CBD.tif"
+  },
+  "vintage": "LF Remap products 'reflect circa 2016 ground conditions'; LF2016 fuel transition rules cover 2010-2016 disturbances (landfire.gov/data). Disturbances of 2017-2019 are not in these fuels. Fire 14 Oct - 30 Nov 2020; the run is 21-23 Oct 2020.",
+  "source": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_<LAYER>_CONUS/ImageServer"
+ },
+ "sources": {
+  "annual_disturbance": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_Disturbance/LF20xx_DistYY_CONUS/ImageServer, 1999-2020 (LF2001_Dist99, Dist00-07; LF2010_Dist08-10; LF2012..LF2020)",
+  "legends": "https://landfire.gov/sites/default/files/CSV/AllYears/DistCSV_AllYears.zip (VALUE, DIST_TYPE, SEVERITY); copies in landfire/legends",
+  "fdist": "Landfire_LF2016/LF2016_FDist_CONUS. Digits read with the LF2025 FDist legend (type, severity, time since): type 1 fire, 2 mech. add, 3 mech. remove, 4 windthrow, 5 insects-disease, 6 mech. unknown (LF2025 names); the LF2016 legend was not found",
+  "evt": "Landfire_LF2016/LF2016_EVT_CONUS; legend https://landfire.gov/sites/default/files/CSV/LF2016/LF16_EVT_200.csv; lodgepole = 7050 Rocky Mountain Lodgepole Pine Forest, 7167 Rocky Mountain Poor-Site Lodgepole Pine Forest",
+  "licence": "USGS public domain"
+ },
+ "areas": {
+  "run_growth": {
+   "note": "perimeters/progression_NASA_FEDS_passtimes.geojson: outline passed at 2020-10-23T10:00:00Z minus the start outline at 2020-10-21T21:10:00Z",
+   "cells": 686815,
+   "km2": 618.1,
+   "fbfm40_group_share": {
+    "NB": 0.0293,
+    "GR": 0.0507,
+    "GS": 0.089,
+    "SH": 0.012,
+    "TU": 0.3657,
+    "TL": 0.4533,
+    "SB": 0.0,
+    "other": 0.0,
+    "TL_with_canopy": 0.453,
+    "TL_no_canopy": 0.0003
+   },
+   "fbfm40_top": {
+    "183": 0.4407,
+    "165": 0.2016,
+    "161": 0.1641,
+    "122": 0.0855,
+    "102": 0.026,
+    "101": 0.0246,
+    "92": 0.0153,
+    "142": 0.0099
+   },
+   "canopy_share": 0.8675,
+   "median_with_canopy": {
+    "cbd_kg_m3": 0.08,
+    "cbh_m": 1.0,
+    "cc_frac": 0.45,
+    "ch_m": 15.0
+   },
+   "median_all_cells": {
+    "cbd_kg_m3": 0.08,
+    "cbh_m": 0.8
+   },
+   "annual_disturbance": {
+    "1999": {
+     "by_type": {},
+     "insect_disease_cells": 0
+    },
+    "2000": {
+     "by_type": {
+      "Harvest": 843
+     },
+     "insect_disease_cells": 0
+    },
+    "2001": {
+     "by_type": {
+      "Thinning": 209,
+      "Unknown": 346
+     },
+     "insect_disease_cells": 0
+    },
+    "2002": {
+     "by_type": {
+      "Unknown": 9
+     },
+     "insect_disease_cells": 0
+    },
+    "2003": {
+     "by_type": {
+      "Unknown": 223
+     },
+     "insect_disease_cells": 0
+    },
+    "2004": {
+     "by_type": {
+      "Unknown": 696
+     },
+     "insect_disease_cells": 0
+    },
+    "2005": {
+     "by_type": {
+      "Unknown": 1289
+     },
+     "insect_disease_cells": 0
+    },
+    "2006": {
+     "by_type": {
+      "Harvest": 82
+     },
+     "insect_disease_cells": 0
+    },
+    "2007": {
+     "by_type": {
+      "Unknown": 1093
+     },
+     "insect_disease_cells": 0
+    },
+    "2008": {
+     "by_type": {
+      "Harvest": 278,
+      "Unknown": 2930
+     },
+     "insect_disease_cells": 0
+    },
+    "2009": {
+     "by_type": {
+      "Unknown": 896
+     },
+     "insect_disease_cells": 0
+    },
+    "2010": {
+     "by_type": {},
+     "insect_disease_cells": 0
+    },
+    "2011": {
+     "by_type": {
+      "Unknown": 29
+     },
+     "insect_disease_cells": 0
+    },
+    "2012": {
+     "by_type": {
+      "Clearcut": 4458,
+      "Thinning": 1089,
+      "Herbicide": 1082,
+      "Unknown": 101
+     },
+     "insect_disease_cells": 0
+    },
+    "2013": {
+     "by_type": {
+      "Wildfire": 3187,
+      "Other Mechanical": 1090,
+      "Prescribed Fire": 376,
+      "Unknown": 10,
+      "Unknown/Fire Doubtful": 285
+     },
+     "insect_disease_cells": 0
+    },
+    "2014": {
+     "by_type": {
+      "Clearcut": 225
+     },
+     "insect_disease_cells": 0
+    },
+    "2015": {
+     "by_type": {
+      "Other Mechanical": 20
+     },
+     "insect_disease_cells": 0
+    },
+    "2016": {
+     "by_type": {
+      "Other Mechanical": 140,
+      "Wildland Fire": 45,
+      "Unknown": 836
+     },
+     "insect_disease_cells": 0
+    },
+    "2017": {
+     "by_type": {
+      "Clearcut": 2698,
+      "Other Mechanical": 122,
+      "Wildfire": 150,
+      "Prescribed Fire": 345,
+      "Insects": 4666,
+      "Unknown": 322
+     },
+     "insect_disease_cells": 4666
+    },
+    "2018": {
+     "by_type": {
+      "Clearcut": 200,
+      "Thinning": 1975,
+      "Other Mechanical": 1010,
+      "Wildfire": 342,
+      "Prescribed Fire": 1821,
+      "Insects": 10854,
+      "Unknown": 1038
+     },
+     "insect_disease_cells": 10854
+    },
+    "2019": {
+     "by_type": {
+      "Prescribed Fire": 1153,
+      "Insects": 7506,
+      "Unknown": 1024
+     },
+     "insect_disease_cells": 7506
+    },
+    "2020": {
+     "by_type": {
+      "Fire": 655164,
+      "Water": 1391,
+      "Wildfire": 1911,
+      "Unknown": 8
+     },
+     "insect_disease_cells": 0
+    }
+   },
+   "insect_disease_1999_2019_cells": 14673,
+   "insect_disease_1999_2019_share": 0.02136,
+   "insect_disease_1999_2009_cells_before_LF2016_rules": 0,
+   "insect_disease_2010_2016_cells_in_LF2016_rules": 0,
+   "insect_disease_2017_2019_cells_not_in_LF2016_fuels": 14673,
+   "insect_disease_2020_cells": 0,
+   "fdist_LF2016": {
+    "112": 27,
+    "113": 1536,
+    "122": 13,
+    "123": 328,
+    "132": 5,
+    "133": 1623,
+    "212": 6,
+    "213": 607,
+    "223": 6,
+    "313": 1030,
+    "323": 34,
+    "333": 4625,
+    "612": 949,
+    "613": 634,
+    "623": 18
+   },
+   "fdist_LF2016_type5_cells": 0,
+   "fdist_any_overlap_with_annual_insect_2010_2016": 0,
+   "evt_lodgepole_cells": 346294,
+   "evt_lodgepole_share": 0.5042,
+   "evt_top": {
+    "7050": 0.5042,
+    "7055": 0.1965,
+    "7011": 0.0883,
+    "7126": 0.0385,
+    "7051": 0.0239,
+    "7054": 0.0185,
+    "7735": 0.0153,
+    "9017": 0.0113
+   },
+   "lodgepole_insect_disease_1999_2009": {
+    "cells": 0
+   },
+   "lodgepole_insect_disease_2010_2016": {
+    "cells": 0
+   },
+   "lodgepole_insect_disease_2017_2019": {
+    "cells": 1570,
+    "groups": {
+     "TU": 0.341,
+     "TL": 0.657,
+     "GS": 0.001
+    },
+    "top_fbfm40": {
+     "183": 0.657,
+     "165": 0.339,
+     "161": 0.002,
+     "122": 0.001
+    },
+    "canopy_share": 1.0,
+    "cbd_med": 0.11,
+    "cbh_med": 1.0,
+    "cc_med": 0.55,
+    "ch_med": 15.0
+   },
+   "lodgepole_no_insect_disease_1999_2019": {
+    "cells": 344724,
+    "groups": {
+     "TU": 0.189,
+     "TL": 0.79,
+     "SH": 0.0,
+     "GR": 0.005,
+     "GS": 0.015,
+     "NB": 0.0
+    },
+    "top_fbfm40": {
+     "183": 0.789,
+     "165": 0.189,
+     "122": 0.015,
+     "101": 0.005,
+     "181": 0.001
+    },
+    "canopy_share": 0.999,
+    "cbd_med": 0.08,
+    "cbh_med": 1.0,
+    "cc_med": 0.45,
+    "ch_med": 15.0
+   }
+  },
+  "final_perimeter": {
+   "note": "perimeters/final.geojson (WFIGS final perimeter, the whole fire, 14 Oct - 30 Nov 2020)",
+   "cells": 871505,
+   "km2": 784.4,
+   "fbfm40_group_share": {
+    "NB": 0.0187,
+    "GR": 0.0456,
+    "GS": 0.0892,
+    "SH": 0.011,
+    "TU": 0.3742,
+    "TL": 0.4613,
+    "SB": 0.0,
+    "other": 0.0,
+    "TL_with_canopy": 0.461,
+    "TL_no_canopy": 0.0003
+   },
+   "fbfm40_top": {
+    "183": 0.4523,
+    "165": 0.2022,
+    "161": 0.1719,
+    "122": 0.0864,
+    "101": 0.0235,
+    "102": 0.0221,
+    "142": 0.0087,
+    "92": 0.0085
+   },
+   "canopy_share": 0.8858,
+   "median_with_canopy": {
+    "cbd_kg_m3": 0.08,
+    "cbh_m": 1.0,
+    "cc_frac": 0.45,
+    "ch_m": 15.0
+   },
+   "median_all_cells": {
+    "cbd_kg_m3": 0.08,
+    "cbh_m": 0.9
+   },
+   "annual_disturbance": {
+    "1999": {
+     "by_type": {
+      "Unknown": 58
+     },
+     "insect_disease_cells": 0
+    },
+    "2000": {
+     "by_type": {
+      "Harvest": 652,
+      "Thinning": 286
+     },
+     "insect_disease_cells": 0
+    },
+    "2001": {
+     "by_type": {
+      "Thinning": 492,
+      "Unknown": 476
+     },
+     "insect_disease_cells": 0
+    },
+    "2002": {
+     "by_type": {},
+     "insect_disease_cells": 0
+    },
+    "2003": {
+     "by_type": {
+      "Unknown": 218
+     },
+     "insect_disease_cells": 0
+    },
+    "2004": {
+     "by_type": {
+      "Unknown": 397
+     },
+     "insect_disease_cells": 0
+    },
+    "2005": {
+     "by_type": {
+      "Unknown": 3063
+     },
+     "insect_disease_cells": 0
+    },
+    "2006": {
+     "by_type": {
+      "Harvest": 82
+     },
+     "insect_disease_cells": 0
+    },
+    "2007": {
+     "by_type": {
+      "Unknown": 1252
+     },
+     "insect_disease_cells": 0
+    },
+    "2008": {
+     "by_type": {
+      "Harvest": 278,
+      "Unknown": 3107
+     },
+     "insect_disease_cells": 0
+    },
+    "2009": {
+     "by_type": {
+      "Unknown": 1071
+     },
+     "insect_disease_cells": 0
+    },
+    "2010": {
+     "by_type": {},
+     "insect_disease_cells": 0
+    },
+    "2011": {
+     "by_type": {
+      "Unknown": 414
+     },
+     "insect_disease_cells": 0
+    },
+    "2012": {
+     "by_type": {
+      "Wildfire": 2137,
+      "Clearcut": 6300,
+      "Thinning": 1086,
+      "Other Mechanical": 67,
+      "Wildland Fire": 1807,
+      "Herbicide": 1088,
+      "Unknown": 101
+     },
+     "insect_disease_cells": 0
+    },
+    "2013": {
+     "by_type": {
+      "Wildfire": 2555,
+      "Other Mechanical": 3359,
+      "Prescribed Fire": 376,
+      "Unknown": 10,
+      "Unknown/Fire Doubtful": 285
+     },
+     "insect_disease_cells": 0
+    },
+    "2014": {
+     "by_type": {
+      "Clearcut": 690
+     },
+     "insect_disease_cells": 0
+    },
+    "2015": {
+     "by_type": {},
+     "insect_disease_cells": 0
+    },
+    "2016": {
+     "by_type": {
+      "Other Mechanical": 180,
+      "Wildland Fire": 45,
+      "Unknown": 951
+     },
+     "insect_disease_cells": 0
+    },
+    "2017": {
+     "by_type": {
+      "Clearcut": 2932,
+      "Other Mechanical": 102,
+      "Wildfire": 150,
+      "Prescribed Fire": 345,
+      "Insects": 4000,
+      "Unknown": 427
+     },
+     "insect_disease_cells": 4000
+    },
+    "2018": {
+     "by_type": {
+      "Clearcut": 454,
+      "Thinning": 1975,
+      "Other Mechanical": 1047,
+      "Wildfire": 338,
+      "Prescribed Fire": 2527,
+      "Insects": 12709,
+      "Unknown": 1036
+     },
+     "insect_disease_cells": 12709
+    },
+    "2019": {
+     "by_type": {
+      "Other Mechanical": 471,
+      "Prescribed Fire": 1224,
+      "Insects": 6364,
+      "Unknown": 2510
+     },
+     "insect_disease_cells": 6364
+    },
+    "2020": {
+     "by_type": {
+      "Fire": 869263,
+      "Water": 1544,
+      "Wildfire": 698
+     },
+     "insect_disease_cells": 0
+    }
+   },
+   "insect_disease_1999_2019_cells": 15851,
+   "insect_disease_1999_2019_share": 0.01819,
+   "insect_disease_1999_2009_cells_before_LF2016_rules": 0,
+   "insect_disease_2010_2016_cells_in_LF2016_rules": 0,
+   "insect_disease_2017_2019_cells_not_in_LF2016_fuels": 15851,
+   "insect_disease_2020_cells": 0,
+   "fdist_LF2016": {
+    "112": 27,
+    "113": 4625,
+    "122": 13,
+    "123": 785,
+    "132": 5,
+    "133": 1379,
+    "212": 11,
+    "213": 1590,
+    "223": 38,
+    "233": 3,
+    "313": 1027,
+    "323": 34,
+    "333": 6850,
+    "612": 1074,
+    "613": 1548,
+    "622": 1,
+    "623": 25,
+    "633": 2
+   },
+   "fdist_LF2016_type5_cells": 0,
+   "fdist_any_overlap_with_annual_insect_2010_2016": 0,
+   "evt_lodgepole_cells": 445419,
+   "evt_lodgepole_share": 0.5111,
+   "evt_top": {
+    "7050": 0.5111,
+    "7055": 0.2013,
+    "7011": 0.0945,
+    "7126": 0.0382,
+    "7051": 0.0252,
+    "7054": 0.0204,
+    "7146": 0.0111,
+    "9017": 0.0108
+   },
+   "lodgepole_insect_disease_1999_2009": {
+    "cells": 0
+   },
+   "lodgepole_insect_disease_2010_2016": {
+    "cells": 0
+   },
+   "lodgepole_insect_disease_2017_2019": {
+    "cells": 2200,
+    "groups": {
+     "TU": 0.282,
+     "TL": 0.713,
+     "GS": 0.005
+    },
+    "top_fbfm40": {
+     "183": 0.713,
+     "165": 0.281,
+     "122": 0.005,
+     "161": 0.001
+    },
+    "canopy_share": 1.0,
+    "cbd_med": 0.11,
+    "cbh_med": 0.8,
+    "cc_med": 0.55,
+    "ch_med": 15.0
+   },
+   "lodgepole_no_insect_disease_1999_2019": {
+    "cells": 443219,
+    "groups": {
+     "TU": 0.186,
+     "TL": 0.794,
+     "SH": 0.0,
+     "GR": 0.006,
+     "GS": 0.013,
+     "NB": 0.0
+    },
+    "top_fbfm40": {
+     "183": 0.793,
+     "165": 0.186,
+     "122": 0.013,
+     "101": 0.006,
+     "181": 0.001
+    },
+    "canopy_share": 0.999,
+    "cbd_med": 0.08,
+    "cbh_med": 1.0,
+    "cc_med": 0.45,
+    "ch_med": 15.0
+   }
+  }
+ }
+}

@@ -1,6 +1,6 @@
 """Check the HRRR wind against weather stations for a fire's window (weather inputs only; no fire outcome is read).
 
-python scripts/wind_check.py fires/<fire>.json <data_root> <stations.json> <hrrr npz> [--hours H] [--out table.csv]
+python scripts/wind_check.py fires/<fire>.json <data_root> <stations.json> <hrrr npz> [--hours H] [--start UTC] [--out table.csv]
 
 stations.json: list of {id, kind ("asos" or "raws"), lat, lon, elev_m (optional), file (path under the fire folder)}.
 Per station and hour of the window: observed mean speed and vector-mean direction, observed peak gust where the
@@ -18,9 +18,10 @@ KT, MPH = 0.514444, 0.44704
 ap = argparse.ArgumentParser()
 ap.add_argument("cfg"); ap.add_argument("data"); ap.add_argument("stations"); ap.add_argument("hrrr")
 ap.add_argument("--hours", type=int); ap.add_argument("--out")
+ap.add_argument("--start", help="window start, UTC, e.g. 2020-10-21T18:00:00Z (default: the fire's ignition_utc); hours outside the HRRR file are skipped")
 a = ap.parse_args()
 cfg = json.load(open(a.cfg)); folder = os.path.join(a.data, cfg["folder"])
-t0 = datetime.strptime(cfg["ignition_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+t0 = datetime.strptime(a.start or cfg["ignition_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
 hours = a.hours or cfg["hours"]
 H = np.load(a.hrrr)
 first = datetime.strptime(str(H["first_hour_utc"]), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
@@ -78,7 +79,10 @@ for s in json.load(open(a.stations)):
         to = np.radians(np.array([r[2] for r in dd]) + 180.0) if dd else np.array([])
         oe = np.mean([r[1] * np.sin(t) for r, t in zip(dd, to)]) if dd else np.nan; on = np.mean([r[1] * np.cos(t) for r, t in zip(dd, to)]) if dd else np.nan
         gs = [r[3] for r in sel if np.isfinite(r[3])]
-        t = lead + h + 0.5; k = int(np.clip(np.floor(t), 0, len(H["ue"]) - 2)); w = float(np.clip(t - k, 0, 1))
+        t = lead + h + 0.5
+        if t < 0 or t > len(H["ue"]) - 1:
+            continue
+        k = int(np.clip(np.floor(t), 0, len(H["ue"]) - 2)); w = float(np.clip(t - k, 0, 1))
         ue, vn = at("ue", k, w, j, i), at("vn", k, w, j, i)
         ddiff = np.degrees(np.arctan2(ue * on - vn * oe, ue * oe + vn * on)) if dd else np.nan
         r = dict(id=s["id"], kind=s["kind"], hour=h, obs=sp, h10=float(np.hypot(ue, vn)), dir_diff=float(ddiff),
