@@ -108,6 +108,7 @@ if a.ember_source == "fuel-after-event":                     # A31: the same cut
     ember_cut = int(cut_hour([float(fire.wind(h)[0].mean()) for h in range(fire.hours)])[0])
     print(f"ember source E3: by fireline intensity before hour {ember_cut}, by fuel consumed from it on", flush=True)
 phi0 = fire.start_phi()
+lit_seed = []                                              # A33: each seed's lit houses, for per-seed scores
 for seed in range(a.seeds):
     t1 = time.time()
     if a.candidate == "M1":
@@ -157,7 +158,7 @@ for seed in range(a.seeds):
             raise SystemExit("no seed finished; seed 0 partial written")
         stopped = f"{e}; scored on the {seed} seed(s) that finished, {a.seeds} were asked for"; a.seeds = seed
         break
-    l = np.isfinite(st.t_ign); lost += l; t_sum[l] += st.t_ign[l]; causes += np.bincount(st.cause[l], minlength=5)
+    l = np.isfinite(st.t_ign); lit_seed.append(l.copy()); lost += l; t_sum[l] += st.t_ign[l]; causes += np.bincount(st.cause[l], minlength=5)
     stats.append(dict(seed=seed, seconds=round(time.time() - t1, 1), burned_km2=float(np.isfinite(arr).sum() * fire.cell ** 2 / 1e6),
                       houses_lit=int(l.sum()), embers=int(sp.n_thrown), spot_fires=int(sp.n_spots)))
     print(stats[-1], flush=True)
@@ -217,7 +218,7 @@ if known.any():
                           note_a8="protocol A8: building bits / own-rate bits + cell bits / mapped-share bits; 2.0 = no skill, lower is better")
         print("fit", res["fit"], flush=True)
     print(res["buildings"], flush=True)
-np.savez_compressed(os.path.join(a.out, "buildings.npz"), x=bx, y=by, p_model=p_model, label=label,
+np.savez_compressed(os.path.join(a.out, "buildings.npz"), x=bx, y=by, p_model=p_model, label=label, lit_seed=np.array(lit_seed, bool).reshape(-1, len(bx)),
                     t_mean=np.where(lost > 0, t_sum / np.maximum(lost, 1), np.nan), **{k_: v for k_, v in extra.items()})
 json.dump(res, open(os.path.join(a.out, "result.json"), "w"), indent=1, default=float)
 # ---- chart
