@@ -18,7 +18,7 @@ from firesim.real import Fire, overlap
 
 ap = argparse.ArgumentParser()
 ap.add_argument("cfg"); ap.add_argument("data"); ap.add_argument("out")
-ap.add_argument("--candidate", default="M1"); ap.add_argument("--seeds", type=int, default=1); ap.add_argument("--hours", type=float)
+ap.add_argument("--candidate", default="M1"); ap.add_argument("--seeds", type=int, default=1); ap.add_argument("--seed-start", type=int, default=0, help="protocol A33: first seed (a long ensemble split into two runs, scored together by scripts/merge_seeds.py)"); ap.add_argument("--hours", type=float)
 ap.add_argument("--max-minutes", type=float, default=110.0, help="wall-clock cap for the whole script; it stops itself")
 ap.add_argument("--wind", default="stations"); ap.add_argument("--gust-share", type=float, default=0.0)
 ap.add_argument("--wind-scale", type=float, default=1.0); ap.add_argument("--cell", type=float, default=10.0); ap.add_argument("--params")
@@ -109,7 +109,7 @@ if a.ember_source == "fuel-after-event":                     # A31: the same cut
     print(f"ember source E3: by fireline intensity before hour {ember_cut}, by fuel consumed from it on", flush=True)
 phi0 = fire.start_phi()
 lit_seed = []                                              # A33: each seed's lit houses, for per-seed scores
-for seed in range(a.seeds):
+for seed in range(a.seed_start, a.seed_start + a.seeds):
     t1 = time.time()
     if a.candidate == "M1":
         st = Structures(bx, by, barea, fire.cell, seed=seed, k_s=0.0, brands=0.0, **params.get("houses", {}))
@@ -139,7 +139,7 @@ for seed in range(a.seeds):
             arr[phi0 <= 0] = 0.0
     except TimeoutError as e:                              # keep the seeds that finished; say so in the result
         print(e, flush=True)
-        if seed == 0:                                      # write what seed 0 reached: arrival to the stop and the outlines inside it
+        if seed == a.seed_start:                           # write what the first seed reached: arrival to the stop and the outlines inside it
             if "arr" in live:
                 tz = live["t"]; ap = np.where(live["arr"] <= tz, live["arr"], np.inf)
                 a30p = ap[fire.k // 2::fire.k, fire.k // 2::fire.k]
@@ -156,7 +156,7 @@ for seed in range(a.seeds):
                                outlines=outl, commit=commit, crown_rate=a.crown_rate, fuel_disturbance=a.fuel_disturbance, fuel_disturbance_stats=fuel_dist, ember_source=a.ember_source, ember_cut=ember_cut, r_ref=a.r_ref, hold_flame=a.hold_flame, hold_from=getattr(fire, "hold_from", None), cell=fire.cell, wind_source=a.wind, gust_share=a.gust_share, wind_scale=a.wind_scale), open(os.path.join(a.out, "result_partial.json"), "w"), indent=1)
                 print("partial result for seed 0 written (result_partial.json, arrival_seed0_partial.npz)", flush=True)
             raise SystemExit("no seed finished; seed 0 partial written")
-        stopped = f"{e}; scored on the {seed} seed(s) that finished, {a.seeds} were asked for"; a.seeds = seed
+        stopped = f"{e}; scored on the {seed - a.seed_start} seed(s) that finished, {a.seeds} were asked for"; a.seeds = seed - a.seed_start
         break
     l = np.isfinite(st.t_ign); lit_seed.append(l.copy()); lost += l; t_sum[l] += st.t_ign[l]; causes += np.bincount(st.cause[l], minlength=5)
     stats.append(dict(seed=seed, seconds=round(time.time() - t1, 1), burned_km2=float(np.isfinite(arr).sum() * fire.cell ** 2 / 1e6),
@@ -187,7 +187,7 @@ for mins, dr, dc in fire.detections():                     # A11 first-night che
     near = np.array([pad[r:r + 2 * w + 1, c:c + 2 * w + 1].any() for r, c in zip(dr, dc)])
     det.append(dict(hours=round(mins / 60, 2), detections=int(len(dr)), share_on_modelled_fire=float(near.mean()), model_km2=float(b.sum() * fire.res ** 2 / 1e6)))
     print("detections", det[-1], flush=True)
-res = dict(fire=fire.cfg["name"], role=fire.cfg["role"], candidate=a.candidate, firesim=__version__, commit=commit, dirty=dirty, seeds=a.seeds, stopped_early=stopped,
+res = dict(fire=fire.cfg["name"], role=fire.cfg["role"], candidate=a.candidate, firesim=__version__, commit=commit, dirty=dirty, seeds=a.seeds, seed_start=a.seed_start, stopped_early=stopped,
            hours=T / 60, cell=fire.cell, wind_scale=a.wind_scale, wind_source=a.wind, gust_share=a.gust_share, road_cross=a.road_cross, hold_flame=a.hold_flame, hold_from=getattr(fire, 'hold_from', None), crown_rate=a.crown_rate, fuel_disturbance=a.fuel_disturbance, fuel_disturbance_stats=fuel_dist, ember_source=a.ember_source, ember_cut=ember_cut, r_ref=a.r_ref, windsim=[os.path.basename(os.path.dirname(os.path.dirname(os.path.abspath(p)))) for p in a.windsim] if a.windsim else None,
            windsim_hours=dict(used=fire._ws.hours_used, kept_hrrr=fire._ws.hours_kept) if a.windsim else None, ember_wind=a.ember_wind, loft_mw=a.loft_mw if blend else None, hrrr_vs_stations=wind_check, params=params, convergence_deg=fire.convergence,
            weather=[dict(hour=h, temp_f=fire.met[h][0], rh=fire.met[h][1], stick=fire.met[h][2], moist=fire.moist[h]) for h in range(fire.hours)],
