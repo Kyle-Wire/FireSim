@@ -1331,5 +1331,420 @@
    "km2": 0.0,
    "note": "30 m cells; left at their pre-fire fuel (A38)"
   }
+ },
+ "smokehouse_creek_2024": {
+  "runs": [
+   {
+    "run": "smokehouse_creek_2024_M5_72h_s0",
+    "rc": 0,
+    "wall_s": 872,
+    "seeds_finished": [
+     0
+    ],
+    "seed_seconds": [
+     846.6
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 3415974,
+     "ads_mapped_burnable": 0,
+     "rule_found": 0,
+     "no_rule": 0,
+     "fuel_model_changed": 0,
+     "changed_share_of_burnable": 0.0,
+     "tsd_over_10y_put_in_oldest_class": 0,
+     "severity_cells": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "from_to": {},
+     "rules_used": 0,
+     "ads_polygons": 0,
+     "ads_years": [
+      2000,
+      2024
+     ]
+    },
+    "commit": "c6b39c813a99b2e562f185f015e5afdf0dc4b25c",
+    "edge": {
+     "0": 23.76
+    },
+    "arrival_files": {
+     "arrival_seed0.npz": {
+      "sha256": "5660545ba3ccd3910d8fb1c65b1d392fca44628676a3222c707f4c00245b97a4",
+      "bytes": 5379319
+     }
+    }
+   },
+   {
+    "run": "smokehouse_creek_2024_M5_72h_s1",
+    "rc": 0,
+    "wall_s": 882,
+    "seeds_finished": [
+     1
+    ],
+    "seed_seconds": [
+     861.6
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 3415974,
+     "ads_mapped_burnable": 0,
+     "rule_found": 0,
+     "no_rule": 0,
+     "fuel_model_changed": 0,
+     "changed_share_of_burnable": 0.0,
+     "tsd_over_10y_put_in_oldest_class": 0,
+     "severity_cells": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "from_to": {},
+     "rules_used": 0,
+     "ads_polygons": 0,
+     "ads_years": [
+      2000,
+      2024
+     ]
+    },
+    "commit": "c6b39c813a99b2e562f185f015e5afdf0dc4b25c",
+    "edge": {
+     "1": 23.6
+    },
+    "arrival_files": {
+     "arrival_seed1.npz": {
+      "sha256": "fd763bd8ac542037bcfaa9a692807d1552a943a63adc17440f9d713fb8d800b4",
+      "bytes": 5345789
+     }
+    }
+   },
+   {
+    "run": "smokehouse_creek_2024_M5_72h_s2",
+    "rc": 0,
+    "wall_s": 847,
+    "seeds_finished": [
+     2
+    ],
+    "seed_seconds": [
+     824.0
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 3415974,
+     "ads_mapped_burnable": 0,
+     "rule_found": 0,
+     "no_rule": 0,
+     "fuel_model_changed": 0,
+     "changed_share_of_burnable": 0.0,
+     "tsd_over_10y_put_in_oldest_class": 0,
+     "severity_cells": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "from_to": {},
+     "rules_used": 0,
+     "ads_polygons": 0,
+     "ads_years": [
+      2000,
+      2024
+     ]
+    },
+    "commit": "c6b39c813a99b2e562f185f015e5afdf0dc4b25c",
+    "edge": {
+     "2": 24.16
+    },
+    "arrival_files": {
+     "arrival_seed2.npz": {
+      "sha256": "7b76c7eeb417ee13f931cdae19c21748291b24ddefa084f679b67680cd0058eb",
+      "bytes": 5345047
+     }
+    }
+   },
+   {
+    "run": "smokehouse_creek_2024_M5_72h_s3",
+    "rc": 0,
+    "wall_s": 851,
+    "seeds_finished": [
+     3
+    ],
+    "seed_seconds": [
+     828.8
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 3415974,
+     "ads_mapped_burnable": 0,
+     "rule_found": 0,
+     "no_rule": 0,
+     "fuel_model_changed": 0,
+     "changed_share_of_burnable": 0.0,
+     "tsd_over_10y_put_in_oldest_class": 0,
+     "severity_cells": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "from_to": {},
+     "rules_used": 0,
+     "ads_polygons": 0,
+     "ads_years": [
+      2000,
+      2024
+     ]
+    },
+    "commit": "c6b39c813a99b2e562f185f015e5afdf0dc4b25c",
+    "edge": {
+     "3": 23.52
+    },
+    "arrival_files": {
+     "arrival_seed3.npz": {
+      "sha256": "0e6936648e6fb3fb937c387a7402a510c79231d1a5917637c41e3f911c9b55ec",
+      "bytes": 5322176
+     }
+    }
+   },
+   {
+    "run": "smokehouse_creek_2024_M5_72h_s4",
+    "rc": 0,
+    "wall_s": 827,
+    "seeds_finished": [
+     4
+    ],
+    "seed_seconds": [
+     804.2
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 3415974,
+     "ads_mapped_burnable": 0,
+     "rule_found": 0,
+     "no_rule": 0,
+     "fuel_model_changed": 0,
+     "changed_share_of_burnable": 0.0,
+     "tsd_over_10y_put_in_oldest_class": 0,
+     "severity_cells": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "from_to": {},
+     "rules_used": 0,
+     "ads_polygons": 0,
+     "ads_years": [
+      2000,
+      2024
+     ]
+    },
+    "commit": "c6b39c813a99b2e562f185f015e5afdf0dc4b25c",
+    "edge": {
+     "4": 23.86
+    },
+    "arrival_files": {
+     "arrival_seed4.npz": {
+      "sha256": "ee7ada24b9fe81eab0f6f32d2b1a72a416879b9b58015f188d50dd1172f45faa",
+      "bytes": 5244623
+     }
+    }
+   },
+   {
+    "run": "smokehouse_creek_2024_M5_72h_s5",
+    "rc": 0,
+    "wall_s": 882,
+    "seeds_finished": [
+     5
+    ],
+    "seed_seconds": [
+     860.1
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 3415974,
+     "ads_mapped_burnable": 0,
+     "rule_found": 0,
+     "no_rule": 0,
+     "fuel_model_changed": 0,
+     "changed_share_of_burnable": 0.0,
+     "tsd_over_10y_put_in_oldest_class": 0,
+     "severity_cells": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "from_to": {},
+     "rules_used": 0,
+     "ads_polygons": 0,
+     "ads_years": [
+      2000,
+      2024
+     ]
+    },
+    "commit": "c6b39c813a99b2e562f185f015e5afdf0dc4b25c",
+    "edge": {
+     "5": 24.53
+    },
+    "arrival_files": {
+     "arrival_seed5.npz": {
+      "sha256": "9286a8829578ceee707e1d04a41ca795b83bdb94a5b6bab2f06c844a2dba11bd",
+      "bytes": 5346174
+     }
+    }
+   },
+   {
+    "run": "smokehouse_creek_2024_M5_72h_s6",
+    "rc": 0,
+    "wall_s": 849,
+    "seeds_finished": [
+     6
+    ],
+    "seed_seconds": [
+     825.5
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 3415974,
+     "ads_mapped_burnable": 0,
+     "rule_found": 0,
+     "no_rule": 0,
+     "fuel_model_changed": 0,
+     "changed_share_of_burnable": 0.0,
+     "tsd_over_10y_put_in_oldest_class": 0,
+     "severity_cells": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "from_to": {},
+     "rules_used": 0,
+     "ads_polygons": 0,
+     "ads_years": [
+      2000,
+      2024
+     ]
+    },
+    "commit": "c6b39c813a99b2e562f185f015e5afdf0dc4b25c",
+    "edge": {
+     "6": 24.06
+    },
+    "arrival_files": {
+     "arrival_seed6.npz": {
+      "sha256": "bec4f9a04ddc95f169fbd68cd689578b873ea71411065d2ff93ef8c29f2d2308",
+      "bytes": 5320230
+     }
+    }
+   },
+   {
+    "run": "smokehouse_creek_2024_M5_72h_s7",
+    "rc": 0,
+    "wall_s": 821,
+    "seeds_finished": [
+     7
+    ],
+    "seed_seconds": [
+     799.5
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 3415974,
+     "ads_mapped_burnable": 0,
+     "rule_found": 0,
+     "no_rule": 0,
+     "fuel_model_changed": 0,
+     "changed_share_of_burnable": 0.0,
+     "tsd_over_10y_put_in_oldest_class": 0,
+     "severity_cells": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "from_to": {},
+     "rules_used": 0,
+     "ads_polygons": 0,
+     "ads_years": [
+      2000,
+      2024
+     ]
+    },
+    "commit": "c6b39c813a99b2e562f185f015e5afdf0dc4b25c",
+    "edge": {
+     "7": 24.26
+    },
+    "arrival_files": {
+     "arrival_seed7.npz": {
+      "sha256": "78327968c82f52cfcc11280d06cfdccc559543ed4f1829a3f47aee907490d556",
+      "bytes": 5166581
+     }
+    }
+   }
+  ],
+  "seeds_finished": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "capped": [],
+  "edge_reached": {
+   "0": 23.76,
+   "1": 23.6,
+   "2": 24.16,
+   "3": 23.52,
+   "4": 23.86,
+   "5": 24.53,
+   "6": 24.06,
+   "7": 24.26
+  },
+  "seeds_not_at_edge": [],
+  "f1_no_rule": {
+   "cells": 0,
+   "km2": 0.0,
+   "note": "30 m cells; left at their pre-fire fuel (A38)"
+  }
  }
 }
