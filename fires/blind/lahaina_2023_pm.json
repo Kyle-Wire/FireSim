@@ -1,0 +1,97 @@
+{
+ "name": "Lahaina 2023 (14:55 HST fire)",
+ "role": "blind",
+ "folder": "lahaina_2023",
+ "ignition_utc": "2023-08-09T00:55:00Z",
+ "ignition_source": "UL FSRI timeline, Points of Reference: 'Lahaina PM fire (Ku'ialua fire)' from 14:55 HST 8 Aug (docs/sources/ignition/FSRI_Lahaina_Timeline_2024.pdf)",
+ "ignition": {
+  "lat": 20.88316,
+  "lon": -156.665846,
+  "radius_m": 15.0,
+  "source": "WFIGS Incident Locations point, 2023-HIMAUX-000775 (the PM fire restarted in the same area, per FSRI): an incident point, not a surveyed origin"
+ },
+ "hours": 72,
+ "hours_note": "PROVISIONAL, not yet fixed by the protocol: 72 h = the weather windows prepared on 23 Nov (ignition - 3 h to + 72 h), chosen before any outcome; A36/A37 do not say the blind run window",
+ "box": [
+  -157.00955,
+  20.53848,
+  -156.43319,
+  21.08041
+ ],
+ "box_note": "PROTOCOL-FIRE A37: 60 km square centred 10 km downwind (215.3 deg) of the ignition point by the first-12-hour mean 10 m wind (8.78 m/s, stations); no perimeter used (data/_blind/boxes_a37.json)",
+ "live_moisture": [
+  0.3,
+  0.6
+ ],
+ "live_moisture_note": "Scott and Burgan 2005 live scenario L1 (fully cured herbaceous 30 %, woody 60 %), as every calibration fire: August, non-native guinea grass after a dry spring and summer (cured): assumption, not a measurement. Protocol amendment A5; chosen by the run session before any run of this fire.",
+ "stations": [
+  {
+   "id": "PHOG",
+   "kind": "asos",
+   "lat": 20.8889,
+   "lon": -156.4344,
+   "file": "weather/asos_PHOG_main.csv"
+  },
+  {
+   "id": "PHNY",
+   "kind": "asos",
+   "lat": 20.7856,
+   "lon": -156.9514,
+   "file": "weather/asos_PHNY_main.csv"
+  },
+  {
+   "id": "PHMK",
+   "kind": "asos",
+   "lat": 21.1529,
+   "lon": -157.0963,
+   "file": "weather/asos_PHMK_main.csv"
+  },
+  {
+   "id": "KPDH1",
+   "kind": "raws",
+   "lat": 20.7975,
+   "lon": -156.4772,
+   "file": "weather/raws_KPDH1_main.csv"
+  },
+  {
+   "id": "LNIH1",
+   "kind": "raws",
+   "lat": 20.8733,
+   "lon": -157.0064,
+   "file": "weather/raws_LNIH1_main.csv"
+  },
+  {
+   "id": "MLKH1",
+   "kind": "raws",
+   "lat": 21.115,
+   "lon": -156.9475,
+   "file": "weather/raws_MLKH1_main.csv"
+  }
+ ],
+ "stations_note": "the fire folder's stations (data/<fire>/weather/stations.json, fetched 23 Nov 2026 for the window ignition - 3 h to + 72 h); they were picked by distance from the fire's perimeter centroid, the one place an outcome entered their choice; only id, kind, place and file are read",
+ "buildings": {
+  "file": "a37/buildings/overture_points_2026-11-18.0.gpkg",
+  "layer": "buildings",
+  "area_m2": 150.0,
+  "note": "PROTOCOL-FIRE A37: Overture buildings release 2026-11-18.0 (after the fire: buildings destroyed and not rebuilt are missing), one point per footprint; no damage record is a model input, so there is no label field"
+ },
+ "perimeters": [],
+ "perimeters_note": "none in the run config (A36 order of work): the scoring config adds them after the runs are committed",
+ "landfire": {
+  "fbfm40": "a37/landfire/LF2022_FBFM40.tif",
+  "cc": "a37/landfire/LF2022_CC.tif",
+  "ch": "a37/landfire/LF2022_CH.tif",
+  "cbh": "a37/landfire/LF2022_CBH.tif",
+  "cbd": "a37/landfire/LF2022_CBD.tif",
+  "elev": "a37/landfire/LF2020_Elev.tif",
+  "units": {
+   "cc": 0.01,
+   "ch": 0.1,
+   "cbh": 0.1,
+   "cbd": 0.01
+  },
+  "units_source": "data/lahaina_2023/landfire/VERSION.md: CC %, CH m x 10, CBH m x 10, CBD kg/m3 x 100"
+ },
+ "runnable": true,
+ "wind": "stations (outside HRRR CONUS; A37)"
+}

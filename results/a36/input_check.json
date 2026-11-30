@@ -1,0 +1,1136 @@
+{
+ "almeda_2020": {
+  "fire": "almeda_2020",
+  "config": "fires/blind/almeda_2020.json",
+  "runnable": true,
+  "missing": [],
+  "inputs": [
+   {
+    "path": "almeda_2020/a37/landfire/LF2016_FBFM40.tif",
+    "sha256": "4258a0f118d46597e93971258920c2a9d0be58fad9abe1777b7cb997747c2614",
+    "bytes": 2184102
+   },
+   {
+    "path": "almeda_2020/a37/landfire/LF2016_CC.tif",
+    "sha256": "4a4a8925e7c9e6a47503e306474f9f0e0c4e25e1cc4b5a09181e28dcad30e456",
+    "bytes": 2083180
+   },
+   {
+    "path": "almeda_2020/a37/landfire/LF2016_CH.tif",
+    "sha256": "4c14216e11fa3da53c8800a592229d805c5de6a2ecf39ce75fd637009288ec59",
+    "bytes": 2588450
+   },
+   {
+    "path": "almeda_2020/a37/landfire/LF2016_CBH.tif",
+    "sha256": "e374b40bdfc163a84b4786a69ae28ad639e526dfcd13ace942808301d6bc35d7",
+    "bytes": 4124449
+   },
+   {
+    "path": "almeda_2020/a37/landfire/LF2016_CBD.tif",
+    "sha256": "25988c94e222fc7c553663adf6ab66d9dfa64ba822e99c301ca6e67678e346ea",
+    "bytes": 2672933
+   },
+   {
+    "path": "almeda_2020/a37/landfire/LF2020_Elev.tif",
+    "sha256": "28fb02d03980259f95803a4e3af5d58a7a200c69538374890414deefd2362ceb",
+    "bytes": 3853258
+   },
+   {
+    "path": "almeda_2020/a37/landfire/LF2016_EVT.tif",
+    "sha256": "6f81390fdec45a824361dd8d108eac62fbd9ea3c22674baa772ca397261c14fb",
+    "bytes": 2732213
+   },
+   {
+    "path": "almeda_2020/a37/landfire/LF2016_EVC.tif",
+    "sha256": "18821324ac53432f95362eff3c7270151acec573c0b866677514cde89b5e99eb",
+    "bytes": 5881451
+   },
+   {
+    "path": "almeda_2020/a37/landfire/LF2016_EVH.tif",
+    "sha256": "874e2c84e51e043e85911eb78911bd4c04e0435337345d62aa1e0e86ecc0af0b",
+    "bytes": 5045719
+   },
+   {
+    "path": "almeda_2020/a37/buildings/overture_points_2026-11-18.0.gpkg",
+    "sha256": "0f2b88536e79a2d0f4edbad11c9bc2d1ce6a3c0b94cf9e1647207c8922bf7c17",
+    "bytes": 24723456
+   },
+   {
+    "path": "almeda_2020/weather/asos_MFR_main.csv",
+    "sha256": "8c363ad9185067e9240b25092685a5b7bf11424a4fbbf39409f5492420945612",
+    "bytes": 23025
+   },
+   {
+    "path": "almeda_2020/weather/asos_3S8_main.csv",
+    "sha256": "5b19d323f2195663df33dbdc63d2dd0c1685b8334f9c6dc70b4aa75f7984e675",
+    "bytes": 45973
+   },
+   {
+    "path": "almeda_2020/weather/asos_SIY_main.csv",
+    "sha256": "5d8613fa8269fb617ffc04c23329cf9c3ead495edb3af4ecb4503a1f4d0a316a",
+    "bytes": 19295
+   },
+   {
+    "path": "almeda_2020/weather/raws_BUCO3_main.csv",
+    "sha256": "11e897d0f66c0c1630cc2e1ce1d945dce9a6236bf3520d84441c561d70164826",
+    "bytes": 6098
+   },
+   {
+    "path": "almeda_2020/weather/raws_SQFO3_main.csv",
+    "sha256": "921b2c8d02a7cf81b0d3995f5bd6e68b108b12c2809e0f4d4f213ab95daf9836",
+    "bytes": 6735
+   },
+   {
+    "path": "almeda_2020/weather/raws_PRFO3_main.csv",
+    "sha256": "7f7166166874cacb7fa31623e314ca232f806d15bbba326e7c9239fe20e3081b",
+    "bytes": 6103
+   },
+   {
+    "path": "almeda_2020/weather/hrrr_f00.npz",
+    "sha256": "9f79e22ff216f44c97fe26acbfda3df8d40aa8b9bd10361ff0fdd900f971ff5b",
+    "bytes": 5197643
+   }
+  ],
+  "grid_30m": [
+   2486,
+   2468
+  ],
+  "km": [
+   74.6,
+   74.0
+  ],
+  "fuel": {
+   "burnable_share": 0.951,
+   "nodata_share": 0.0,
+   "top_models": {
+    "91": 225420,
+    "102": 731221,
+    "122": 679826,
+    "165": 2444068,
+    "185": 212366,
+    "186": 485771,
+    "188": 215932,
+    "189": 503371
+   }
+  },
+  "ignition_cell_fuel": 183,
+  "hrrr_vs_stations": [
+   {
+    "station": "MFR",
+    "hrrr_mean": 2.4063466536791167,
+    "station_mean": 2.827029973696119,
+    "ratio": 0.8511924797645524,
+    "dir_diff_deg": 15.306716526628314
+   },
+   {
+    "station": "3S8",
+    "hrrr_mean": 2.571048835256273,
+    "station_mean": 1.0275053532717606,
+    "ratio": 2.502224272671275,
+    "dir_diff_deg": 15.460686906655322
+   },
+   {
+    "station": "SIY",
+    "hrrr_mean": NaN,
+    "station_mean": NaN,
+    "ratio": NaN,
+    "dir_diff_deg": NaN
+   },
+   {
+    "station": "BUCO3",
+    "hrrr_mean": 4.872553473721652,
+    "station_mean": 3.259666666666667,
+    "ratio": 1.4948011474757086,
+    "dir_diff_deg": 10.356426289253955
+   },
+   {
+    "station": "SQFO3",
+    "hrrr_mean": 3.494136319809206,
+    "station_mean": 4.395893333333333,
+    "ratio": 0.7948637637118596,
+    "dir_diff_deg": -17.58183211069666
+   },
+   {
+    "station": "PRFO3",
+    "hrrr_mean": 2.2942803241364285,
+    "station_mean": 1.2708982417371542,
+    "ratio": 1.8052431333923658,
+    "dir_diff_deg": 21.057517209999382
+   }
+  ],
+  "box_wind_20ft_ms": {
+   "first12_mean": 6.44,
+   "max_hour": 2,
+   "max": 8.21
+  },
+  "moisture_1h_first12": [
+   0.031,
+   0.018,
+   0.02,
+   0.022
+  ],
+  "F1": {
+   "burnable_cells": 5835911,
+   "ads_mapped_burnable": 35690,
+   "rule_found": 11903,
+   "no_rule": 23787,
+   "fuel_model_changed": 953,
+   "changed_share_of_burnable": 0.00016,
+   "tsd_over_10y_put_in_oldest_class": 3191,
+   "severity_cells": {
+    "low": 11437,
+    "moderate": 82,
+    "high": 384
+   },
+   "tsd_class_cells": {
+    "1": 0,
+    "2": 734,
+    "3": 11169
+   },
+   "from_to": {
+    "165->147": 367,
+    "188->165": 115,
+    "165->188": 57,
+    "142->122": 51,
+    "183->188": 39,
+    "142->188": 36,
+    "165->187": 35,
+    "185->122": 32,
+    "122->188": 29,
+    "188->162": 23
+   },
+   "rules_used": 358,
+   "ads_polygons": 1037,
+   "ads_years": [
+    2000,
+    2020
+   ]
+  },
+  "buildings": {
+   "n": 159398,
+   "labels": [
+    -1
+   ]
+  },
+  "wind_event_cut_hour": 29
+ },
+ "lahaina_2023_am": {
+  "fire": "lahaina_2023_am",
+  "config": "fires/blind/lahaina_2023_am.json",
+  "runnable": true,
+  "missing": [],
+  "inputs": [
+   {
+    "path": "lahaina_2023/a37/landfire/LF2022_FBFM40.tif",
+    "sha256": "e1dda5d9825c12f2d6a25e499f4fe1d73d763902d3bfd825fb9a6bcfc751fd5e",
+    "bytes": 505039
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2022_CC.tif",
+    "sha256": "678ad2cb21e572933721535dcff3ca5f9a8792201baa901a88decb72f22dd73e",
+    "bytes": 311965
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2022_CH.tif",
+    "sha256": "3640e88921a30df6d97e6d097e35105e10af2d5d399ae156f13b132b66b1d942",
+    "bytes": 224695
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2022_CBH.tif",
+    "sha256": "c55e6bebddc2bf99d19d202a8e55accabdd3f611291a21adf50feed305cc6ce1",
+    "bytes": 325566
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2022_CBD.tif",
+    "sha256": "51df5bee776a35878e959b860fbe3e78ea29aa520c56856d277a2abb9ab7f299",
+    "bytes": 179528
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2020_Elev.tif",
+    "sha256": "43c3662845bc0c9975b74bb01c75df791763677c2145bb7b3720df4fbcdf713c",
+    "bytes": 792187
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2016_EVT.tif",
+    "sha256": "5629b06ffc68b6b43adf8b8c97b4c1b4ad5607c9436fad79543b1ecb07b07477",
+    "bytes": 479454
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2016_EVC.tif",
+    "sha256": "a67d5898597fe2110d2d96713230943890c73c0ae8bd8cba884bc4c4b4324d8c",
+    "bytes": 1165088
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2016_EVH.tif",
+    "sha256": "e46925d8e16c32a961b06b6b37e0ad46f5e48b5cc32348a06c6efc452812e641",
+    "bytes": 847896
+   },
+   {
+    "path": "lahaina_2023/a37/buildings/overture_points_2026-11-18.0.gpkg",
+    "sha256": "084ae338a6c70eb41d305dd38df5e8943c3447fd53112fbdd245c3ffff033d6b",
+    "bytes": 4608000
+   },
+   {
+    "path": "lahaina_2023/weather/asos_PHOG_main.csv",
+    "sha256": "aad59c2c12e92c95e5bc917efe12c60e08e29c06ea0ea09b4c5de5f578445373",
+    "bytes": 20272
+   },
+   {
+    "path": "lahaina_2023/weather/asos_PHNY_main.csv",
+    "sha256": "d5a2070e32eec2dfbd8f7996826e961233f967ffc0b5bcf268502b789fd73705",
+    "bytes": 14078
+   },
+   {
+    "path": "lahaina_2023/weather/asos_PHMK_main.csv",
+    "sha256": "a094775a8b6fd02fd27e6e0305c54a2f42eaa65bbac1b47db824cc74725487c7",
+    "bytes": 23708
+   },
+   {
+    "path": "lahaina_2023/weather/raws_KPDH1_main.csv",
+    "sha256": "bf083006e9f1bd50ac832ffcebffd2021db91ceef6b5374797ef77f528fbbf42",
+    "bytes": 9376
+   },
+   {
+    "path": "lahaina_2023/weather/raws_LNIH1_main.csv",
+    "sha256": "fd11f7c11650ce85971d2183c0618089966e0c43e9f1326cdd074828bceccf92",
+    "bytes": 10343
+   },
+   {
+    "path": "lahaina_2023/weather/raws_MLKH1_main.csv",
+    "sha256": "4c99fe0d32585d13a18933968eb2f1a51f5606493fdf750ec30a4a3265aea4c8",
+    "bytes": 10344
+   }
+  ],
+  "grid_30m": [
+   1991,
+   2014
+  ],
+  "km": [
+   59.7,
+   60.4
+  ],
+  "fuel": {
+   "burnable_share": 0.231,
+   "nodata_share": 0.0,
+   "top_models": {
+    "98": 1541272,
+    "99": 1445049,
+    "103": 227432,
+    "106": 113908,
+    "163": 198552
+   }
+  },
+  "ignition_cell_fuel": 101,
+  "box_wind_20ft_ms": {
+   "first12_mean": 8.37,
+   "max_hour": 10,
+   "max": 10.23
+  },
+  "moisture_1h_first12": [
+   0.125,
+   0.097,
+   0.086,
+   0.099
+  ],
+  "F1": {
+   "burnable_cells": 924439,
+   "ads_mapped_burnable": 0,
+   "rule_found": 0,
+   "no_rule": 0,
+   "fuel_model_changed": 0,
+   "changed_share_of_burnable": 0.0,
+   "tsd_over_10y_put_in_oldest_class": 0,
+   "severity_cells": {
+    "low": 0,
+    "moderate": 0,
+    "high": 0
+   },
+   "tsd_class_cells": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "from_to": {},
+   "rules_used": 0,
+   "ads_polygons": 0,
+   "ads_years": [
+    2000,
+    2023
+   ]
+  },
+  "buildings": {
+   "n": 27072,
+   "labels": [
+    -1
+   ]
+  },
+  "wind_event_cut_hour": 63
+ },
+ "lahaina_2023_pm": {
+  "fire": "lahaina_2023_pm",
+  "config": "fires/blind/lahaina_2023_pm.json",
+  "runnable": true,
+  "missing": [],
+  "inputs": [
+   {
+    "path": "lahaina_2023/a37/landfire/LF2022_FBFM40.tif",
+    "sha256": "e1dda5d9825c12f2d6a25e499f4fe1d73d763902d3bfd825fb9a6bcfc751fd5e",
+    "bytes": 505039
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2022_CC.tif",
+    "sha256": "678ad2cb21e572933721535dcff3ca5f9a8792201baa901a88decb72f22dd73e",
+    "bytes": 311965
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2022_CH.tif",
+    "sha256": "3640e88921a30df6d97e6d097e35105e10af2d5d399ae156f13b132b66b1d942",
+    "bytes": 224695
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2022_CBH.tif",
+    "sha256": "c55e6bebddc2bf99d19d202a8e55accabdd3f611291a21adf50feed305cc6ce1",
+    "bytes": 325566
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2022_CBD.tif",
+    "sha256": "51df5bee776a35878e959b860fbe3e78ea29aa520c56856d277a2abb9ab7f299",
+    "bytes": 179528
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2020_Elev.tif",
+    "sha256": "43c3662845bc0c9975b74bb01c75df791763677c2145bb7b3720df4fbcdf713c",
+    "bytes": 792187
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2016_EVT.tif",
+    "sha256": "5629b06ffc68b6b43adf8b8c97b4c1b4ad5607c9436fad79543b1ecb07b07477",
+    "bytes": 479454
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2016_EVC.tif",
+    "sha256": "a67d5898597fe2110d2d96713230943890c73c0ae8bd8cba884bc4c4b4324d8c",
+    "bytes": 1165088
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2016_EVH.tif",
+    "sha256": "e46925d8e16c32a961b06b6b37e0ad46f5e48b5cc32348a06c6efc452812e641",
+    "bytes": 847896
+   },
+   {
+    "path": "lahaina_2023/a37/buildings/overture_points_2026-11-18.0.gpkg",
+    "sha256": "084ae338a6c70eb41d305dd38df5e8943c3447fd53112fbdd245c3ffff033d6b",
+    "bytes": 4608000
+   },
+   {
+    "path": "lahaina_2023/weather/asos_PHOG_main.csv",
+    "sha256": "aad59c2c12e92c95e5bc917efe12c60e08e29c06ea0ea09b4c5de5f578445373",
+    "bytes": 20272
+   },
+   {
+    "path": "lahaina_2023/weather/asos_PHNY_main.csv",
+    "sha256": "d5a2070e32eec2dfbd8f7996826e961233f967ffc0b5bcf268502b789fd73705",
+    "bytes": 14078
+   },
+   {
+    "path": "lahaina_2023/weather/asos_PHMK_main.csv",
+    "sha256": "a094775a8b6fd02fd27e6e0305c54a2f42eaa65bbac1b47db824cc74725487c7",
+    "bytes": 23708
+   },
+   {
+    "path": "lahaina_2023/weather/raws_KPDH1_main.csv",
+    "sha256": "bf083006e9f1bd50ac832ffcebffd2021db91ceef6b5374797ef77f528fbbf42",
+    "bytes": 9376
+   },
+   {
+    "path": "lahaina_2023/weather/raws_LNIH1_main.csv",
+    "sha256": "fd11f7c11650ce85971d2183c0618089966e0c43e9f1326cdd074828bceccf92",
+    "bytes": 10343
+   },
+   {
+    "path": "lahaina_2023/weather/raws_MLKH1_main.csv",
+    "sha256": "4c99fe0d32585d13a18933968eb2f1a51f5606493fdf750ec30a4a3265aea4c8",
+    "bytes": 10344
+   }
+  ],
+  "grid_30m": [
+   1991,
+   2014
+  ],
+  "km": [
+   59.7,
+   60.4
+  ],
+  "fuel": {
+   "burnable_share": 0.232,
+   "nodata_share": 0.0,
+   "top_models": {
+    "98": 1528635,
+    "99": 1444571,
+    "103": 226280,
+    "106": 111584,
+    "163": 193720
+   }
+  },
+  "ignition_cell_fuel": 101,
+  "box_wind_20ft_ms": {
+   "first12_mean": 8.55,
+   "max_hour": 1,
+   "max": 9.99
+  },
+  "moisture_1h_first12": [
+   0.098,
+   0.122,
+   0.137,
+   0.147
+  ],
+  "F1": {
+   "burnable_cells": 930451,
+   "ads_mapped_burnable": 0,
+   "rule_found": 0,
+   "no_rule": 0,
+   "fuel_model_changed": 0,
+   "changed_share_of_burnable": 0.0,
+   "tsd_over_10y_put_in_oldest_class": 0,
+   "severity_cells": {
+    "low": 0,
+    "moderate": 0,
+    "high": 0
+   },
+   "tsd_class_cells": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "from_to": {},
+   "rules_used": 0,
+   "ads_polygons": 0,
+   "ads_years": [
+    2000,
+    2023
+   ]
+  },
+  "buildings": {
+   "n": 28941,
+   "labels": [
+    -1
+   ]
+  },
+  "wind_event_cut_hour": 53
+ },
+ "smokehouse_creek_2024": {
+  "fire": "smokehouse_creek_2024",
+  "config": "fires/blind/smokehouse_creek_2024.json",
+  "runnable": true,
+  "missing": [],
+  "inputs": [
+   {
+    "path": "smokehouse_creek_2024/a37/landfire/LF2023_FBFM40.tif",
+    "sha256": "217e2a9391997056d5053b99bc25621bb5c7b4bfdb09caba341a30f2d39cb804",
+    "bytes": 940572
+   },
+   {
+    "path": "smokehouse_creek_2024/a37/landfire/LF2023_CC.tif",
+    "sha256": "7ca7a1931aeea1f900454606d01358120117cdef6c3ef85cd363d1a43de26a04",
+    "bytes": 43048
+   },
+   {
+    "path": "smokehouse_creek_2024/a37/landfire/LF2023_CH.tif",
+    "sha256": "00445467b5c93997c97dcd4e9c1db8a7c8ab30616cf4c1b349e9592a9095c105",
+    "bytes": 43922
+   },
+   {
+    "path": "smokehouse_creek_2024/a37/landfire/LF2023_CBH.tif",
+    "sha256": "66e5af4b6fb581965d7af7bc746abf30e40343258dc85d8faeed4f51b9e2ce77",
+    "bytes": 40083
+   },
+   {
+    "path": "smokehouse_creek_2024/a37/landfire/LF2023_CBD.tif",
+    "sha256": "658490ef33d67510aa4eb234413516c10084581ceb9efdd2472dd588c9165ae0",
+    "bytes": 36781
+   },
+   {
+    "path": "smokehouse_creek_2024/a37/landfire/LF2020_Elev.tif",
+    "sha256": "08410a66c5a4d345daf82982a783a1ceb5edc28ef7e8875c51fbf4395a0bcef6",
+    "bytes": 1473290
+   },
+   {
+    "path": "smokehouse_creek_2024/a37/landfire/LF2016_EVT.tif",
+    "sha256": "9d4c0cb4c757034c8aa1164f244c865b320637ab17777a780eb3be17197dcce5",
+    "bytes": 1206925
+   },
+   {
+    "path": "smokehouse_creek_2024/a37/landfire/LF2016_EVC.tif",
+    "sha256": "3f4f279dbb1a37b9bc3080f4ef271b3fbb0d3ff1369cfe1d5d7edefd3809fc0c",
+    "bytes": 3093265
+   },
+   {
+    "path": "smokehouse_creek_2024/a37/landfire/LF2016_EVH.tif",
+    "sha256": "4d0e2a8007953a76eaadb297215f06a4da137b6152a55f5bcea56a704c71ab23",
+    "bytes": 1908273
+   },
+   {
+    "path": "smokehouse_creek_2024/a37/buildings/overture_points_2026-11-18.0.gpkg",
+    "sha256": "9cba1d83e4024f7f9a1d14eb5958d239052d398f79bb8fedefb4acda3b844124",
+    "bytes": 2891776
+   },
+   {
+    "path": "smokehouse_creek_2024/weather/asos_HHF_main.csv",
+    "sha256": "bdfc0f6aba920707d80f561df98ecd643ef24a23d99b7ca6ced5a28660efa944",
+    "bytes": 18067
+   },
+   {
+    "path": "smokehouse_creek_2024/weather/asos_BPC_main.csv",
+    "sha256": "6a30c8b1c85b5705328313f76192d032283a399383f4103f47e2d0aab02a81da",
+    "bytes": 18970
+   },
+   {
+    "path": "smokehouse_creek_2024/weather/asos_PPA_main.csv",
+    "sha256": "2e49aa3f5ce797725ffd921bd5b77da5d332076fcd2e5f0065395520728c03d4",
+    "bytes": 48513
+   },
+   {
+    "path": "smokehouse_creek_2024/weather/raws_WHRT2_main.csv",
+    "sha256": "0e19ba11baf20884b5fabbedc11742083a8ba8d1eaab329118b6568083010b1c",
+    "bytes": 7373
+   },
+   {
+    "path": "smokehouse_creek_2024/weather/raws_CRWO2_main.csv",
+    "sha256": "38c556d8ffe7a9d3527eecd3709e39c83a7084d0248fdc2463272af50e0c12d6",
+    "bytes": 6540
+   },
+   {
+    "path": "smokehouse_creek_2024/weather/raws_CEDT2_main.csv",
+    "sha256": "275a7d07562ee1a1523a8c552c6a67bef4f15a2397dd4fc7f892dce049774b7f",
+    "bytes": 7336
+   },
+   {
+    "path": "smokehouse_creek_2024/weather/hrrr_f00.npz",
+    "sha256": "a55dca766fffe1c05c434b9e75d24464242b7328882710ef19adcca77f6e09a4",
+    "bytes": 3503462
+   }
+  ],
+  "grid_30m": [
+   2126,
+   2092
+  ],
+  "km": [
+   63.8,
+   62.8
+  ],
+  "fuel": {
+   "burnable_share": 0.768,
+   "nodata_share": 0.0,
+   "top_models": {
+    "91": 98769,
+    "93": 882540,
+    "101": 351514,
+    "102": 2219145,
+    "122": 731639
+   }
+  },
+  "ignition_cell_fuel": 102,
+  "hrrr_vs_stations": [
+   {
+    "station": "HHF",
+    "hrrr_mean": NaN,
+    "station_mean": NaN,
+    "ratio": NaN,
+    "dir_diff_deg": NaN
+   },
+   {
+    "station": "BPC",
+    "hrrr_mean": 6.256661299428765,
+    "station_mean": 0.0,
+    "ratio": 6256661299.428764,
+    "dir_diff_deg": 15.0
+   },
+   {
+    "station": "PPA",
+    "hrrr_mean": 7.4899638049153685,
+    "station_mean": 7.777119958084953,
+    "ratio": 0.963076800317184,
+    "dir_diff_deg": -2.1304449472660374
+   },
+   {
+    "station": "WHRT2",
+    "hrrr_mean": NaN,
+    "station_mean": NaN,
+    "ratio": NaN,
+    "dir_diff_deg": NaN
+   },
+   {
+    "station": "CRWO2",
+    "hrrr_mean": NaN,
+    "station_mean": NaN,
+    "ratio": NaN,
+    "dir_diff_deg": NaN
+   },
+   {
+    "station": "CEDT2",
+    "hrrr_mean": 7.170768558145917,
+    "station_mean": 5.2651377777777775,
+    "ratio": 1.3619336968561602,
+    "dir_diff_deg": -21.21257930318198
+   }
+  ],
+  "box_wind_20ft_ms": {
+   "first12_mean": 6.62,
+   "max_hour": 22,
+   "max": 14.73
+  },
+  "moisture_1h_first12": [
+   0.035,
+   0.037,
+   0.061,
+   0.069
+  ],
+  "F1": {
+   "burnable_cells": 3415974,
+   "ads_mapped_burnable": 0,
+   "rule_found": 0,
+   "no_rule": 0,
+   "fuel_model_changed": 0,
+   "changed_share_of_burnable": 0.0,
+   "tsd_over_10y_put_in_oldest_class": 0,
+   "severity_cells": {
+    "low": 0,
+    "moderate": 0,
+    "high": 0
+   },
+   "tsd_class_cells": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "from_to": {},
+   "rules_used": 0,
+   "ads_polygons": 0,
+   "ads_years": [
+    2000,
+    2024
+   ]
+  },
+  "buildings": {
+   "n": 18028,
+   "labels": [
+    -1
+   ]
+  },
+  "wind_event_cut_hour": 72
+ },
+ "chimney_tops_2_2016": {
+  "fire": "chimney_tops_2_2016",
+  "config": "fires/blind/chimney_tops_2_2016.json",
+  "runnable": false,
+  "missing": [
+   "pre-fire LANDFIRE fuels (LF 1.4.0, archived; LANDFIRE help-desk request): A1, A36 say it runs only with them"
+  ]
+ },
+ "eaton_2025": {
+  "fire": "eaton_2025",
+  "config": "fires/blind/eaton_2025.json",
+  "runnable": true,
+  "missing": [],
+  "inputs": [
+   {
+    "path": "eaton_2025/a37/landfire/LF2024_FBFM40.tif",
+    "sha256": "390216017c6627a679d404877864518ba716ea3ad117d3e8473ea2f9bf1d17df",
+    "bytes": 1315578
+   },
+   {
+    "path": "eaton_2025/a37/landfire/LF2024_CC.tif",
+    "sha256": "4fbef75a221af0eae5a962074168b6a764072c97a30c5293d02ea5211d7f33fc",
+    "bytes": 597560
+   },
+   {
+    "path": "eaton_2025/a37/landfire/LF2024_CH.tif",
+    "sha256": "3b8bc2aaf61a77f58a8f90f4f2476cf97a3e204b3127dae67c275a26da2b716d",
+    "bytes": 690052
+   },
+   {
+    "path": "eaton_2025/a37/landfire/LF2024_CBH.tif",
+    "sha256": "335b0bb1f3134a27ae3bcce7b43e748e7699d86d9374d76a596f4e60d391c81e",
+    "bytes": 923601
+   },
+   {
+    "path": "eaton_2025/a37/landfire/LF2024_CBD.tif",
+    "sha256": "d87a5f48fd0d966f5566faaa13a251811b9182a0e08000ba73162e433e3954ef",
+    "bytes": 674037
+   },
+   {
+    "path": "eaton_2025/a37/landfire/LF2020_Elev.tif",
+    "sha256": "342547b9c951b80cb66929791b4840f0d7b60b8f6801f2b1a3c94bef44495074",
+    "bytes": 3371074
+   },
+   {
+    "path": "eaton_2025/a37/landfire/LF2016_EVT.tif",
+    "sha256": "4e9e464e55cc9ab28baaa45b223594f2946eda58552fdb13cd22fbb2b91f2141",
+    "bytes": 2511013
+   },
+   {
+    "path": "eaton_2025/a37/landfire/LF2016_EVC.tif",
+    "sha256": "cab14358d815d3dc6f994e956f441ac431837cc14be8560e4fe7800309bc73fb",
+    "bytes": 3810627
+   },
+   {
+    "path": "eaton_2025/a37/landfire/LF2016_EVH.tif",
+    "sha256": "b88c4fcf9326cd7999e5133ac2fb58fee4a14454fc8d6b0563c718ee602b9e8c",
+    "bytes": 3498263
+   },
+   {
+    "path": "eaton_2025/a37/buildings/overture_points_2026-11-18.0.gpkg",
+    "sha256": "911564951f1129c72df66df43138a9223276ca0e4d6f894d629938eda4d68375",
+    "bytes": 334573568
+   },
+   {
+    "path": "eaton_2025/weather/asos_MWS_main.csv",
+    "sha256": "f37c1f2402b0ee0636a6f072eb9952ffeb07b58272f919e70d03c2db126ef1c5",
+    "bytes": 11807
+   },
+   {
+    "path": "eaton_2025/weather/asos_EMT_main.csv",
+    "sha256": "d879322aea0ebba1537f1f546f8e70712ca0533da451e7dd1d7256029aa00e56",
+    "bytes": 6716
+   },
+   {
+    "path": "eaton_2025/weather/asos_BUR_main.csv",
+    "sha256": "9522ef408e8b79c140b2a4a2444e31c48b6097cfa0d0aff8759bcc821012b5fd",
+    "bytes": 18339
+   },
+   {
+    "path": "eaton_2025/weather/raws_HNGC1_main.csv",
+    "sha256": "c685aade502851f06b64f5af86b2b7fcce87dfc67f16394d1fb9014109bbfb26",
+    "bytes": 6481
+   },
+   {
+    "path": "eaton_2025/weather/raws_CEKC1_main.csv",
+    "sha256": "6e92b13ddd129db9a151c7ae5263d4603ed9b7aa65b583ad95014a29f205afd7",
+    "bytes": 7060
+   },
+   {
+    "path": "eaton_2025/weather/raws_SRXC1_main.csv",
+    "sha256": "b6223c5aa0a0c100a2a3ca0ec2d89d349099e6842ef9fc65da6e9b42f7c35e69",
+    "bytes": 6428
+   },
+   {
+    "path": "eaton_2025/weather/hrrr_f00.npz",
+    "sha256": "e481813d43a60f36e171be8647675f20d3059e2f0b187a9646e078fa05625305",
+    "bytes": 4943521
+   }
+  ],
+  "grid_30m": [
+   2419,
+   2396
+  ],
+  "km": [
+   72.6,
+   71.9
+  ],
+  "fuel": {
+   "burnable_share": 0.447,
+   "nodata_share": 0.0,
+   "top_models": {
+    "91": 3092156,
+    "101": 127206,
+    "102": 175099,
+    "121": 308132,
+    "122": 675607,
+    "142": 340784,
+    "145": 567019
+   }
+  },
+  "ignition_cell_fuel": 165,
+  "hrrr_vs_stations": [
+   {
+    "station": "MWS",
+    "hrrr_mean": 5.128790965312691,
+    "station_mean": 1.5617486144264405,
+    "ratio": 3.284005452565273,
+    "dir_diff_deg": 23.373254128597488
+   },
+   {
+    "station": "EMT",
+    "hrrr_mean": 2.233176596389972,
+    "station_mean": 1.681558365101608,
+    "ratio": 1.3280398960490631,
+    "dir_diff_deg": 2.115652707555642
+   },
+   {
+    "station": "BUR",
+    "hrrr_mean": 4.718632464530635,
+    "station_mean": 4.119350670536363,
+    "ratio": 1.1454796743284401,
+    "dir_diff_deg": 4.251097459259507
+   },
+   {
+    "station": "HNGC1",
+    "hrrr_mean": 5.173851169814916,
+    "station_mean": 4.495235555555556,
+    "ratio": 1.1509633045638008,
+    "dir_diff_deg": -8.089836749482568
+   },
+   {
+    "station": "CEKC1",
+    "hrrr_mean": 7.413317410403942,
+    "station_mean": 3.5763200000000004,
+    "ratio": 2.072889844981417,
+    "dir_diff_deg": -16.938146458827863
+   },
+   {
+    "station": "SRXC1",
+    "hrrr_mean": 5.0913395640946435,
+    "station_mean": 3.290711111111111,
+    "ratio": 1.5471852107903659,
+    "dir_diff_deg": -6.978706229181295
+   }
+  ],
+  "box_wind_20ft_ms": {
+   "first12_mean": 7.3,
+   "max_hour": 4,
+   "max": 8.43
+  },
+  "moisture_1h_first12": [
+   0.055,
+   0.057,
+   0.062,
+   0.062
+  ],
+  "F1": {
+   "burnable_cells": 2592434,
+   "ads_mapped_burnable": 3453,
+   "rule_found": 0,
+   "no_rule": 3453,
+   "fuel_model_changed": 0,
+   "changed_share_of_burnable": 0.0,
+   "tsd_over_10y_put_in_oldest_class": 0,
+   "severity_cells": {
+    "low": 0,
+    "moderate": 0,
+    "high": 0
+   },
+   "tsd_class_cells": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "from_to": {},
+   "rules_used": 0,
+   "ads_polygons": 50,
+   "ads_years": [
+    2000,
+    2025
+   ]
+  },
+  "buildings": {
+   "n": 2184775,
+   "labels": [
+    -1
+   ]
+  },
+  "wind_event_cut_hour": 56
+ },
+ "palisades_2025": {
+  "fire": "palisades_2025",
+  "config": "fires/blind/palisades_2025.json",
+  "runnable": true,
+  "missing": [],
+  "inputs": [
+   {
+    "path": "palisades_2025/a37/landfire/LF2024_FBFM40.tif",
+    "sha256": "ac4e204db11157a8f1ce176900263f90bf9e56fbfe2c0cfb8ad2470156810804",
+    "bytes": 795228
+   },
+   {
+    "path": "palisades_2025/a37/landfire/LF2024_CC.tif",
+    "sha256": "1d9e58742f11ed763c49a5f7f06848be3372b006918f0b9054e0a17bda7d87a8",
+    "bytes": 257524
+   },
+   {
+    "path": "palisades_2025/a37/landfire/LF2024_CH.tif",
+    "sha256": "f632ecb771b46ed14dd9caf98f1e6605668612d4bacb2184dd0c832b7d72227e",
+    "bytes": 302484
+   },
+   {
+    "path": "palisades_2025/a37/landfire/LF2024_CBH.tif",
+    "sha256": "9719c710801fd17f7df63145052d83ab7812067e6ac748b15b1d0400f2ac57f4",
+    "bytes": 348653
+   },
+   {
+    "path": "palisades_2025/a37/landfire/LF2024_CBD.tif",
+    "sha256": "9c3f4b8e7ef8dc6a37e71861f61f9ddc4e4e7a169ff577a819d8237ff1adcc0f",
+    "bytes": 286549
+   },
+   {
+    "path": "palisades_2025/a37/landfire/LF2020_Elev.tif",
+    "sha256": "0ecd4764d21593c74b45ed5d44d9b6207a1ddad6c4f2cd8b2c8b45da3ad609a0",
+    "bytes": 1961900
+   },
+   {
+    "path": "palisades_2025/a37/landfire/LF2016_EVT.tif",
+    "sha256": "adc6f7be799b262a3db049381aa0be246729d5316c7b2e5dfcf7dd31e7e29967",
+    "bytes": 1596767
+   },
+   {
+    "path": "palisades_2025/a37/landfire/LF2016_EVC.tif",
+    "sha256": "39a997ea094fbdddb9765c9165d4b655375e7eea8c7555b1e6e6bfeb3e530190",
+    "bytes": 2245043
+   },
+   {
+    "path": "palisades_2025/a37/landfire/LF2016_EVH.tif",
+    "sha256": "84a4ca3a8e8f0f2f3f68efce587cbe4c883df117ab639696d0d9b2141b36f437",
+    "bytes": 2135813
+   },
+   {
+    "path": "palisades_2025/a37/buildings/overture_points_2026-11-18.0.gpkg",
+    "sha256": "f33efe9e4f94a2e62ae26effcbe969f3b4281481d0a8be0f665ca960395e03d3",
+    "bytes": 206446592
+   },
+   {
+    "path": "palisades_2025/weather/asos_SMO_main.csv",
+    "sha256": "1b1756d85ee0c6b5c0cb1bcafddd762a64bfd050783ec8289767daffb8a29c8d",
+    "bytes": 19350
+   },
+   {
+    "path": "palisades_2025/weather/asos_VNY_main.csv",
+    "sha256": "50b0d5dbe0ab35d0597d9ec733a5ea47477f2820519d755eea88df7d571e3362",
+    "bytes": 19015
+   },
+   {
+    "path": "palisades_2025/weather/asos_LAX_main.csv",
+    "sha256": "2fff37765c4f43ef5c30151e1778e0d0bd5ca2858bd6c351291a40dfb8c7b2e9",
+    "bytes": 22134
+   },
+   {
+    "path": "palisades_2025/weather/raws_MBUC1_main.csv",
+    "sha256": "84569fbd96475bf78e0b0d41a317ebbeeff1eaedf0aa5f47bcad2c2482983e1b",
+    "bytes": 5886
+   },
+   {
+    "path": "palisades_2025/weather/raws_TPGC1_main.csv",
+    "sha256": "06fde74a47bebe2e29c96a5bf1add8423f9abfc23f26600b92dc05c5110206b2",
+    "bytes": 6424
+   },
+   {
+    "path": "palisades_2025/weather/raws_MBCC1_main.csv",
+    "sha256": "7ea3b115e7f56fc6df2c94474a14179030b06ea16f5112c3c152a81d1ca7f8ec",
+    "bytes": 6383
+   },
+   {
+    "path": "palisades_2025/weather/hrrr_f00.npz",
+    "sha256": "9ec5969e268d378a0977f38f4ecb6216f9784000bd334bfe5230a62091038d64",
+    "bytes": 5047243
+   }
+  ],
+  "grid_30m": [
+   2426,
+   2404
+  ],
+  "km": [
+   72.8,
+   72.1
+  ],
+  "fuel": {
+   "burnable_share": 0.229,
+   "nodata_share": 0.0,
+   "top_models": {
+    "91": 2044312,
+    "98": 638456,
+    "99": 1797894,
+    "121": 128196,
+    "122": 406470,
+    "142": 267778,
+    "145": 234125
+   }
+  },
+  "ignition_cell_fuel": 145,
+  "hrrr_vs_stations": [
+   {
+    "station": "SMO",
+    "hrrr_mean": 4.018045529334712,
+    "station_mean": 3.7927570879965327,
+    "ratio": 1.059399649413663,
+    "dir_diff_deg": 8.10754283595864
+   },
+   {
+    "station": "VNY",
+    "hrrr_mean": 6.1008941787967945,
+    "station_mean": 7.594867786433074,
+    "ratio": 0.8032916899086767,
+    "dir_diff_deg": -1.2727797085354422
+   },
+   {
+    "station": "LAX",
+    "hrrr_mean": 2.763491032450494,
+    "station_mean": 4.238175179428113,
+    "ratio": 0.6520473825301839,
+    "dir_diff_deg": 2.122736124184777
+   },
+   {
+    "station": "MBUC1",
+    "hrrr_mean": 8.189480100872537,
+    "station_mean": 12.149493743159569,
+    "ratio": 0.6740593702090174,
+    "dir_diff_deg": 6.531729670460704
+   },
+   {
+    "station": "TPGC1",
+    "hrrr_mean": 6.4043111195998685,
+    "station_mean": 6.618675555555556,
+    "ratio": 0.9676121855261881,
+    "dir_diff_deg": 8.907703649880837
+   },
+   {
+    "station": "MBCC1",
+    "hrrr_mean": 6.130656730462294,
+    "station_mean": 4.097866666666666,
+    "ratio": 1.4960605673998575,
+    "dir_diff_deg": -7.138639719299379
+   }
+  ],
+  "box_wind_20ft_ms": {
+   "first12_mean": 7.2,
+   "max_hour": 9,
+   "max": 9.75
+  },
+  "moisture_1h_first12": [
+   0.068,
+   0.043,
+   0.035,
+   0.038
+  ],
+  "F1": {
+   "burnable_cells": 1338411,
+   "ads_mapped_burnable": 0,
+   "rule_found": 0,
+   "no_rule": 0,
+   "fuel_model_changed": 0,
+   "changed_share_of_burnable": 0.0,
+   "tsd_over_10y_put_in_oldest_class": 0,
+   "severity_cells": {
+    "low": 0,
+    "moderate": 0,
+    "high": 0
+   },
+   "tsd_class_cells": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "from_to": {},
+   "rules_used": 0,
+   "ads_polygons": 0,
+   "ads_years": [
+    2000,
+    2025
+   ]
+  },
+  "buildings": {
+   "n": 1349402,
+   "labels": [
+    -1
+   ]
+  },
+  "wind_event_cut_hour": 35
+ }
+}

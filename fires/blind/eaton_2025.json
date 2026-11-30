@@ -1,0 +1,97 @@
+{
+ "name": "Eaton 2025",
+ "role": "blind",
+ "folder": "eaton_2025",
+ "ignition_utc": "2025-01-08T02:18:00Z",
+ "ignition_source": "CAL FIRE incident API, Started 2025-01-08T02:18:00Z (docs/sources/ignition/calfire_incidents_2025_eaton_palisades.json)",
+ "ignition": {
+  "lat": 34.203483,
+  "lon": -118.069155,
+  "radius_m": 15.0,
+  "source": "CAL FIRE incident API Latitude/Longitude: an incident point, not a surveyed origin"
+ },
+ "hours": 72,
+ "hours_note": "PROVISIONAL, not yet fixed by the protocol: 72 h = the weather windows prepared on 23 Nov (ignition - 3 h to + 72 h), chosen before any outcome; A36/A37 do not say the blind run window",
+ "box": [
+  -118.43306,
+  33.84881,
+  -117.78269,
+  34.38972
+ ],
+ "box_note": "PROTOCOL-FIRE A37: 60 km square centred 10 km downwind (200.9 deg) of the ignition point by the first-12-hour mean 10 m wind (15.5 m/s, HRRR f00 at the ignition point); no perimeter used (data/_blind/boxes_a37.json)",
+ "live_moisture": [
+  0.3,
+  0.6
+ ],
+ "live_moisture_note": "Scott and Burgan 2005 live scenario L1 (fully cured herbaceous 30 %, woody 60 %), as every calibration fire: January after a record-dry autumn and no winter rain (chaparral live moisture low): assumption, not a measurement. Protocol amendment A5; chosen by the run session before any run of this fire.",
+ "stations": [
+  {
+   "id": "MWS",
+   "kind": "asos",
+   "lat": 34.2333,
+   "lon": -118.0667,
+   "file": "weather/asos_MWS_main.csv"
+  },
+  {
+   "id": "EMT",
+   "kind": "asos",
+   "lat": 34.086,
+   "lon": -118.035,
+   "file": "weather/asos_EMT_main.csv"
+  },
+  {
+   "id": "BUR",
+   "kind": "asos",
+   "lat": 34.2007,
+   "lon": -118.3587,
+   "file": "weather/asos_BUR_main.csv"
+  },
+  {
+   "id": "HNGC1",
+   "kind": "raws",
+   "lat": 34.195,
+   "lon": -118.0933,
+   "file": "weather/raws_HNGC1_main.csv"
+  },
+  {
+   "id": "CEKC1",
+   "kind": "raws",
+   "lat": 34.2711,
+   "lon": -118.1525,
+   "file": "weather/raws_CEKC1_main.csv"
+  },
+  {
+   "id": "SRXC1",
+   "kind": "raws",
+   "lat": 34.1941,
+   "lon": -118.2125,
+   "file": "weather/raws_SRXC1_main.csv"
+  }
+ ],
+ "stations_note": "the fire folder's stations (data/<fire>/weather/stations.json, fetched 23 Nov 2026 for the window ignition - 3 h to + 72 h); they were picked by distance from the fire's perimeter centroid, the one place an outcome entered their choice; only id, kind, place and file are read",
+ "buildings": {
+  "file": "a37/buildings/overture_points_2026-11-18.0.gpkg",
+  "layer": "buildings",
+  "area_m2": 150.0,
+  "note": "PROTOCOL-FIRE A37: Overture buildings release 2026-11-18.0 (after the fire: buildings destroyed and not rebuilt are missing), one point per footprint; no damage record is a model input, so there is no label field"
+ },
+ "perimeters": [],
+ "perimeters_note": "none in the run config (A36 order of work): the scoring config adds them after the runs are committed",
+ "landfire": {
+  "fbfm40": "a37/landfire/LF2024_FBFM40.tif",
+  "cc": "a37/landfire/LF2024_CC.tif",
+  "ch": "a37/landfire/LF2024_CH.tif",
+  "cbh": "a37/landfire/LF2024_CBH.tif",
+  "cbd": "a37/landfire/LF2024_CBD.tif",
+  "elev": "a37/landfire/LF2020_Elev.tif",
+  "units": {
+   "cc": 0.01,
+   "ch": 0.1,
+   "cbh": 0.1,
+   "cbd": 0.01
+  },
+  "units_source": "data/eaton_2025/landfire/VERSION.md: CC %, CH m x 10, CBH m x 10, CBD kg/m3 x 100"
+ },
+ "runnable": true,
+ "wind": "hrrr (weather/hrrr_f00.npz, scripts/fetch_hrrr.py on this box)"
+}

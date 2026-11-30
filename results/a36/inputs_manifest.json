@@ -1,0 +1,975 @@
+{
+ "almeda_2020": {
+  "config": "fires/blind/almeda_2020.json",
+  "runnable": true,
+  "missing": [],
+  "box": {
+   "ignition": [
+    -122.702236,
+    42.200561
+   ],
+   "ignition_utc": "2020-09-08T18:00:00Z",
+   "first_hours": 12,
+   "mean_wind_ms": 12.04,
+   "blowing_to_deg": 326.8,
+   "centre": [
+    -122.76853,
+    42.27591
+   ],
+   "box": [
+    -123.1322,
+    42.00583,
+    -122.40486,
+    42.54599
+   ],
+   "side_km": 60.0,
+   "rule": "PROTOCOL-FIRE A37",
+   "source": {
+    "hrrr_hours": 12,
+    "hour_files": [
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00"
+    ]
+   }
+  },
+  "ignition": {
+   "utc": "2020-09-08T18:00:00Z",
+   "lon": -122.702236,
+   "lat": 42.200561,
+   "time_source": "NIFC WFIGS Incident Locations, 2020-OR711S-025921 FireDiscoveryDateTime (docs/sources/ignition/wfigs_incident_locations_blind.json); a reported time, rounded to the hour in the record",
+   "point_source": "WFIGS Incident Locations point (IRWIN point of origin), 2020-OR711S-025921: an incident point, not a surveyed origin"
+  },
+  "wind": "hrrr (weather/hrrr_f00.npz, scripts/fetch_hrrr.py on this box)",
+  "inputs": [
+   {
+    "path": "almeda_2020/a37/landfire/LF2016_FBFM40.tif",
+    "sha256": "4258a0f118d46597e93971258920c2a9d0be58fad9abe1777b7cb997747c2614",
+    "bytes": 2184102
+   },
+   {
+    "path": "almeda_2020/a37/landfire/LF2016_CC.tif",
+    "sha256": "4a4a8925e7c9e6a47503e306474f9f0e0c4e25e1cc4b5a09181e28dcad30e456",
+    "bytes": 2083180
+   },
+   {
+    "path": "almeda_2020/a37/landfire/LF2016_CH.tif",
+    "sha256": "4c14216e11fa3da53c8800a592229d805c5de6a2ecf39ce75fd637009288ec59",
+    "bytes": 2588450
+   },
+   {
+    "path": "almeda_2020/a37/landfire/LF2016_CBH.tif",
+    "sha256": "e374b40bdfc163a84b4786a69ae28ad639e526dfcd13ace942808301d6bc35d7",
+    "bytes": 4124449
+   },
+   {
+    "path": "almeda_2020/a37/landfire/LF2016_CBD.tif",
+    "sha256": "25988c94e222fc7c553663adf6ab66d9dfa64ba822e99c301ca6e67678e346ea",
+    "bytes": 2672933
+   },
+   {
+    "path": "almeda_2020/a37/landfire/LF2020_Elev.tif",
+    "sha256": "28fb02d03980259f95803a4e3af5d58a7a200c69538374890414deefd2362ceb",
+    "bytes": 3853258
+   },
+   {
+    "path": "almeda_2020/a37/landfire/LF2016_EVT.tif",
+    "sha256": "6f81390fdec45a824361dd8d108eac62fbd9ea3c22674baa772ca397261c14fb",
+    "bytes": 2732213
+   },
+   {
+    "path": "almeda_2020/a37/landfire/LF2016_EVC.tif",
+    "sha256": "18821324ac53432f95362eff3c7270151acec573c0b866677514cde89b5e99eb",
+    "bytes": 5881451
+   },
+   {
+    "path": "almeda_2020/a37/landfire/LF2016_EVH.tif",
+    "sha256": "874e2c84e51e043e85911eb78911bd4c04e0435337345d62aa1e0e86ecc0af0b",
+    "bytes": 5045719
+   },
+   {
+    "path": "almeda_2020/a37/buildings/overture_points_2026-11-18.0.gpkg",
+    "sha256": "0f2b88536e79a2d0f4edbad11c9bc2d1ce6a3c0b94cf9e1647207c8922bf7c17",
+    "bytes": 24723456
+   },
+   {
+    "path": "almeda_2020/weather/asos_MFR_main.csv",
+    "sha256": "8c363ad9185067e9240b25092685a5b7bf11424a4fbbf39409f5492420945612",
+    "bytes": 23025
+   },
+   {
+    "path": "almeda_2020/weather/asos_3S8_main.csv",
+    "sha256": "5b19d323f2195663df33dbdc63d2dd0c1685b8334f9c6dc70b4aa75f7984e675",
+    "bytes": 45973
+   },
+   {
+    "path": "almeda_2020/weather/asos_SIY_main.csv",
+    "sha256": "5d8613fa8269fb617ffc04c23329cf9c3ead495edb3af4ecb4503a1f4d0a316a",
+    "bytes": 19295
+   },
+   {
+    "path": "almeda_2020/weather/raws_BUCO3_main.csv",
+    "sha256": "11e897d0f66c0c1630cc2e1ce1d945dce9a6236bf3520d84441c561d70164826",
+    "bytes": 6098
+   },
+   {
+    "path": "almeda_2020/weather/raws_SQFO3_main.csv",
+    "sha256": "921b2c8d02a7cf81b0d3995f5bd6e68b108b12c2809e0f4d4f213ab95daf9836",
+    "bytes": 6735
+   },
+   {
+    "path": "almeda_2020/weather/raws_PRFO3_main.csv",
+    "sha256": "7f7166166874cacb7fa31623e314ca232f806d15bbba326e7c9239fe20e3081b",
+    "bytes": 6103
+   },
+   {
+    "path": "almeda_2020/weather/hrrr_f00.npz",
+    "sha256": "9f79e22ff216f44c97fe26acbfda3df8d40aa8b9bd10361ff0fdd900f971ff5b",
+    "bytes": 5197643
+   }
+  ]
+ },
+ "lahaina_2023_am": {
+  "config": "fires/blind/lahaina_2023_am.json",
+  "runnable": true,
+  "missing": [],
+  "box": {
+   "ignition": [
+    -156.665846,
+    20.88316
+   ],
+   "ignition_utc": "2023-08-08T16:35:00Z",
+   "first_hours": 12,
+   "mean_wind_ms": 8.8,
+   "blowing_to_deg": 223.8,
+   "centre": [
+    -156.73233,
+    20.81795
+   ],
+   "box": [
+    -157.02052,
+    20.54698,
+    -156.44413,
+    21.08891
+   ],
+   "side_km": 60.0,
+   "rule": "PROTOCOL-FIRE A37",
+   "source": {
+    "stations": [
+     {
+      "id": "PHOG",
+      "km": 24.1,
+      "hours": 12,
+      "columns": [
+       "valid",
+       "sknt",
+       "drct"
+      ]
+     },
+     {
+      "id": "PHNY",
+      "km": 31.6,
+      "hours": 15,
+      "columns": [
+       "valid",
+       "sknt",
+       "drct"
+      ]
+     },
+     {
+      "id": "PHMK",
+      "km": 53.8,
+      "hours": 17,
+      "columns": [
+       "valid",
+       "sknt",
+       "drct"
+      ]
+     },
+     {
+      "id": "KPDH1",
+      "km": 21.8,
+      "hours": 12,
+      "columns": [
+       "utc_valid",
+       "USIRGZZ",
+       "UDIRGZZ"
+      ]
+     },
+     {
+      "id": "LNIH1",
+      "km": 35.5,
+      "hours": 12,
+      "columns": [
+       "utc_valid",
+       "USIRGZZ",
+       "UDIRGZZ"
+      ]
+     },
+     {
+      "id": "MLKH1",
+      "km": 38.9,
+      "hours": 12,
+      "columns": [
+       "utc_valid",
+       "USIRGZZ",
+       "UDIRGZZ"
+      ]
+     }
+    ]
+   }
+  },
+  "ignition": {
+   "utc": "2023-08-08T16:35:00Z",
+   "lon": -156.665846,
+   "lat": 20.88316,
+   "time_source": "UL FSRI Lahaina Fire Comprehensive Timeline Report, 17 Apr 2024: the 'LahainaAM' fire 'broke out' at 06:35 HST (docs/sources/ignition/FSRI_Lahaina_Timeline_2024.pdf)",
+   "point_source": "WFIGS Incident Locations point, 2023-HIMAUX-000775 ('Lahaina'): an incident point, not a surveyed origin"
+  },
+  "wind": "stations (outside HRRR CONUS; A37)",
+  "inputs": [
+   {
+    "path": "lahaina_2023/a37/landfire/LF2022_FBFM40.tif",
+    "sha256": "e1dda5d9825c12f2d6a25e499f4fe1d73d763902d3bfd825fb9a6bcfc751fd5e",
+    "bytes": 505039
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2022_CC.tif",
+    "sha256": "678ad2cb21e572933721535dcff3ca5f9a8792201baa901a88decb72f22dd73e",
+    "bytes": 311965
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2022_CH.tif",
+    "sha256": "3640e88921a30df6d97e6d097e35105e10af2d5d399ae156f13b132b66b1d942",
+    "bytes": 224695
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2022_CBH.tif",
+    "sha256": "c55e6bebddc2bf99d19d202a8e55accabdd3f611291a21adf50feed305cc6ce1",
+    "bytes": 325566
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2022_CBD.tif",
+    "sha256": "51df5bee776a35878e959b860fbe3e78ea29aa520c56856d277a2abb9ab7f299",
+    "bytes": 179528
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2020_Elev.tif",
+    "sha256": "43c3662845bc0c9975b74bb01c75df791763677c2145bb7b3720df4fbcdf713c",
+    "bytes": 792187
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2016_EVT.tif",
+    "sha256": "5629b06ffc68b6b43adf8b8c97b4c1b4ad5607c9436fad79543b1ecb07b07477",
+    "bytes": 479454
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2016_EVC.tif",
+    "sha256": "a67d5898597fe2110d2d96713230943890c73c0ae8bd8cba884bc4c4b4324d8c",
+    "bytes": 1165088
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2016_EVH.tif",
+    "sha256": "e46925d8e16c32a961b06b6b37e0ad46f5e48b5cc32348a06c6efc452812e641",
+    "bytes": 847896
+   },
+   {
+    "path": "lahaina_2023/a37/buildings/overture_points_2026-11-18.0.gpkg",
+    "sha256": "084ae338a6c70eb41d305dd38df5e8943c3447fd53112fbdd245c3ffff033d6b",
+    "bytes": 4608000
+   },
+   {
+    "path": "lahaina_2023/weather/asos_PHOG_main.csv",
+    "sha256": "aad59c2c12e92c95e5bc917efe12c60e08e29c06ea0ea09b4c5de5f578445373",
+    "bytes": 20272
+   },
+   {
+    "path": "lahaina_2023/weather/asos_PHNY_main.csv",
+    "sha256": "d5a2070e32eec2dfbd8f7996826e961233f967ffc0b5bcf268502b789fd73705",
+    "bytes": 14078
+   },
+   {
+    "path": "lahaina_2023/weather/asos_PHMK_main.csv",
+    "sha256": "a094775a8b6fd02fd27e6e0305c54a2f42eaa65bbac1b47db824cc74725487c7",
+    "bytes": 23708
+   },
+   {
+    "path": "lahaina_2023/weather/raws_KPDH1_main.csv",
+    "sha256": "bf083006e9f1bd50ac832ffcebffd2021db91ceef6b5374797ef77f528fbbf42",
+    "bytes": 9376
+   },
+   {
+    "path": "lahaina_2023/weather/raws_LNIH1_main.csv",
+    "sha256": "fd11f7c11650ce85971d2183c0618089966e0c43e9f1326cdd074828bceccf92",
+    "bytes": 10343
+   },
+   {
+    "path": "lahaina_2023/weather/raws_MLKH1_main.csv",
+    "sha256": "4c99fe0d32585d13a18933968eb2f1a51f5606493fdf750ec30a4a3265aea4c8",
+    "bytes": 10344
+   }
+  ]
+ },
+ "lahaina_2023_pm": {
+  "config": "fires/blind/lahaina_2023_pm.json",
+  "runnable": true,
+  "missing": [],
+  "box": {
+   "ignition": [
+    -156.665846,
+    20.88316
+   ],
+   "ignition_utc": "2023-08-09T00:55:00Z",
+   "first_hours": 12,
+   "mean_wind_ms": 8.78,
+   "blowing_to_deg": 215.3,
+   "centre": [
+    -156.72137,
+    20.80945
+   ],
+   "box": [
+    -157.00955,
+    20.53848,
+    -156.43319,
+    21.08041
+   ],
+   "side_km": 60.0,
+   "rule": "PROTOCOL-FIRE A37",
+   "source": {
+    "stations": [
+     {
+      "id": "PHOG",
+      "km": 24.1,
+      "hours": 12,
+      "columns": [
+       "valid",
+       "sknt",
+       "drct"
+      ]
+     },
+     {
+      "id": "PHNY",
+      "km": 31.6,
+      "hours": 12,
+      "columns": [
+       "valid",
+       "sknt",
+       "drct"
+      ]
+     },
+     {
+      "id": "PHMK",
+      "km": 53.8,
+      "hours": 19,
+      "columns": [
+       "valid",
+       "sknt",
+       "drct"
+      ]
+     },
+     {
+      "id": "KPDH1",
+      "km": 21.8,
+      "hours": 9,
+      "columns": [
+       "utc_valid",
+       "USIRGZZ",
+       "UDIRGZZ"
+      ]
+     },
+     {
+      "id": "LNIH1",
+      "km": 35.5,
+      "hours": 12,
+      "columns": [
+       "utc_valid",
+       "USIRGZZ",
+       "UDIRGZZ"
+      ]
+     },
+     {
+      "id": "MLKH1",
+      "km": 38.9,
+      "hours": 12,
+      "columns": [
+       "utc_valid",
+       "USIRGZZ",
+       "UDIRGZZ"
+      ]
+     }
+    ]
+   }
+  },
+  "ignition": {
+   "utc": "2023-08-09T00:55:00Z",
+   "lon": -156.665846,
+   "lat": 20.88316,
+   "time_source": "UL FSRI timeline, Points of Reference: 'Lahaina PM fire (Ku'ialua fire)' from 14:55 HST 8 Aug (docs/sources/ignition/FSRI_Lahaina_Timeline_2024.pdf)",
+   "point_source": "WFIGS Incident Locations point, 2023-HIMAUX-000775 (the PM fire restarted in the same area, per FSRI): an incident point, not a surveyed origin"
+  },
+  "wind": "stations (outside HRRR CONUS; A37)",
+  "inputs": [
+   {
+    "path": "lahaina_2023/a37/landfire/LF2022_FBFM40.tif",
+    "sha256": "e1dda5d9825c12f2d6a25e499f4fe1d73d763902d3bfd825fb9a6bcfc751fd5e",
+    "bytes": 505039
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2022_CC.tif",
+    "sha256": "678ad2cb21e572933721535dcff3ca5f9a8792201baa901a88decb72f22dd73e",
+    "bytes": 311965
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2022_CH.tif",
+    "sha256": "3640e88921a30df6d97e6d097e35105e10af2d5d399ae156f13b132b66b1d942",
+    "bytes": 224695
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2022_CBH.tif",
+    "sha256": "c55e6bebddc2bf99d19d202a8e55accabdd3f611291a21adf50feed305cc6ce1",
+    "bytes": 325566
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2022_CBD.tif",
+    "sha256": "51df5bee776a35878e959b860fbe3e78ea29aa520c56856d277a2abb9ab7f299",
+    "bytes": 179528
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2020_Elev.tif",
+    "sha256": "43c3662845bc0c9975b74bb01c75df791763677c2145bb7b3720df4fbcdf713c",
+    "bytes": 792187
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2016_EVT.tif",
+    "sha256": "5629b06ffc68b6b43adf8b8c97b4c1b4ad5607c9436fad79543b1ecb07b07477",
+    "bytes": 479454
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2016_EVC.tif",
+    "sha256": "a67d5898597fe2110d2d96713230943890c73c0ae8bd8cba884bc4c4b4324d8c",
+    "bytes": 1165088
+   },
+   {
+    "path": "lahaina_2023/a37/landfire/LF2016_EVH.tif",
+    "sha256": "e46925d8e16c32a961b06b6b37e0ad46f5e48b5cc32348a06c6efc452812e641",
+    "bytes": 847896
+   },
+   {
+    "path": "lahaina_2023/a37/buildings/overture_points_2026-11-18.0.gpkg",
+    "sha256": "084ae338a6c70eb41d305dd38df5e8943c3447fd53112fbdd245c3ffff033d6b",
+    "bytes": 4608000
+   },
+   {
+    "path": "lahaina_2023/weather/asos_PHOG_main.csv",
+    "sha256": "aad59c2c12e92c95e5bc917efe12c60e08e29c06ea0ea09b4c5de5f578445373",
+    "bytes": 20272
+   },
+   {
+    "path": "lahaina_2023/weather/asos_PHNY_main.csv",
+    "sha256": "d5a2070e32eec2dfbd8f7996826e961233f967ffc0b5bcf268502b789fd73705",
+    "bytes": 14078
+   },
+   {
+    "path": "lahaina_2023/weather/asos_PHMK_main.csv",
+    "sha256": "a094775a8b6fd02fd27e6e0305c54a2f42eaa65bbac1b47db824cc74725487c7",
+    "bytes": 23708
+   },
+   {
+    "path": "lahaina_2023/weather/raws_KPDH1_main.csv",
+    "sha256": "bf083006e9f1bd50ac832ffcebffd2021db91ceef6b5374797ef77f528fbbf42",
+    "bytes": 9376
+   },
+   {
+    "path": "lahaina_2023/weather/raws_LNIH1_main.csv",
+    "sha256": "fd11f7c11650ce85971d2183c0618089966e0c43e9f1326cdd074828bceccf92",
+    "bytes": 10343
+   },
+   {
+    "path": "lahaina_2023/weather/raws_MLKH1_main.csv",
+    "sha256": "4c99fe0d32585d13a18933968eb2f1a51f5606493fdf750ec30a4a3265aea4c8",
+    "bytes": 10344
+   }
+  ]
+ },
+ "smokehouse_creek_2024": {
+  "config": "fires/blind/smokehouse_creek_2024.json",
+  "runnable": true,
+  "missing": [],
+  "box": {
+   "ignition": [
+    -101.433064,
+    35.848339
+   ],
+   "ignition_utc": "2024-02-26T20:16:05Z",
+   "first_hours": 12,
+   "mean_wind_ms": 8.79,
+   "blowing_to_deg": 81.3,
+   "centre": [
+    -101.32363,
+    35.86198
+   ],
+   "box": [
+    -101.65578,
+    35.5916,
+    -100.99148,
+    36.13235
+   ],
+   "side_km": 60.0,
+   "rule": "PROTOCOL-FIRE A37",
+   "source": {
+    "hrrr_hours": 12,
+    "hour_files": [
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00"
+    ]
+   }
+  },
+  "ignition": {
+   "utc": "2024-02-26T20:16:05Z",
+   "lon": -101.433064,
+   "lat": 35.848339,
+   "time_source": "NIFC WFIGS Incident Locations, 2024-TXTXS-240317 FireDiscoveryDateTime (docs/sources/ignition/wfigs_incident_locations_blind.json)",
+   "point_source": "WFIGS Incident Locations point (IRWIN point of origin), 2024-TXTXS-240317: an incident point, not a surveyed origin"
+  },
+  "wind": "hrrr (weather/hrrr_f00.npz, scripts/fetch_hrrr.py on this box)",
+  "inputs": [
+   {
+    "path": "smokehouse_creek_2024/a37/landfire/LF2023_FBFM40.tif",
+    "sha256": "217e2a9391997056d5053b99bc25621bb5c7b4bfdb09caba341a30f2d39cb804",
+    "bytes": 940572
+   },
+   {
+    "path": "smokehouse_creek_2024/a37/landfire/LF2023_CC.tif",
+    "sha256": "7ca7a1931aeea1f900454606d01358120117cdef6c3ef85cd363d1a43de26a04",
+    "bytes": 43048
+   },
+   {
+    "path": "smokehouse_creek_2024/a37/landfire/LF2023_CH.tif",
+    "sha256": "00445467b5c93997c97dcd4e9c1db8a7c8ab30616cf4c1b349e9592a9095c105",
+    "bytes": 43922
+   },
+   {
+    "path": "smokehouse_creek_2024/a37/landfire/LF2023_CBH.tif",
+    "sha256": "66e5af4b6fb581965d7af7bc746abf30e40343258dc85d8faeed4f51b9e2ce77",
+    "bytes": 40083
+   },
+   {
+    "path": "smokehouse_creek_2024/a37/landfire/LF2023_CBD.tif",
+    "sha256": "658490ef33d67510aa4eb234413516c10084581ceb9efdd2472dd588c9165ae0",
+    "bytes": 36781
+   },
+   {
+    "path": "smokehouse_creek_2024/a37/landfire/LF2020_Elev.tif",
+    "sha256": "08410a66c5a4d345daf82982a783a1ceb5edc28ef7e8875c51fbf4395a0bcef6",
+    "bytes": 1473290
+   },
+   {
+    "path": "smokehouse_creek_2024/a37/landfire/LF2016_EVT.tif",
+    "sha256": "9d4c0cb4c757034c8aa1164f244c865b320637ab17777a780eb3be17197dcce5",
+    "bytes": 1206925
+   },
+   {
+    "path": "smokehouse_creek_2024/a37/landfire/LF2016_EVC.tif",
+    "sha256": "3f4f279dbb1a37b9bc3080f4ef271b3fbb0d3ff1369cfe1d5d7edefd3809fc0c",
+    "bytes": 3093265
+   },
+   {
+    "path": "smokehouse_creek_2024/a37/landfire/LF2016_EVH.tif",
+    "sha256": "4d0e2a8007953a76eaadb297215f06a4da137b6152a55f5bcea56a704c71ab23",
+    "bytes": 1908273
+   },
+   {
+    "path": "smokehouse_creek_2024/a37/buildings/overture_points_2026-11-18.0.gpkg",
+    "sha256": "9cba1d83e4024f7f9a1d14eb5958d239052d398f79bb8fedefb4acda3b844124",
+    "bytes": 2891776
+   },
+   {
+    "path": "smokehouse_creek_2024/weather/asos_HHF_main.csv",
+    "sha256": "bdfc0f6aba920707d80f561df98ecd643ef24a23d99b7ca6ced5a28660efa944",
+    "bytes": 18067
+   },
+   {
+    "path": "smokehouse_creek_2024/weather/asos_BPC_main.csv",
+    "sha256": "6a30c8b1c85b5705328313f76192d032283a399383f4103f47e2d0aab02a81da",
+    "bytes": 18970
+   },
+   {
+    "path": "smokehouse_creek_2024/weather/asos_PPA_main.csv",
+    "sha256": "2e49aa3f5ce797725ffd921bd5b77da5d332076fcd2e5f0065395520728c03d4",
+    "bytes": 48513
+   },
+   {
+    "path": "smokehouse_creek_2024/weather/raws_WHRT2_main.csv",
+    "sha256": "0e19ba11baf20884b5fabbedc11742083a8ba8d1eaab329118b6568083010b1c",
+    "bytes": 7373
+   },
+   {
+    "path": "smokehouse_creek_2024/weather/raws_CRWO2_main.csv",
+    "sha256": "38c556d8ffe7a9d3527eecd3709e39c83a7084d0248fdc2463272af50e0c12d6",
+    "bytes": 6540
+   },
+   {
+    "path": "smokehouse_creek_2024/weather/raws_CEDT2_main.csv",
+    "sha256": "275a7d07562ee1a1523a8c552c6a67bef4f15a2397dd4fc7f892dce049774b7f",
+    "bytes": 7336
+   },
+   {
+    "path": "smokehouse_creek_2024/weather/hrrr_f00.npz",
+    "sha256": "a55dca766fffe1c05c434b9e75d24464242b7328882710ef19adcca77f6e09a4",
+    "bytes": 3503462
+   }
+  ]
+ },
+ "chimney_tops_2_2016": {
+  "config": "fires/blind/chimney_tops_2_2016.json",
+  "runnable": false,
+  "missing": [
+   "pre-fire LANDFIRE fuels (LF 1.4.0, archived; LANDFIRE help-desk request): A1, A36 say it runs only with them"
+  ],
+  "box": {
+   "ignition": [
+    -83.477782,
+    35.63084
+   ],
+   "ignition_utc": "2016-11-23T22:30:00Z",
+   "first_hours": 12,
+   "mean_wind_ms": 5.89,
+   "blowing_to_deg": 350.8,
+   "centre": [
+    -83.49546,
+    35.71981
+   ],
+   "box": [
+    -83.82702,
+    35.44942,
+    -83.1639,
+    35.99018
+   ],
+   "side_km": 60.0,
+   "rule": "PROTOCOL-FIRE A37",
+   "source": {
+    "hrrr_hours": 12,
+    "hour_files": [
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00"
+    ]
+   }
+  },
+  "ignition": {
+   "utc": "2016-11-23T22:30:00Z",
+   "lon": -83.477782,
+   "lat": 35.63084,
+   "time_source": "National Park Service, Chimney Tops 2 Fire page: reported 'at approximately 5:30 p.m.' EST 23 Nov 2016 (docs/sources/ignition/nps_chimney_tops_2_fire.html); a report time, not an ignition",
+   "point_source": "WFIGS Incident Locations point (IRWIN point of origin), 2016-TNGSP-016062, near the Chimney Tops: an incident point, not a surveyed origin"
+  },
+  "wind": "hrrr (weather/hrrr_f00.npz, scripts/fetch_hrrr.py on this box)",
+  "inputs": []
+ },
+ "eaton_2025": {
+  "config": "fires/blind/eaton_2025.json",
+  "runnable": true,
+  "missing": [],
+  "box": {
+   "ignition": [
+    -118.069155,
+    34.203483
+   ],
+   "ignition_utc": "2025-01-08T02:18:00Z",
+   "first_hours": 12,
+   "mean_wind_ms": 15.5,
+   "blowing_to_deg": 200.9,
+   "centre": [
+    -118.10787,
+    34.11927
+   ],
+   "box": [
+    -118.43306,
+    33.84881,
+    -117.78269,
+    34.38972
+   ],
+   "side_km": 60.0,
+   "rule": "PROTOCOL-FIRE A37",
+   "source": {
+    "hrrr_hours": 12,
+    "hour_files": [
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00"
+    ]
+   }
+  },
+  "ignition": {
+   "utc": "2025-01-08T02:18:00Z",
+   "lon": -118.069155,
+   "lat": 34.203483,
+   "time_source": "CAL FIRE incident API, Started 2025-01-08T02:18:00Z (docs/sources/ignition/calfire_incidents_2025_eaton_palisades.json)",
+   "point_source": "CAL FIRE incident API Latitude/Longitude: an incident point, not a surveyed origin"
+  },
+  "wind": "hrrr (weather/hrrr_f00.npz, scripts/fetch_hrrr.py on this box)",
+  "inputs": [
+   {
+    "path": "eaton_2025/a37/landfire/LF2024_FBFM40.tif",
+    "sha256": "390216017c6627a679d404877864518ba716ea3ad117d3e8473ea2f9bf1d17df",
+    "bytes": 1315578
+   },
+   {
+    "path": "eaton_2025/a37/landfire/LF2024_CC.tif",
+    "sha256": "4fbef75a221af0eae5a962074168b6a764072c97a30c5293d02ea5211d7f33fc",
+    "bytes": 597560
+   },
+   {
+    "path": "eaton_2025/a37/landfire/LF2024_CH.tif",
+    "sha256": "3b8bc2aaf61a77f58a8f90f4f2476cf97a3e204b3127dae67c275a26da2b716d",
+    "bytes": 690052
+   },
+   {
+    "path": "eaton_2025/a37/landfire/LF2024_CBH.tif",
+    "sha256": "335b0bb1f3134a27ae3bcce7b43e748e7699d86d9374d76a596f4e60d391c81e",
+    "bytes": 923601
+   },
+   {
+    "path": "eaton_2025/a37/landfire/LF2024_CBD.tif",
+    "sha256": "d87a5f48fd0d966f5566faaa13a251811b9182a0e08000ba73162e433e3954ef",
+    "bytes": 674037
+   },
+   {
+    "path": "eaton_2025/a37/landfire/LF2020_Elev.tif",
+    "sha256": "342547b9c951b80cb66929791b4840f0d7b60b8f6801f2b1a3c94bef44495074",
+    "bytes": 3371074
+   },
+   {
+    "path": "eaton_2025/a37/landfire/LF2016_EVT.tif",
+    "sha256": "4e9e464e55cc9ab28baaa45b223594f2946eda58552fdb13cd22fbb2b91f2141",
+    "bytes": 2511013
+   },
+   {
+    "path": "eaton_2025/a37/landfire/LF2016_EVC.tif",
+    "sha256": "cab14358d815d3dc6f994e956f441ac431837cc14be8560e4fe7800309bc73fb",
+    "bytes": 3810627
+   },
+   {
+    "path": "eaton_2025/a37/landfire/LF2016_EVH.tif",
+    "sha256": "b88c4fcf9326cd7999e5133ac2fb58fee4a14454fc8d6b0563c718ee602b9e8c",
+    "bytes": 3498263
+   },
+   {
+    "path": "eaton_2025/a37/buildings/overture_points_2026-11-18.0.gpkg",
+    "sha256": "911564951f1129c72df66df43138a9223276ca0e4d6f894d629938eda4d68375",
+    "bytes": 334573568
+   },
+   {
+    "path": "eaton_2025/weather/asos_MWS_main.csv",
+    "sha256": "f37c1f2402b0ee0636a6f072eb9952ffeb07b58272f919e70d03c2db126ef1c5",
+    "bytes": 11807
+   },
+   {
+    "path": "eaton_2025/weather/asos_EMT_main.csv",
+    "sha256": "d879322aea0ebba1537f1f546f8e70712ca0533da451e7dd1d7256029aa00e56",
+    "bytes": 6716
+   },
+   {
+    "path": "eaton_2025/weather/asos_BUR_main.csv",
+    "sha256": "9522ef408e8b79c140b2a4a2444e31c48b6097cfa0d0aff8759bcc821012b5fd",
+    "bytes": 18339
+   },
+   {
+    "path": "eaton_2025/weather/raws_HNGC1_main.csv",
+    "sha256": "c685aade502851f06b64f5af86b2b7fcce87dfc67f16394d1fb9014109bbfb26",
+    "bytes": 6481
+   },
+   {
+    "path": "eaton_2025/weather/raws_CEKC1_main.csv",
+    "sha256": "6e92b13ddd129db9a151c7ae5263d4603ed9b7aa65b583ad95014a29f205afd7",
+    "bytes": 7060
+   },
+   {
+    "path": "eaton_2025/weather/raws_SRXC1_main.csv",
+    "sha256": "b6223c5aa0a0c100a2a3ca0ec2d89d349099e6842ef9fc65da6e9b42f7c35e69",
+    "bytes": 6428
+   },
+   {
+    "path": "eaton_2025/weather/hrrr_f00.npz",
+    "sha256": "e481813d43a60f36e171be8647675f20d3059e2f0b187a9646e078fa05625305",
+    "bytes": 4943521
+   }
+  ]
+ },
+ "palisades_2025": {
+  "config": "fires/blind/palisades_2025.json",
+  "runnable": true,
+  "missing": [],
+  "box": {
+   "ignition": [
+    -118.54453,
+    34.07022
+   ],
+   "ignition_utc": "2025-01-07T18:30:00Z",
+   "first_hours": 12,
+   "mean_wind_ms": 11.45,
+   "blowing_to_deg": 198.1,
+   "centre": [
+    -118.57817,
+    33.98453
+   ],
+   "box": [
+    -118.90284,
+    33.71406,
+    -118.2535,
+    34.25498
+   ],
+   "side_km": 60.0,
+   "rule": "PROTOCOL-FIRE A37",
+   "source": {
+    "hrrr_hours": 12,
+    "hour_files": [
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00"
+    ]
+   }
+  },
+  "ignition": {
+   "utc": "2025-01-07T18:30:00Z",
+   "lon": -118.54453,
+   "lat": 34.07022,
+   "time_source": "CAL FIRE incident API, Started 2025-01-07T18:30:00Z (docs/sources/ignition/calfire_incidents_2025_eaton_palisades.json)",
+   "point_source": "CAL FIRE incident API Latitude/Longitude: an incident point, not a surveyed origin"
+  },
+  "wind": "hrrr (weather/hrrr_f00.npz, scripts/fetch_hrrr.py on this box)",
+  "inputs": [
+   {
+    "path": "palisades_2025/a37/landfire/LF2024_FBFM40.tif",
+    "sha256": "ac4e204db11157a8f1ce176900263f90bf9e56fbfe2c0cfb8ad2470156810804",
+    "bytes": 795228
+   },
+   {
+    "path": "palisades_2025/a37/landfire/LF2024_CC.tif",
+    "sha256": "1d9e58742f11ed763c49a5f7f06848be3372b006918f0b9054e0a17bda7d87a8",
+    "bytes": 257524
+   },
+   {
+    "path": "palisades_2025/a37/landfire/LF2024_CH.tif",
+    "sha256": "f632ecb771b46ed14dd9caf98f1e6605668612d4bacb2184dd0c832b7d72227e",
+    "bytes": 302484
+   },
+   {
+    "path": "palisades_2025/a37/landfire/LF2024_CBH.tif",
+    "sha256": "9719c710801fd17f7df63145052d83ab7812067e6ac748b15b1d0400f2ac57f4",
+    "bytes": 348653
+   },
+   {
+    "path": "palisades_2025/a37/landfire/LF2024_CBD.tif",
+    "sha256": "9c3f4b8e7ef8dc6a37e71861f61f9ddc4e4e7a169ff577a819d8237ff1adcc0f",
+    "bytes": 286549
+   },
+   {
+    "path": "palisades_2025/a37/landfire/LF2020_Elev.tif",
+    "sha256": "0ecd4764d21593c74b45ed5d44d9b6207a1ddad6c4f2cd8b2c8b45da3ad609a0",
+    "bytes": 1961900
+   },
+   {
+    "path": "palisades_2025/a37/landfire/LF2016_EVT.tif",
+    "sha256": "adc6f7be799b262a3db049381aa0be246729d5316c7b2e5dfcf7dd31e7e29967",
+    "bytes": 1596767
+   },
+   {
+    "path": "palisades_2025/a37/landfire/LF2016_EVC.tif",
+    "sha256": "39a997ea094fbdddb9765c9165d4b655375e7eea8c7555b1e6e6bfeb3e530190",
+    "bytes": 2245043
+   },
+   {
+    "path": "palisades_2025/a37/landfire/LF2016_EVH.tif",
+    "sha256": "84a4ca3a8e8f0f2f3f68efce587cbe4c883df117ab639696d0d9b2141b36f437",
+    "bytes": 2135813
+   },
+   {
+    "path": "palisades_2025/a37/buildings/overture_points_2026-11-18.0.gpkg",
+    "sha256": "f33efe9e4f94a2e62ae26effcbe969f3b4281481d0a8be0f665ca960395e03d3",
+    "bytes": 206446592
+   },
+   {
+    "path": "palisades_2025/weather/asos_SMO_main.csv",
+    "sha256": "1b1756d85ee0c6b5c0cb1bcafddd762a64bfd050783ec8289767daffb8a29c8d",
+    "bytes": 19350
+   },
+   {
+    "path": "palisades_2025/weather/asos_VNY_main.csv",
+    "sha256": "50b0d5dbe0ab35d0597d9ec733a5ea47477f2820519d755eea88df7d571e3362",
+    "bytes": 19015
+   },
+   {
+    "path": "palisades_2025/weather/asos_LAX_main.csv",
+    "sha256": "2fff37765c4f43ef5c30151e1778e0d0bd5ca2858bd6c351291a40dfb8c7b2e9",
+    "bytes": 22134
+   },
+   {
+    "path": "palisades_2025/weather/raws_MBUC1_main.csv",
+    "sha256": "84569fbd96475bf78e0b0d41a317ebbeeff1eaedf0aa5f47bcad2c2482983e1b",
+    "bytes": 5886
+   },
+   {
+    "path": "palisades_2025/weather/raws_TPGC1_main.csv",
+    "sha256": "06fde74a47bebe2e29c96a5bf1add8423f9abfc23f26600b92dc05c5110206b2",
+    "bytes": 6424
+   },
+   {
+    "path": "palisades_2025/weather/raws_MBCC1_main.csv",
+    "sha256": "7ea3b115e7f56fc6df2c94474a14179030b06ea16f5112c3c152a81d1ca7f8ec",
+    "bytes": 6383
+   },
+   {
+    "path": "palisades_2025/weather/hrrr_f00.npz",
+    "sha256": "9ec5969e268d378a0977f38f4ecb6216f9784000bd334bfe5230a62091038d64",
+    "bytes": 5047243
+   }
+  ]
+ }
+}

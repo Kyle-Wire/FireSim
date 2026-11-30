@@ -1,0 +1,85 @@
+{
+ "name": "Chimney Tops 2 2016",
+ "role": "blind",
+ "folder": "chimney_tops_2_2016",
+ "ignition_utc": "2016-11-23T22:30:00Z",
+ "ignition_source": "National Park Service, Chimney Tops 2 Fire page: reported 'at approximately 5:30 p.m.' EST 23 Nov 2016 (docs/sources/ignition/nps_chimney_tops_2_fire.html); a report time, not an ignition",
+ "ignition": {
+  "lat": 35.63084,
+  "lon": -83.477782,
+  "radius_m": 15.0,
+  "source": "WFIGS Incident Locations point (IRWIN point of origin), 2016-TNGSP-016062, near the Chimney Tops: an incident point, not a surveyed origin"
+ },
+ "hours": 72,
+ "hours_note": "PROVISIONAL, not yet fixed by the protocol: 72 h = the weather windows prepared on 23 Nov (ignition - 3 h to + 72 h), chosen before any outcome; A36/A37 do not say the blind run window",
+ "box": [
+  -83.82702,
+  35.44942,
+  -83.1639,
+  35.99018
+ ],
+ "box_note": "PROTOCOL-FIRE A37: 60 km square centred 10 km downwind (350.8 deg) of the ignition point by the first-12-hour mean 10 m wind (5.89 m/s, HRRR f00 at the ignition point); no perimeter used (data/_blind/boxes_a37.json)",
+ "live_moisture": [
+  0.3,
+  0.6
+ ],
+ "live_moisture_note": "Scott and Burgan 2005 live scenario L1 (fully cured herbaceous 30 %, woody 60 %), as every calibration fire: late November after the 2016 Southeast drought, hardwoods leafless: assumption, not a measurement. Protocol amendment A5; chosen by the run session before any run of this fire.",
+ "stations": [
+  {
+   "id": "GKT",
+   "kind": "asos",
+   "lat": 35.8578,
+   "lon": -83.5287,
+   "file": "weather/asos_GKT_main.csv"
+  },
+  {
+   "id": "DKX",
+   "kind": "asos",
+   "lat": 35.9638,
+   "lon": -83.8737,
+   "file": "weather/asos_DKX_main.csv"
+  },
+  {
+   "id": "TYS",
+   "kind": "asos",
+   "lat": 35.8181,
+   "lon": -83.9858,
+   "file": "weather/asos_TYS_main.csv"
+  },
+  {
+   "id": "TOSN7",
+   "kind": "raws",
+   "lat": 35.5361,
+   "lon": -83.285,
+   "file": "weather/raws_TOSN7_main.csv"
+  },
+  {
+   "id": "COWN7",
+   "kind": "raws",
+   "lat": 35.4794,
+   "lon": -83.3272,
+   "file": "weather/raws_COWN7_main.csv"
+  },
+  {
+   "id": "STCN7",
+   "kind": "raws",
+   "lat": 35.3685,
+   "lon": -83.6923,
+   "file": "weather/raws_STCN7_main.csv"
+  }
+ ],
+ "stations_note": "the fire folder's stations (data/<fire>/weather/stations.json, fetched 23 Nov 2026 for the window ignition - 3 h to + 72 h); they were picked by distance from the fire's perimeter centroid, the one place an outcome entered their choice; only id, kind, place and file are read",
+ "buildings": {
+  "file": "a37/buildings/overture_points_2026-11-18.0.gpkg",
+  "layer": "buildings",
+  "area_m2": 150.0,
+  "note": "PROTOCOL-FIRE A37: Overture buildings release 2026-11-18.0 (after the fire: buildings destroyed and not rebuilt are missing), one point per footprint; no damage record is a model input, so there is no label field"
+ },
+ "perimeters": [],
+ "perimeters_note": "none in the run config (A36 order of work): the scoring config adds them after the runs are committed",
+ "runnable": false,
+ "missing": [
+  "pre-fire LANDFIRE fuels (LF 1.4.0, archived; LANDFIRE help-desk request): A1, A36 say it runs only with them"
+ ],
+ "wind": "hrrr (weather/hrrr_f00.npz, scripts/fetch_hrrr.py on this box)"
+}

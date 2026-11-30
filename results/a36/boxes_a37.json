@@ -1,0 +1,369 @@
+{
+ "lahaina_2023_am": {
+  "ignition": [
+   -156.665846,
+   20.88316
+  ],
+  "ignition_utc": "2023-08-08T16:35:00Z",
+  "first_hours": 12,
+  "mean_wind_ms": 8.8,
+  "blowing_to_deg": 223.8,
+  "centre": [
+   -156.73233,
+   20.81795
+  ],
+  "box": [
+   -157.02052,
+   20.54698,
+   -156.44413,
+   21.08891
+  ],
+  "side_km": 60.0,
+  "rule": "PROTOCOL-FIRE A37",
+  "source": {
+   "stations": [
+    {
+     "id": "PHOG",
+     "km": 24.1,
+     "hours": 12,
+     "columns": [
+      "valid",
+      "sknt",
+      "drct"
+     ]
+    },
+    {
+     "id": "PHNY",
+     "km": 31.6,
+     "hours": 15,
+     "columns": [
+      "valid",
+      "sknt",
+      "drct"
+     ]
+    },
+    {
+     "id": "PHMK",
+     "km": 53.8,
+     "hours": 17,
+     "columns": [
+      "valid",
+      "sknt",
+      "drct"
+     ]
+    },
+    {
+     "id": "KPDH1",
+     "km": 21.8,
+     "hours": 12,
+     "columns": [
+      "utc_valid",
+      "USIRGZZ",
+      "UDIRGZZ"
+     ]
+    },
+    {
+     "id": "LNIH1",
+     "km": 35.5,
+     "hours": 12,
+     "columns": [
+      "utc_valid",
+      "USIRGZZ",
+      "UDIRGZZ"
+     ]
+    },
+    {
+     "id": "MLKH1",
+     "km": 38.9,
+     "hours": 12,
+     "columns": [
+      "utc_valid",
+      "USIRGZZ",
+      "UDIRGZZ"
+     ]
+    }
+   ]
+  }
+ },
+ "lahaina_2023_pm": {
+  "ignition": [
+   -156.665846,
+   20.88316
+  ],
+  "ignition_utc": "2023-08-09T00:55:00Z",
+  "first_hours": 12,
+  "mean_wind_ms": 8.78,
+  "blowing_to_deg": 215.3,
+  "centre": [
+   -156.72137,
+   20.80945
+  ],
+  "box": [
+   -157.00955,
+   20.53848,
+   -156.43319,
+   21.08041
+  ],
+  "side_km": 60.0,
+  "rule": "PROTOCOL-FIRE A37",
+  "source": {
+   "stations": [
+    {
+     "id": "PHOG",
+     "km": 24.1,
+     "hours": 12,
+     "columns": [
+      "valid",
+      "sknt",
+      "drct"
+     ]
+    },
+    {
+     "id": "PHNY",
+     "km": 31.6,
+     "hours": 12,
+     "columns": [
+      "valid",
+      "sknt",
+      "drct"
+     ]
+    },
+    {
+     "id": "PHMK",
+     "km": 53.8,
+     "hours": 19,
+     "columns": [
+      "valid",
+      "sknt",
+      "drct"
+     ]
+    },
+    {
+     "id": "KPDH1",
+     "km": 21.8,
+     "hours": 9,
+     "columns": [
+      "utc_valid",
+      "USIRGZZ",
+      "UDIRGZZ"
+     ]
+    },
+    {
+     "id": "LNIH1",
+     "km": 35.5,
+     "hours": 12,
+     "columns": [
+      "utc_valid",
+      "USIRGZZ",
+      "UDIRGZZ"
+     ]
+    },
+    {
+     "id": "MLKH1",
+     "km": 38.9,
+     "hours": 12,
+     "columns": [
+      "utc_valid",
+      "USIRGZZ",
+      "UDIRGZZ"
+     ]
+    }
+   ]
+  }
+ },
+ "almeda_2020": {
+  "ignition": [
+   -122.702236,
+   42.200561
+  ],
+  "ignition_utc": "2020-09-08T18:00:00Z",
+  "first_hours": 12,
+  "mean_wind_ms": 12.04,
+  "blowing_to_deg": 326.8,
+  "centre": [
+   -122.76853,
+   42.27591
+  ],
+  "box": [
+   -123.1322,
+   42.00583,
+   -122.40486,
+   42.54599
+  ],
+  "side_km": 60.0,
+  "rule": "PROTOCOL-FIRE A37",
+  "source": {
+   "hrrr_hours": 12,
+   "hour_files": [
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00"
+   ]
+  }
+ },
+ "smokehouse_creek_2024": {
+  "ignition": [
+   -101.433064,
+   35.848339
+  ],
+  "ignition_utc": "2024-02-26T20:16:05Z",
+  "first_hours": 12,
+  "mean_wind_ms": 8.79,
+  "blowing_to_deg": 81.3,
+  "centre": [
+   -101.32363,
+   35.86198
+  ],
+  "box": [
+   -101.65578,
+   35.5916,
+   -100.99148,
+   36.13235
+  ],
+  "side_km": 60.0,
+  "rule": "PROTOCOL-FIRE A37",
+  "source": {
+   "hrrr_hours": 12,
+   "hour_files": [
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00"
+   ]
+  }
+ },
+ "chimney_tops_2_2016": {
+  "ignition": [
+   -83.477782,
+   35.63084
+  ],
+  "ignition_utc": "2016-11-23T22:30:00Z",
+  "first_hours": 12,
+  "mean_wind_ms": 5.89,
+  "blowing_to_deg": 350.8,
+  "centre": [
+   -83.49546,
+   35.71981
+  ],
+  "box": [
+   -83.82702,
+   35.44942,
+   -83.1639,
+   35.99018
+  ],
+  "side_km": 60.0,
+  "rule": "PROTOCOL-FIRE A37",
+  "source": {
+   "hrrr_hours": 12,
+   "hour_files": [
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00"
+   ]
+  }
+ },
+ "eaton_2025": {
+  "ignition": [
+   -118.069155,
+   34.203483
+  ],
+  "ignition_utc": "2025-01-08T02:18:00Z",
+  "first_hours": 12,
+  "mean_wind_ms": 15.5,
+  "blowing_to_deg": 200.9,
+  "centre": [
+   -118.10787,
+   34.11927
+  ],
+  "box": [
+   -118.43306,
+   33.84881,
+   -117.78269,
+   34.38972
+  ],
+  "side_km": 60.0,
+  "rule": "PROTOCOL-FIRE A37",
+  "source": {
+   "hrrr_hours": 12,
+   "hour_files": [
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00"
+   ]
+  }
+ },
+ "palisades_2025": {
+  "ignition": [
+   -118.54453,
+   34.07022
+  ],
+  "ignition_utc": "2025-01-07T18:30:00Z",
+  "first_hours": 12,
+  "mean_wind_ms": 11.45,
+  "blowing_to_deg": 198.1,
+  "centre": [
+   -118.57817,
+   33.98453
+  ],
+  "box": [
+   -118.90284,
+   33.71406,
+   -118.2535,
+   34.25498
+  ],
+  "side_km": 60.0,
+  "rule": "PROTOCOL-FIRE A37",
+  "source": {
+   "hrrr_hours": 12,
+   "hour_files": [
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00",
+    "wrfsfcf00"
+   ]
+  }
+ }
+}
