@@ -25,7 +25,10 @@ def sha(p):
 
 def check(fz, data):
     cfgp = os.path.join(REPO, "fires", "blind", f"{fz}.json"); c = json.load(open(cfgp))
-    out = dict(fire=fz, config=f"fires/blind/{fz}.json", runnable=c["runnable"], missing=c.get("missing", []))
+    out = dict(fire=fz, config=f"fires/blind/{fz}.json", runnable=c["runnable"], missing=c.get("missing", []),
+               stations_used=[s["id"] for s in c["stations"]],
+               stations_a36_unused=dict(used=False, note="PROTOCOL-FIRE A38: the 23 Nov lists, picked from the perimeter centroid, kept for the record and not used",
+                                        stations=c.get("stations_a36_unused", [])))
     if not c["runnable"]:
         return out
     fd = os.path.join(data, c["folder"])

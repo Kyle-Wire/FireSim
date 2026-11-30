@@ -51,16 +51,19 @@ def main(data):
     out_dir = os.path.join(REPO, "fires", "blind"); os.makedirs(out_dir, exist_ok=True)
     for key, f in FIRES.items():
         folder = f.get("folder", key); fd = os.path.join(data, folder); lf = "a37/landfire"
-        st = json.load(open(os.path.join(fd, "weather", "stations.json")))["stations"]
-        stations = [dict(id=s["id"], kind="asos" if s["kind"].lower().startswith("asos") else "raws", lat=s["lat"], lon=s["lon"], file="weather/" + s["windows"]["main"]["file"]) for s in st
-                    if os.path.exists(os.path.join(fd, "weather", s["windows"]["main"]["file"]))]
+        kind = lambda s: "asos" if s["kind"].lower().startswith("asos") else "raws"
+        old = json.load(open(os.path.join(fd, "weather", "stations.json")))["stations"]          # 23 Nov, from the perimeter centroid: not used (A38)
+        stations_a36_unused = [dict(id=s["id"], kind=kind(s), lat=s["lat"], lon=s["lon"], file="weather/" + s["windows"]["main"]["file"]) for s in old]
+        wd = f"a38/{key}/weather"; sp = os.path.join(fd, wd, "stations.json"); st = json.load(open(sp))["stations"] if os.path.exists(sp) else []   # A38: from the ignition point
+        stations = [dict(id=s["id"], kind=kind(s), lat=s["lat"], lon=s["lon"], distance_km=s["distance_km"], file=f"{wd}/" + s["windows"]["main"]["file"]) for s in st
+                    if os.path.exists(os.path.join(fd, wd, s["windows"]["main"]["file"]))]
         b = boxes[key]
         c = dict(name=f["name"], role="blind", folder=folder, ignition_utc=f["t"], ignition_source=f["t_src"],
                  ignition=dict(lat=f["lat"], lon=f["lon"], radius_m=15.0, source=f["p_src"]),
-                 hours=72, hours_note="PROVISIONAL, not yet fixed by the protocol: 72 h = the weather windows prepared on 23 Nov (ignition - 3 h to + 72 h), chosen before any outcome; A36/A37 do not say the blind run window",
+                 hours=72, hours_note="PROTOCOL-FIRE A38: every blind fire runs 72 simulated hours from ignition under the frozen --max-minutes 115 cap",
                  box=b["box"], box_note=f"PROTOCOL-FIRE A37: 60 km square centred 10 km downwind ({b['blowing_to_deg']} deg) of the ignition point by the first-12-hour mean 10 m wind ({b['mean_wind_ms']} m/s, {'stations' if 'stations' in b['source'] else 'HRRR f00 at the ignition point'}); no perimeter used (data/_blind/boxes_a37.json)",
                  live_moisture=L1, live_moisture_note="Scott and Burgan 2005 live scenario L1 (fully cured herbaceous 30 %, woody 60 %), as every calibration fire: " + f["live"] + ". Protocol amendment A5; chosen by the run session before any run of this fire.",
-                 stations=stations, stations_note="the fire folder's stations (data/<fire>/weather/stations.json, fetched 23 Nov 2026 for the window ignition - 3 h to + 72 h); they were picked by distance from the fire's perimeter centroid, the one place an outcome entered their choice; only id, kind, place and file are read",
+                 stations=stations, stations_note=f"PROTOCOL-FIRE A38: stations re-picked by distance from the ignition point, same rule as the calibration fires (nearest 3 ASOS/AWOS with data within 400 km, nearest 3 RAWS within 150 km; window ignition - 3 h to + 72 h): data/{folder}/{wd}/stations.json (data/_scripts/fetch_weather_ignition.py). The 23 Nov lists, picked from the perimeter centroid, are not used (stations_a36_unused)", stations_a36_unused=stations_a36_unused,
                  buildings=dict(file="a37/buildings/overture_points_2026-11-18.0.gpkg", layer="buildings", area_m2=150.0,
                                 note="PROTOCOL-FIRE A37: Overture buildings release 2026-11-18.0 (after the fire: buildings destroyed and not rebuilt are missing), one point per footprint; no damage record is a model input, so there is no label field"),
                  perimeters=[], perimeters_note="none in the run config (A36 order of work): the scoring config adds them after the runs are committed")

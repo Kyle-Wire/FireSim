@@ -102,34 +102,34 @@
     "bytes": 24723456
    },
    {
-    "path": "almeda_2020/weather/asos_MFR_main.csv",
+    "path": "almeda_2020/a38/almeda_2020/weather/asos_MFR_main.csv",
     "sha256": "8c363ad9185067e9240b25092685a5b7bf11424a4fbbf39409f5492420945612",
     "bytes": 23025
    },
    {
-    "path": "almeda_2020/weather/asos_3S8_main.csv",
-    "sha256": "5b19d323f2195663df33dbdc63d2dd0c1685b8334f9c6dc70b4aa75f7984e675",
-    "bytes": 45973
-   },
-   {
-    "path": "almeda_2020/weather/asos_SIY_main.csv",
+    "path": "almeda_2020/a38/almeda_2020/weather/asos_SIY_main.csv",
     "sha256": "5d8613fa8269fb617ffc04c23329cf9c3ead495edb3af4ecb4503a1f4d0a316a",
     "bytes": 19295
    },
    {
-    "path": "almeda_2020/weather/raws_BUCO3_main.csv",
+    "path": "almeda_2020/a38/almeda_2020/weather/asos_3S8_main.csv",
+    "sha256": "5b19d323f2195663df33dbdc63d2dd0c1685b8334f9c6dc70b4aa75f7984e675",
+    "bytes": 45973
+   },
+   {
+    "path": "almeda_2020/a38/almeda_2020/weather/raws_BUCO3_main.csv",
     "sha256": "11e897d0f66c0c1630cc2e1ce1d945dce9a6236bf3520d84441c561d70164826",
     "bytes": 6098
    },
    {
-    "path": "almeda_2020/weather/raws_SQFO3_main.csv",
+    "path": "almeda_2020/a38/almeda_2020/weather/raws_SQFO3_main.csv",
     "sha256": "921b2c8d02a7cf81b0d3995f5bd6e68b108b12c2809e0f4d4f213ab95daf9836",
     "bytes": 6735
    },
    {
-    "path": "almeda_2020/weather/raws_PRFO3_main.csv",
-    "sha256": "7f7166166874cacb7fa31623e314ca232f806d15bbba326e7c9239fe20e3081b",
-    "bytes": 6103
+    "path": "almeda_2020/a38/almeda_2020/weather/raws_ARFO3_main.csv",
+    "sha256": "def7eae76a4b40b17b7fcec63629cca284e1b2792f7c88b553c57c983a20e77b",
+    "bytes": 6100
    },
    {
     "path": "almeda_2020/weather/hrrr_f00.npz",
@@ -288,34 +288,34 @@
     "bytes": 4608000
    },
    {
-    "path": "lahaina_2023/weather/asos_PHOG_main.csv",
+    "path": "lahaina_2023/a38/lahaina_2023_am/weather/asos_PHOG_main.csv",
     "sha256": "aad59c2c12e92c95e5bc917efe12c60e08e29c06ea0ea09b4c5de5f578445373",
     "bytes": 20272
    },
    {
-    "path": "lahaina_2023/weather/asos_PHNY_main.csv",
+    "path": "lahaina_2023/a38/lahaina_2023_am/weather/asos_PHNY_main.csv",
     "sha256": "d5a2070e32eec2dfbd8f7996826e961233f967ffc0b5bcf268502b789fd73705",
     "bytes": 14078
    },
    {
-    "path": "lahaina_2023/weather/asos_PHMK_main.csv",
+    "path": "lahaina_2023/a38/lahaina_2023_am/weather/asos_PHMK_main.csv",
     "sha256": "a094775a8b6fd02fd27e6e0305c54a2f42eaa65bbac1b47db824cc74725487c7",
     "bytes": 23708
    },
    {
-    "path": "lahaina_2023/weather/raws_KPDH1_main.csv",
+    "path": "lahaina_2023/a38/lahaina_2023_am/weather/raws_KPDH1_main.csv",
     "sha256": "bf083006e9f1bd50ac832ffcebffd2021db91ceef6b5374797ef77f528fbbf42",
     "bytes": 9376
    },
    {
-    "path": "lahaina_2023/weather/raws_LNIH1_main.csv",
-    "sha256": "fd11f7c11650ce85971d2183c0618089966e0c43e9f1326cdd074828bceccf92",
-    "bytes": 10343
+    "path": "lahaina_2023/a38/lahaina_2023_am/weather/raws_LNIH1_main.csv",
+    "sha256": "e16acd89e48ac50cc138be3d9789da8526d3b46cf31a31d49196f356150cd676",
+    "bytes": 10251
    },
    {
-    "path": "lahaina_2023/weather/raws_MLKH1_main.csv",
-    "sha256": "4c99fe0d32585d13a18933968eb2f1a51f5606493fdf750ec30a4a3265aea4c8",
-    "bytes": 10344
+    "path": "lahaina_2023/a38/lahaina_2023_am/weather/raws_MLKH1_main.csv",
+    "sha256": "ef8c15bb8c7ee9b70fb59706f62b09610f3bed0b6b5011211e39cc53c566ca65",
+    "bytes": 10252
    }
   ]
  },
@@ -469,34 +469,34 @@
     "bytes": 4608000
    },
    {
-    "path": "lahaina_2023/weather/asos_PHOG_main.csv",
-    "sha256": "aad59c2c12e92c95e5bc917efe12c60e08e29c06ea0ea09b4c5de5f578445373",
-    "bytes": 20272
+    "path": "lahaina_2023/a38/lahaina_2023_pm/weather/asos_PHOG_main.csv",
+    "sha256": "642c2e6003fcbb6339960671d55d24697931ffbf8e3cf0bbdff0a909b00dd190",
+    "bytes": 20082
    },
    {
-    "path": "lahaina_2023/weather/asos_PHNY_main.csv",
-    "sha256": "d5a2070e32eec2dfbd8f7996826e961233f967ffc0b5bcf268502b789fd73705",
-    "bytes": 14078
+    "path": "lahaina_2023/a38/lahaina_2023_pm/weather/asos_PHNY_main.csv",
+    "sha256": "d27fe97133fdee16141f946a1f43236442af6ef213042e0c957dfd35c576c978",
+    "bytes": 11581
    },
    {
-    "path": "lahaina_2023/weather/asos_PHMK_main.csv",
-    "sha256": "a094775a8b6fd02fd27e6e0305c54a2f42eaa65bbac1b47db824cc74725487c7",
-    "bytes": 23708
+    "path": "lahaina_2023/a38/lahaina_2023_pm/weather/asos_PHMK_main.csv",
+    "sha256": "b9852c86504f7ba0065f18ade7c90da2faab54c1e97f075c47dc37a4a00a1d61",
+    "bytes": 23310
    },
    {
-    "path": "lahaina_2023/weather/raws_KPDH1_main.csv",
-    "sha256": "bf083006e9f1bd50ac832ffcebffd2021db91ceef6b5374797ef77f528fbbf42",
-    "bytes": 9376
+    "path": "lahaina_2023/a38/lahaina_2023_pm/weather/raws_KPDH1_main.csv",
+    "sha256": "84cd65b81a6a018013f1a9f6a3d1dd3132486467486ce6dada04c11b42925cc2",
+    "bytes": 9340
    },
    {
-    "path": "lahaina_2023/weather/raws_LNIH1_main.csv",
-    "sha256": "fd11f7c11650ce85971d2183c0618089966e0c43e9f1326cdd074828bceccf92",
-    "bytes": 10343
+    "path": "lahaina_2023/a38/lahaina_2023_pm/weather/raws_LNIH1_main.csv",
+    "sha256": "4ad3915a32b9608b723aafcd30a6f83d4dd489b7bfb7fc6a9aa6f6094ae1f334",
+    "bytes": 10205
    },
    {
-    "path": "lahaina_2023/weather/raws_MLKH1_main.csv",
-    "sha256": "4c99fe0d32585d13a18933968eb2f1a51f5606493fdf750ec30a4a3265aea4c8",
-    "bytes": 10344
+    "path": "lahaina_2023/a38/lahaina_2023_pm/weather/raws_MLKH1_main.csv",
+    "sha256": "0c400b374f1e889af8f726d81b96b9693c7d325120362877e81fe56449941797",
+    "bytes": 10254
    }
   ]
  },
@@ -603,34 +603,34 @@
     "bytes": 2891776
    },
    {
-    "path": "smokehouse_creek_2024/weather/asos_HHF_main.csv",
-    "sha256": "bdfc0f6aba920707d80f561df98ecd643ef24a23d99b7ca6ced5a28660efa944",
-    "bytes": 18067
+    "path": "smokehouse_creek_2024/a38/smokehouse_creek_2024/weather/asos_BGD_main.csv",
+    "sha256": "cf1808b8c583d23ce9486433f92f6ea2fdecf9b2788ac3dbc65e38e12c5f502a",
+    "bytes": 23002
    },
    {
-    "path": "smokehouse_creek_2024/weather/asos_BPC_main.csv",
+    "path": "smokehouse_creek_2024/a38/smokehouse_creek_2024/weather/asos_BPC_main.csv",
     "sha256": "6a30c8b1c85b5705328313f76192d032283a399383f4103f47e2d0aab02a81da",
     "bytes": 18970
    },
    {
-    "path": "smokehouse_creek_2024/weather/asos_PPA_main.csv",
-    "sha256": "2e49aa3f5ce797725ffd921bd5b77da5d332076fcd2e5f0065395520728c03d4",
-    "bytes": 48513
+    "path": "smokehouse_creek_2024/a38/smokehouse_creek_2024/weather/asos_E42_main.csv",
+    "sha256": "7a70633797951aa69c5901fd898d74585215a5b2c635a68759df47a7e149d413",
+    "bytes": 45644
    },
    {
-    "path": "smokehouse_creek_2024/weather/raws_WHRT2_main.csv",
+    "path": "smokehouse_creek_2024/a38/smokehouse_creek_2024/weather/raws_CEDT2_main.csv",
+    "sha256": "275a7d07562ee1a1523a8c552c6a67bef4f15a2397dd4fc7f892dce049774b7f",
+    "bytes": 7336
+   },
+   {
+    "path": "smokehouse_creek_2024/a38/smokehouse_creek_2024/weather/raws_WHRT2_main.csv",
     "sha256": "0e19ba11baf20884b5fabbedc11742083a8ba8d1eaab329118b6568083010b1c",
     "bytes": 7373
    },
    {
-    "path": "smokehouse_creek_2024/weather/raws_CRWO2_main.csv",
+    "path": "smokehouse_creek_2024/a38/smokehouse_creek_2024/weather/raws_CRWO2_main.csv",
     "sha256": "38c556d8ffe7a9d3527eecd3709e39c83a7084d0248fdc2463272af50e0c12d6",
     "bytes": 6540
-   },
-   {
-    "path": "smokehouse_creek_2024/weather/raws_CEDT2_main.csv",
-    "sha256": "275a7d07562ee1a1523a8c552c6a67bef4f15a2397dd4fc7f892dce049774b7f",
-    "bytes": 7336
    },
    {
     "path": "smokehouse_creek_2024/weather/hrrr_f00.npz",
@@ -638,61 +638,6 @@
     "bytes": 3503462
    }
   ]
- },
- "chimney_tops_2_2016": {
-  "config": "fires/blind/chimney_tops_2_2016.json",
-  "runnable": false,
-  "missing": [
-   "pre-fire LANDFIRE fuels (LF 1.4.0, archived; LANDFIRE help-desk request): A1, A36 say it runs only with them"
-  ],
-  "box": {
-   "ignition": [
-    -83.477782,
-    35.63084
-   ],
-   "ignition_utc": "2016-11-23T22:30:00Z",
-   "first_hours": 12,
-   "mean_wind_ms": 5.89,
-   "blowing_to_deg": 350.8,
-   "centre": [
-    -83.49546,
-    35.71981
-   ],
-   "box": [
-    -83.82702,
-    35.44942,
-    -83.1639,
-    35.99018
-   ],
-   "side_km": 60.0,
-   "rule": "PROTOCOL-FIRE A37",
-   "source": {
-    "hrrr_hours": 12,
-    "hour_files": [
-     "wrfsfcf00",
-     "wrfsfcf00",
-     "wrfsfcf00",
-     "wrfsfcf00",
-     "wrfsfcf00",
-     "wrfsfcf00",
-     "wrfsfcf00",
-     "wrfsfcf00",
-     "wrfsfcf00",
-     "wrfsfcf00",
-     "wrfsfcf00",
-     "wrfsfcf00"
-    ]
-   }
-  },
-  "ignition": {
-   "utc": "2016-11-23T22:30:00Z",
-   "lon": -83.477782,
-   "lat": 35.63084,
-   "time_source": "National Park Service, Chimney Tops 2 Fire page: reported 'at approximately 5:30 p.m.' EST 23 Nov 2016 (docs/sources/ignition/nps_chimney_tops_2_fire.html); a report time, not an ignition",
-   "point_source": "WFIGS Incident Locations point (IRWIN point of origin), 2016-TNGSP-016062, near the Chimney Tops: an incident point, not a surveyed origin"
-  },
-  "wind": "hrrr (weather/hrrr_f00.npz, scripts/fetch_hrrr.py on this box)",
-  "inputs": []
  },
  "eaton_2025": {
   "config": "fires/blind/eaton_2025.json",
@@ -797,32 +742,32 @@
     "bytes": 334573568
    },
    {
-    "path": "eaton_2025/weather/asos_MWS_main.csv",
+    "path": "eaton_2025/a38/eaton_2025/weather/asos_MWS_main.csv",
     "sha256": "f37c1f2402b0ee0636a6f072eb9952ffeb07b58272f919e70d03c2db126ef1c5",
     "bytes": 11807
    },
    {
-    "path": "eaton_2025/weather/asos_EMT_main.csv",
+    "path": "eaton_2025/a38/eaton_2025/weather/asos_EMT_main.csv",
     "sha256": "d879322aea0ebba1537f1f546f8e70712ca0533da451e7dd1d7256029aa00e56",
     "bytes": 6716
    },
    {
-    "path": "eaton_2025/weather/asos_BUR_main.csv",
+    "path": "eaton_2025/a38/eaton_2025/weather/asos_BUR_main.csv",
     "sha256": "9522ef408e8b79c140b2a4a2444e31c48b6097cfa0d0aff8759bcc821012b5fd",
     "bytes": 18339
    },
    {
-    "path": "eaton_2025/weather/raws_HNGC1_main.csv",
+    "path": "eaton_2025/a38/eaton_2025/weather/raws_HNGC1_main.csv",
     "sha256": "c685aade502851f06b64f5af86b2b7fcce87dfc67f16394d1fb9014109bbfb26",
     "bytes": 6481
    },
    {
-    "path": "eaton_2025/weather/raws_CEKC1_main.csv",
+    "path": "eaton_2025/a38/eaton_2025/weather/raws_CEKC1_main.csv",
     "sha256": "6e92b13ddd129db9a151c7ae5263d4603ed9b7aa65b583ad95014a29f205afd7",
     "bytes": 7060
    },
    {
-    "path": "eaton_2025/weather/raws_SRXC1_main.csv",
+    "path": "eaton_2025/a38/eaton_2025/weather/raws_SRXC1_main.csv",
     "sha256": "b6223c5aa0a0c100a2a3ca0ec2d89d349099e6842ef9fc65da6e9b42f7c35e69",
     "bytes": 6428
    },
@@ -936,34 +881,34 @@
     "bytes": 206446592
    },
    {
-    "path": "palisades_2025/weather/asos_SMO_main.csv",
+    "path": "palisades_2025/a38/palisades_2025/weather/asos_SMO_main.csv",
     "sha256": "1b1756d85ee0c6b5c0cb1bcafddd762a64bfd050783ec8289767daffb8a29c8d",
     "bytes": 19350
    },
    {
-    "path": "palisades_2025/weather/asos_VNY_main.csv",
+    "path": "palisades_2025/a38/palisades_2025/weather/asos_VNY_main.csv",
     "sha256": "50b0d5dbe0ab35d0597d9ec733a5ea47477f2820519d755eea88df7d571e3362",
     "bytes": 19015
    },
    {
-    "path": "palisades_2025/weather/asos_LAX_main.csv",
+    "path": "palisades_2025/a38/palisades_2025/weather/asos_LAX_main.csv",
     "sha256": "2fff37765c4f43ef5c30151e1778e0d0bd5ca2858bd6c351291a40dfb8c7b2e9",
     "bytes": 22134
    },
    {
-    "path": "palisades_2025/weather/raws_MBUC1_main.csv",
+    "path": "palisades_2025/a38/palisades_2025/weather/raws_MBUC1_main.csv",
     "sha256": "84569fbd96475bf78e0b0d41a317ebbeeff1eaedf0aa5f47bcad2c2482983e1b",
     "bytes": 5886
    },
    {
-    "path": "palisades_2025/weather/raws_TPGC1_main.csv",
+    "path": "palisades_2025/a38/palisades_2025/weather/raws_TPGC1_main.csv",
     "sha256": "06fde74a47bebe2e29c96a5bf1add8423f9abfc23f26600b92dc05c5110206b2",
     "bytes": 6424
    },
    {
-    "path": "palisades_2025/weather/raws_MBCC1_main.csv",
-    "sha256": "7ea3b115e7f56fc6df2c94474a14179030b06ea16f5112c3c152a81d1ca7f8ec",
-    "bytes": 6383
+    "path": "palisades_2025/a38/palisades_2025/weather/raws_BVRC1_main.csv",
+    "sha256": "0a0f3a2830f13176c9ffedd21dcd48f806cca3db8770b9e91660e2bcbf7dbae1",
+    "bytes": 6512
    },
    {
     "path": "palisades_2025/weather/hrrr_f00.npz",
@@ -971,5 +916,60 @@
     "bytes": 5047243
    }
   ]
+ },
+ "chimney_tops_2_2016": {
+  "config": "fires/blind/chimney_tops_2_2016.json",
+  "runnable": false,
+  "missing": [
+   "pre-fire LANDFIRE fuels (LF 1.4.0, archived; LANDFIRE help-desk request): A1, A36 say it runs only with them"
+  ],
+  "box": {
+   "ignition": [
+    -83.477782,
+    35.63084
+   ],
+   "ignition_utc": "2016-11-23T22:30:00Z",
+   "first_hours": 12,
+   "mean_wind_ms": 5.89,
+   "blowing_to_deg": 350.8,
+   "centre": [
+    -83.49546,
+    35.71981
+   ],
+   "box": [
+    -83.82702,
+    35.44942,
+    -83.1639,
+    35.99018
+   ],
+   "side_km": 60.0,
+   "rule": "PROTOCOL-FIRE A37",
+   "source": {
+    "hrrr_hours": 12,
+    "hour_files": [
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00",
+     "wrfsfcf00"
+    ]
+   }
+  },
+  "ignition": {
+   "utc": "2016-11-23T22:30:00Z",
+   "lon": -83.477782,
+   "lat": 35.63084,
+   "time_source": "National Park Service, Chimney Tops 2 Fire page: reported 'at approximately 5:30 p.m.' EST 23 Nov 2016 (docs/sources/ignition/nps_chimney_tops_2_fire.html); a report time, not an ignition",
+   "point_source": "WFIGS Incident Locations point (IRWIN point of origin), 2016-TNGSP-016062, near the Chimney Tops: an incident point, not a surveyed origin"
+  },
+  "wind": "hrrr (weather/hrrr_f00.npz, scripts/fetch_hrrr.py on this box)",
+  "inputs": []
  }
 }

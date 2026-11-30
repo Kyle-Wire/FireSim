@@ -11,7 +11,7 @@
   "source": "CAL FIRE incident API Latitude/Longitude: an incident point, not a surveyed origin"
  },
  "hours": 72,
- "hours_note": "PROVISIONAL, not yet fixed by the protocol: 72 h = the weather windows prepared on 23 Nov (ignition - 3 h to + 72 h), chosen before any outcome; A36/A37 do not say the blind run window",
+ "hours_note": "PROTOCOL-FIRE A38: every blind fire runs 72 simulated hours from ignition under the frozen --max-minutes 115 cap",
  "box": [
   -118.43306,
   33.84881,
@@ -25,6 +25,57 @@
  ],
  "live_moisture_note": "Scott and Burgan 2005 live scenario L1 (fully cured herbaceous 30 %, woody 60 %), as every calibration fire: January after a record-dry autumn and no winter rain (chaparral live moisture low): assumption, not a measurement. Protocol amendment A5; chosen by the run session before any run of this fire.",
  "stations": [
+  {
+   "id": "MWS",
+   "kind": "asos",
+   "lat": 34.2333,
+   "lon": -118.0667,
+   "distance_km": 3.32,
+   "file": "a38/eaton_2025/weather/asos_MWS_main.csv"
+  },
+  {
+   "id": "EMT",
+   "kind": "asos",
+   "lat": 34.086,
+   "lon": -118.035,
+   "distance_km": 13.44,
+   "file": "a38/eaton_2025/weather/asos_EMT_main.csv"
+  },
+  {
+   "id": "BUR",
+   "kind": "asos",
+   "lat": 34.2007,
+   "lon": -118.3587,
+   "distance_km": 26.63,
+   "file": "a38/eaton_2025/weather/asos_BUR_main.csv"
+  },
+  {
+   "id": "HNGC1",
+   "kind": "raws",
+   "lat": 34.195,
+   "lon": -118.0933,
+   "distance_km": 2.41,
+   "file": "a38/eaton_2025/weather/raws_HNGC1_main.csv"
+  },
+  {
+   "id": "CEKC1",
+   "kind": "raws",
+   "lat": 34.2711,
+   "lon": -118.1525,
+   "distance_km": 10.73,
+   "file": "a38/eaton_2025/weather/raws_CEKC1_main.csv"
+  },
+  {
+   "id": "SRXC1",
+   "kind": "raws",
+   "lat": 34.1941,
+   "lon": -118.2125,
+   "distance_km": 13.22,
+   "file": "a38/eaton_2025/weather/raws_SRXC1_main.csv"
+  }
+ ],
+ "stations_note": "PROTOCOL-FIRE A38: stations re-picked by distance from the ignition point, same rule as the calibration fires (nearest 3 ASOS/AWOS with data within 400 km, nearest 3 RAWS within 150 km; window ignition - 3 h to + 72 h): data/eaton_2025/a38/eaton_2025/weather/stations.json (data/_scripts/fetch_weather_ignition.py). The 23 Nov lists, picked from the perimeter centroid, are not used (stations_a36_unused)",
+ "stations_a36_unused": [
   {
    "id": "MWS",
    "kind": "asos",
@@ -68,7 +119,6 @@
    "file": "weather/raws_SRXC1_main.csv"
   }
  ],
- "stations_note": "the fire folder's stations (data/<fire>/weather/stations.json, fetched 23 Nov 2026 for the window ignition - 3 h to + 72 h); they were picked by distance from the fire's perimeter centroid, the one place an outcome entered their choice; only id, kind, place and file are read",
  "buildings": {
   "file": "a37/buildings/overture_points_2026-11-18.0.gpkg",
   "layer": "buildings",

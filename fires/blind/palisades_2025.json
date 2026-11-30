@@ -11,7 +11,7 @@
   "source": "CAL FIRE incident API Latitude/Longitude: an incident point, not a surveyed origin"
  },
  "hours": 72,
- "hours_note": "PROVISIONAL, not yet fixed by the protocol: 72 h = the weather windows prepared on 23 Nov (ignition - 3 h to + 72 h), chosen before any outcome; A36/A37 do not say the blind run window",
+ "hours_note": "PROTOCOL-FIRE A38: every blind fire runs 72 simulated hours from ignition under the frozen --max-minutes 115 cap",
  "box": [
   -118.90284,
   33.71406,
@@ -25,6 +25,57 @@
  ],
  "live_moisture_note": "Scott and Burgan 2005 live scenario L1 (fully cured herbaceous 30 %, woody 60 %), as every calibration fire: January after a record-dry autumn and no winter rain (chaparral live moisture low): assumption, not a measurement. Protocol amendment A5; chosen by the run session before any run of this fire.",
  "stations": [
+  {
+   "id": "SMO",
+   "kind": "asos",
+   "lat": 34.021,
+   "lon": -118.4471,
+   "distance_km": 10.51,
+   "file": "a38/palisades_2025/weather/asos_SMO_main.csv"
+  },
+  {
+   "id": "VNY",
+   "kind": "asos",
+   "lat": 34.2097,
+   "lon": -118.4892,
+   "distance_km": 16.32,
+   "file": "a38/palisades_2025/weather/asos_VNY_main.csv"
+  },
+  {
+   "id": "LAX",
+   "kind": "asos",
+   "lat": 33.9382,
+   "lon": -118.3865,
+   "distance_km": 20.68,
+   "file": "a38/palisades_2025/weather/asos_LAX_main.csv"
+  },
+  {
+   "id": "MBUC1",
+   "kind": "raws",
+   "lat": 34.0583,
+   "lon": -118.6333,
+   "distance_km": 8.28,
+   "file": "a38/palisades_2025/weather/raws_MBUC1_main.csv"
+  },
+  {
+   "id": "TPGC1",
+   "kind": "raws",
+   "lat": 34.1363,
+   "lon": -118.605,
+   "distance_km": 9.22,
+   "file": "a38/palisades_2025/weather/raws_TPGC1_main.csv"
+  },
+  {
+   "id": "BVRC1",
+   "kind": "raws",
+   "lat": 34.125,
+   "lon": -118.4122,
+   "distance_km": 13.62,
+   "file": "a38/palisades_2025/weather/raws_BVRC1_main.csv"
+  }
+ ],
+ "stations_note": "PROTOCOL-FIRE A38: stations re-picked by distance from the ignition point, same rule as the calibration fires (nearest 3 ASOS/AWOS with data within 400 km, nearest 3 RAWS within 150 km; window ignition - 3 h to + 72 h): data/palisades_2025/a38/palisades_2025/weather/stations.json (data/_scripts/fetch_weather_ignition.py). The 23 Nov lists, picked from the perimeter centroid, are not used (stations_a36_unused)",
+ "stations_a36_unused": [
   {
    "id": "SMO",
    "kind": "asos",
@@ -68,7 +119,6 @@
    "file": "weather/raws_MBCC1_main.csv"
   }
  ],
- "stations_note": "the fire folder's stations (data/<fire>/weather/stations.json, fetched 23 Nov 2026 for the window ignition - 3 h to + 72 h); they were picked by distance from the fire's perimeter centroid, the one place an outcome entered their choice; only id, kind, place and file are read",
  "buildings": {
   "file": "a37/buildings/overture_points_2026-11-18.0.gpkg",
   "layer": "buildings",

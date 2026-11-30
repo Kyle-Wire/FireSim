@@ -50,3 +50,15 @@ points at 150 m² each, no label field; `perimeters: []`; F1 with ADS.
   frozen reader treats as RAWS, so ASOS rows came out empty. Now "asos" / "raws".
 - HRRR vs station ratios with no value are stations outside the box; Smokehouse BPC's huge ratio is a station
   reporting near-zero wind.
+
+## A38 applied (30 Nov, gridzip-lab 139a17e)
+
+- Stations re-picked by distance from the ignition point, same rule as the calibration fires (3 nearest ASOS/AWOS with
+  data, within 400 km; 3 nearest RAWS, within 150 km), by `data/_scripts/fetch_weather_ignition.py` into
+  `data/<fire>/a38/<config>/weather/`. The 23 Nov lists are kept as `stations_a36_unused` in each config and in
+  `input_check.json`, not used. Changes: Almeda ARFO3 for PRFO3; Lahaina PHOG, PHNY, PHMK, KPDH1, LNIH1, MLKH1;
+  Smokehouse BGD, BPC, E42, CEDT2, WHRT2, CRWO2; Palisades SMO, VNY, LAX, MBUC1, TPGC1, BVRC1; Eaton unchanged.
+- Run length 72 simulated hours, every fire. Lahaina runs twice (AM, PM); its gate reads the union (A38).
+- Wind-event cut hours with the new stations: Almeda 29, Lahaina AM 63, PM 72 (no cut), Smokehouse 72 (no cut),
+  Eaton 56, Palisades 35.
+- Chimney Tops 2 stays out until LF 1.4.0 is in hand.

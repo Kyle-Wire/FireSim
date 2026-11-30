@@ -11,7 +11,7 @@
   "source": "WFIGS Incident Locations point, 2023-HIMAUX-000775 (the PM fire restarted in the same area, per FSRI): an incident point, not a surveyed origin"
  },
  "hours": 72,
- "hours_note": "PROVISIONAL, not yet fixed by the protocol: 72 h = the weather windows prepared on 23 Nov (ignition - 3 h to + 72 h), chosen before any outcome; A36/A37 do not say the blind run window",
+ "hours_note": "PROTOCOL-FIRE A38: every blind fire runs 72 simulated hours from ignition under the frozen --max-minutes 115 cap",
  "box": [
   -157.00955,
   20.53848,
@@ -25,6 +25,57 @@
  ],
  "live_moisture_note": "Scott and Burgan 2005 live scenario L1 (fully cured herbaceous 30 %, woody 60 %), as every calibration fire: August, non-native guinea grass after a dry spring and summer (cured): assumption, not a measurement. Protocol amendment A5; chosen by the run session before any run of this fire.",
  "stations": [
+  {
+   "id": "PHOG",
+   "kind": "asos",
+   "lat": 20.8889,
+   "lon": -156.4344,
+   "distance_km": 24.05,
+   "file": "a38/lahaina_2023_pm/weather/asos_PHOG_main.csv"
+  },
+  {
+   "id": "PHNY",
+   "kind": "asos",
+   "lat": 20.7856,
+   "lon": -156.9514,
+   "distance_km": 31.6,
+   "file": "a38/lahaina_2023_pm/weather/asos_PHNY_main.csv"
+  },
+  {
+   "id": "PHMK",
+   "kind": "asos",
+   "lat": 21.1529,
+   "lon": -157.0963,
+   "distance_km": 53.81,
+   "file": "a38/lahaina_2023_pm/weather/asos_PHMK_main.csv"
+  },
+  {
+   "id": "KPDH1",
+   "kind": "raws",
+   "lat": 20.7975,
+   "lon": -156.4772,
+   "distance_km": 21.8,
+   "file": "a38/lahaina_2023_pm/weather/raws_KPDH1_main.csv"
+  },
+  {
+   "id": "LNIH1",
+   "kind": "raws",
+   "lat": 20.8733,
+   "lon": -157.0064,
+   "distance_km": 35.4,
+   "file": "a38/lahaina_2023_pm/weather/raws_LNIH1_main.csv"
+  },
+  {
+   "id": "MLKH1",
+   "kind": "raws",
+   "lat": 21.115,
+   "lon": -156.9475,
+   "distance_km": 38.98,
+   "file": "a38/lahaina_2023_pm/weather/raws_MLKH1_main.csv"
+  }
+ ],
+ "stations_note": "PROTOCOL-FIRE A38: stations re-picked by distance from the ignition point, same rule as the calibration fires (nearest 3 ASOS/AWOS with data within 400 km, nearest 3 RAWS within 150 km; window ignition - 3 h to + 72 h): data/lahaina_2023/a38/lahaina_2023_pm/weather/stations.json (data/_scripts/fetch_weather_ignition.py). The 23 Nov lists, picked from the perimeter centroid, are not used (stations_a36_unused)",
+ "stations_a36_unused": [
   {
    "id": "PHOG",
    "kind": "asos",
@@ -68,7 +119,6 @@
    "file": "weather/raws_MLKH1_main.csv"
   }
  ],
- "stations_note": "the fire folder's stations (data/<fire>/weather/stations.json, fetched 23 Nov 2026 for the window ignition - 3 h to + 72 h); they were picked by distance from the fire's perimeter centroid, the one place an outcome entered their choice; only id, kind, place and file are read",
  "buildings": {
   "file": "a37/buildings/overture_points_2026-11-18.0.gpkg",
   "layer": "buildings",

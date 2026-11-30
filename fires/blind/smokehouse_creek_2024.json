@@ -11,7 +11,7 @@
   "source": "WFIGS Incident Locations point (IRWIN point of origin), 2024-TXTXS-240317: an incident point, not a surveyed origin"
  },
  "hours": 72,
- "hours_note": "PROVISIONAL, not yet fixed by the protocol: 72 h = the weather windows prepared on 23 Nov (ignition - 3 h to + 72 h), chosen before any outcome; A36/A37 do not say the blind run window",
+ "hours_note": "PROTOCOL-FIRE A38: every blind fire runs 72 simulated hours from ignition under the frozen --max-minutes 115 cap",
  "box": [
   -101.65578,
   35.5916,
@@ -25,6 +25,57 @@
  ],
  "live_moisture_note": "Scott and Burgan 2005 live scenario L1 (fully cured herbaceous 30 %, woody 60 %), as every calibration fire: late February, dormant plains grass: assumption, not a measurement. Protocol amendment A5; chosen by the run session before any run of this fire.",
  "stations": [
+  {
+   "id": "BGD",
+   "kind": "asos",
+   "lat": 35.7009,
+   "lon": -101.3937,
+   "distance_km": 16.77,
+   "file": "a38/smokehouse_creek_2024/weather/asos_BGD_main.csv"
+  },
+  {
+   "id": "BPC",
+   "kind": "asos",
+   "lat": 35.8893,
+   "lon": -101.0301,
+   "distance_km": 36.59,
+   "file": "a38/smokehouse_creek_2024/weather/asos_BPC_main.csv"
+  },
+  {
+   "id": "E42",
+   "kind": "asos",
+   "lat": 36.221,
+   "lon": -101.1945,
+   "distance_km": 46.66,
+   "file": "a38/smokehouse_creek_2024/weather/asos_E42_main.csv"
+  },
+  {
+   "id": "CEDT2",
+   "kind": "raws",
+   "lat": 35.6667,
+   "lon": -101.5667,
+   "distance_km": 23.52,
+   "file": "a38/smokehouse_creek_2024/weather/raws_CEDT2_main.csv"
+  },
+  {
+   "id": "WHRT2",
+   "kind": "raws",
+   "lat": 35.4464,
+   "lon": -100.1983,
+   "distance_km": 120.19,
+   "file": "a38/smokehouse_creek_2024/weather/raws_WHRT2_main.csv"
+  },
+  {
+   "id": "CRWO2",
+   "kind": "raws",
+   "lat": 35.708,
+   "lon": -99.9047,
+   "distance_km": 138.75,
+   "file": "a38/smokehouse_creek_2024/weather/raws_CRWO2_main.csv"
+  }
+ ],
+ "stations_note": "PROTOCOL-FIRE A38: stations re-picked by distance from the ignition point, same rule as the calibration fires (nearest 3 ASOS/AWOS with data within 400 km, nearest 3 RAWS within 150 km; window ignition - 3 h to + 72 h): data/smokehouse_creek_2024/a38/smokehouse_creek_2024/weather/stations.json (data/_scripts/fetch_weather_ignition.py). The 23 Nov lists, picked from the perimeter centroid, are not used (stations_a36_unused)",
+ "stations_a36_unused": [
   {
    "id": "HHF",
    "kind": "asos",
@@ -68,7 +119,6 @@
    "file": "weather/raws_CEDT2_main.csv"
   }
  ],
- "stations_note": "the fire folder's stations (data/<fire>/weather/stations.json, fetched 23 Nov 2026 for the window ignition - 3 h to + 72 h); they were picked by distance from the fire's perimeter centroid, the one place an outcome entered their choice; only id, kind, place and file are read",
  "buildings": {
   "file": "a37/buildings/overture_points_2026-11-18.0.gpkg",
   "layer": "buildings",
