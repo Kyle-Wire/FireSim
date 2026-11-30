@@ -1,0 +1,578 @@
+{
+ "marshall_2021": {
+  "fire": "marshall_2021",
+  "run": "marshall_M3_14h_hrrr_g0_road0_E0_H3E3F1_ens8",
+  "seeds": 8,
+  "n": 14194,
+  "destroyed_observed": 1196,
+  "observed_rate": 0.08426095533323939,
+  "lit_expected": 1739.25,
+  "a8_building": 0.9068077089746722,
+  "auc": 0.8788869177712445,
+  "brier": 0.0656923700154995,
+  "brier_constant_rate": 0.07716104673956922,
+  "brier_skill": 0.1486329852778996,
+  "murphy": {
+   "reliability": 0.013234573572299405,
+   "resolution": 0.024703250296369134,
+   "uncertainty": 0.07716104673956922,
+   "note": "brier = reliability - resolution + uncertainty"
+  },
+  "p_at_0": 0.7049457517260814,
+  "p_at_1": 0.03910102860363534,
+  "bins": [
+   {
+    "lo": 0.0,
+    "hi": 0.1,
+    "n": 10006,
+    "p_mean": 0.0,
+    "observed": 0.01559064561263242,
+    "bits_share": 0.2354289948024636
+   },
+   {
+    "lo": 0.1,
+    "hi": 0.2,
+    "n": 1695,
+    "p_mean": 0.125,
+    "observed": 0.03952802359882006,
+    "bits_share": 0.0958776294636268
+   },
+   {
+    "lo": 0.2,
+    "hi": 0.30000000000000004,
+    "n": 516,
+    "p_mean": 0.25,
+    "observed": 0.14922480620155038,
+    "bits_share": 0.06263614257784926
+   },
+   {
+    "lo": 0.30000000000000004,
+    "hi": 0.4,
+    "n": 356,
+    "p_mean": 0.375,
+    "observed": 0.32865168539325845,
+    "bits_share": 0.06103710406216316
+   },
+   {
+    "lo": 0.4,
+    "hi": 0.5,
+    "n": 0,
+    "p_mean": null,
+    "observed": null,
+    "bits_share": 0.0
+   },
+   {
+    "lo": 0.5,
+    "hi": 0.6000000000000001,
+    "n": 324,
+    "p_mean": 0.5,
+    "observed": 0.37962962962962965,
+    "bits_share": 0.060362944478069655
+   },
+   {
+    "lo": 0.6000000000000001,
+    "hi": 0.7000000000000001,
+    "n": 289,
+    "p_mean": 0.625,
+    "observed": 0.42560553633217996,
+    "bits_share": 0.059300830376829386
+   },
+   {
+    "lo": 0.7000000000000001,
+    "hi": 0.8,
+    "n": 233,
+    "p_mean": 0.75,
+    "observed": 0.3218884120171674,
+    "bits_share": 0.06467178046131616
+   },
+   {
+    "lo": 0.8,
+    "hi": 0.9,
+    "n": 220,
+    "p_mean": 0.875,
+    "observed": 0.5,
+    "bits_share": 0.06542876646167319
+   },
+   {
+    "lo": 0.9,
+    "hi": 1.0,
+    "n": 555,
+    "p_mean": 1.0,
+    "observed": 0.6270270270270271,
+    "bits_share": 0.29525580731600887
+   }
+  ],
+  "bits_split": {
+   "p0_destroyed": {
+    "n": 156,
+    "bits_share": 0.22215828400601376,
+    "part_of_a8_building": 0.2014548445492379
+   },
+   "p1_survived": {
+    "n": 207,
+    "bits_share": 0.2947869537772105,
+    "part_of_a8_building": 0.26731508219033484
+   },
+   "rest": {
+    "n": 13831,
+    "bits_share": 0.48305476221677596,
+    "part_of_a8_building": 0.43803778223509965
+   }
+  },
+  "where": {
+   "inside_final": {
+    "n": 2168,
+    "destroyed_observed": 1181,
+    "lit_expected": 962.25,
+    "p0_destroyed": 153,
+    "p1_survived": 125,
+    "bits_share": 0.5978294426935313
+   },
+   "outside_final": {
+    "n": 12026,
+    "destroyed_observed": 15,
+    "lit_expected": 777.0,
+    "p0_destroyed": 3,
+    "p1_survived": 82,
+    "bits_share": 0.40217055730646883
+   }
+  },
+  "shrink_lofo": {
+   "a": 0.10032294629018833,
+   "b": 0.6899685189247586,
+   "a8_building": 0.8285465717869768
+  }
+ },
+ "tubbs_2017": {
+  "fire": "tubbs_2017",
+  "run": "tubbs_M3_44h_hrrr_g0_road0_E0_H3E3F1_ens8",
+  "seeds": 8,
+  "n": 32832,
+  "destroyed_observed": 5185,
+  "observed_rate": 0.15792519493177387,
+  "lit_expected": 10402.375,
+  "a8_building": 1.700024387446682,
+  "auc": 0.8110288933645795,
+  "brier": 0.18258910894858674,
+  "brier_constant_rate": 0.1329848277375351,
+  "brier_skill": -0.37300707197179594,
+  "murphy": {
+   "reliability": 0.07671484175240807,
+   "resolution": 0.027110560541356417,
+   "uncertainty": 0.1329848277375351,
+   "note": "brier = reliability - resolution + uncertainty"
+  },
+  "p_at_0": 0.44694200779727095,
+  "p_at_1": 0.1501583820662768,
+  "bins": [
+   {
+    "lo": 0.0,
+    "hi": 0.1,
+    "n": 14674,
+    "p_mean": 0.0,
+    "observed": 0.02909908682022625,
+    "bits_share": 0.09585424273033459
+   },
+   {
+    "lo": 0.1,
+    "hi": 0.2,
+    "n": 3345,
+    "p_mean": 0.125,
+    "observed": 0.12795216741405083,
+    "bits_share": 0.05255245142325094
+   },
+   {
+    "lo": 0.2,
+    "hi": 0.30000000000000004,
+    "n": 2572,
+    "p_mean": 0.25,
+    "observed": 0.12325038880248834,
+    "bits_share": 0.044693945373512206
+   },
+   {
+    "lo": 0.30000000000000004,
+    "hi": 0.4,
+    "n": 2093,
+    "p_mean": 0.375,
+    "observed": 0.11657907310081222,
+    "bits_share": 0.045522810780770806
+   },
+   {
+    "lo": 0.4,
+    "hi": 0.5,
+    "n": 0,
+    "p_mean": null,
+    "observed": null,
+    "bits_share": 0.0
+   },
+   {
+    "lo": 0.5,
+    "hi": 0.6000000000000001,
+    "n": 1294,
+    "p_mean": 0.5,
+    "observed": 0.18547140649149924,
+    "bits_share": 0.036839042677805654
+   },
+   {
+    "lo": 0.6000000000000001,
+    "hi": 0.7000000000000001,
+    "n": 1138,
+    "p_mean": 0.625,
+    "observed": 0.2680140597539543,
+    "bits_share": 0.03944505386488152
+   },
+   {
+    "lo": 0.7000000000000001,
+    "hi": 0.8,
+    "n": 1357,
+    "p_mean": 0.75,
+    "observed": 0.22770817980840088,
+    "bits_share": 0.06332234540546135
+   },
+   {
+    "lo": 0.8,
+    "hi": 0.9,
+    "n": 1429,
+    "p_mean": 0.875,
+    "observed": 0.3086074177746676,
+    "bits_share": 0.08680111117958204
+   },
+   {
+    "lo": 0.9,
+    "hi": 1.0,
+    "n": 4930,
+    "p_mean": 1.0,
+    "observed": 0.5018255578093306,
+    "bits_share": 0.5349689965644008
+   }
+  ],
+  "bits_split": {
+   "p0_destroyed": {
+    "n": 427,
+    "bits_share": 0.09292112137403187,
+    "part_of_a8_building": 0.15796817244474734
+   },
+   "p1_survived": {
+    "n": 2456,
+    "bits_share": 0.5344596583012231,
+    "part_of_a8_building": 0.9085944532184999
+   },
+   "rest": {
+    "n": 29949,
+    "bits_share": 0.372619220324745,
+    "part_of_a8_building": 0.6334617617834349
+   }
+  },
+  "where": {
+   "inside_final": {
+    "n": 7105,
+    "destroyed_observed": 5183,
+    "lit_expected": 4918.625,
+    "p0_destroyed": 426,
+    "p1_survived": 944,
+    "bits_share": 0.40598889682217026
+   },
+   "outside_final": {
+    "n": 25727,
+    "destroyed_observed": 2,
+    "lit_expected": 5483.75,
+    "p0_destroyed": 1,
+    "p1_survived": 1512,
+    "bits_share": 0.5940111031778296
+   }
+  },
+  "shrink_lofo": {
+   "a": 0.11451251107362623,
+   "b": 0.8065270232432539,
+   "a8_building": 1.054836177512815
+  }
+ },
+ "east_troublesome_2020": {
+  "fire": "east_troublesome_2020",
+  "run": "et_M3_43h_hrrr_g0_road0_E0_H3E3F1_ens8",
+  "seeds": 8,
+  "n": 5648,
+  "destroyed_observed": 618,
+  "observed_rate": 0.10941926345609065,
+  "lit_expected": 103.0,
+  "a8_building": 1.7249600561071985,
+  "auc": 0.5302630817039511,
+  "brier": 0.11392307011331444,
+  "brier_constant_rate": 0.09744668824081729,
+  "brier_skill": -0.16908098335553,
+  "murphy": {
+   "reliability": 0.018134630426489093,
+   "resolution": 0.001658248553991924,
+   "uncertainty": 0.09744668824081727,
+   "note": "brier = reliability - resolution + uncertainty"
+  },
+  "p_at_0": 0.9665368271954674,
+  "p_at_1": 0.010977337110481586,
+  "bins": [
+   {
+    "lo": 0.0,
+    "hi": 0.1,
+    "n": 5459,
+    "p_mean": 0.0,
+    "observed": 0.10331562557244917,
+    "bits_share": 0.8955686389541953
+   },
+   {
+    "lo": 0.1,
+    "hi": 0.2,
+    "n": 67,
+    "p_mean": 0.125,
+    "observed": 0.22388059701492538,
+    "bits_share": 0.011335927337406623
+   },
+   {
+    "lo": 0.2,
+    "hi": 0.30000000000000004,
+    "n": 19,
+    "p_mean": 0.25,
+    "observed": 0.3684210526315789,
+    "bits_share": 0.0039107707484341905
+   },
+   {
+    "lo": 0.30000000000000004,
+    "hi": 0.4,
+    "n": 7,
+    "p_mean": 0.375,
+    "observed": 0.2857142857142857,
+    "bits_share": 0.001281671055774415
+   },
+   {
+    "lo": 0.4,
+    "hi": 0.5,
+    "n": 0,
+    "p_mean": null,
+    "observed": null,
+    "bits_share": 0.0
+   },
+   {
+    "lo": 0.5,
+    "hi": 0.6000000000000001,
+    "n": 7,
+    "p_mean": 0.5,
+    "observed": 0.5714285714285714,
+    "bits_share": 0.0014422943213422638
+   },
+   {
+    "lo": 0.6000000000000001,
+    "hi": 0.7000000000000001,
+    "n": 3,
+    "p_mean": 0.625,
+    "observed": 0.3333333333333333,
+    "bits_share": 0.0007228257653711652
+   },
+   {
+    "lo": 0.7000000000000001,
+    "hi": 0.8,
+    "n": 9,
+    "p_mean": 0.75,
+    "observed": 0.6666666666666666,
+    "bits_share": 0.0017493433283110578
+   },
+   {
+    "lo": 0.8,
+    "hi": 0.9,
+    "n": 15,
+    "p_mean": 0.875,
+    "observed": 0.4666666666666667,
+    "bits_share": 0.005222860003695758
+   },
+   {
+    "lo": 0.9,
+    "hi": 1.0,
+    "n": 62,
+    "p_mean": 1.0,
+    "observed": 0.1935483870967742,
+    "bits_share": 0.07876566848546948
+   }
+  ],
+  "bits_split": {
+   "p0_destroyed": {
+    "n": 564,
+    "bits_share": 0.8882750531253308,
+    "part_of_a8_building": 1.5322389854776952
+   },
+   "p1_survived": {
+    "n": 50,
+    "bits_share": 0.0787477883976357,
+    "part_of_a8_building": 0.13583678949270347
+   },
+   "rest": {
+    "n": 5034,
+    "bits_share": 0.03297715847703376,
+    "part_of_a8_building": 0.05688428113680012
+   }
+  },
+  "where": {
+   "inside_final": {
+    "n": 1194,
+    "destroyed_observed": 611,
+    "lit_expected": 44.125,
+    "p0_destroyed": 557,
+    "p1_survived": 10,
+    "bits_share": 0.910766627659826
+   },
+   "outside_final": {
+    "n": 4454,
+    "destroyed_observed": 7,
+    "lit_expected": 58.875,
+    "p0_destroyed": 7,
+    "p1_survived": 40,
+    "bits_share": 0.08923337234017423
+   }
+  },
+  "shrink_lofo": {
+   "a": 0.07094949645380436,
+   "b": 0.6927773828589123,
+   "a8_building": 1.0228855620044885
+  }
+ },
+ "camp_2018": {
+  "fire": "camp_2018",
+  "run": "camp_M3_24h_hrrr_g0_road0_E0_F1_ens8",
+  "seeds": 8,
+  "n": 29948,
+  "destroyed_observed": 16493,
+  "observed_rate": 0.5507212501669561,
+  "lit_expected": 14224.875,
+  "a8_building": 1.4004377148681453,
+  "auc": 0.7654588279211637,
+  "brier": 0.23351987194470417,
+  "brier_constant_rate": 0.2474273547815011,
+  "brier_skill": 0.056208347897015676,
+  "murphy": {
+   "reliability": 0.08035986888431092,
+   "resolution": 0.09426735172110781,
+   "uncertainty": 0.24742735478150105,
+   "note": "brier = reliability - resolution + uncertainty"
+  },
+  "p_at_0": 0.33771871243488716,
+  "p_at_1": 0.24883130759983974,
+  "bins": [
+   {
+    "lo": 0.0,
+    "hi": 0.1,
+    "n": 10114,
+    "p_mean": 0.0,
+    "observed": 0.13061103421000594,
+    "bits_share": 0.2440908124292741
+   },
+   {
+    "lo": 0.1,
+    "hi": 0.2,
+    "n": 1385,
+    "p_mean": 0.125,
+    "observed": 0.6577617328519856,
+    "bits_share": 0.06784576498457799
+   },
+   {
+    "lo": 0.2,
+    "hi": 0.30000000000000004,
+    "n": 1325,
+    "p_mean": 0.25,
+    "observed": 0.7705660377358491,
+    "bits_share": 0.05208388988414047
+   },
+   {
+    "lo": 0.30000000000000004,
+    "hi": 0.4,
+    "n": 1579,
+    "p_mean": 0.375,
+    "observed": 0.8461051298290057,
+    "bits_share": 0.04937156601589644
+   },
+   {
+    "lo": 0.4,
+    "hi": 0.5,
+    "n": 0,
+    "p_mean": null,
+    "observed": null,
+    "bits_share": 0.0
+   },
+   {
+    "lo": 0.5,
+    "hi": 0.6000000000000001,
+    "n": 1764,
+    "p_mean": 0.5,
+    "observed": 0.8701814058956916,
+    "bits_share": 0.04237487025468268
+   },
+   {
+    "lo": 0.6000000000000001,
+    "hi": 0.7000000000000001,
+    "n": 1984,
+    "p_mean": 0.625,
+    "observed": 0.8719758064516129,
+    "bits_share": 0.03681338282620551
+   },
+   {
+    "lo": 0.7000000000000001,
+    "hi": 0.8,
+    "n": 1980,
+    "p_mean": 0.75,
+    "observed": 0.8373737373737373,
+    "bits_share": 0.03200052609243004
+   },
+   {
+    "lo": 0.8,
+    "hi": 0.9,
+    "n": 2365,
+    "p_mean": 0.875,
+    "observed": 0.7919661733615222,
+    "bits_share": 0.04412425650152697
+   },
+   {
+    "lo": 0.9,
+    "hi": 1.0,
+    "n": 7452,
+    "p_mean": 1.0,
+    "observed": 0.6854535695115406,
+    "bits_share": 0.43129493101126576
+   }
+  ],
+  "bits_split": {
+   "p0_destroyed": {
+    "n": 1321,
+    "bits_share": 0.2425633187490558,
+    "part_of_a8_building": 0.33969481981976124
+   },
+   "p1_survived": {
+    "n": 2344,
+    "bits_share": 0.4304075845176282,
+    "part_of_a8_building": 0.6027590141237852
+   },
+   "rest": {
+    "n": 26283,
+    "bits_share": 0.3270290967333159,
+    "part_of_a8_building": 0.4579838809245986
+   }
+  },
+  "where": {
+   "inside_final": {
+    "n": 20742,
+    "destroyed_observed": 16477,
+    "lit_expected": 13385.5,
+    "p0_destroyed": 1313,
+    "p1_survived": 1739,
+    "bits_share": 0.8714076023177305
+   },
+   "outside_final": {
+    "n": 9206,
+    "destroyed_observed": 16,
+    "lit_expected": 839.375,
+    "p0_destroyed": 8,
+    "p1_survived": 605,
+    "bits_share": 0.1285923976822696
+   }
+  },
+  "shrink_lofo": {
+   "a": 0.03753147036656215,
+   "b": 0.4530377730618419,
+   "a8_building": 1.20958668843947
+  }
+ }
+}
