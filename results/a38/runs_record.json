@@ -2161,5 +2161,420 @@
    "km2": 3.108,
    "note": "30 m cells; left at their pre-fire fuel (A38)"
   }
+ },
+ "palisades_2025": {
+  "runs": [
+   {
+    "run": "palisades_2025_M5_72h_s0",
+    "rc": 0,
+    "wall_s": 897,
+    "seeds_finished": [
+     0
+    ],
+    "seed_seconds": [
+     852.7
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 1338411,
+     "ads_mapped_burnable": 0,
+     "rule_found": 0,
+     "no_rule": 0,
+     "fuel_model_changed": 0,
+     "changed_share_of_burnable": 0.0,
+     "tsd_over_10y_put_in_oldest_class": 0,
+     "severity_cells": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "from_to": {},
+     "rules_used": 0,
+     "ads_polygons": 0,
+     "ads_years": [
+      2000,
+      2025
+     ]
+    },
+    "commit": "01cebf1b9ba6dd2343c5e7adb92712915ebcb606",
+    "edge": {
+     "0": null
+    },
+    "arrival_files": {
+     "arrival_seed0.npz": {
+      "sha256": "841c5f686ebfa7860464fd3ad08bc01dc177235306a2cd329b7a088c0e921e76",
+      "bytes": 535800
+     }
+    }
+   },
+   {
+    "run": "palisades_2025_M5_72h_s1",
+    "rc": 0,
+    "wall_s": 852,
+    "seeds_finished": [
+     1
+    ],
+    "seed_seconds": [
+     815.0
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 1338411,
+     "ads_mapped_burnable": 0,
+     "rule_found": 0,
+     "no_rule": 0,
+     "fuel_model_changed": 0,
+     "changed_share_of_burnable": 0.0,
+     "tsd_over_10y_put_in_oldest_class": 0,
+     "severity_cells": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "from_to": {},
+     "rules_used": 0,
+     "ads_polygons": 0,
+     "ads_years": [
+      2000,
+      2025
+     ]
+    },
+    "commit": "01cebf1b9ba6dd2343c5e7adb92712915ebcb606",
+    "edge": {
+     "1": null
+    },
+    "arrival_files": {
+     "arrival_seed1.npz": {
+      "sha256": "6be77e5d1eb13c4ebc437ed589b3448da37de428fd98a4a5e04549e66c9d633d",
+      "bytes": 520898
+     }
+    }
+   },
+   {
+    "run": "palisades_2025_M5_72h_s2",
+    "rc": 0,
+    "wall_s": 886,
+    "seeds_finished": [
+     2
+    ],
+    "seed_seconds": [
+     847.4
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 1338411,
+     "ads_mapped_burnable": 0,
+     "rule_found": 0,
+     "no_rule": 0,
+     "fuel_model_changed": 0,
+     "changed_share_of_burnable": 0.0,
+     "tsd_over_10y_put_in_oldest_class": 0,
+     "severity_cells": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "from_to": {},
+     "rules_used": 0,
+     "ads_polygons": 0,
+     "ads_years": [
+      2000,
+      2025
+     ]
+    },
+    "commit": "01cebf1b9ba6dd2343c5e7adb92712915ebcb606",
+    "edge": {
+     "2": null
+    },
+    "arrival_files": {
+     "arrival_seed2.npz": {
+      "sha256": "314a6022f1290f1c8d0f38fb3b535dce07b5bab171b20af019f0b703ec94a427",
+      "bytes": 528842
+     }
+    }
+   },
+   {
+    "run": "palisades_2025_M5_72h_s3",
+    "rc": 0,
+    "wall_s": 862,
+    "seeds_finished": [
+     3
+    ],
+    "seed_seconds": [
+     827.8
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 1338411,
+     "ads_mapped_burnable": 0,
+     "rule_found": 0,
+     "no_rule": 0,
+     "fuel_model_changed": 0,
+     "changed_share_of_burnable": 0.0,
+     "tsd_over_10y_put_in_oldest_class": 0,
+     "severity_cells": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "from_to": {},
+     "rules_used": 0,
+     "ads_polygons": 0,
+     "ads_years": [
+      2000,
+      2025
+     ]
+    },
+    "commit": "01cebf1b9ba6dd2343c5e7adb92712915ebcb606",
+    "edge": {
+     "3": null
+    },
+    "arrival_files": {
+     "arrival_seed3.npz": {
+      "sha256": "91352028a42c2871c8632b3839ec32f298440ba3b2d0b6f052eec5d98fbfb852",
+      "bytes": 536794
+     }
+    }
+   },
+   {
+    "run": "palisades_2025_M5_72h_s4",
+    "rc": 0,
+    "wall_s": 882,
+    "seeds_finished": [
+     4
+    ],
+    "seed_seconds": [
+     846.5
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 1338411,
+     "ads_mapped_burnable": 0,
+     "rule_found": 0,
+     "no_rule": 0,
+     "fuel_model_changed": 0,
+     "changed_share_of_burnable": 0.0,
+     "tsd_over_10y_put_in_oldest_class": 0,
+     "severity_cells": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "from_to": {},
+     "rules_used": 0,
+     "ads_polygons": 0,
+     "ads_years": [
+      2000,
+      2025
+     ]
+    },
+    "commit": "01cebf1b9ba6dd2343c5e7adb92712915ebcb606",
+    "edge": {
+     "4": null
+    },
+    "arrival_files": {
+     "arrival_seed4.npz": {
+      "sha256": "a20bf9a017d8e3effc0fa6eaaf4c2ea4de4d6e3d8134d64cdb66db68ea7ad809",
+      "bytes": 537241
+     }
+    }
+   },
+   {
+    "run": "palisades_2025_M5_72h_s5",
+    "rc": 0,
+    "wall_s": 878,
+    "seeds_finished": [
+     5
+    ],
+    "seed_seconds": [
+     843.1
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 1338411,
+     "ads_mapped_burnable": 0,
+     "rule_found": 0,
+     "no_rule": 0,
+     "fuel_model_changed": 0,
+     "changed_share_of_burnable": 0.0,
+     "tsd_over_10y_put_in_oldest_class": 0,
+     "severity_cells": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "from_to": {},
+     "rules_used": 0,
+     "ads_polygons": 0,
+     "ads_years": [
+      2000,
+      2025
+     ]
+    },
+    "commit": "01cebf1b9ba6dd2343c5e7adb92712915ebcb606",
+    "edge": {
+     "5": null
+    },
+    "arrival_files": {
+     "arrival_seed5.npz": {
+      "sha256": "30f2b3976ebad6c2152ec6951bf1cbb5303cb0eb3a4abbdc6b150cdadadcbbe7",
+      "bytes": 533399
+     }
+    }
+   },
+   {
+    "run": "palisades_2025_M5_72h_s6",
+    "rc": 0,
+    "wall_s": 881,
+    "seeds_finished": [
+     6
+    ],
+    "seed_seconds": [
+     845.2
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 1338411,
+     "ads_mapped_burnable": 0,
+     "rule_found": 0,
+     "no_rule": 0,
+     "fuel_model_changed": 0,
+     "changed_share_of_burnable": 0.0,
+     "tsd_over_10y_put_in_oldest_class": 0,
+     "severity_cells": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "from_to": {},
+     "rules_used": 0,
+     "ads_polygons": 0,
+     "ads_years": [
+      2000,
+      2025
+     ]
+    },
+    "commit": "01cebf1b9ba6dd2343c5e7adb92712915ebcb606",
+    "edge": {
+     "6": null
+    },
+    "arrival_files": {
+     "arrival_seed6.npz": {
+      "sha256": "e8b5c1e296a24e72f3ba081cee5eb86b2f1aec2dcb40d399125df86a4c6a623b",
+      "bytes": 535548
+     }
+    }
+   },
+   {
+    "run": "palisades_2025_M5_72h_s7",
+    "rc": 0,
+    "wall_s": 1475,
+    "seeds_finished": [
+     7
+    ],
+    "seed_seconds": [
+     1433.4
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 1338411,
+     "ads_mapped_burnable": 0,
+     "rule_found": 0,
+     "no_rule": 0,
+     "fuel_model_changed": 0,
+     "changed_share_of_burnable": 0.0,
+     "tsd_over_10y_put_in_oldest_class": 0,
+     "severity_cells": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "from_to": {},
+     "rules_used": 0,
+     "ads_polygons": 0,
+     "ads_years": [
+      2000,
+      2025
+     ]
+    },
+    "commit": "01cebf1b9ba6dd2343c5e7adb92712915ebcb606",
+    "edge": {
+     "7": null
+    },
+    "arrival_files": {
+     "arrival_seed7.npz": {
+      "sha256": "1b44a44a48656e847b7ad1f6a2f02bf397d06a653eb23699eba02e00a9338c81",
+      "bytes": 519690
+     }
+    }
+   }
+  ],
+  "seeds_finished": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "capped": [],
+  "edge_reached": {},
+  "seeds_not_at_edge": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7"
+  ],
+  "f1_no_rule": {
+   "cells": 0,
+   "km2": 0.0,
+   "note": "30 m cells; left at their pre-fire fuel (A38)"
+  }
  }
 }
