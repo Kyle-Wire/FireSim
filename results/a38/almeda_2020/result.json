@@ -5,7 +5,7 @@
  "firesim": "0.1.0",
  "commit": "56691820416a1a389764d39e1bb2ea53f8756f82",
  "dirty": false,
- "seeds": 1,
+ "seeds": 8,
  "seed_start": 0,
  "stopped_early": null,
  "hours": 72.0,
@@ -1055,9 +1055,69 @@
    "houses_lit": 0,
    "embers": 0,
    "spot_fires": 0
+  },
+  {
+   "seed": 1,
+   "seconds": 1329.0,
+   "burned_km2": 549.9622,
+   "houses_lit": 69348,
+   "embers": 1502464,
+   "spot_fires": 31787
+  },
+  {
+   "seed": 2,
+   "seconds": 236.9,
+   "burned_km2": 0.0012,
+   "houses_lit": 0,
+   "embers": 0,
+   "spot_fires": 0
+  },
+  {
+   "seed": 3,
+   "seconds": 254.8,
+   "burned_km2": 0.0012,
+   "houses_lit": 0,
+   "embers": 0,
+   "spot_fires": 0
+  },
+  {
+   "seed": 4,
+   "seconds": 1585.3,
+   "burned_km2": 665.7617,
+   "houses_lit": 72612,
+   "embers": 1607688,
+   "spot_fires": 38801
+  },
+  {
+   "seed": 5,
+   "seconds": 251.5,
+   "burned_km2": 0.0012,
+   "houses_lit": 0,
+   "embers": 0,
+   "spot_fires": 0
+  },
+  {
+   "seed": 6,
+   "seconds": 246.8,
+   "burned_km2": 0.0012,
+   "houses_lit": 0,
+   "embers": 0,
+   "spot_fires": 0
+  },
+  {
+   "seed": 7,
+   "seconds": 249.6,
+   "burned_km2": 0.0012,
+   "houses_lit": 0,
+   "embers": 0,
+   "spot_fires": 0
   }
  ],
  "perimeters": [],
  "detections": [],
- "seconds": 350.3
+ "seconds": 4655.200000000001,
+ "merged_from": [
+  "almeda_2020_M5_72h_merge6",
+  "almeda_2020_M5_72h_s7"
+ ]
 }

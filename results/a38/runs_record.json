@@ -61,19 +61,413 @@
     }
    },
    {
-    "run": "almeda_2020_M5_72h_s1to7",
-    "rc": 143,
-    "wall_s": 2013,
+    "run": "almeda_2020_M5_72h_s1",
+    "rc": 0,
+    "wall_s": 1362,
+    "seeds_finished": [
+     1
+    ],
+    "seed_seconds": [
+     1329.0
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 5835911,
+     "ads_mapped_burnable": 35690,
+     "rule_found": 11903,
+     "no_rule": 23787,
+     "fuel_model_changed": 953,
+     "changed_share_of_burnable": 0.00016,
+     "tsd_over_10y_put_in_oldest_class": 3191,
+     "severity_cells": {
+      "low": 11437,
+      "moderate": 82,
+      "high": 384
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 734,
+      "3": 11169
+     },
+     "from_to": {
+      "165->147": 367,
+      "188->165": 115,
+      "165->188": 57,
+      "142->122": 51,
+      "183->188": 39,
+      "142->188": 36,
+      "165->187": 35,
+      "185->122": 32,
+      "122->188": 29,
+      "188->162": 23
+     },
+     "rules_used": 358,
+     "ads_polygons": 1037,
+     "ads_years": [
+      2000,
+      2020
+     ]
+    },
+    "commit": "3994e57b770cb6881ad6e64febc8714c9d739f84",
     "edge": {
-     "1": null,
-     "2": null
+     "1": null
     },
     "arrival_files": {
      "arrival_seed1.npz": {
       "sha256": "0c44868c1e850222c84abd3abb84a886dfdf41a0eb9a84b937a427dd0d575376",
       "bytes": 2234934
+     }
+    }
+   },
+   {
+    "run": "almeda_2020_M5_72h_s2",
+    "rc": 0,
+    "wall_s": 266,
+    "seeds_finished": [
+     2
+    ],
+    "seed_seconds": [
+     236.9
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 5835911,
+     "ads_mapped_burnable": 35690,
+     "rule_found": 11903,
+     "no_rule": 23787,
+     "fuel_model_changed": 953,
+     "changed_share_of_burnable": 0.00016,
+     "tsd_over_10y_put_in_oldest_class": 3191,
+     "severity_cells": {
+      "low": 11437,
+      "moderate": 82,
+      "high": 384
      },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 734,
+      "3": 11169
+     },
+     "from_to": {
+      "165->147": 367,
+      "188->165": 115,
+      "165->188": 57,
+      "142->122": 51,
+      "183->188": 39,
+      "142->188": 36,
+      "165->187": 35,
+      "185->122": 32,
+      "122->188": 29,
+      "188->162": 23
+     },
+     "rules_used": 358,
+     "ads_polygons": 1037,
+     "ads_years": [
+      2000,
+      2020
+     ]
+    },
+    "commit": "3994e57b770cb6881ad6e64febc8714c9d739f84",
+    "edge": {
+     "2": null
+    },
+    "arrival_files": {
      "arrival_seed2.npz": {
+      "sha256": "89e06930fe4f4e632464f373e13a1677ed425b313bc17f48ce3d80db6ed63e0c",
+      "bytes": 24867
+     }
+    }
+   },
+   {
+    "run": "almeda_2020_M5_72h_s3",
+    "rc": 0,
+    "wall_s": 285,
+    "seeds_finished": [
+     3
+    ],
+    "seed_seconds": [
+     254.8
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 5835911,
+     "ads_mapped_burnable": 35690,
+     "rule_found": 11903,
+     "no_rule": 23787,
+     "fuel_model_changed": 953,
+     "changed_share_of_burnable": 0.00016,
+     "tsd_over_10y_put_in_oldest_class": 3191,
+     "severity_cells": {
+      "low": 11437,
+      "moderate": 82,
+      "high": 384
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 734,
+      "3": 11169
+     },
+     "from_to": {
+      "165->147": 367,
+      "188->165": 115,
+      "165->188": 57,
+      "142->122": 51,
+      "183->188": 39,
+      "142->188": 36,
+      "165->187": 35,
+      "185->122": 32,
+      "122->188": 29,
+      "188->162": 23
+     },
+     "rules_used": 358,
+     "ads_polygons": 1037,
+     "ads_years": [
+      2000,
+      2020
+     ]
+    },
+    "commit": "3994e57b770cb6881ad6e64febc8714c9d739f84",
+    "edge": {
+     "3": null
+    },
+    "arrival_files": {
+     "arrival_seed3.npz": {
+      "sha256": "89e06930fe4f4e632464f373e13a1677ed425b313bc17f48ce3d80db6ed63e0c",
+      "bytes": 24867
+     }
+    }
+   },
+   {
+    "run": "almeda_2020_M5_72h_s4",
+    "rc": 0,
+    "wall_s": 1617,
+    "seeds_finished": [
+     4
+    ],
+    "seed_seconds": [
+     1585.3
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 5835911,
+     "ads_mapped_burnable": 35690,
+     "rule_found": 11903,
+     "no_rule": 23787,
+     "fuel_model_changed": 953,
+     "changed_share_of_burnable": 0.00016,
+     "tsd_over_10y_put_in_oldest_class": 3191,
+     "severity_cells": {
+      "low": 11437,
+      "moderate": 82,
+      "high": 384
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 734,
+      "3": 11169
+     },
+     "from_to": {
+      "165->147": 367,
+      "188->165": 115,
+      "165->188": 57,
+      "142->122": 51,
+      "183->188": 39,
+      "142->188": 36,
+      "165->187": 35,
+      "185->122": 32,
+      "122->188": 29,
+      "188->162": 23
+     },
+     "rules_used": 358,
+     "ads_polygons": 1037,
+     "ads_years": [
+      2000,
+      2020
+     ]
+    },
+    "commit": "3994e57b770cb6881ad6e64febc8714c9d739f84",
+    "edge": {
+     "4": null
+    },
+    "arrival_files": {
+     "arrival_seed4.npz": {
+      "sha256": "c0489f190d17b64bc52ddcfbe2c25dd0db26a52fb52e862eba5bac7400fd8098",
+      "bytes": 2698589
+     }
+    }
+   },
+   {
+    "run": "almeda_2020_M5_72h_s5",
+    "rc": 0,
+    "wall_s": 284,
+    "seeds_finished": [
+     5
+    ],
+    "seed_seconds": [
+     251.5
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 5835911,
+     "ads_mapped_burnable": 35690,
+     "rule_found": 11903,
+     "no_rule": 23787,
+     "fuel_model_changed": 953,
+     "changed_share_of_burnable": 0.00016,
+     "tsd_over_10y_put_in_oldest_class": 3191,
+     "severity_cells": {
+      "low": 11437,
+      "moderate": 82,
+      "high": 384
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 734,
+      "3": 11169
+     },
+     "from_to": {
+      "165->147": 367,
+      "188->165": 115,
+      "165->188": 57,
+      "142->122": 51,
+      "183->188": 39,
+      "142->188": 36,
+      "165->187": 35,
+      "185->122": 32,
+      "122->188": 29,
+      "188->162": 23
+     },
+     "rules_used": 358,
+     "ads_polygons": 1037,
+     "ads_years": [
+      2000,
+      2020
+     ]
+    },
+    "commit": "3994e57b770cb6881ad6e64febc8714c9d739f84",
+    "edge": {
+     "5": null
+    },
+    "arrival_files": {
+     "arrival_seed5.npz": {
+      "sha256": "89e06930fe4f4e632464f373e13a1677ed425b313bc17f48ce3d80db6ed63e0c",
+      "bytes": 24867
+     }
+    }
+   },
+   {
+    "run": "almeda_2020_M5_72h_s6",
+    "rc": 0,
+    "wall_s": 276,
+    "seeds_finished": [
+     6
+    ],
+    "seed_seconds": [
+     246.8
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 5835911,
+     "ads_mapped_burnable": 35690,
+     "rule_found": 11903,
+     "no_rule": 23787,
+     "fuel_model_changed": 953,
+     "changed_share_of_burnable": 0.00016,
+     "tsd_over_10y_put_in_oldest_class": 3191,
+     "severity_cells": {
+      "low": 11437,
+      "moderate": 82,
+      "high": 384
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 734,
+      "3": 11169
+     },
+     "from_to": {
+      "165->147": 367,
+      "188->165": 115,
+      "165->188": 57,
+      "142->122": 51,
+      "183->188": 39,
+      "142->188": 36,
+      "165->187": 35,
+      "185->122": 32,
+      "122->188": 29,
+      "188->162": 23
+     },
+     "rules_used": 358,
+     "ads_polygons": 1037,
+     "ads_years": [
+      2000,
+      2020
+     ]
+    },
+    "commit": "3994e57b770cb6881ad6e64febc8714c9d739f84",
+    "edge": {
+     "6": null
+    },
+    "arrival_files": {
+     "arrival_seed6.npz": {
+      "sha256": "89e06930fe4f4e632464f373e13a1677ed425b313bc17f48ce3d80db6ed63e0c",
+      "bytes": 24867
+     }
+    }
+   },
+   {
+    "run": "almeda_2020_M5_72h_s7",
+    "rc": 0,
+    "wall_s": 280,
+    "seeds_finished": [
+     7
+    ],
+    "seed_seconds": [
+     249.6
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 5835911,
+     "ads_mapped_burnable": 35690,
+     "rule_found": 11903,
+     "no_rule": 23787,
+     "fuel_model_changed": 953,
+     "changed_share_of_burnable": 0.00016,
+     "tsd_over_10y_put_in_oldest_class": 3191,
+     "severity_cells": {
+      "low": 11437,
+      "moderate": 82,
+      "high": 384
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 734,
+      "3": 11169
+     },
+     "from_to": {
+      "165->147": 367,
+      "188->165": 115,
+      "165->188": 57,
+      "142->122": 51,
+      "183->188": 39,
+      "142->188": 36,
+      "165->187": 35,
+      "185->122": 32,
+      "122->188": 29,
+      "188->162": 23
+     },
+     "rules_used": 358,
+     "ads_polygons": 1037,
+     "ads_years": [
+      2000,
+      2020
+     ]
+    },
+    "commit": "3994e57b770cb6881ad6e64febc8714c9d739f84",
+    "edge": {
+     "7": null
+    },
+    "arrival_files": {
+     "arrival_seed7.npz": {
       "sha256": "89e06930fe4f4e632464f373e13a1677ed425b313bc17f48ce3d80db6ed63e0c",
       "bytes": 24867
      }
@@ -81,14 +475,26 @@
    }
   ],
   "seeds_finished": [
-   0
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
   ],
   "capped": [],
   "edge_reached": {},
   "seeds_not_at_edge": [
    "0",
    "1",
-   "2"
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7"
   ],
   "f1_no_rule": {
    "cells": 23787,
