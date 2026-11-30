@@ -14,7 +14,7 @@ from firesim.real import Fire  # noqa: E402
 
 cfg, data, out, ra, rb = sys.argv[1:6]
 A = json.load(open(os.path.join(ra, "result.json"))); B = json.load(open(os.path.join(rb, "result.json")))
-SAME = ("fire", "candidate", "commit", "cell", "wind_source", "gust_share", "road_cross", "hold_flame", "hold_from", "crown_rate",
+SAME = ("fire", "candidate", "commit", "house_survival", "cell", "wind_source", "gust_share", "road_cross", "hold_flame", "hold_from", "crown_rate",
         "fuel_disturbance", "ember_source", "ember_cut", "r_ref", "ember_wind", "hours")
 bad = [k for k in SAME if A.get(k) != B.get(k)]
 if bad == ["commit"]:                       # the chain pushes results between the halves; the model code must be the same
@@ -35,7 +35,9 @@ for r in (ra, rb):
 ba, bb = np.load(os.path.join(ra, "buildings.npz"), allow_pickle=True), np.load(os.path.join(rb, "buildings.npz"), allow_pickle=True)
 assert np.array_equal(ba["label"], bb["label"])
 lit = np.concatenate([ba["lit_seed"], bb["lit_seed"]]); n_s = len(lit)
-p_model = lit.mean(0)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from firesim.structures import loss_given_lit  # noqa: E402
+p_model = loss_given_lit(lit.mean(0), A.get("house_survival"))   # A35 S1
 cnt_a, cnt_b = ba["lit_seed"].sum(0), bb["lit_seed"].sum(0)
 tsum = np.nan_to_num(ba["t_mean"]) * cnt_a + np.nan_to_num(bb["t_mean"]) * cnt_b
 t_mean = np.where(cnt_a + cnt_b > 0, tsum / np.maximum(cnt_a + cnt_b, 1), np.nan)

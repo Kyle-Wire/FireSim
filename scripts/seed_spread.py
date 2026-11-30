@@ -80,7 +80,7 @@ def score_run(fz, run, data, fire=None):
             area = float(-(np.log2(q_[fitmask]).sum() + np.log2(1 - q_[~fitmask]).sum())) / fitmask.size / cell0
             d["a8_area"] = area
             if lit is not None:
-                d["a8_building"] = bits(y, lit[i][known].astype(float)) / bits0; d["a8"] = d["a8_building"] + area
+                d["a8_building"] = bits(y, lit[i][known].astype(float) * (res.get("house_survival") or 1.0)) / bits0; d["a8"] = d["a8_building"] + area   # A35 S1
         if lit is not None:
             d["houses_lit"] = int(lit[i].sum()); d["auc"] = auc(lit[i][known].astype(float), y)
         per_seed.append(d)

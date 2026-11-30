@@ -28,6 +28,18 @@ PRIORS = dict(
 FLAME, EMBER, NEIGHBOUR, GIVEN = 1, 2, 3, 4
 
 
+def loss_given_lit(lit_share, s=None):
+    """Protocol A35 setting S1 (house survival): a house the model lights is lost with probability s, so its loss
+    probability is s times the share of seeds that lit it. s = None: every lit house is lost (M4 and before).
+    Lighting, neighbour spread and brands are unchanged; only the step from lit to lost."""
+    lit_share = np.asarray(lit_share, np.float64)
+    if s is None:
+        return lit_share
+    if not 0.0 < s <= 1.0:
+        raise ValueError(f"house survival s must be in (0, 1], got {s}")
+    return s * lit_share
+
+
 class Structures:
     def __init__(self, x, y, area, cell, seed=0, s_ember=1.0, s_flame=1.0, lit=(), **kw):
         bad = set(kw) - set(PRIORS)
