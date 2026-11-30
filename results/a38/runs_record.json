@@ -916,5 +916,420 @@
    "km2": 0.0,
    "note": "30 m cells; left at their pre-fire fuel (A38)"
   }
+ },
+ "lahaina_2023_pm": {
+  "runs": [
+   {
+    "run": "lahaina_2023_pm_M5_72h_s0",
+    "rc": 0,
+    "wall_s": 356,
+    "seeds_finished": [
+     0
+    ],
+    "seed_seconds": [
+     331.4
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 930451,
+     "ads_mapped_burnable": 0,
+     "rule_found": 0,
+     "no_rule": 0,
+     "fuel_model_changed": 0,
+     "changed_share_of_burnable": 0.0,
+     "tsd_over_10y_put_in_oldest_class": 0,
+     "severity_cells": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "from_to": {},
+     "rules_used": 0,
+     "ads_polygons": 0,
+     "ads_years": [
+      2000,
+      2023
+     ]
+    },
+    "commit": "8abf5cc8a54d7e06e38d8bb6231adbbf57be5f73",
+    "edge": {
+     "0": null
+    },
+    "arrival_files": {
+     "arrival_seed0.npz": {
+      "sha256": "2bf2b0826c54ffe1eba2475568495905e71c5e40dcf01ca0afe239ada420c87c",
+      "bytes": 251799
+     }
+    }
+   },
+   {
+    "run": "lahaina_2023_pm_M5_72h_s1",
+    "rc": 0,
+    "wall_s": 311,
+    "seeds_finished": [
+     1
+    ],
+    "seed_seconds": [
+     292.4
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 930451,
+     "ads_mapped_burnable": 0,
+     "rule_found": 0,
+     "no_rule": 0,
+     "fuel_model_changed": 0,
+     "changed_share_of_burnable": 0.0,
+     "tsd_over_10y_put_in_oldest_class": 0,
+     "severity_cells": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "from_to": {},
+     "rules_used": 0,
+     "ads_polygons": 0,
+     "ads_years": [
+      2000,
+      2023
+     ]
+    },
+    "commit": "8abf5cc8a54d7e06e38d8bb6231adbbf57be5f73",
+    "edge": {
+     "1": null
+    },
+    "arrival_files": {
+     "arrival_seed1.npz": {
+      "sha256": "ea377d57498c5ac041d2424fe9d638e0a63add212c25678ae927bc341a361cdc",
+      "bytes": 239786
+     }
+    }
+   },
+   {
+    "run": "lahaina_2023_pm_M5_72h_s2",
+    "rc": 0,
+    "wall_s": 336,
+    "seeds_finished": [
+     2
+    ],
+    "seed_seconds": [
+     317.1
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 930451,
+     "ads_mapped_burnable": 0,
+     "rule_found": 0,
+     "no_rule": 0,
+     "fuel_model_changed": 0,
+     "changed_share_of_burnable": 0.0,
+     "tsd_over_10y_put_in_oldest_class": 0,
+     "severity_cells": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "from_to": {},
+     "rules_used": 0,
+     "ads_polygons": 0,
+     "ads_years": [
+      2000,
+      2023
+     ]
+    },
+    "commit": "8abf5cc8a54d7e06e38d8bb6231adbbf57be5f73",
+    "edge": {
+     "2": null
+    },
+    "arrival_files": {
+     "arrival_seed2.npz": {
+      "sha256": "65852fdfff03f8698a7a912a29cf9d9944398e761fc028bf5bd64511041f3d17",
+      "bytes": 253566
+     }
+    }
+   },
+   {
+    "run": "lahaina_2023_pm_M5_72h_s3",
+    "rc": 0,
+    "wall_s": 321,
+    "seeds_finished": [
+     3
+    ],
+    "seed_seconds": [
+     303.5
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 930451,
+     "ads_mapped_burnable": 0,
+     "rule_found": 0,
+     "no_rule": 0,
+     "fuel_model_changed": 0,
+     "changed_share_of_burnable": 0.0,
+     "tsd_over_10y_put_in_oldest_class": 0,
+     "severity_cells": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "from_to": {},
+     "rules_used": 0,
+     "ads_polygons": 0,
+     "ads_years": [
+      2000,
+      2023
+     ]
+    },
+    "commit": "8abf5cc8a54d7e06e38d8bb6231adbbf57be5f73",
+    "edge": {
+     "3": null
+    },
+    "arrival_files": {
+     "arrival_seed3.npz": {
+      "sha256": "aa68e6dd80ef25aa94eb65bc24f5a48b27d6aedfe28ebfb760cd3e583750a43a",
+      "bytes": 247702
+     }
+    }
+   },
+   {
+    "run": "lahaina_2023_pm_M5_72h_s4",
+    "rc": 0,
+    "wall_s": 326,
+    "seeds_finished": [
+     4
+    ],
+    "seed_seconds": [
+     305.6
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 930451,
+     "ads_mapped_burnable": 0,
+     "rule_found": 0,
+     "no_rule": 0,
+     "fuel_model_changed": 0,
+     "changed_share_of_burnable": 0.0,
+     "tsd_over_10y_put_in_oldest_class": 0,
+     "severity_cells": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "from_to": {},
+     "rules_used": 0,
+     "ads_polygons": 0,
+     "ads_years": [
+      2000,
+      2023
+     ]
+    },
+    "commit": "8abf5cc8a54d7e06e38d8bb6231adbbf57be5f73",
+    "edge": {
+     "4": null
+    },
+    "arrival_files": {
+     "arrival_seed4.npz": {
+      "sha256": "43d58d6bc2bfbd597fff6d6103d253ff222cc13e9d76414a04d902380f5f06fd",
+      "bytes": 239808
+     }
+    }
+   },
+   {
+    "run": "lahaina_2023_pm_M5_72h_s5",
+    "rc": 0,
+    "wall_s": 316,
+    "seeds_finished": [
+     5
+    ],
+    "seed_seconds": [
+     294.2
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 930451,
+     "ads_mapped_burnable": 0,
+     "rule_found": 0,
+     "no_rule": 0,
+     "fuel_model_changed": 0,
+     "changed_share_of_burnable": 0.0,
+     "tsd_over_10y_put_in_oldest_class": 0,
+     "severity_cells": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "from_to": {},
+     "rules_used": 0,
+     "ads_polygons": 0,
+     "ads_years": [
+      2000,
+      2023
+     ]
+    },
+    "commit": "8abf5cc8a54d7e06e38d8bb6231adbbf57be5f73",
+    "edge": {
+     "5": null
+    },
+    "arrival_files": {
+     "arrival_seed5.npz": {
+      "sha256": "4ceba2d50aca2f170526e588b25ff8e9a302857f4af909f5ebea61dcfee9886e",
+      "bytes": 248103
+     }
+    }
+   },
+   {
+    "run": "lahaina_2023_pm_M5_72h_s6",
+    "rc": 0,
+    "wall_s": 310,
+    "seeds_finished": [
+     6
+    ],
+    "seed_seconds": [
+     291.9
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 930451,
+     "ads_mapped_burnable": 0,
+     "rule_found": 0,
+     "no_rule": 0,
+     "fuel_model_changed": 0,
+     "changed_share_of_burnable": 0.0,
+     "tsd_over_10y_put_in_oldest_class": 0,
+     "severity_cells": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "from_to": {},
+     "rules_used": 0,
+     "ads_polygons": 0,
+     "ads_years": [
+      2000,
+      2023
+     ]
+    },
+    "commit": "8abf5cc8a54d7e06e38d8bb6231adbbf57be5f73",
+    "edge": {
+     "6": null
+    },
+    "arrival_files": {
+     "arrival_seed6.npz": {
+      "sha256": "9cd1149e89a8ce48fd79f257c7914b997473b2b1bc2b4cfb94c9bedf15170ebf",
+      "bytes": 238414
+     }
+    }
+   },
+   {
+    "run": "lahaina_2023_pm_M5_72h_s7",
+    "rc": 0,
+    "wall_s": 330,
+    "seeds_finished": [
+     7
+    ],
+    "seed_seconds": [
+     310.9
+    ],
+    "stopped": null,
+    "fuel_disturbance_stats": {
+     "burnable_cells": 930451,
+     "ads_mapped_burnable": 0,
+     "rule_found": 0,
+     "no_rule": 0,
+     "fuel_model_changed": 0,
+     "changed_share_of_burnable": 0.0,
+     "tsd_over_10y_put_in_oldest_class": 0,
+     "severity_cells": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0
+     },
+     "tsd_class_cells": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "from_to": {},
+     "rules_used": 0,
+     "ads_polygons": 0,
+     "ads_years": [
+      2000,
+      2023
+     ]
+    },
+    "commit": "8abf5cc8a54d7e06e38d8bb6231adbbf57be5f73",
+    "edge": {
+     "7": null
+    },
+    "arrival_files": {
+     "arrival_seed7.npz": {
+      "sha256": "2024aaa2cd44b14700a5c648c5236b6f656b9a6aea2c219e861446d5e1c30fa0",
+      "bytes": 245389
+     }
+    }
+   }
+  ],
+  "seeds_finished": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "capped": [],
+  "edge_reached": {},
+  "seeds_not_at_edge": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7"
+  ],
+  "f1_no_rule": {
+   "cells": 0,
+   "km2": 0.0,
+   "note": "30 m cells; left at their pre-fire fuel (A38)"
+  }
  }
 }
