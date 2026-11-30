@@ -1,0 +1,105 @@
+fuel disturbance F1: {"burnable_cells": 924439, "ads_mapped_burnable": 0, "rule_found": 0, "no_rule": 0, "fuel_model_changed": 0, "changed_share_of_burnable": 0.0, "tsd_over_10y_put_in_oldest_class": 0, "severity_cells": {"low": 0, "moderate": 0, "high": 0}, "tsd_class_cells": {"1": 0, "2": 0, "3": 0}, "from_to": {}, "rules_used": 0, "ads_polygons": 0, "ads_years": [2000, 2023]}
+road rule R1 on: 30350 thin cells, L_cross 0.0 m
+grid 5973 x 6042 at 10.0 m, grid north is 0.1 deg clockwise of true north
+hour  0: wind 20 ft mean 6.0 max 8.9 m/s, temp 76 F, RH 68 %, dead moisture 12.5/12.6/14.5 %
+hour  3: wind 20 ft mean 6.9 max 11.6 m/s, temp 84 F, RH 52 %, dead moisture 9.7/10.3/11.7 %
+hour  6: wind 20 ft mean 9.7 max 14.3 m/s, temp 86 F, RH 46 %, dead moisture 8.6/8.0/10.6 %
+hour  9: wind 20 ft mean 9.9 max 13.4 m/s, temp 83 F, RH 54 %, dead moisture 9.9/7.9/11.9 %
+hour 12: wind 20 ft mean 9.1 max 13.0 m/s, temp 77 F, RH 69 %, dead moisture 12.8/10.7/14.8 %
+hour 15: wind 20 ft mean 8.1 max 13.0 m/s, temp 75 F, RH 73 %, dead moisture 13.8/13.4/15.8 %
+hour 18: wind 20 ft mean 6.8 max 12.1 m/s, temp 74 F, RH 74 %, dead moisture 14.4/12.6/16.4 %
+hour 21: wind 20 ft mean 6.3 max 10.7 m/s, temp 74 F, RH 72 %, dead moisture 13.5/13.2/15.5 %
+hour 24: wind 20 ft mean 6.3 max 9.8 m/s, temp 75 F, RH 69 %, dead moisture 12.8/14.1/14.8 %
+hour 27: wind 20 ft mean 8.8 max 13.9 m/s, temp 81 F, RH 56 %, dead moisture 10.2/10.7/12.2 %
+hour 30: wind 20 ft mean 8.9 max 12.1 m/s, temp 85 F, RH 50 %, dead moisture 9.6/8.4/11.6 %
+hour 33: wind 20 ft mean 8.5 max 10.7 m/s, temp 83 F, RH 53 %, dead moisture 9.9/7.4/11.9 %
+hour 36: wind 20 ft mean 7.0 max 9.8 m/s, temp 76 F, RH 69 %, dead moisture 12.8/8.1/14.8 %
+hour 39: wind 20 ft mean 5.4 max 8.5 m/s, temp 74 F, RH 76 %, dead moisture 15.1/11.1/17.1 %
+hour 42: wind 20 ft mean 5.2 max 6.3 m/s, temp 74 F, RH 77 %, dead moisture 15.3/12.9/17.3 %
+hour 45: wind 20 ft mean 3.9 max 5.8 m/s, temp 74 F, RH 81 %, dead moisture 17.0/14.9/19.0 %
+hour 48: wind 20 ft mean 5.0 max 8.5 m/s, temp 74 F, RH 81 %, dead moisture 17.0/15.5/19.0 %
+hour 51: wind 20 ft mean 5.7 max 8.9 m/s, temp 77 F, RH 72 %, dead moisture 13.4/11.9/15.4 %
+hour 54: wind 20 ft mean 6.6 max 9.4 m/s, temp 81 F, RH 63 %, dead moisture 11.2/9.2/13.2 %
+hour 57: wind 20 ft mean 5.4 max 9.8 m/s, temp 80 F, RH 62 %, dead moisture 11.0/8.0/13.0 %
+hour 60: wind 20 ft mean 5.1 max 9.4 m/s, temp 76 F, RH 71 %, dead moisture 13.2/9.0/15.2 %
+hour 63: wind 20 ft mean 4.1 max 8.5 m/s, temp 74 F, RH 76 %, dead moisture 14.9/11.7/16.9 %
+hour 66: wind 20 ft mean 4.3 max 8.5 m/s, temp 74 F, RH 78 %, dead moisture 15.7/13.5/17.7 %
+hour 69: wind 20 ft mean 4.3 max 7.6 m/s, temp 73 F, RH 84 %, dead moisture 17.9/15.1/19.9 %
+buildings 27072
+held-edge rule H3 on: flame under 2.44 m does not carry fire from hour 63
+ember source E3: by fireline intensity before hour 63, by fuel consumed from it on
+  seed 5 hour  0:      4 s, area 0.0 km2, embers 0, spot fires 0
+  seed 5 hour  1:      4 s, area 0.2 km2, embers 13, spot fires 1
+  seed 5 hour  2:      6 s, area 0.7 km2, embers 92, spot fires 4
+  seed 5 hour  3:      9 s, area 1.0 km2, embers 236, spot fires 6
+  seed 5 hour  4:     10 s, area 1.2 km2, embers 416, spot fires 9
+  seed 5 hour  5:     12 s, area 1.3 km2, embers 539, spot fires 9
+  seed 5 hour  6:     15 s, area 1.5 km2, embers 621, spot fires 11
+  seed 5 hour  7:     16 s, area 1.9 km2, embers 1128, spot fires 17
+  seed 5 hour  8:     19 s, area 2.3 km2, embers 1599, spot fires 19
+  seed 5 hour  9:     23 s, area 2.7 km2, embers 2258, spot fires 22
+  seed 5 hour 10:     25 s, area 3.1 km2, embers 3020, spot fires 24
+  seed 5 hour 11:     29 s, area 3.5 km2, embers 3559, spot fires 24
+  seed 5 hour 12:     31 s, area 3.9 km2, embers 4421, spot fires 25
+  seed 5 hour 13:     33 s, area 4.2 km2, embers 5325, spot fires 30
+  seed 5 hour 14:     36 s, area 4.5 km2, embers 5569, spot fires 38
+  seed 5 hour 15:     38 s, area 4.8 km2, embers 5672, spot fires 41
+  seed 5 hour 16:     41 s, area 5.1 km2, embers 5856, spot fires 43
+  seed 5 hour 17:     42 s, area 5.3 km2, embers 6009, spot fires 45
+  seed 5 hour 18:     45 s, area 5.5 km2, embers 6049, spot fires 45
+  seed 5 hour 19:     47 s, area 5.8 km2, embers 6059, spot fires 45
+  seed 5 hour 20:     49 s, area 6.1 km2, embers 6067, spot fires 45
+  seed 5 hour 21:     52 s, area 6.4 km2, embers 6095, spot fires 46
+  seed 5 hour 22:     55 s, area 6.7 km2, embers 6106, spot fires 46
+  seed 5 hour 23:     57 s, area 7.0 km2, embers 6155, spot fires 50
+  seed 5 hour 24:     59 s, area 7.3 km2, embers 6164, spot fires 55
+  seed 5 hour 25:     62 s, area 7.8 km2, embers 6228, spot fires 58
+  seed 5 hour 26:     64 s, area 8.3 km2, embers 6402, spot fires 62
+  seed 5 hour 27:     68 s, area 8.8 km2, embers 6838, spot fires 65
+  seed 5 hour 28:     70 s, area 9.3 km2, embers 7228, spot fires 66
+  seed 5 hour 29:     73 s, area 9.8 km2, embers 7366, spot fires 71
+  seed 5 hour 30:     77 s, area 10.4 km2, embers 9224, spot fires 81
+  seed 5 hour 31:     80 s, area 10.9 km2, embers 10256, spot fires 86
+  seed 5 hour 32:     82 s, area 11.5 km2, embers 10633, spot fires 90
+  seed 5 hour 33:     87 s, area 12.1 km2, embers 10903, spot fires 91
+  seed 5 hour 34:     91 s, area 13.0 km2, embers 11436, spot fires 95
+  seed 5 hour 35:     94 s, area 13.7 km2, embers 11945, spot fires 96
+  seed 5 hour 36:     99 s, area 14.3 km2, embers 12291, spot fires 104
+  seed 5 hour 37:    102 s, area 14.9 km2, embers 12402, spot fires 107
+  seed 5 hour 38:    105 s, area 15.5 km2, embers 12891, spot fires 112
+  seed 5 hour 39:    108 s, area 16.1 km2, embers 13798, spot fires 115
+  seed 5 hour 40:    111 s, area 16.5 km2, embers 14494, spot fires 120
+  seed 5 hour 41:    115 s, area 16.9 km2, embers 14875, spot fires 131
+  seed 5 hour 42:    117 s, area 17.3 km2, embers 15160, spot fires 132
+  seed 5 hour 43:    121 s, area 17.7 km2, embers 15230, spot fires 134
+  seed 5 hour 44:    125 s, area 18.0 km2, embers 15244, spot fires 138
+  seed 5 hour 45:    128 s, area 18.3 km2, embers 15251, spot fires 139
+  seed 5 hour 46:    133 s, area 18.6 km2, embers 15276, spot fires 142
+  seed 5 hour 47:    138 s, area 19.0 km2, embers 15294, spot fires 143
+  seed 5 hour 48:    142 s, area 19.4 km2, embers 15311, spot fires 143
+  seed 5 hour 49:    147 s, area 19.7 km2, embers 15342, spot fires 143
+  seed 5 hour 50:    153 s, area 21.9 km2, embers 15390, spot fires 153
+  seed 5 hour 51:    158 s, area 23.3 km2, embers 15613, spot fires 166
+  seed 5 hour 52:    162 s, area 24.8 km2, embers 15864, spot fires 181
+  seed 5 hour 53:    167 s, area 26.6 km2, embers 16005, spot fires 186
+  seed 5 hour 54:    173 s, area 28.2 km2, embers 16193, spot fires 191
+  seed 5 hour 55:    182 s, area 29.9 km2, embers 16331, spot fires 196
+  seed 5 hour 56:    190 s, area 31.5 km2, embers 16494, spot fires 197
+  seed 5 hour 57:    196 s, area 32.9 km2, embers 16574, spot fires 197
+  seed 5 hour 58:    204 s, area 34.5 km2, embers 16661, spot fires 203
+  seed 5 hour 59:    211 s, area 36.3 km2, embers 16734, spot fires 212
+  seed 5 hour 60:    218 s, area 38.0 km2, embers 16791, spot fires 219
+  seed 5 hour 61:    223 s, area 39.5 km2, embers 17155, spot fires 225
+  seed 5 hour 62:    229 s, area 40.6 km2, embers 17494, spot fires 231
+  seed 5 hour 63:    234 s, area 41.4 km2, embers 17585, spot fires 235
+  seed 5 hour 64:    238 s, area 41.5 km2, embers 17660, spot fires 242
+  seed 5 hour 65:    243 s, area 41.7 km2, embers 17680, spot fires 245
+  seed 5 hour 66:    247 s, area 41.8 km2, embers 17691, spot fires 247
+  seed 5 hour 67:    251 s, area 41.8 km2, embers 17701, spot fires 249
+  seed 5 hour 68:    255 s, area 41.9 km2, embers 17704, spot fires 249
+  seed 5 hour 69:    259 s, area 42.0 km2, embers 17713, spot fires 251
+  seed 5 hour 70:    263 s, area 42.0 km2, embers 17714, spot fires 251
+  seed 5 hour 71:    267 s, area 42.1 km2, embers 17719, spot fires 251
+  seed 5 hour 72:    271 s, area 42.2 km2, embers 17720, spot fires 251
+{'seed': 5, 'seconds': 271.3, 'burned_km2': 42.1544, 'houses_lit': 794, 'embers': 17720, 'spot_fires': 251}
+done 281.5 s
