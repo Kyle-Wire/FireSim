@@ -1,0 +1,2616 @@
+{
+ "protocol": "PROTOCOL-FIRE A36 step 3, rules results/a38/SCORING.md",
+ "overall": "fail",
+ "gates": {
+  "G1": {
+   "rule": "pooled bits per building (population B) below each of B0, B1, B2, and below each on at least two-thirds of scored fires",
+   "per_baseline": {
+    "B0": {
+     "fires": [
+      "almeda_2020",
+      "eaton_2025",
+      "palisades_2025"
+     ],
+     "M5_pooled": 1.2831120379187366,
+     "baseline_pooled": 0.7107714541666221,
+     "M5_below_pooled": false,
+     "M5_below_on": 0,
+     "of": 3,
+     "two_thirds": false
+    },
+    "B1": {
+     "fires": [
+      "eaton_2025",
+      "palisades_2025"
+     ],
+     "M5_pooled": 1.358830729247794,
+     "baseline_pooled": 0.6691453221874017,
+     "M5_below_pooled": false,
+     "M5_below_on": 0,
+     "of": 2,
+     "two_thirds": false
+    },
+    "B2": {
+     "fires": [
+      "almeda_2020",
+      "eaton_2025",
+      "palisades_2025"
+     ],
+     "M5_pooled": 1.2831120379187366,
+     "baseline_pooled": 0.6851806030419219,
+     "M5_below_pooled": false,
+     "M5_below_on": 0,
+     "of": 3,
+     "two_thirds": false
+    }
+   },
+   "would_pass": false,
+   "status": "not scored (A1/A3: three blind fires with damage records, four needed with one outside California)"
+  },
+  "G2": {
+   "rule": "median AUC (population A) >= 0.70 and >= B1's median + 0.05",
+   "M5_median_auc": 0.45991599086407453,
+   "B1_median_auc": 0.43527263730297955,
+   "B1_fires": [
+    "eaton_2025",
+    "palisades_2025"
+   ],
+   "would_pass": false,
+   "status": "not scored (A1/A3: three blind fires with damage records, four needed with one outside California)"
+  },
+  "G3": {
+   "rule": "median Jaccard >= 0.51 (A38 window: last outline inside 24 h, else first up to 72 h)",
+   "per_fire": {
+    "almeda_2020": 0.013479668325408131,
+    "eaton_2025": 0.20076508754461725,
+    "lahaina_2023": 0.20752968388868534,
+    "palisades_2025": 0.3247057179695353,
+    "smokehouse_creek_2024": 0.06990687697358171
+   },
+   "median": 0.20076508754461725,
+   "passes": false,
+   "status": "scored on 5 fires"
+  },
+  "G4": {
+   "rule": "count ratio within a factor of 1.5 on at least two-thirds of scored fires",
+   "ratio": {
+    "almeda_2020": 0.22862392529215353,
+    "eaton_2025": 1.1164221998088968,
+    "palisades_2025": 0.6153761176040906
+   },
+   "within": {
+    "almeda_2020": false,
+    "eaton_2025": true,
+    "palisades_2025": false
+   },
+   "would_pass": false,
+   "status": "not scored (A1/A3: three blind fires with damage records, four needed with one outside California)",
+   "a3_note": "A3: the USGS per-fire destroyed totals of Almeda were seen on 23 Nov, before any run"
+  },
+  "G5": {
+   "rule": "buildings with p in 20-80 % (population A, pooled): |observed destroyed fraction - mean p| <= 0.15",
+   "n": 23345,
+   "observed": 0.529064039408867,
+   "mean_p": 0.6164072729706573,
+   "gap": 0.0873432335617903,
+   "would_pass": true,
+   "status": "not scored (A1/A3: three blind fires with damage records, four needed with one outside California)"
+  }
+ },
+ "fires": {
+  "almeda_2020": {
+   "fire": "almeda_2020",
+   "runs": [
+    "/mnt/c/Users/kylew/Desktop/FireSim/runs/almeda_2020_M5_72h_ens"
+   ],
+   "run_commits": [
+    "3994e57b770cb6881ad6e64febc8714c9d739f84",
+    "56691820416a1a389764d39e1bb2ea53f8756f82"
+   ],
+   "freeze_code_commit": "52a2c69744d817d916e5601eeb0389461c490668",
+   "scored_utc": "2026-12-01T01:20:48+00:00",
+   "lahaina_pm_lag_min": null,
+   "outline_sources": [
+    {
+     "source": "NASA_FEDS_archive",
+     "used": true,
+     "time_field": "t_pass_utc",
+     "outlines": 2
+    },
+    {
+     "source": "WFIGS_Daily_Perimeters_Public",
+     "used": true,
+     "time_field": "poly_PolygonDateTime",
+     "outlines": 1
+    }
+   ],
+   "outlines_all": [
+    {
+     "source": "NASA_FEDS_archive",
+     "hours": 4.15,
+     "observed_km2": 15.5313
+    },
+    {
+     "source": "NASA_FEDS_archive",
+     "hours": 17.25,
+     "observed_km2": 23.063399999999998
+    },
+    {
+     "source": "WFIGS_Daily_Perimeters_Public",
+     "hours": 25.89,
+     "observed_km2": 11.106
+    }
+   ],
+   "window_rule": "last outline inside 24 h",
+   "window": [
+    {
+     "source": "NASA_FEDS_archive",
+     "time_field": "t_pass_utc",
+     "hours": 4.15,
+     "observed_km2": 15.5313,
+     "model_km2_mean": 17.1626625,
+     "area_ratio": 1.1050370863997219,
+     "jaccard_seeds": [
+      0.0,
+      0.12090404216114525,
+      0.0,
+      0.0,
+      0.11613615578505944,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "jaccard": 0.029630024743275585,
+     "sorensen": 0.0529787334461793,
+     "baseline_no_spread": {
+      "jaccard": 0.0,
+      "area_ratio": 5.794749956539375e-05
+     },
+     "baseline_circle": {
+      "jaccard": 0.0,
+      "sorensen": 0.0,
+      "area_ratio": 0.04120067219099496
+     }
+    },
+    {
+     "source": "NASA_FEDS_archive",
+     "time_field": "t_pass_utc",
+     "hours": 17.25,
+     "observed_km2": 23.063399999999998,
+     "model_km2_mean": 71.3831625,
+     "area_ratio": 3.0950840942792475,
+     "jaccard_seeds": [
+      0.0,
+      0.06051618912228241,
+      0.0,
+      0.0,
+      0.04732115748098264,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "jaccard": 0.013479668325408131,
+     "sorensen": 0.025561500004645812,
+     "baseline_no_spread": {
+      "jaccard": 0.0,
+      "area_ratio": 3.9022867400296575e-05
+     },
+     "baseline_circle": {
+      "jaccard": 0.0,
+      "sorensen": 0.0,
+      "area_ratio": 0.11554671037227815
+     }
+    }
+   ],
+   "g3_outline": {
+    "source": "NASA_FEDS_archive",
+    "time_field": "t_pass_utc",
+    "hours": 17.25,
+    "observed_km2": 23.063399999999998,
+    "model_km2_mean": 71.3831625,
+    "area_ratio": 3.0950840942792475,
+    "jaccard_seeds": [
+     0.0,
+     0.06051618912228241,
+     0.0,
+     0.0,
+     0.04732115748098264,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "jaccard": 0.013479668325408131,
+    "sorensen": 0.025561500004645812,
+    "baseline_no_spread": {
+     "jaccard": 0.0,
+     "area_ratio": 3.9022867400296575e-05
+    },
+    "baseline_circle": {
+     "jaccard": 0.0,
+     "sorensen": 0.0,
+     "area_ratio": 0.11554671037227815
+    }
+   },
+   "final": {
+    "observed_km2": 11.120140008389367,
+    "model_km2_72h": 151.9615125,
+    "jaccard_72h": 0.0030088292959288302
+   },
+   "arrival_time": "not computed: section 4 needs a calibration-fit sd, none was fitted (A1-A38)",
+   "E0": "E0 not run",
+   "houses": {
+    "record": "USGS CC0 release, Fire_ID OR_2020_ALMEDA_DRIVE; bldg_cond 'B' = destroyed; population A = expos_type Direct, B = Direct + Indirect (A3)",
+    "population_B": "USGS Direct + Indirect (A3)",
+    "n_records": 14976,
+    "records_in_box": 14976,
+    "no_footprint_15m": {
+     "n": 589,
+     "share": 0.039329594017094016,
+     "rule": "p = 0.7121 x share of seeds reaching the record's 30 m cell"
+    },
+    "A": {
+     "n": 4034,
+     "destroyed": 2396,
+     "scores": {
+      "M5": {
+       "bits": 2.370788119886523,
+       "auc": 0.39883041740303843,
+       "sum_p": 547.7829249999999
+      },
+      "B0": {
+       "bits": 1.2736131180546573,
+       "auc": 0.5,
+       "sum_p": 1146.9914550603953
+      },
+      "B2": {
+       "bits": 1.8218689577166833,
+       "auc": 0.38691533610147966,
+       "sum_p": 644.5483911787978
+      },
+      "no_spread": {
+       "bits": 4.5430155530740555,
+       "auc": 0.5,
+       "sum_p": 20.17
+      },
+      "climatology": {
+       "bits": 0.974379010920869,
+       "auc": 0.5,
+       "sum_p": 2396.0
+      }
+     },
+     "joined_only": {
+      "n": 3545,
+      "destroyed": 1941,
+      "M5_bits": 1.775724667898668,
+      "M5_auc": 0.46220101472233893
+     }
+    },
+    "B": {
+     "n": 14976,
+     "destroyed": 2402,
+     "scores": {
+      "M5": {
+       "bits": 0.8079236562038952,
+       "auc": 0.42786149790078704,
+       "sum_p": 2125.6184999999996
+      },
+      "B0": {
+       "bits": 0.6962303379359239,
+       "auc": 0.5,
+       "sum_p": 4258.141802425504
+      },
+      "B2": {
+       "bits": 0.720486134471781,
+       "auc": 0.3698115648284719,
+       "sum_p": 2726.9308068303226
+      },
+      "no_spread": {
+       "bits": 1.2320694657685922,
+       "auc": 0.5,
+       "sum_p": 74.88
+      },
+      "climatology": {
+       "bits": 0.6352416405682288,
+       "auc": 0.5,
+       "sum_p": 2402.0
+      }
+     }
+    },
+    "count": {
+     "modelled": 547.7829249999999,
+     "observed": 2396,
+     "ratio": 0.22862392529215353
+    },
+    "g5_bin": {
+     "n": 0,
+     "observed": null,
+     "mean_p": null,
+     "destroyed": 0,
+     "sum_p": 0.0
+    }
+   }
+  },
+  "eaton_2025": {
+   "fire": "eaton_2025",
+   "runs": [
+    "/mnt/c/Users/kylew/Desktop/FireSim/runs/eaton_2025_M5_72h_ens"
+   ],
+   "run_commits": [
+    "785358762f913d41a9f485f41ed46696ce01e1b1",
+    "a64566133da1f5bf78ac0f8f4547652c64d74a11"
+   ],
+   "freeze_code_commit": "52a2c69744d817d916e5601eeb0389461c490668",
+   "scored_utc": "2026-12-01T01:20:59+00:00",
+   "lahaina_pm_lag_min": null,
+   "outline_sources": [
+    {
+     "source": "Operational_Data_Archive_2025",
+     "used": true,
+     "time_field": "PolygonDateTime",
+     "outlines": 5
+    },
+    {
+     "source": "WFIGS_Daily_Perimeters_Public",
+     "used": true,
+     "time_field": "poly_PolygonDateTime",
+     "outlines": 1
+    }
+   ],
+   "outlines_all": [
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 4.3,
+     "observed_km2": 8.4087
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 4.8,
+     "observed_km2": 5.1633
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 4.8,
+     "observed_km2": 8.73
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 4.8,
+     "observed_km2": 5.2623
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 4.8,
+     "observed_km2": 5.2623
+    },
+    {
+     "source": "WFIGS_Daily_Perimeters_Public",
+     "hours": 11750.6,
+     "observed_km2": 56.754
+    }
+   ],
+   "window_rule": "last outline inside 24 h",
+   "window": [
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 4.3,
+     "observed_km2": 8.4087,
+     "model_km2_mean": 15.563025,
+     "area_ratio": 1.8508241464197794,
+     "jaccard_seeds": [
+      0.14926935659760088,
+      0.14626010349399135,
+      0.15021792603460923,
+      0.14918082393118057,
+      0.14917681994846937,
+      0.14767351853444569,
+      0.1449653142737019,
+      0.14680768063803043
+     ],
+     "jaccard": 0.1479439429315037,
+     "sorensen": 0.25775083569131635,
+     "baseline_no_spread": {
+      "jaccard": 0.0,
+      "area_ratio": 0.00010703200256876806
+     },
+     "baseline_circle": {
+      "jaccard": 0.0,
+      "sorensen": 0.0,
+      "area_ratio": 0.4039387776945307
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 4.8,
+     "observed_km2": 5.1633,
+     "model_km2_mean": 16.6721625,
+     "area_ratio": 3.228974202544884,
+     "jaccard_seeds": [
+      0.20124710851855576,
+      0.19346954736533387,
+      0.20383421221231088,
+      0.19829804076786067,
+      0.20663111289997987,
+      0.19591937069813176,
+      0.1907639188605956,
+      0.19763496657020257
+     ],
+     "jaccard": 0.19847478473662136,
+     "sorensen": 0.33118401835215977,
+     "baseline_no_spread": {
+      "jaccard": 0.0,
+      "area_ratio": 0.0001743071291615827
+     },
+     "baseline_circle": {
+      "jaccard": 0.0,
+      "sorensen": 0.0,
+      "area_ratio": 0.7340073208994248
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 4.8,
+     "observed_km2": 8.73,
+     "model_km2_mean": 16.6721625,
+     "area_ratio": 1.9097551546391753,
+     "jaccard_seeds": [
+      0.29328999303459485,
+      0.2840014478327753,
+      0.2995514052915866,
+      0.2888960029269185,
+      0.2980027868091036,
+      0.28476700881097283,
+      0.28384162653825573,
+      0.2897661762671217
+     ],
+     "jaccard": 0.29026455593891615,
+     "sorensen": 0.44989914511616025,
+     "baseline_no_spread": {
+      "jaccard": 0.0,
+      "area_ratio": 0.00010309278350515464
+     },
+     "baseline_circle": {
+      "jaccard": 0.0,
+      "sorensen": 0.0,
+      "area_ratio": 0.43412371134020616
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 4.8,
+     "observed_km2": 5.2623,
+     "model_km2_mean": 16.6721625,
+     "area_ratio": 3.168227296049256,
+     "jaccard_seeds": [
+      0.20357089121821556,
+      0.19574862269026377,
+      0.20610499410145497,
+      0.2005921539600296,
+      0.20894174318831854,
+      0.19820526651301917,
+      0.1930067923084282,
+      0.19995023637720827
+     ],
+     "jaccard": 0.20076508754461725,
+     "sorensen": 0.33436700989017143,
+     "baseline_no_spread": {
+      "jaccard": 0.0,
+      "area_ratio": 0.0001710278775440397
+     },
+     "baseline_circle": {
+      "jaccard": 0.0,
+      "sorensen": 0.0,
+      "area_ratio": 0.7201983923379511
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 4.8,
+     "observed_km2": 5.2623,
+     "model_km2_mean": 16.6721625,
+     "area_ratio": 3.168227296049256,
+     "jaccard_seeds": [
+      0.20357089121821556,
+      0.19574862269026377,
+      0.20610499410145497,
+      0.2005921539600296,
+      0.20894174318831854,
+      0.19820526651301917,
+      0.1930067923084282,
+      0.19995023637720827
+     ],
+     "jaccard": 0.20076508754461725,
+     "sorensen": 0.33436700989017143,
+     "baseline_no_spread": {
+      "jaccard": 0.0,
+      "area_ratio": 0.0001710278775440397
+     },
+     "baseline_circle": {
+      "jaccard": 0.0,
+      "sorensen": 0.0,
+      "area_ratio": 0.7201983923379511
+     }
+    }
+   ],
+   "g3_outline": {
+    "source": "Operational_Data_Archive_2025",
+    "time_field": "PolygonDateTime",
+    "hours": 4.8,
+    "observed_km2": 5.2623,
+    "model_km2_mean": 16.6721625,
+    "area_ratio": 3.168227296049256,
+    "jaccard_seeds": [
+     0.20357089121821556,
+     0.19574862269026377,
+     0.20610499410145497,
+     0.2005921539600296,
+     0.20894174318831854,
+     0.19820526651301917,
+     0.1930067923084282,
+     0.19995023637720827
+    ],
+    "jaccard": 0.20076508754461725,
+    "sorensen": 0.33436700989017143,
+    "baseline_no_spread": {
+     "jaccard": 0.0,
+     "area_ratio": 0.0001710278775440397
+    },
+    "baseline_circle": {
+     "jaccard": 0.0,
+     "sorensen": 0.0,
+     "area_ratio": 0.7201983923379511
+    }
+   },
+   "final": {
+    "observed_km2": 56.74167270748514,
+    "model_km2_72h": 435.5017875,
+    "jaccard_72h": 0.11071453104020867
+   },
+   "arrival_time": "not computed: section 4 needs a calibration-fit sd, none was fitted (A1-A38)",
+   "E0": "E0 not run",
+   "houses": {
+    "record": "CAL FIRE DINS (dins_eaton_2025.geojson), field DAMAGE; destroyed = 'Destroyed (>50%)'",
+    "population_B": "DINS points + Overture points within 2 km outside the final perimeter with no DINS point within 15 m, counted survived",
+    "n_records": 18428,
+    "records_in_box": 18428,
+    "no_footprint_15m": {
+     "n": 1396,
+     "share": 0.07575428695463425,
+     "rule": "p = 0.7121 x share of seeds reaching the record's 30 m cell"
+    },
+    "A": {
+     "n": 18428,
+     "destroyed": 9419,
+     "scores": {
+      "M5": {
+       "bits": 1.3689623559907274,
+       "auc": 0.45991599086407453,
+       "sum_p": 10515.580699999999
+      },
+      "B0": {
+       "bits": 1.1633106354799707,
+       "auc": 0.5,
+       "sum_p": 5239.652586478177
+      },
+      "B2": {
+       "bits": 1.4437531040453009,
+       "auc": 0.5584679738517726,
+       "sum_p": 3252.07769990242
+      },
+      "no_spread": {
+       "bits": 3.910496562768118,
+       "auc": 0.5,
+       "sum_p": 92.13999999999999
+      },
+      "climatology": {
+       "bits": 0.9996428984913329,
+       "auc": 0.5,
+       "sum_p": 9419.0
+      },
+      "B1": {
+       "bits": 1.2362668252665754,
+       "auc": 0.5291002305547374,
+       "sum_p": 4589.60167325775
+      }
+     },
+     "joined_only": {
+      "n": 17032,
+      "destroyed": 8458,
+      "M5_bits": 1.1608350469336126,
+      "M5_auc": 0.47391110857016405
+     }
+    },
+    "B": {
+     "n": 65285,
+     "destroyed": 9419,
+     "scores": {
+      "M5": {
+       "bits": 1.4578271451661375,
+       "auc": 0.4128104478324396,
+       "sum_p": 39167.72531249999
+      },
+      "B0": {
+       "bits": 0.674769850356701,
+       "auc": 0.5,
+       "sum_p": 18562.552588898834
+      },
+      "B2": {
+       "bits": 0.5607968897494156,
+       "auc": 0.6795749545192594,
+       "sum_p": 9557.58654496557
+      },
+      "no_spread": {
+       "bits": 1.1090063613104297,
+       "auc": 0.5,
+       "sum_p": 326.42499999999995
+      },
+      "climatology": {
+       "bits": 0.595326336442292,
+       "auc": 0.5,
+       "sum_p": 9418.999999999996
+      },
+      "B1": {
+       "bits": 0.6088130808947428,
+       "auc": 0.7530506220907386,
+       "sum_p": 14972.340499933462
+      }
+     }
+    },
+    "count": {
+     "modelled": 10515.580699999999,
+     "observed": 9419,
+     "ratio": 1.1164221998088968
+    },
+    "g5_bin": {
+     "n": 16362,
+     "observed": 0.5083119423053416,
+     "mean_p": 0.6356815555861139,
+     "destroyed": 8317,
+     "sum_p": 10401.021612499997
+    }
+   }
+  },
+  "lahaina_2023": {
+   "fire": "lahaina_2023",
+   "runs": [
+    "/mnt/c/Users/kylew/Desktop/FireSim/runs/lahaina_2023_am_M5_72h_ens",
+    "/mnt/c/Users/kylew/Desktop/FireSim/runs/lahaina_2023_pm_M5_72h_ens"
+   ],
+   "run_commits": [
+    "8abf5cc8a54d7e06e38d8bb6231adbbf57be5f73",
+    "cee52b8e8095c9a05fc0f75de937183e95a6b755"
+   ],
+   "freeze_code_commit": "52a2c69744d817d916e5601eeb0389461c490668",
+   "scored_utc": "2026-12-01T01:20:54+00:00",
+   "lahaina_pm_lag_min": 500.0,
+   "outline_sources": [
+    {
+     "source": "Operational_Data_Archive_2023",
+     "used": true,
+     "time_field": "PolygonDateTime",
+     "outlines": 6
+    },
+    {
+     "source": "WFIGS_Daily_Perimeters_Public",
+     "used": true,
+     "time_field": "poly_PolygonDateTime",
+     "outlines": 3
+    }
+   ],
+   "outlines_all": [
+    {
+     "source": "Operational_Data_Archive_2023",
+     "hours": 9.92,
+     "observed_km2": 10.5615
+    },
+    {
+     "source": "Operational_Data_Archive_2023",
+     "hours": 9.92,
+     "observed_km2": 9.2646
+    },
+    {
+     "source": "Operational_Data_Archive_2023",
+     "hours": 9.92,
+     "observed_km2": 8.5905
+    },
+    {
+     "source": "WFIGS_Daily_Perimeters_Public",
+     "hours": 9.92,
+     "observed_km2": 9.2646
+    },
+    {
+     "source": "WFIGS_Daily_Perimeters_Public",
+     "hours": 9.92,
+     "observed_km2": 8.5905
+    },
+    {
+     "source": "Operational_Data_Archive_2023",
+     "hours": 13.42,
+     "observed_km2": 8.7354
+    },
+    {
+     "source": "Operational_Data_Archive_2023",
+     "hours": 13.42,
+     "observed_km2": 8.7327
+    },
+    {
+     "source": "Operational_Data_Archive_2023",
+     "hours": 13.42,
+     "observed_km2": 8.5914
+    },
+    {
+     "source": "WFIGS_Daily_Perimeters_Public",
+     "hours": 13.42,
+     "observed_km2": 8.5914
+    }
+   ],
+   "window_rule": "last outline inside 24 h",
+   "window": [
+    {
+     "source": "Operational_Data_Archive_2023",
+     "time_field": "PolygonDateTime",
+     "hours": 9.92,
+     "observed_km2": 10.5615,
+     "model_km2_mean": 3.097125,
+     "area_ratio": 0.29324669791222835,
+     "jaccard_seeds": [
+      0.17313915857605178,
+      0.16910069177555725,
+      0.1705864149775646,
+      0.17014049714373938,
+      0.16940435984034388,
+      0.16976475125337448,
+      0.1701765252400124,
+      0.16942881368997148
+     ],
+     "jaccard": 0.1702176515620769,
+     "sorensen": 0.29091444842760145,
+     "baseline_no_spread": {
+      "jaccard": 8.521516829995739e-05,
+      "area_ratio": 8.521516829995739e-05
+     },
+     "baseline_circle": {
+      "jaccard": 0.11154665530464422,
+      "sorensen": 0.2007053051211285,
+      "area_ratio": 0.11154665530464422
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2023",
+     "time_field": "PolygonDateTime",
+     "hours": 9.92,
+     "observed_km2": 9.2646,
+     "model_km2_mean": 3.097125,
+     "area_ratio": 0.3342966776763163,
+     "jaccard_seeds": [
+      0.18592446012217156,
+      0.18626690790040493,
+      0.17996897086709188,
+      0.18076956184901438,
+      0.18505154639175259,
+      0.18186515112374063,
+      0.1776916451335056,
+      0.18321268528093762
+     ],
+     "jaccard": 0.1825938660835774,
+     "sorensen": 0.3087923725126684,
+     "baseline_no_spread": {
+      "jaccard": 9.714396735962697e-05,
+      "area_ratio": 9.714396735962697e-05
+     },
+     "baseline_circle": {
+      "jaccard": 0.07425238403851495,
+      "sorensen": 0.13824011031629752,
+      "area_ratio": 0.1271614532737517
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2023",
+     "time_field": "PolygonDateTime",
+     "hours": 9.92,
+     "observed_km2": 8.5905,
+     "model_km2_mean": 3.097125,
+     "area_ratio": 0.36052907281299107,
+     "jaccard_seeds": [
+      0.18889091572418826,
+      0.18947560752786405,
+      0.18247441520467836,
+      0.18353563931733138,
+      0.18806921675774135,
+      0.18502283105022832,
+      0.18059742395176762,
+      0.18602101416171768
+     ],
+     "jaccard": 0.18551088296193963,
+     "sorensen": 0.31295288459186643,
+     "baseline_no_spread": {
+      "jaccard": 0.00010476689366160294,
+      "area_ratio": 0.00010476689366160294
+     },
+     "baseline_circle": {
+      "jaccard": 0.05758550131540485,
+      "sorensen": 0.10889994472084025,
+      "area_ratio": 0.13713986380303825
+     }
+    },
+    {
+     "source": "WFIGS_Daily_Perimeters_Public",
+     "time_field": "poly_PolygonDateTime",
+     "hours": 9.92,
+     "observed_km2": 9.2646,
+     "model_km2_mean": 3.097125,
+     "area_ratio": 0.3342966776763163,
+     "jaccard_seeds": [
+      0.18592446012217156,
+      0.18626690790040493,
+      0.17996897086709188,
+      0.18076956184901438,
+      0.18505154639175259,
+      0.18186515112374063,
+      0.1776916451335056,
+      0.18321268528093762
+     ],
+     "jaccard": 0.1825938660835774,
+     "sorensen": 0.3087923725126684,
+     "baseline_no_spread": {
+      "jaccard": 9.714396735962697e-05,
+      "area_ratio": 9.714396735962697e-05
+     },
+     "baseline_circle": {
+      "jaccard": 0.07425238403851495,
+      "sorensen": 0.13824011031629752,
+      "area_ratio": 0.1271614532737517
+     }
+    },
+    {
+     "source": "WFIGS_Daily_Perimeters_Public",
+     "time_field": "poly_PolygonDateTime",
+     "hours": 9.92,
+     "observed_km2": 8.5905,
+     "model_km2_mean": 3.097125,
+     "area_ratio": 0.36052907281299107,
+     "jaccard_seeds": [
+      0.18889091572418826,
+      0.18947560752786405,
+      0.18247441520467836,
+      0.18353563931733138,
+      0.18806921675774135,
+      0.18502283105022832,
+      0.18059742395176762,
+      0.18602101416171768
+     ],
+     "jaccard": 0.18551088296193963,
+     "sorensen": 0.31295288459186643,
+     "baseline_no_spread": {
+      "jaccard": 0.00010476689366160294,
+      "area_ratio": 0.00010476689366160294
+     },
+     "baseline_circle": {
+      "jaccard": 0.05758550131540485,
+      "sorensen": 0.10889994472084025,
+      "area_ratio": 0.13713986380303825
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2023",
+     "time_field": "PolygonDateTime",
+     "hours": 13.42,
+     "observed_km2": 8.7354,
+     "model_km2_mean": 4.422825,
+     "area_ratio": 0.5063105295693385,
+     "jaccard_seeds": [
+      0.15429197994987467,
+      0.14899487583760346,
+      0.15075973409306742,
+      0.1468199233716475,
+      0.14866141732283464,
+      0.15016983963978198,
+      0.14940065094863855,
+      0.14897490698963034
+     ],
+     "jaccard": 0.1497591660191348,
+     "sorensen": 0.2604998786854826,
+     "baseline_no_spread": {
+      "jaccard": 0.0,
+      "area_ratio": 0.0001030290541932825
+     },
+     "baseline_circle": {
+      "jaccard": 0.011266613854414223,
+      "sorensen": 0.02228218295761163,
+      "area_ratio": 0.1837008036266227
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2023",
+     "time_field": "PolygonDateTime",
+     "hours": 13.42,
+     "observed_km2": 8.7327,
+     "model_km2_mean": 4.422825,
+     "area_ratio": 0.5064670720395754,
+     "jaccard_seeds": [
+      0.1565934065934066,
+      0.15111778181530927,
+      0.15289452815226012,
+      0.1491436909607557,
+      0.1507811267161117,
+      0.15239075364154528,
+      0.1515392570201257,
+      0.1511065281192988
+     ],
+     "jaccard": 0.15194588412735166,
+     "sorensen": 0.26380186841999376,
+     "baseline_no_spread": {
+      "jaccard": 0.0,
+      "area_ratio": 0.00010306090899721736
+     },
+     "baseline_circle": {
+      "jaccard": 0.012249933903234336,
+      "sorensen": 0.024203378025422252,
+      "area_ratio": 0.18375760074203853
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2023",
+     "time_field": "PolygonDateTime",
+     "hours": 13.42,
+     "observed_km2": 8.5914,
+     "model_km2_mean": 4.422825,
+     "area_ratio": 0.5147967735177037,
+     "jaccard_seeds": [
+      0.2169630186159112,
+      0.20799463672169613,
+      0.2055495012155252,
+      0.21241401899770718,
+      0.2068590547887913,
+      0.20613116676438561,
+      0.20095613520087227,
+      0.20336993880459384
+     ],
+     "jaccard": 0.20752968388868534,
+     "sorensen": 0.34370054083611234,
+     "baseline_no_spread": {
+      "jaccard": 0.00010475591870940707,
+      "area_ratio": 0.00010475591870940707
+     },
+     "baseline_circle": {
+      "jaccard": 0.0716042376087779,
+      "sorensen": 0.133639332686027,
+      "area_ratio": 0.18677980305887282
+     }
+    },
+    {
+     "source": "WFIGS_Daily_Perimeters_Public",
+     "time_field": "poly_PolygonDateTime",
+     "hours": 13.42,
+     "observed_km2": 8.5914,
+     "model_km2_mean": 4.422825,
+     "area_ratio": 0.5147967735177037,
+     "jaccard_seeds": [
+      0.2169630186159112,
+      0.20799463672169613,
+      0.2055495012155252,
+      0.21241401899770718,
+      0.2068590547887913,
+      0.20613116676438561,
+      0.20095613520087227,
+      0.20336993880459384
+     ],
+     "jaccard": 0.20752968388868534,
+     "sorensen": 0.34370054083611234,
+     "baseline_no_spread": {
+      "jaccard": 0.00010475591870940707,
+      "area_ratio": 0.00010475591870940707
+     },
+     "baseline_circle": {
+      "jaccard": 0.0716042376087779,
+      "sorensen": 0.133639332686027,
+      "area_ratio": 0.18677980305887282
+     }
+    }
+   ],
+   "g3_outline": {
+    "source": "WFIGS_Daily_Perimeters_Public",
+    "time_field": "poly_PolygonDateTime",
+    "hours": 13.42,
+    "observed_km2": 8.5914,
+    "model_km2_mean": 4.422825,
+    "area_ratio": 0.5147967735177037,
+    "jaccard_seeds": [
+     0.2169630186159112,
+     0.20799463672169613,
+     0.2055495012155252,
+     0.21241401899770718,
+     0.2068590547887913,
+     0.20613116676438561,
+     0.20095613520087227,
+     0.20336993880459384
+    ],
+    "jaccard": 0.20752968388868534,
+    "sorensen": 0.34370054083611234,
+    "baseline_no_spread": {
+     "jaccard": 0.00010475591870940707,
+     "area_ratio": 0.00010475591870940707
+    },
+    "baseline_circle": {
+     "jaccard": 0.0716042376087779,
+     "sorensen": 0.133639332686027,
+     "area_ratio": 0.18677980305887282
+    }
+   },
+   "final": {
+    "observed_km2": 8.594456960138094,
+    "model_km2_72h": 42.717150000000004,
+    "jaccard_72h": 0.09676117953269632
+   },
+   "arrival_time": "not computed: section 4 needs a calibration-fit sd, none was fitted (A1-A38)",
+   "E0": "E0 not run",
+   "houses": "not scored: no open damage record (A1, A2)"
+  },
+  "palisades_2025": {
+   "fire": "palisades_2025",
+   "runs": [
+    "/mnt/c/Users/kylew/Desktop/FireSim/runs/palisades_2025_M5_72h_ens"
+   ],
+   "run_commits": [
+    "01cebf1b9ba6dd2343c5e7adb92712915ebcb606"
+   ],
+   "freeze_code_commit": "52a2c69744d817d916e5601eeb0389461c490668",
+   "scored_utc": "2026-12-01T01:21:08+00:00",
+   "lahaina_pm_lag_min": null,
+   "outline_sources": [
+    {
+     "source": "Operational_Data_Archive_2025",
+     "used": true,
+     "time_field": "PolygonDateTime",
+     "outlines": 33
+    },
+    {
+     "source": "WFIGS_Daily_Perimeters_Public",
+     "used": true,
+     "time_field": "poly_PolygonDateTime",
+     "outlines": 1
+    }
+   ],
+   "outlines_all": [
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 11.51,
+     "observed_km2": 11.8161
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 11.8161
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 47.7549
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 64.0314
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 64.0314
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 64.8279
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 79.4196
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 78.3711
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 78.3711
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 82.2942
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 82.2942
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 83.9907
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 84.00959999999999
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 83.9448
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 83.9448
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 87.3378
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 91.6443
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 95.6862
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 96.0795
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 96.0831
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 96.354
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 96.354
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 96.1758
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 96.1551
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 96.1434
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 96.1434
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 96.1434
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 96.1362
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 96.1362
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 96.1182
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 96.12089999999999
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 96.1137
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "observed_km2": 96.1137
+    },
+    {
+     "source": "WFIGS_Daily_Perimeters_Public",
+     "hours": 20.03,
+     "observed_km2": 96.1137
+    }
+   ],
+   "window_rule": "last outline inside 24 h",
+   "window": [
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 11.51,
+     "observed_km2": 11.8161,
+     "model_km2_mean": 16.460324999999997,
+     "area_ratio": 1.3930421204966106,
+     "jaccard_seeds": [
+      0.3481529769665363,
+      0.33976637887252414,
+      0.34570974803622784,
+      0.33497619246512406,
+      0.343871325568497,
+      0.34525034293552814,
+      0.3490313094620308,
+      0.34508707804773164
+     ],
+     "jaccard": 0.343980669044275,
+     "sorensen": 0.5118681123614979,
+     "baseline_no_spread": {
+      "jaccard": 7.616726331022927e-05,
+      "area_ratio": 7.616726331022927e-05
+     },
+     "baseline_circle": {
+      "jaccard": 0.5882813723954253,
+      "sorensen": 0.7407772736239889,
+      "area_ratio": 1.3165511463173127
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 11.8161,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 2.6829156828395155,
+     "jaccard_seeds": [
+      0.2530973913952637,
+      0.24655893148450245,
+      0.24917432139539683,
+      0.2509412895017008,
+      0.24803763647055815,
+      0.253106844175807,
+      0.2540451379797874,
+      0.2486314220360328
+     ],
+     "jaccard": 0.25044912180488116,
+     "sorensen": 0.40056787658788295,
+     "baseline_no_spread": {
+      "jaccard": 7.616726331022927e-05,
+      "area_ratio": 7.616726331022927e-05
+     },
+     "baseline_circle": {
+      "jaccard": 0.41992707204099733,
+      "sorensen": 0.5914769572459745,
+      "area_ratio": 2.2922537893213497
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 47.7549,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.6638397316296338,
+     "jaccard_seeds": [
+      0.4977501278336458,
+      0.5134329375287484,
+      0.5046410627607937,
+      0.5039430561245392,
+      0.5112821648132695,
+      0.4994293890204228,
+      0.49799594071395675,
+      0.503362885967594
+     ],
+     "jaccard": 0.5039796955953713,
+     "sorensen": 0.6701772953612848,
+     "baseline_no_spread": {
+      "jaccard": 1.8846233580218995e-05,
+      "area_ratio": 1.8846233580218995e-05
+     },
+     "baseline_circle": {
+      "jaccard": 0.26280941533788915,
+      "sorensen": 0.4162297368800808,
+      "area_ratio": 0.5671773995966906
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 64.0314,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.4950945942147134,
+     "jaccard_seeds": [
+      0.47178197880349476,
+      0.4865969634614315,
+      0.4790572278273437,
+      0.4776183783934212,
+      0.48586171884779616,
+      0.4735124626813858,
+      0.47231605432531243,
+      0.47889180227799283
+     ],
+     "jaccard": 0.4782045733272723,
+     "sorensen": 0.6469896325812772,
+     "baseline_no_spread": {
+      "jaccard": 1.4055603969302561e-05,
+      "area_ratio": 1.4055603969302561e-05
+     },
+     "baseline_circle": {
+      "jaccard": 0.3016160759054268,
+      "sorensen": 0.4634486028387709,
+      "area_ratio": 0.42300340145616055
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 64.0314,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.4950945942147134,
+     "jaccard_seeds": [
+      0.47178197880349476,
+      0.4865969634614315,
+      0.4790572278273437,
+      0.4776183783934212,
+      0.48586171884779616,
+      0.4735124626813858,
+      0.47231605432531243,
+      0.47889180227799283
+     ],
+     "jaccard": 0.4782045733272723,
+     "sorensen": 0.6469896325812772,
+     "baseline_no_spread": {
+      "jaccard": 1.4055603969302561e-05,
+      "area_ratio": 1.4055603969302561e-05
+     },
+     "baseline_circle": {
+      "jaccard": 0.3016160759054268,
+      "sorensen": 0.4634486028387709,
+      "area_ratio": 0.42300340145616055
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 64.8279,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.48901167552859187,
+     "jaccard_seeds": [
+      0.4682084896456006,
+      0.4828411482332228,
+      0.47538391740104763,
+      0.4738747419132829,
+      0.48219396741523557,
+      0.4700225311864593,
+      0.4688148973332783,
+      0.4752669576436356
+     ],
+     "jaccard": 0.47457583134647036,
+     "sorensen": 0.6436604365588792,
+     "baseline_no_spread": {
+      "jaccard": 1.3882911524204856e-05,
+      "area_ratio": 1.3882911524204856e-05
+     },
+     "baseline_circle": {
+      "jaccard": 0.31004669300631127,
+      "sorensen": 0.4733368583906155,
+      "area_ratio": 0.41780622232094516
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 79.4196,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.39916594895970264,
+     "jaccard_seeds": [
+      0.38551612322104123,
+      0.3975974216232054,
+      0.39148849888480863,
+      0.3897468268818901,
+      0.39739975643859093,
+      0.38709641104156345,
+      0.38587893331530737,
+      0.3915537956171534
+     ],
+     "jaccard": 0.3907847208779451,
+     "sorensen": 0.5619482772262199,
+     "baseline_no_spread": {
+      "jaccard": 1.1332215221431486e-05,
+      "area_ratio": 1.1332215221431486e-05
+     },
+     "baseline_circle": {
+      "jaccard": 0.3380407498699713,
+      "sorensen": 0.5052772120771681,
+      "area_ratio": 0.34104301708898055
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 78.3711,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.4045062529427302,
+     "jaccard_seeds": [
+      0.3900375189590485,
+      0.40227825273082146,
+      0.39607292807594013,
+      0.3942960874082362,
+      0.40206491696932317,
+      0.3916851011425574,
+      0.3905506419400856,
+      0.3961328988446551
+     ],
+     "jaccard": 0.3953897932588334,
+     "sorensen": 0.5666940329713726,
+     "baseline_no_spread": {
+      "jaccard": 1.1483825032441806e-05,
+      "area_ratio": 1.1483825032441806e-05
+     },
+     "baseline_circle": {
+      "jaccard": 0.3405562483553949,
+      "sorensen": 0.5080819977128032,
+      "area_ratio": 0.34560571435133614
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 78.3711,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.4045062529427302,
+     "jaccard_seeds": [
+      0.3900375189590485,
+      0.40227825273082146,
+      0.39607292807594013,
+      0.3942960874082362,
+      0.40206491696932317,
+      0.3916851011425574,
+      0.3905506419400856,
+      0.3961328988446551
+     ],
+     "jaccard": 0.3953897932588334,
+     "sorensen": 0.5666940329713726,
+     "baseline_no_spread": {
+      "jaccard": 1.1483825032441806e-05,
+      "area_ratio": 1.1483825032441806e-05
+     },
+     "baseline_circle": {
+      "jaccard": 0.3405562483553949,
+      "sorensen": 0.5080819977128032,
+      "area_ratio": 0.34560571435133614
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 82.2942,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.38522277390144144,
+     "jaccard_seeds": [
+      0.3713733285538936,
+      0.3830615351163296,
+      0.37715856852538115,
+      0.37548392709556744,
+      0.3828623022866218,
+      0.37294449875095037,
+      0.37183417030805016,
+      0.37721002420308886
+     ],
+     "jaccard": 0.37649104435498537,
+     "sorensen": 0.5470161441930337,
+     "baseline_no_spread": {
+      "jaccard": 1.0936372186618256e-05,
+      "area_ratio": 1.0936372186618256e-05
+     },
+     "baseline_circle": {
+      "jaccard": 0.32596884001047394,
+      "sorensen": 0.4916689294265755,
+      "area_ratio": 0.32913012095627636
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 82.2942,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.38522277390144144,
+     "jaccard_seeds": [
+      0.3713733285538936,
+      0.3830615351163296,
+      0.37715856852538115,
+      0.37548392709556744,
+      0.3828623022866218,
+      0.37294449875095037,
+      0.37183417030805016,
+      0.37721002420308886
+     ],
+     "jaccard": 0.37649104435498537,
+     "sorensen": 0.5470161441930337,
+     "baseline_no_spread": {
+      "jaccard": 1.0936372186618256e-05,
+      "area_ratio": 1.0936372186618256e-05
+     },
+     "baseline_circle": {
+      "jaccard": 0.32596884001047394,
+      "sorensen": 0.4916689294265755,
+      "area_ratio": 0.32913012095627636
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 83.9907,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.3774417881979791,
+     "jaccard_seeds": [
+      0.3639218274327805,
+      0.37536888083950354,
+      0.3695874422270026,
+      0.3679415180997645,
+      0.37516922322542134,
+      0.3654621893459635,
+      0.36436841600715786,
+      0.3696475293016528
+     ],
+     "jaccard": 0.3689333783099058,
+     "sorensen": 0.5389948735764364,
+     "baseline_no_spread": {
+      "jaccard": 1.0715472070122049e-05,
+      "area_ratio": 1.0715472070122049e-05
+     },
+     "baseline_circle": {
+      "jaccard": 0.3199503753930397,
+      "sorensen": 0.48479152149605403,
+      "area_ratio": 0.32248213195032305
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 84.00959999999999,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.3773568735001714,
+     "jaccard_seeds": [
+      0.36384049719582406,
+      0.3752849200093731,
+      0.36950480712924416,
+      0.36785919754533253,
+      0.3750852587603376,
+      0.3653805226866434,
+      0.3642869313341285,
+      0.3695649862297034
+     ],
+     "jaccard": 0.3688508901113233,
+     "sorensen": 0.5389068367038687,
+     "baseline_no_spread": {
+      "jaccard": 1.0713061364415496e-05,
+      "area_ratio": 1.0713061364415496e-05
+     },
+     "baseline_circle": {
+      "jaccard": 0.3193847666688044,
+      "sorensen": 0.4841419648571359,
+      "area_ratio": 0.32240958176208434
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 83.9448,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.3776481687966378,
+     "jaccard_seeds": [
+      0.36411949518078707,
+      0.3755729422047882,
+      0.3697882814248117,
+      0.368141592920354,
+      0.37537329351535836,
+      0.3656606747316408,
+      0.3645664592036832,
+      0.36984814464036775
+     ],
+     "jaccard": 0.3691338604777239,
+     "sorensen": 0.5392087972094184,
+     "baseline_no_spread": {
+      "jaccard": 1.0721331160476885e-05,
+      "area_ratio": 1.0721331160476885e-05
+     },
+     "baseline_circle": {
+      "jaccard": 0.3196307468497957,
+      "sorensen": 0.4844245219548177,
+      "area_ratio": 0.32265846127455183
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 83.9448,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.3776481687966378,
+     "jaccard_seeds": [
+      0.36411949518078707,
+      0.3755729422047882,
+      0.3697882814248117,
+      0.368141592920354,
+      0.37537329351535836,
+      0.3656606747316408,
+      0.3645664592036832,
+      0.36984814464036775
+     ],
+     "jaccard": 0.3691338604777239,
+     "sorensen": 0.5392087972094184,
+     "baseline_no_spread": {
+      "jaccard": 1.0721331160476885e-05,
+      "area_ratio": 1.0721331160476885e-05
+     },
+     "baseline_circle": {
+      "jaccard": 0.3196307468497957,
+      "sorensen": 0.4844245219548177,
+      "area_ratio": 0.32265846127455183
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 87.3378,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.36297685538220564,
+     "jaccard_seeds": [
+      0.35006399426611373,
+      0.36106328906378093,
+      0.35550752399586155,
+      0.35391553915539153,
+      0.36086332410540345,
+      0.3515469828204026,
+      0.35048462121677837,
+      0.35558261118670775
+     ],
+     "jaccard": 0.354878485726305,
+     "sorensen": 0.5238398629717661,
+     "baseline_no_spread": {
+      "jaccard": 1.0304816471218647e-05,
+      "area_ratio": 1.0304816471218647e-05
+     },
+     "baseline_circle": {
+      "jaccard": 0.3072406843793699,
+      "sorensen": 0.4700598566900273,
+      "area_ratio": 0.3101234517013252
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 91.6443,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.3459200408536046,
+     "jaccard_seeds": [
+      0.3337140068326013,
+      0.3441862282526937,
+      0.3388961584282171,
+      0.3373687038936929,
+      0.34398670771636614,
+      0.3351291736206678,
+      0.3341049156631213,
+      0.33898718373875897
+     ],
+     "jaccard": 0.3382966347682649,
+     "sorensen": 0.5055507791518195,
+     "baseline_no_spread": {
+      "jaccard": 9.820578039223389e-06,
+      "area_ratio": 9.820578039223389e-06
+     },
+     "baseline_circle": {
+      "jaccard": 0.2928332729001088,
+      "sorensen": 0.4530101120359,
+      "area_ratio": 0.2955502960904279
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 95.6862,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.3313079629037416,
+     "jaccard_seeds": [
+      0.31969964746916524,
+      0.32972113045105744,
+      0.32465831594899763,
+      0.3231869407315886,
+      0.3295226859914237,
+      0.32105656848994857,
+      0.3200658694960609,
+      0.32476148649280023
+     ],
+     "jaccard": 0.3240840806338803,
+     "sorensen": 0.48951034252711517,
+     "baseline_no_spread": {
+      "jaccard": 9.405745029063752e-06,
+      "area_ratio": 9.405745029063752e-06
+     },
+     "baseline_circle": {
+      "jaccard": 0.2804884917207975,
+      "sorensen": 0.4380960758871955,
+      "area_ratio": 0.28306589664967363
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 96.0795,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.3299517586998267,
+     "jaccard_seeds": [
+      0.3207848186296462,
+      0.33079681051707716,
+      0.3251266454580227,
+      0.324252895031752,
+      0.32960570532447164,
+      0.3221262384088662,
+      0.3211631814787155,
+      0.3247105290123054
+     ],
+     "jaccard": 0.3248208529826071,
+     "sorensen": 0.49035162425458173,
+     "baseline_no_spread": {
+      "jaccard": 9.367242752095921e-06,
+      "area_ratio": 9.367242752095921e-06
+     },
+     "baseline_circle": {
+      "jaccard": 0.27934261328048315,
+      "sorensen": 0.4366971136280599,
+      "area_ratio": 0.28190717062432674
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 96.0831,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.3299393962101556,
+     "jaccard_seeds": [
+      0.32077284770683284,
+      0.33078445651970945,
+      0.32511451307454775,
+      0.32424078293675995,
+      0.32959339879774485,
+      0.3221142185488535,
+      0.32115118927597924,
+      0.32469843044106006
+     ],
+     "jaccard": 0.3248087296626859,
+     "sorensen": 0.49033781006032784,
+     "baseline_no_spread": {
+      "jaccard": 9.366891784299216e-06,
+      "area_ratio": 9.366891784299216e-06
+     },
+     "baseline_circle": {
+      "jaccard": 0.27933216793022536,
+      "sorensen": 0.4366843497449837,
+      "area_ratio": 0.2818966082484849
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 96.354,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.3290117691014384,
+     "jaccard_seeds": [
+      0.3198745918186977,
+      0.32985745808001343,
+      0.3242041416265094,
+      0.3233319364901988,
+      0.32866996174359836,
+      0.321212290346887,
+      0.32025133814289036,
+      0.323790592256818
+     ],
+     "jaccard": 0.32389903881320165,
+     "sorensen": 0.48930052023910575,
+     "baseline_no_spread": {
+      "jaccard": 9.340556697179152e-06,
+      "area_ratio": 9.340556697179152e-06
+     },
+     "baseline_circle": {
+      "jaccard": 0.27854839010384624,
+      "sorensen": 0.4357260034267799,
+      "area_ratio": 0.2811040538016066
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 96.354,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.3290117691014384,
+     "jaccard_seeds": [
+      0.3198745918186977,
+      0.32985745808001343,
+      0.3242041416265094,
+      0.3233319364901988,
+      0.32866996174359836,
+      0.321212290346887,
+      0.32025133814289036,
+      0.323790592256818
+     ],
+     "jaccard": 0.32389903881320165,
+     "sorensen": 0.48930052023910575,
+     "baseline_no_spread": {
+      "jaccard": 9.340556697179152e-06,
+      "area_ratio": 9.340556697179152e-06
+     },
+     "baseline_circle": {
+      "jaccard": 0.27854839010384624,
+      "sorensen": 0.4357260034267799,
+      "area_ratio": 0.2811040538016066
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 96.1758,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.32962138084632514,
+     "jaccard_seeds": [
+      0.3204649038595968,
+      0.33046665858276825,
+      0.3248024157470922,
+      0.32392920783303947,
+      0.3292768219331375,
+      0.3218050157966841,
+      0.3208426982010128,
+      0.3243872024418843
+     ],
+     "jaccard": 0.32449686554940194,
+     "sorensen": 0.48998236243342363,
+     "baseline_no_spread": {
+      "jaccard": 9.35786341262563e-06,
+      "area_ratio": 9.35786341262563e-06
+     },
+     "baseline_circle": {
+      "jaccard": 0.2790634689379506,
+      "sorensen": 0.4363559365348248,
+      "area_ratio": 0.2816248994029683
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 96.1551,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.3296923408118758,
+     "jaccard_seeds": [
+      0.3205336167356528,
+      0.3305375702050641,
+      0.3248720554100286,
+      0.323998730917099,
+      0.32934746110510016,
+      0.32187400958257983,
+      0.3209115331517481,
+      0.32445664820589193
+     ],
+     "jaccard": 0.32456645316414556,
+     "sorensen": 0.49006168953722595,
+     "baseline_no_spread": {
+      "jaccard": 9.359877947191568e-06,
+      "area_ratio": 9.359877947191568e-06
+     },
+     "baseline_circle": {
+      "jaccard": 0.2791234248456372,
+      "sorensen": 0.43642922867950984,
+      "area_ratio": 0.2816855268207303
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 96.1434,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.3297324621346863,
+     "jaccard_seeds": [
+      0.3205724674840334,
+      0.3305776641504857,
+      0.32491143016968116,
+      0.3240380397756437,
+      0.329387401001875,
+      0.3219130191581597,
+      0.3209504529298169,
+      0.3244959133138463
+     ],
+     "jaccard": 0.32460579849794274,
+     "sorensen": 0.49010653795896186,
+     "baseline_no_spread": {
+      "jaccard": 9.361016980884803e-06,
+      "area_ratio": 9.361016980884803e-06
+     },
+     "baseline_circle": {
+      "jaccard": 0.27915732436472346,
+      "sorensen": 0.43647066556627545,
+      "area_ratio": 0.2817198060397282
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 96.1434,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.3297324621346863,
+     "jaccard_seeds": [
+      0.3205724674840334,
+      0.3305776641504857,
+      0.32491143016968116,
+      0.3240380397756437,
+      0.329387401001875,
+      0.3219130191581597,
+      0.3209504529298169,
+      0.3244959133138463
+     ],
+     "jaccard": 0.32460579849794274,
+     "sorensen": 0.49010653795896186,
+     "baseline_no_spread": {
+      "jaccard": 9.361016980884803e-06,
+      "area_ratio": 9.361016980884803e-06
+     },
+     "baseline_circle": {
+      "jaccard": 0.27915732436472346,
+      "sorensen": 0.43647066556627545,
+      "area_ratio": 0.2817198060397282
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 96.1434,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.3297324621346863,
+     "jaccard_seeds": [
+      0.3205724674840334,
+      0.3305776641504857,
+      0.32491143016968116,
+      0.3240380397756437,
+      0.329387401001875,
+      0.3219130191581597,
+      0.3209504529298169,
+      0.3244959133138463
+     ],
+     "jaccard": 0.32460579849794274,
+     "sorensen": 0.49010653795896186,
+     "baseline_no_spread": {
+      "jaccard": 9.361016980884803e-06,
+      "area_ratio": 9.361016980884803e-06
+     },
+     "baseline_circle": {
+      "jaccard": 0.27915732436472346,
+      "sorensen": 0.43647066556627545,
+      "area_ratio": 0.2817198060397282
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 96.1362,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.32975715703345876,
+     "jaccard_seeds": [
+      0.3205963803183306,
+      0.3306023421826156,
+      0.3249356655353746,
+      0.3240622345836872,
+      0.3294119842150927,
+      0.32193702975097194,
+      0.3209744082550404,
+      0.32452008118122405
+     ],
+     "jaccard": 0.32463001575279216,
+     "sorensen": 0.49013414106803493,
+     "baseline_no_spread": {
+      "jaccard": 9.36171806249883e-06,
+      "area_ratio": 9.36171806249883e-06
+     },
+     "baseline_circle": {
+      "jaccard": 0.2791781897002766,
+      "sorensen": 0.43649616910008543,
+      "area_ratio": 0.28174090509090227
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 96.1362,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.32975715703345876,
+     "jaccard_seeds": [
+      0.3205963803183306,
+      0.3306023421826156,
+      0.3249356655353746,
+      0.3240622345836872,
+      0.3294119842150927,
+      0.32193702975097194,
+      0.3209744082550404,
+      0.32452008118122405
+     ],
+     "jaccard": 0.32463001575279216,
+     "sorensen": 0.49013414106803493,
+     "baseline_no_spread": {
+      "jaccard": 9.36171806249883e-06,
+      "area_ratio": 9.36171806249883e-06
+     },
+     "baseline_circle": {
+      "jaccard": 0.2791781897002766,
+      "sorensen": 0.43649616910008543,
+      "area_ratio": 0.28174090509090227
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 96.1182,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.32981891046648815,
+     "jaccard_seeds": [
+      0.3206561780148657,
+      0.33066405338559895,
+      0.32499626977021784,
+      0.3241227374140007,
+      0.3294734583049519,
+      0.3219970719061518,
+      0.32103431221597006,
+      0.32458051660241727
+     ],
+     "jaccard": 0.32469057470177176,
+     "sorensen": 0.490203162445686,
+     "baseline_no_spread": {
+      "jaccard": 9.363471226052922e-06,
+      "area_ratio": 9.363471226052922e-06
+     },
+     "baseline_circle": {
+      "jaccard": 0.2792303666878481,
+      "sorensen": 0.43655994097579864,
+      "area_ratio": 0.2817936665480627
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 96.12089999999999,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.3298096459770976,
+     "jaccard_seeds": [
+      0.3206472069383568,
+      0.3306547952364953,
+      0.32498717769384994,
+      0.3241136605492598,
+      0.32946423572881484,
+      0.321988064155166,
+      0.32102532519642424,
+      0.324571449854279
+     ],
+     "jaccard": 0.32468148941908076,
+     "sorensen": 0.49019280799979636,
+     "baseline_no_spread": {
+      "jaccard": 9.363208209660958e-06,
+      "area_ratio": 9.363208209660958e-06
+     },
+     "baseline_circle": {
+      "jaccard": 0.2792225388964164,
+      "sorensen": 0.4365503740065451,
+      "area_ratio": 0.2817857510697465
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 96.1137,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.32983435243883025,
+     "jaccard_seeds": [
+      0.3206711309246237,
+      0.33067948478626097,
+      0.3250114243614015,
+      0.3241378666517299,
+      0.3294888304126309,
+      0.3220120859444942,
+      0.3210492917001064,
+      0.3245956289750347
+     ],
+     "jaccard": 0.3247057179695353,
+     "sorensen": 0.49022042082762773,
+     "baseline_no_spread": {
+      "jaccard": 9.363909619544351e-06,
+      "area_ratio": 9.363909619544351e-06
+     },
+     "baseline_circle": {
+      "jaccard": 0.27923145933014354,
+      "sorensen": 0.4365612763719245,
+      "area_ratio": 0.2818068600001873
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "time_field": "PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 96.1137,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.32983435243883025,
+     "jaccard_seeds": [
+      0.3206711309246237,
+      0.33067948478626097,
+      0.3250114243614015,
+      0.3241378666517299,
+      0.3294888304126309,
+      0.3220120859444942,
+      0.3210492917001064,
+      0.3245956289750347
+     ],
+     "jaccard": 0.3247057179695353,
+     "sorensen": 0.49022042082762773,
+     "baseline_no_spread": {
+      "jaccard": 9.363909619544351e-06,
+      "area_ratio": 9.363909619544351e-06
+     },
+     "baseline_circle": {
+      "jaccard": 0.27923145933014354,
+      "sorensen": 0.4365612763719245,
+      "area_ratio": 0.2818068600001873
+     }
+    },
+    {
+     "source": "WFIGS_Daily_Perimeters_Public",
+     "time_field": "poly_PolygonDateTime",
+     "hours": 20.03,
+     "observed_km2": 96.1137,
+     "model_km2_mean": 31.7016,
+     "area_ratio": 0.32983435243883025,
+     "jaccard_seeds": [
+      0.3206711309246237,
+      0.33067948478626097,
+      0.3250114243614015,
+      0.3241378666517299,
+      0.3294888304126309,
+      0.3220120859444942,
+      0.3210492917001064,
+      0.3245956289750347
+     ],
+     "jaccard": 0.3247057179695353,
+     "sorensen": 0.49022042082762773,
+     "baseline_no_spread": {
+      "jaccard": 9.363909619544351e-06,
+      "area_ratio": 9.363909619544351e-06
+     },
+     "baseline_circle": {
+      "jaccard": 0.27923145933014354,
+      "sorensen": 0.4365612763719245,
+      "area_ratio": 0.2818068600001873
+     }
+    }
+   ],
+   "g3_outline": {
+    "source": "WFIGS_Daily_Perimeters_Public",
+    "time_field": "poly_PolygonDateTime",
+    "hours": 20.03,
+    "observed_km2": 96.1137,
+    "model_km2_mean": 31.7016,
+    "area_ratio": 0.32983435243883025,
+    "jaccard_seeds": [
+     0.3206711309246237,
+     0.33067948478626097,
+     0.3250114243614015,
+     0.3241378666517299,
+     0.3294888304126309,
+     0.3220120859444942,
+     0.3210492917001064,
+     0.3245956289750347
+    ],
+    "jaccard": 0.3247057179695353,
+    "sorensen": 0.49022042082762773,
+    "baseline_no_spread": {
+     "jaccard": 9.363909619544351e-06,
+     "area_ratio": 9.363909619544351e-06
+    },
+    "baseline_circle": {
+     "jaccard": 0.27923145933014354,
+     "sorensen": 0.4365612763719245,
+     "area_ratio": 0.2818068600001873
+    }
+   },
+   "final": {
+    "observed_km2": 97.34118078950767,
+    "model_km2_72h": 124.6861125,
+    "jaccard_72h": 0.5688487934577185
+   },
+   "arrival_time": "not computed: section 4 needs a calibration-fit sd, none was fitted (A1-A38)",
+   "E0": "E0 not run",
+   "houses": {
+    "record": "CAL FIRE DINS (dins_palisades_2025.geojson), field DAMAGE; destroyed = 'Destroyed (>50%)'",
+    "population_B": "DINS points + Overture points within 2 km outside the final perimeter with no DINS point within 15 m, counted survived",
+    "n_records": 12137,
+    "records_in_box": 12137,
+    "no_footprint_15m": {
+     "n": 2261,
+     "share": 0.1862898574606575,
+     "rule": "p = 0.7121 x share of seeds reaching the record's 30 m cell"
+    },
+    "A": {
+     "n": 12137,
+     "destroyed": 6845,
+     "scores": {
+      "M5": {
+       "bits": 2.1429023946570864,
+       "auc": 0.5033292945455108,
+       "sum_p": 4212.249525
+      },
+      "B0": {
+       "bits": 1.2336967943151356,
+       "auc": 0.5,
+       "sum_p": 3450.9259519256366
+      },
+      "B2": {
+       "bits": 1.9022561860149423,
+       "auc": 0.3340368912762735,
+       "sum_p": 1747.03748192328
+      },
+      "no_spread": {
+       "bits": 4.314119229082874,
+       "auc": 0.5,
+       "sum_p": 60.685
+      },
+      "climatology": {
+       "bits": 0.9881571551202999,
+       "auc": 0.5,
+       "sum_p": 6845.000000000002
+      },
+      "B1": {
+       "bits": 1.3399376502704456,
+       "auc": 0.34144504405122167,
+       "sum_p": 3127.0223273368465
+      }
+     },
+     "joined_only": {
+      "n": 9876,
+      "destroyed": 4952,
+      "M5_bits": 1.2375638453694864,
+      "M5_auc": 0.6281688449570795
+     }
+    },
+    "B": {
+     "n": 28700,
+     "destroyed": 6845,
+     "scores": {
+      "M5": {
+       "bits": 1.133639753177095,
+       "auc": 0.6209848495103276,
+       "sum_p": 7344.154337499998
+      },
+      "B0": {
+       "bits": 0.8002534214628461,
+       "auc": 0.5,
+       "sum_p": 8160.301130449515
+      },
+      "B2": {
+       "bits": 0.949698201773898,
+       "auc": 0.3852961522244944,
+       "sum_p": 4327.045092164628
+      },
+      "no_spread": {
+       "bits": 1.828579845454814,
+       "auc": 0.5,
+       "sum_p": 143.5
+      },
+      "climatology": {
+       "bits": 0.7925398387880984,
+       "auc": 0.5,
+       "sum_p": 6845.000000000002
+      },
+      "B1": {
+       "bits": 0.8063854048630545,
+       "auc": 0.5114228899919601,
+       "sum_p": 7251.45564167677
+      }
+     }
+    },
+    "count": {
+     "modelled": 4212.249525,
+     "observed": 6845,
+     "ratio": 0.6153761176040906
+    },
+    "g5_bin": {
+     "n": 6983,
+     "observed": 0.5776886724903336,
+     "mean_p": 0.5712453350995272,
+     "destroyed": 4034,
+     "sum_p": 3989.006174999999
+    }
+   }
+  },
+  "smokehouse_creek_2024": {
+   "fire": "smokehouse_creek_2024",
+   "runs": [
+    "/mnt/c/Users/kylew/Desktop/FireSim/runs/smokehouse_creek_2024_M5_72h_ens"
+   ],
+   "run_commits": [
+    "c6b39c813a99b2e562f185f015e5afdf0dc4b25c"
+   ],
+   "freeze_code_commit": "52a2c69744d817d916e5601eeb0389461c490668",
+   "scored_utc": "2026-12-01T01:20:57+00:00",
+   "lahaina_pm_lag_min": null,
+   "outline_sources": [
+    {
+     "source": "Operational_Data_Archive_2024",
+     "used": true,
+     "time_field": "PolygonDateTime",
+     "outlines": 4
+    },
+    {
+     "source": "WFIGS_Daily_Perimeters_Public",
+     "used": true,
+     "time_field": "poly_PolygonDateTime",
+     "outlines": 1
+    }
+   ],
+   "outlines_all": [
+    {
+     "source": "Operational_Data_Archive_2024",
+     "hours": 6.0,
+     "observed_km2": 161.5356
+    },
+    {
+     "source": "Operational_Data_Archive_2024",
+     "hours": 6.0,
+     "observed_km2": 403.85159999999996
+    },
+    {
+     "source": "Operational_Data_Archive_2024",
+     "hours": 6.0,
+     "observed_km2": 297.4257
+    },
+    {
+     "source": "Operational_Data_Archive_2024",
+     "hours": 6.0,
+     "observed_km2": 297.4257
+    },
+    {
+     "source": "WFIGS_Daily_Perimeters_Public",
+     "hours": 6.0,
+     "observed_km2": 297.4257
+    }
+   ],
+   "window_rule": "last outline inside 24 h",
+   "window": [
+    {
+     "source": "Operational_Data_Archive_2024",
+     "time_field": "PolygonDateTime",
+     "hours": 6.0,
+     "observed_km2": 161.5356,
+     "model_km2_mean": 32.086125,
+     "area_ratio": 0.1986319114795748,
+     "jaccard_seeds": [
+      0.1201627088830255,
+      0.11974452855027151,
+      0.11975548326162241,
+      0.11688020467031567,
+      0.11965834318412435,
+      0.12117471181743837,
+      0.11940392255389978,
+      0.12169817759879872
+     ],
+     "jaccard": 0.11980976006493704,
+     "sorensen": 0.21397979257889202,
+     "baseline_no_spread": {
+      "jaccard": 5.571527267054445e-06,
+      "area_ratio": 5.571527267054445e-06
+     },
+     "baseline_circle": {
+      "jaccard": 0.45247684711129316,
+      "sorensen": 0.6230417345532021,
+      "area_ratio": 2.200775556595574
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2024",
+     "time_field": "PolygonDateTime",
+     "hours": 6.0,
+     "observed_km2": 403.85159999999996,
+     "model_km2_mean": 32.086125,
+     "area_ratio": 0.0794502856990043,
+     "jaccard_seeds": [
+      0.07561437093758347,
+      0.07904200373573342,
+      0.07432337680549712,
+      0.07994701893033962,
+      0.07366786480710531,
+      0.0782608308592133,
+      0.07425007226879544,
+      0.07516649113939834
+     ],
+     "jaccard": 0.07628400368545825,
+     "sorensen": 0.1417461085378367,
+     "baseline_no_spread": {
+      "jaccard": 2.22854137509917e-06,
+      "area_ratio": 2.22854137509917e-06
+     },
+     "baseline_circle": {
+      "jaccard": 0.6948455264955204,
+      "sorensen": 0.8199514535490111,
+      "area_ratio": 0.8802827573296725
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2024",
+     "time_field": "PolygonDateTime",
+     "hours": 6.0,
+     "observed_km2": 297.4257,
+     "model_km2_mean": 32.086125,
+     "area_ratio": 0.10787946367781936,
+     "jaccard_seeds": [
+      0.06647691907576948,
+      0.07738090020598676,
+      0.06508751213010487,
+      0.08017381255325855,
+      0.06780940123438733,
+      0.07035325681919809,
+      0.06683158184061709,
+      0.06514163192933155
+     ],
+     "jaccard": 0.06990687697358171,
+     "sorensen": 0.1306310922351142,
+     "baseline_no_spread": {
+      "jaccard": 3.0259658126382486e-06,
+      "area_ratio": 3.0259658126382486e-06
+     },
+     "baseline_circle": {
+      "jaccard": 0.05311466176600807,
+      "sorensen": 0.10087156450170026,
+      "area_ratio": 1.195268599855359
+     }
+    },
+    {
+     "source": "Operational_Data_Archive_2024",
+     "time_field": "PolygonDateTime",
+     "hours": 6.0,
+     "observed_km2": 297.4257,
+     "model_km2_mean": 32.086125,
+     "area_ratio": 0.10787946367781936,
+     "jaccard_seeds": [
+      0.06647691907576948,
+      0.07738090020598676,
+      0.06508751213010487,
+      0.08017381255325855,
+      0.06780940123438733,
+      0.07035325681919809,
+      0.06683158184061709,
+      0.06514163192933155
+     ],
+     "jaccard": 0.06990687697358171,
+     "sorensen": 0.1306310922351142,
+     "baseline_no_spread": {
+      "jaccard": 3.0259658126382486e-06,
+      "area_ratio": 3.0259658126382486e-06
+     },
+     "baseline_circle": {
+      "jaccard": 0.05311466176600807,
+      "sorensen": 0.10087156450170026,
+      "area_ratio": 1.195268599855359
+     }
+    },
+    {
+     "source": "WFIGS_Daily_Perimeters_Public",
+     "time_field": "poly_PolygonDateTime",
+     "hours": 6.0,
+     "observed_km2": 297.4257,
+     "model_km2_mean": 32.086125,
+     "area_ratio": 0.10787946367781936,
+     "jaccard_seeds": [
+      0.06647691907576948,
+      0.07738090020598676,
+      0.06508751213010487,
+      0.08017381255325855,
+      0.06780940123438733,
+      0.07035325681919809,
+      0.06683158184061709,
+      0.06514163192933155
+     ],
+     "jaccard": 0.06990687697358171,
+     "sorensen": 0.1306310922351142,
+     "baseline_no_spread": {
+      "jaccard": 3.0259658126382486e-06,
+      "area_ratio": 3.0259658126382486e-06
+     },
+     "baseline_circle": {
+      "jaccard": 0.05311466176600807,
+      "sorensen": 0.10087156450170026,
+      "area_ratio": 1.195268599855359
+     }
+    }
+   ],
+   "g3_outline": {
+    "source": "WFIGS_Daily_Perimeters_Public",
+    "time_field": "poly_PolygonDateTime",
+    "hours": 6.0,
+    "observed_km2": 297.4257,
+    "model_km2_mean": 32.086125,
+    "area_ratio": 0.10787946367781936,
+    "jaccard_seeds": [
+     0.06647691907576948,
+     0.07738090020598676,
+     0.06508751213010487,
+     0.08017381255325855,
+     0.06780940123438733,
+     0.07035325681919809,
+     0.06683158184061709,
+     0.06514163192933155
+    ],
+    "jaccard": 0.06990687697358171,
+    "sorensen": 0.1306310922351142,
+    "baseline_no_spread": {
+     "jaccard": 3.0259658126382486e-06,
+     "area_ratio": 3.0259658126382486e-06
+    },
+    "baseline_circle": {
+     "jaccard": 0.05311466176600807,
+     "sorensen": 0.10087156450170026,
+     "area_ratio": 1.195268599855359
+    }
+   },
+   "final": {
+    "observed_km2": 4266.025881694171,
+    "model_km2_72h": 1397.947275,
+    "jaccard_72h": 0.4815891142286304
+   },
+   "arrival_time": "not computed: section 4 needs a calibration-fit sd, none was fitted (A1-A38)",
+   "E0": "E0 not run",
+   "houses": "not scored: no open damage record (A1, A2)"
+  }
+ }
+}
