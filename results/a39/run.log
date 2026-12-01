@@ -1,0 +1,37 @@
+almeda_2020 all-buildings table kept
+eaton_2025 all-buildings table kept
+palisades_2025 all-buildings table kept
+[2/4] 02:01:51 A39 tables
+marshall_2021 exists, kept
+tubbs_2017 exists, kept
+east_troublesome_2020 exists, kept
+camp_2018 exists, kept
+almeda_2020 exists, kept
+eaton_2025 exists, kept
+palisades_2025 exists, kept
+[3/4] 02:01:51 checks and search
+checks {"planted": {"fire": "eaton_2025", "rule": "largest sum p(1-p) under M5", "true_coef": -0.8, "pooled_winner": ["house_canopy", "ssd"], "ssd_gauss_coef": -0.02534903531880812, "logistic_refit_on_fire": -0.8261465583483707, "within_30pct": true, "destroyed_drawn": 39014, "n_fire": 65285, "pass_": true}, "noise_twin": {"offset": {"pooled_winner": ["house_canopy", "house_flame", "house_embers", "house_neighbours_lost"], "pass_": true}, "no_offset": {"pooled_winner": ["building_density", "house_canopy", "house_flame", "wildland_edge", "house_neighbours_lost"], "pass_": true}, "pass_": true}}
+offset winner ['house_flame', 'house_embers', 'wildland_edge', 'ssd'] {'level': -2.3798960309797936e-16, 'house_flame': -0.04106526196568705, 'house_embers': -0.07205177629475848, 'wildland_edge': 0.01684548290318083, 'ssd': 0.05741141628973076}
+  lg = lambda z: 1.0 / (1.0 + np.exp(-z))
+offset building_density named False keep 5 low 3
+offset house_canopy named False keep 5 low 4
+offset house_flame named True keep 6 low 5
+offset house_embers named True keep 7 low 3
+offset wildland_edge named True keep 4 low 1
+offset ssd named True keep 7 low 5
+offset ssd_close named False keep 7 low 4
+offset house_neighbours_lost named False keep 6 low 3
+no_offset winner ['house_flame', 'house_embers', 'wildland_edge', 'ssd'] {'level': 5.292808675939487e-16, 'house_flame': 0.03627355766021747, 'house_embers': 0.034607309165595165, 'wildland_edge': 0.03939166474726826, 'ssd': 0.07245549905622282}
+no_offset building_density named False keep 3 low 2
+no_offset house_canopy named False keep 4 low 4
+no_offset house_flame named True keep 5 low 5
+no_offset house_embers named True keep 6 low 4
+no_offset wildland_edge named True keep 2 low 5
+no_offset ssd named True keep 7 low 4
+no_offset ssd_close named False keep 7 low 5
+no_offset house_neighbours_lost named False keep 7 low 6
+spacing_only {"terms": ["house_flame", "house_embers", "wildland_edge", "ssd"], "terms_no_model": ["wildland_edge", "ssd"], "per_fire": {"marshall_2021": {"spacing_only": 0.46302340808647796, "spacing_only_no_model_terms": 0.5060777538289991, "M5": 0.27984254798360103, "B0": 0.5948477675929614, "B1": 0.5098582901131936, "B2": 0.4593569568370907, "own_rate_in_sample": 0.4170177968178956, "n": 14194}, "tubbs_2017": {"spacing_only": 0.521292146095031, "spacing_only_no_model_terms": 0.5607471750156675, "M5": 0.5730423790239131, "B0": 0.6929479628320604, "B1": null, "B2": 0.6191209542235084, "own_rate_in_sample": 0.6293227762521323, "n": 32832}, "east_troublesome_2020": {"spacing_only": 0.4923819372760204, "spacing_only_no_model_terms": 0.49546989634315436, "M5": 0.8080648255603088, "B0": 0.628351608156412, "B1": null, "B2": 0.6286523391587457, "own_rate_in_sample": 0.4981617926674024, "n": 5648}, "camp_2018": {"spacing_only": 1.4555671906021923, "spacing_only_no_model_terms": 1.522590382926309, "M5": 1.1317452710547125, "B0": 1.2160426138828795, "B1": null, "B2": 1.2449602038739758, "own_rate_in_sample": 0.9925641309974034, "n": 29948}, "almeda_2020": {"spacing_only": 0.7333938468297708, "spacing_only_no_model_terms": 0.6864556742815867, "M5": 0.8079236562038952, "B0": 0.6962303379359239, "B1": null, "B2": 0.720486134471781, "own_rate_in_sample": 0.6352416405682288, "n": 14976}, "eaton_2025": {"spacing_only": 0.6798674464871508, "spacing_only_no_model_terms": 0.6175531871218286, "M5": 1.4578271451661375, "B0": 0.674769850356701, "B1": 0.6088130808947428, "B2": 0.5607968897494156, "own_rate_in_sample": 0.595326336442292, "n": 65285}, "palisades_2025": {"spacing_only": 0.8472699480571423, "spacing_only_no_model_terms": 0.8688994772395233, "M5": 1.133639753177095, "B0": 0.8002534214628461, "B1": 0.8063854048630545, "B2": 0.949698201773898, "own_rate_in_sample": 0.7925398387880984, "n": 28700}}, "beats_M5_on": 5, "beats_B0_on": 3, "beats_B1_on": 1, "B1_fires": 3, "beats_B2_on": 3, "note": "leave-one-fire-out; c_test = mean of the six training constants; B0-B2 in-sample on the calibration fires"}
+leads {'offset': ['house_flame', 'ssd'], 'no_offset': []} wrote /mnt/c/Users/kylew/Desktop/FireSim/repo/results/a39/search.json
+[4/4] 02:09:06 report
+wrote TABLE.md and a39.png
+2026-12-01T02:09:07Z ALL_DONE rc=0

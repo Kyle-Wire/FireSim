@@ -1,0 +1,247 @@
+[1/4] 01:46:21 house table (all buildings) almeda_2020
+hour 0 houses 6 embers thrown (expected) 17.8
+hour 1 houses 405 embers thrown (expected) 1458.6
+hour 2 houses 2442 embers thrown (expected) 9990.7
+hour 3 houses 2882 embers thrown (expected) 10923.8
+hour 4 houses 4251 embers thrown (expected) 14837.4
+hour 5 houses 5505 embers thrown (expected) 18496.0
+hour 6 houses 5261 embers thrown (expected) 17508.8
+hour 7 houses 4232 embers thrown (expected) 13802.2
+hour 8 houses 2536 embers thrown (expected) 7995.1
+hour 9 houses 1941 embers thrown (expected) 6361.1
+hour 10 houses 1867 embers thrown (expected) 6490.8
+hour 11 houses 1941 embers thrown (expected) 8588.5
+hour 12 houses 1698 embers thrown (expected) 8970.2
+hour 13 houses 1565 embers thrown (expected) 8210.1
+hour 14 houses 2868 embers thrown (expected) 11648.1
+hour 15 houses 5793 embers thrown (expected) 21312.4
+hour 16 houses 4350 embers thrown (expected) 15818.1
+hour 17 houses 3336 embers thrown (expected) 12060.4
+hour 18 houses 1882 embers thrown (expected) 6860.4
+hour 19 houses 1423 embers thrown (expected) 5099.8
+hour 20 houses 1456 embers thrown (expected) 5332.5
+hour 21 houses 1022 embers thrown (expected) 3885.6
+hour 22 houses 957 embers thrown (expected) 3950.1
+hour 23 houses 1224 embers thrown (expected) 5349.0
+hour 24 houses 2450 embers thrown (expected) 9534.8
+hour 25 houses 2953 embers thrown (expected) 11226.4
+hour 26 houses 3688 embers thrown (expected) 12864.6
+hour 27 houses 2683 embers thrown (expected) 8882.5
+hour 28 houses 2122 embers thrown (expected) 6294.1
+hour 29 houses 991 embers thrown (expected) 2849.5
+hour 30 houses 550 embers thrown (expected) 1536.5
+hour 31 houses 222 embers thrown (expected) 581.0
+hour 32 houses 198 embers thrown (expected) 574.2
+hour 33 houses 126 embers thrown (expected) 404.8
+hour 34 houses 159 embers thrown (expected) 536.4
+hour 35 houses 107 embers thrown (expected) 310.5
+hour 36 houses 142 embers thrown (expected) 302.0
+hour 37 houses 115 embers thrown (expected) 265.1
+hour 38 houses 155 embers thrown (expected) 498.3
+hour 39 houses 79 embers thrown (expected) 253.8
+hour 40 houses 65 embers thrown (expected) 226.2
+hour 41 houses 128 embers thrown (expected) 450.7
+hour 42 houses 121 embers thrown (expected) 408.7
+hour 43 houses 104 embers thrown (expected) 312.8
+hour 44 houses 64 embers thrown (expected) 135.3
+hour 45 houses 141 embers thrown (expected) 385.7
+hour 46 houses 178 embers thrown (expected) 478.0
+hour 47 houses 69 embers thrown (expected) 183.3
+hour 48 houses 93 embers thrown (expected) 300.6
+hour 49 houses 69 embers thrown (expected) 224.3
+hour 50 houses 131 embers thrown (expected) 323.1
+hour 51 houses 64 embers thrown (expected) 182.0
+hour 52 houses 24 embers thrown (expected) 125.7
+hour 53 houses 50 embers thrown (expected) 153.9
+hour 54 houses 92 embers thrown (expected) 226.2
+hour 55 houses 55 embers thrown (expected) 135.2
+hour 56 houses 50 embers thrown (expected) 117.8
+hour 57 houses 34 embers thrown (expected) 82.5
+hour 58 houses 20 embers thrown (expected) 56.5
+hour 59 houses 6 embers thrown (expected) 23.9
+hour 66 houses 3 embers thrown (expected) 10.9
+hour 67 houses 2 embers thrown (expected) 8.5
+hour 68 houses 3 embers thrown (expected) 10.4
+wrote /mnt/c/Users/kylew/Desktop/FireSim/runs/a39_tables/almeda_2020_all.npz.part.npz {'fire': 'Almeda Drive 2020', 'run': 'almeda_2020_M5_72h_ens', 'firesim_commit': '56691820416a1a389764d39e1bb2ea53f8756f82', 'seeds': 8, 'ember_source': 'fuel-after-event', 'ember_cut': 29, 'embers_per_hour': 300000, 'houses': 159398} reached 79149 lost among reached -1.0
+[1/4] 01:48:51 house table (all buildings) eaton_2025
+hour 0 houses 443 embers thrown (expected) 8509.6
+hour 1 houses 792 embers thrown (expected) 10615.2
+hour 2 houses 907 embers thrown (expected) 11911.8
+hour 3 houses 2712 embers thrown (expected) 36377.2
+hour 4 houses 6900 embers thrown (expected) 94118.8
+hour 5 houses 7169 embers thrown (expected) 96437.2
+hour 6 houses 8199 embers thrown (expected) 108978.7
+hour 7 houses 5929 embers thrown (expected) 75647.0
+hour 8 houses 5331 embers thrown (expected) 67389.9
+hour 9 houses 4425 embers thrown (expected) 50850.9
+hour 10 houses 5397 embers thrown (expected) 61310.5
+hour 11 houses 5443 embers thrown (expected) 61585.2
+hour 12 houses 3689 embers thrown (expected) 37172.6
+hour 13 houses 2775 embers thrown (expected) 27181.7
+hour 14 houses 2921 embers thrown (expected) 31179.9
+hour 15 houses 3899 embers thrown (expected) 43425.6
+hour 16 houses 4662 embers thrown (expected) 48842.8
+hour 17 houses 5073 embers thrown (expected) 55656.1
+hour 18 houses 5203 embers thrown (expected) 57175.3
+hour 19 houses 5216 embers thrown (expected) 57388.4
+hour 20 houses 4451 embers thrown (expected) 45518.1
+hour 21 houses 3846 embers thrown (expected) 38372.9
+hour 22 houses 3972 embers thrown (expected) 40041.6
+hour 23 houses 2958 embers thrown (expected) 27260.8
+hour 24 houses 3683 embers thrown (expected) 37262.6
+hour 25 houses 3797 embers thrown (expected) 38916.7
+hour 26 houses 2747 embers thrown (expected) 27092.2
+hour 27 houses 2701 embers thrown (expected) 24288.2
+hour 28 houses 2218 embers thrown (expected) 18817.2
+hour 29 houses 2092 embers thrown (expected) 19523.0
+hour 30 houses 2603 embers thrown (expected) 22846.9
+hour 31 houses 3059 embers thrown (expected) 28705.7
+hour 32 houses 2740 embers thrown (expected) 26873.9
+hour 33 houses 2691 embers thrown (expected) 25054.5
+hour 34 houses 4421 embers thrown (expected) 46682.7
+hour 35 houses 4037 embers thrown (expected) 39797.0
+hour 36 houses 4481 embers thrown (expected) 47861.8
+hour 37 houses 5093 embers thrown (expected) 51570.0
+hour 38 houses 5272 embers thrown (expected) 53733.0
+hour 39 houses 4931 embers thrown (expected) 44933.4
+hour 40 houses 5027 embers thrown (expected) 44950.0
+hour 41 houses 4447 embers thrown (expected) 37328.8
+hour 42 houses 4698 embers thrown (expected) 39217.3
+hour 43 houses 5712 embers thrown (expected) 52036.9
+hour 44 houses 7248 embers thrown (expected) 69713.3
+hour 45 houses 7434 embers thrown (expected) 75963.6
+hour 46 houses 7000 embers thrown (expected) 68930.8
+hour 47 houses 7800 embers thrown (expected) 83512.3
+hour 48 houses 7738 embers thrown (expected) 78685.1
+hour 49 houses 6400 embers thrown (expected) 55916.3
+hour 50 houses 6530 embers thrown (expected) 46782.4
+hour 51 houses 6512 embers thrown (expected) 45841.2
+hour 52 houses 6228 embers thrown (expected) 44948.1
+hour 53 houses 6710 embers thrown (expected) 49544.7
+hour 54 houses 5280 embers thrown (expected) 35301.4
+hour 55 houses 5039 embers thrown (expected) 32214.8
+hour 56 houses 5631 embers thrown (expected) 35770.4
+hour 57 houses 5420 embers thrown (expected) 37284.5
+hour 58 houses 4679 embers thrown (expected) 31272.3
+hour 59 houses 4481 embers thrown (expected) 32420.2
+hour 60 houses 4217 embers thrown (expected) 32171.8
+hour 61 houses 4091 embers thrown (expected) 30961.0
+hour 62 houses 3556 embers thrown (expected) 24008.3
+hour 63 houses 3142 embers thrown (expected) 17528.6
+hour 64 houses 3436 embers thrown (expected) 19175.0
+hour 65 houses 3096 embers thrown (expected) 17119.2
+hour 66 houses 2838 embers thrown (expected) 14639.9
+hour 67 houses 2170 embers thrown (expected) 10365.0
+hour 68 houses 2090 embers thrown (expected) 8557.7
+hour 69 houses 1534 embers thrown (expected) 5278.5
+hour 70 houses 1286 embers thrown (expected) 2897.0
+hour 71 houses 1206 embers thrown (expected) 2481.9
+wrote /mnt/c/Users/kylew/Desktop/FireSim/runs/a39_tables/eaton_2025_all.npz.part.npz {'fire': 'Eaton 2025', 'run': 'eaton_2025_M5_72h_ens', 'firesim_commit': 'a64566133da1f5bf78ac0f8f4547652c64d74a11', 'seeds': 8, 'ember_source': 'fuel-after-event', 'ember_cut': 56, 'embers_per_hour': 300000, 'houses': 2184775} reached 311554 lost among reached -1.0
+[1/4] 01:51:35 house table (all buildings) palisades_2025
+hour 0 houses 52 embers thrown (expected) 739.1
+hour 1 houses 149 embers thrown (expected) 1503.8
+hour 2 houses 194 embers thrown (expected) 1952.6
+hour 3 houses 269 embers thrown (expected) 2299.9
+hour 4 houses 368 embers thrown (expected) 3138.1
+hour 5 houses 433 embers thrown (expected) 3819.5
+hour 6 houses 396 embers thrown (expected) 3521.5
+hour 7 houses 393 embers thrown (expected) 4264.4
+hour 8 houses 358 embers thrown (expected) 3520.0
+hour 9 houses 302 embers thrown (expected) 4061.0
+hour 10 houses 590 embers thrown (expected) 8091.8
+hour 11 houses 268 embers thrown (expected) 3733.5
+hour 12 houses 123 embers thrown (expected) 1946.7
+hour 13 houses 245 embers thrown (expected) 3078.2
+hour 14 houses 206 embers thrown (expected) 2868.5
+hour 15 houses 324 embers thrown (expected) 3451.3
+hour 16 houses 212 embers thrown (expected) 2149.8
+hour 17 houses 224 embers thrown (expected) 2567.3
+hour 18 houses 405 embers thrown (expected) 4735.4
+hour 19 houses 738 embers thrown (expected) 9599.4
+hour 20 houses 684 embers thrown (expected) 7738.4
+hour 21 houses 611 embers thrown (expected) 6970.1
+hour 22 houses 302 embers thrown (expected) 3509.1
+hour 23 houses 307 embers thrown (expected) 4198.4
+hour 24 houses 442 embers thrown (expected) 5572.6
+hour 25 houses 364 embers thrown (expected) 4447.5
+hour 26 houses 221 embers thrown (expected) 2487.7
+hour 27 houses 196 embers thrown (expected) 2644.3
+hour 28 houses 236 embers thrown (expected) 3026.3
+hour 29 houses 192 embers thrown (expected) 2218.4
+hour 30 houses 157 embers thrown (expected) 1572.5
+hour 31 houses 164 embers thrown (expected) 1651.2
+hour 32 houses 172 embers thrown (expected) 1734.6
+hour 33 houses 203 embers thrown (expected) 2132.8
+hour 34 houses 289 embers thrown (expected) 1992.7
+hour 35 houses 137 embers thrown (expected) 991.9
+hour 36 houses 143 embers thrown (expected) 1067.3
+hour 37 houses 171 embers thrown (expected) 1087.8
+hour 38 houses 170 embers thrown (expected) 1247.8
+hour 39 houses 191 embers thrown (expected) 1410.8
+hour 40 houses 558 embers thrown (expected) 5251.0
+hour 41 houses 750 embers thrown (expected) 6538.7
+hour 42 houses 774 embers thrown (expected) 6851.2
+hour 43 houses 797 embers thrown (expected) 6717.7
+hour 44 houses 559 embers thrown (expected) 4322.2
+hour 45 houses 263 embers thrown (expected) 1952.8
+hour 46 houses 303 embers thrown (expected) 2280.3
+hour 47 houses 204 embers thrown (expected) 1440.8
+hour 48 houses 193 embers thrown (expected) 1335.1
+hour 49 houses 211 embers thrown (expected) 1490.2
+hour 50 houses 74 embers thrown (expected) 604.5
+hour 51 houses 113 embers thrown (expected) 884.9
+hour 52 houses 72 embers thrown (expected) 668.6
+hour 53 houses 104 embers thrown (expected) 827.6
+hour 54 houses 158 embers thrown (expected) 1176.4
+hour 55 houses 163 embers thrown (expected) 1111.0
+hour 56 houses 120 embers thrown (expected) 839.1
+hour 57 houses 272 embers thrown (expected) 2658.7
+hour 58 houses 422 embers thrown (expected) 3375.7
+hour 59 houses 411 embers thrown (expected) 2690.6
+hour 60 houses 343 embers thrown (expected) 2054.6
+hour 61 houses 434 embers thrown (expected) 2622.5
+hour 62 houses 303 embers thrown (expected) 1431.3
+hour 63 houses 207 embers thrown (expected) 1169.4
+hour 64 houses 334 embers thrown (expected) 2074.5
+hour 65 houses 126 embers thrown (expected) 895.3
+hour 66 houses 102 embers thrown (expected) 766.0
+hour 67 houses 125 embers thrown (expected) 1064.3
+hour 68 houses 124 embers thrown (expected) 973.5
+hour 69 houses 121 embers thrown (expected) 873.4
+hour 70 houses 155 embers thrown (expected) 1165.7
+hour 71 houses 280 embers thrown (expected) 1518.9
+wrote /mnt/c/Users/kylew/Desktop/FireSim/runs/a39_tables/palisades_2025_all.npz.part.npz {'fire': 'Palisades 2025', 'run': 'palisades_2025_M5_72h_ens', 'firesim_commit': '01cebf1b9ba6dd2343c5e7adb92712915ebcb606', 'seeds': 8, 'ember_source': 'fuel-after-event', 'ember_cut': 35, 'embers_per_hour': 300000, 'houses': 1349402} reached 20776 lost among reached -1.0
+[2/4] 01:54:10 A39 tables
+marshall_2021 exists, kept
+tubbs_2017 exists, kept
+east_troublesome_2020 exists, kept
+camp_2018 exists, kept
+almeda_2020 rows 14976 destroyed 2402 ssd median 3.5518653274265817 nbr_lost mean 0.09103284783501399 joined 0.960670405982906
+eaton_2025 rows 65285 destroyed 9419 ssd median 2.4113098476998367 nbr_lost mean 0.44030325777879903 joined 0.9786168338822088
+palisades_2025 rows 28700 destroyed 6845 ssd median 3.220024740488413 nbr_lost mean 0.17346836774891317 joined 0.921219512195122
+[3/4] 01:54:44 checks and search
+checks {"planted": {"fire": "eaton_2025", "rule": "largest sum p(1-p) under M5", "true_coef": -0.8, "pooled_winner": ["house_canopy", "ssd"], "ssd_gauss_coef": -0.02534903531880812, "logistic_refit_on_fire": -0.8261465583483941, "within_30pct": true, "destroyed_drawn": 39014, "n_fire": 65285, "pass_": true}, "noise_twin": {"offset": {"pooled_winner": ["house_canopy", "house_flame", "house_embers", "house_neighbours_lost"], "pass_": true}, "no_offset": {"pooled_winner": ["building_density", "house_canopy", "house_flame", "wildland_edge", "house_neighbours_lost"], "pass_": true}, "pass_": true}}
+offset winner ['house_flame', 'house_embers', 'wildland_edge', 'ssd'] {'level': -2.3798960309797936e-16, 'house_flame': -0.04106526196568705, 'house_embers': -0.07205177629475848, 'wildland_edge': 0.01684548290318083, 'ssd': 0.05741141628973076}
+  lg = lambda z: 1.0 / (1.0 + np.exp(-z))
+offset building_density named False keep 4 low 0
+offset house_canopy named False keep 4 low 1
+offset house_flame named True keep 5 low 1
+offset house_embers named True keep 6 low 0
+offset wildland_edge named True keep 5 low 0
+offset ssd named True keep 7 low 0
+offset ssd_close named False keep 7 low 0
+offset house_neighbours_lost named False keep 5 low 1
+no_offset winner ['house_flame', 'house_embers', 'wildland_edge', 'ssd'] {'level': 5.292808675939487e-16, 'house_flame': 0.03627355766021747, 'house_embers': 0.034607309165595165, 'wildland_edge': 0.03939166474726826, 'ssd': 0.07245549905622282}
+no_offset building_density named False keep 3 low 2
+no_offset house_canopy named False keep 4 low 4
+no_offset house_flame named True keep 5 low 5
+no_offset house_embers named True keep 6 low 4
+no_offset wildland_edge named True keep 2 low 5
+no_offset ssd named True keep 7 low 4
+no_offset ssd_close named False keep 7 low 5
+no_offset house_neighbours_lost named False keep 7 low 6
+spacing_only {"terms": ["house_flame", "house_embers", "wildland_edge", "ssd"], "terms_no_model": ["wildland_edge", "ssd"], "per_fire": {"marshall_2021": {"spacing_only": 0.4630234080804532, "spacing_only_no_model_terms": 0.5060777538247369, "M5": 0.27984254798360103, "B0": 0.5948477675929614, "B1": 0.5098582901131936, "B2": 0.4593569568370907, "own_rate_in_sample": 0.4170177968178956, "n": 14194}, "tubbs_2017": {"spacing_only": 0.5212921460688598, "spacing_only_no_model_terms": 0.5607471749971458, "M5": 0.5730423790239131, "B0": 0.6929479628320604, "B1": null, "B2": 0.6191209542235084, "own_rate_in_sample": 0.6293227762521323, "n": 32832}, "east_troublesome_2020": {"spacing_only": 0.49238193719329215, "spacing_only_no_model_terms": 0.49546989627814936, "M5": 0.8080648255603088, "B0": 0.628351608156412, "B1": null, "B2": 0.6286523391587457, "own_rate_in_sample": 0.4981617926674024, "n": 5648}, "camp_2018": {"spacing_only": 1.455567190808374, "spacing_only_no_model_terms": 1.5225903831183147, "M5": 1.1317452710547125, "B0": 1.2160426138828795, "B1": null, "B2": 1.2449602038739758, "own_rate_in_sample": 0.9925641309974034, "n": 29948}, "almeda_2020": {"spacing_only": 0.7333938468007805, "spacing_only_no_model_terms": 0.6864556742595951, "M5": 0.8079236562038952, "B0": 0.6962303379359239, "B1": null, "B2": 0.720486134471781, "own_rate_in_sample": 0.6352416405682288, "n": 14976}, "eaton_2025": {"spacing_only": 0.6798674464178961, "spacing_only_no_model_terms": 0.6175531870850653, "M5": 1.4578271451661375, "B0": 0.674769850356701, "B1": 0.6088130808947428, "B2": 0.5607968897494156, "own_rate_in_sample": 0.595326336442292, "n": 65285}, "palisades_2025": {"spacing_only": 0.8472699482119155, "spacing_only_no_model_terms": 0.8688994773613172, "M5": 1.133639753177095, "B0": 0.8002534214628461, "B1": 0.8063854048630545, "B2": 0.949698201773898, "own_rate_in_sample": 0.7925398387880984, "n": 28700}}, "beats_M5_on": 5, "beats_B0_on": 3, "beats_B1_on": 1, "B1_fires": 3, "beats_B2_on": 3, "note": "leave-one-fire-out; c_test = mean of the six training constants; B0-B2 in-sample on the calibration fires"}
+leads {'offset': [], 'no_offset': []} wrote /mnt/c/Users/kylew/Desktop/FireSim/repo/results/a39/search.json
+[4/4] 02:01:15 report
+wrote TABLE.md and a39.png
+2026-12-01T02:01:15Z ALL_DONE rc=0

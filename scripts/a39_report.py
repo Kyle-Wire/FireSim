@@ -68,21 +68,21 @@ open(os.path.join(d, "TABLE.md"), "w", encoding="utf-8", newline="\n").write("\n
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 po = P["offset"]; named = [t for t, v in po["terms"].items() if v["named"]]; show = named or list(po["terms"])
 base = po["lofo_bits_without_term"]
-fig, ax = plt.subplots(1, 2, figsize=(14, 6.5), dpi=150, gridspec_kw=dict(width_ratios=[1.25, 1]))
+fig, ax = plt.subplots(1, 2, figsize=(14, 7.5), dpi=150, gridspec_kw=dict(width_ratios=[1.25, 1]))
 yy = np.arange(len(fires))[::-1]; h = 0.8 / len(show); cmap = plt.get_cmap("tab10")
 for k, t in enumerate(show):
     v = [(base[f] - po["terms"][t]["lofo_bits_with_term"][f]) * 1000 for f in fires]
     lead = po["terms"][t]["lead"]
-    ax[0].barh(yy + 0.4 - (k + 0.5) * h, v, h, color=cmap(k), label=PLAIN.get(t, t) + (" (lead)" if lead else ""), alpha=1.0 if named else 0.45)
+    ax[0].barh(yy + 0.4 - (k + 0.5) * h, v, h, color=cmap(k), label=PLAIN.get(t, t) + (" (lead, " + ("more" if po["terms"][t]["pooled_sign"] > 0 else "less") + " loss than M5 says as it grows)" if lead else ""), alpha=1.0 if named else 0.45)
 ax[0].axvline(0, color="k", lw=0.8); ax[0].set_yticks(yy); ax[0].set_yticklabels([f.replace("_", " ") for f in fires])
 ax[0].set_xlabel("Better guesses on a fire the fit never saw  →\n(thousandths of a bit per house saved over M5 alone)")
 ax[0].set_title("How much each clue helps, fire by fire" + ("" if named else "\n(no clue passed the naming rule; all shown faded)"))
-ax[0].legend(fontsize=8, loc="lower right"); ax[0].grid(axis="x", alpha=0.3)
+ax[0].legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=1); ax[0].grid(axis="x", alpha=0.3)
 w = 0.27
 for k, (key, lab, col) in enumerate((("spacing_only", "Spacing-only (no fire model)", "#2e86c1"), ("M5", "Fire model M5", "#c0392b"), ("B0", "Flat rate (28 % lost)", "#7f8c8d"))):
     v = [so["per_fire"][f][key] for f in fires]
     ax[1].barh(yy + w - k * w, v, w, color=col, label=lab)
 ax[1].set_yticks(yy); ax[1].set_yticklabels([]); ax[1].set_xlabel("Guess error, bits per house (lower is better)")
-ax[1].set_title("Which way of guessing loses fewer bits"); ax[1].legend(fontsize=8, loc="lower right"); ax[1].grid(axis="x", alpha=0.3)
+ax[1].set_title("Which way of guessing loses fewer bits"); ax[1].legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=1); ax[1].grid(axis="x", alpha=0.3)
 fig.suptitle("Which houses burned: does the space between houses help? (seven fires, each judged by a fit that never saw it)", fontsize=11)
 fig.tight_layout(); fig.savefig(os.path.join(d, "a39.png")); print("wrote TABLE.md and a39.png")
