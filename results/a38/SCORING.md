@@ -83,3 +83,10 @@ F1 cells with no rule (Almeda 23,787, 21.4 km²; Eaton 3,453, 3.1 km²); A3's kn
 records with no Overture point within 15 m; Overture 2026-11-18.0 postdates the fires; B1 on 2021+ fires only;
 Chimney Tops 2 not run. No DINS address, parcel or value goes into any output: buildings appear only as counts and
 scores.
+
+## Fix after the first pass (2026-12-01)
+
+The first pass timed the NIFC Operational Data Archive outlines by `DateCurrent`, a record-edit time, because the
+field list had only the WFIGS spelling `poly_PolygonDateTime`. That breaks the rule above ("the time the outline
+describes"). The list is now `t_pass_utc` (FEDS, A19), `poly_PolygonDateTime` and `PolygonDateTime` only. Outlines
+with none of these are not scored. The first pass is kept unchanged in `pass1_superseded/`. No other rule changed.

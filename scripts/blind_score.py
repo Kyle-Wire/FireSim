@@ -19,7 +19,7 @@ FREEZE_CODE = "52a2c69744d817d916e5601eeb0389461c490668"
 S = 0.7121
 CLIP = (0.005, 0.995)
 USGS = "_national/usgs_building_destruction/CONUS_bldg_loss_pts_2002_2022.zip"
-TIME_FIELDS = ["t_pass_utc", "poly_PolygonDateTime", "poly_DateCurrent", "perimeterdatetime", "DateCurrent", "attr_ModifiedOnDateTime_dt"]
+TIME_FIELDS = ["t_pass_utc", "poly_PolygonDateTime", "PolygonDateTime"]   # the time the outline describes only (FEDS: A19 pass time); no edit or upload time
 FIRES = {
     "almeda_2020": dict(runs=["almeda_2020"], record="usgs", usgs_name="ALMEDA", year=2020, state="OR"),
     "lahaina_2023": dict(runs=["lahaina_2023_am", "lahaina_2023_pm"], record=None, year=2023),
