@@ -1,6 +1,6 @@
 """PROTOCOL-FIRE A39: population-B T3 house tables for the seven fires with damage records, from saved M5 runs.
 
-python scripts/a39_tables.py <data_root> <runs_root> <out_dir> [fire ...]
+python scripts/a39_tables.py <data_root> <runs_root> <out_dir> [fire ...] [--fp=<outline folder under runs, default a39_footprints>]
 
 Calibration fires (Marshall, Tubbs, East Troublesome, Camp): the A35 tables (runs/a35_tables, scripts/house_table.py on
 the M4 8-seed runs) with M5's p = 0.7121 x lit share; the model's buildings are the USGS points (all exposure types =
@@ -17,6 +17,7 @@ Added per house:
   not light counts every lit neighbour as before it.
 - nbr_lost_obs (diagnostic only, uses the outcome): share of recorded buildings within 30 m that were destroyed.
 - offset = logit(clip(p_M5, 1e-4, 1 - 1e-4)).
+- fp_joined: an outline of the chosen source within 15 m of the point; fp_joined_a39: the same with A39's outlines (A40).
 - b1, b2: the A38 baselines at the house (B1 NaN before 2021), for the held-out comparison.
 Written: <out_dir>/<fire>.npz with these columns plus y, p, popA, joined, blk, blk3 (300 m / 3 km block ids). No
 coordinates, addresses, parcels or values.
@@ -31,6 +32,7 @@ REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 S = 0.7121
 CAL = ["marshall_2021", "tubbs_2017", "east_troublesome_2020", "camp_2018"]
 BLIND = ["almeda_2020", "eaton_2025", "palisades_2025"]
+FP = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--fp=")), "a39_footprints")   # A40: outline source folder under runs/
 YEAR = dict(marshall_2021=2021, tubbs_2017=2017, east_troublesome_2020=2020, camp_2018=2018, almeda_2020=2020, eaton_2025=2025, palisades_2025=2025)
 
 
@@ -114,10 +116,11 @@ def calibration(fz, data, runs, out):
     fire = Fire(os.path.join(REPO, "fires", f"{fz}.json"), data, 10.0)
     x, y = b["x"], b["y"]; lit = b["lit_seed"].astype(bool); tm = b["t_mean"]
     wx, wy = x + fire.left + 0.5 * fire.cell, y + fire.bottom + 0.5 * fire.cell
-    s, j = ssd(os.path.join(runs, "a39_footprints", f"{fz}.gpkg"), fire.crs, wx, wy)
+    s, j = ssd(os.path.join(runs, FP, f"{fz}.gpkg"), fire.crs, wx, wy)
+    j39 = ssd(os.path.join(runs, "a39_footprints", f"{fz}.gpkg"), fire.crs, wx, wy)[1] if FP != "a39_footprints" else j
     lab = d["label"].astype(float)
     b1, b2 = b12(YEAR[fz], fire.cfg, os.path.join(data, fire.cfg["folder"]), wx, wy, fire.crs)
-    save(os.path.join(out, f"{fz}.npz"), y=lab, p=S * d["p"], popA=(b["expos_type"].astype(str) == "Direct"), joined=j, ssd_m=s, b1=b1, b2=b2,
+    save(os.path.join(out, f"{fz}.npz"), y=lab, p=S * d["p"], popA=(b["expos_type"].astype(str) == "Direct"), joined=j, fp_joined=j, fp_joined_a39=j39, ssd_m=s, b1=b1, b2=b2,
          nbr_lost=neighbours(x, y, lit, tm, self_idx=np.arange(len(x))), nbr_lost_obs=obs_neighbours(x, y, lab),
          bld100=d["bld100"], cc30=d["cc30"], flame=d["flame"], embers=d["embers"], wild_d=d["wild_d"], blk=d["blk"], blk3=d["blk3"],
          meta=json.dumps(dict(fire=fz, run=m["run"], model="M5 = M4 lit share x 0.7121 (A35)", buildings="USGS points (model and record)")))
@@ -156,11 +159,12 @@ def blind(fz, data, runs, out):
     flame = np.r_[np.where(joined, T["flame"][idx_all], 0.0), T["flame"][ex]]
     emb = np.r_[np.where(joined, T["embers"][idx_all], 0.0), T["embers"][ex]]
     qx = np.r_[gx, bx[ex]] + fire.left + 0.5 * fire.cell; qy = np.r_[gy, by[ex]] + fire.bottom + 0.5 * fire.cell
-    s, jfp = ssd(os.path.join(runs, "a39_footprints", f"{fz}.gpkg"), fire.crs, qx, qy)
+    s, jfp = ssd(os.path.join(runs, FP, f"{fz}.gpkg"), fire.crs, qx, qy)
+    j39 = ssd(os.path.join(runs, "a39_footprints", f"{fz}.gpkg"), fire.crs, qx, qy)[1] if FP != "a39_footprints" else jfp
     yy = np.r_[lab, np.zeros(len(ex))]
     b1, b2 = b12(YEAR[fz], cfg, fd, qx, qy, fire.crs)
     obs = obs_neighbours(np.r_[gx, bx[ex]], np.r_[gy, by[ex]], yy)
-    save(os.path.join(out, f"{fz}.npz"), y=yy, p=np.r_[p, pm[ex]], popA=np.r_[popA, np.zeros(len(ex), bool)], joined=np.r_[joined, np.ones(len(ex), bool)], ssd_m=s, b1=b1, b2=b2,
+    save(os.path.join(out, f"{fz}.npz"), y=yy, p=np.r_[p, pm[ex]], popA=np.r_[popA, np.zeros(len(ex), bool)], joined=np.r_[joined, np.ones(len(ex), bool)], fp_joined=jfp, fp_joined_a39=j39, ssd_m=s, b1=b1, b2=b2,
          nbr_lost=np.r_[nbr, neighbours(bx, by, lit, tm, self_idx=ex)], nbr_lost_obs=obs, bld100=col(T["bld100"]), cc30=col(T["cc30"]), flame=flame, embers=emb,
          wild_d=col(T["wild_d"]), blk=col(T["blk"]), blk3=col(T["blk3"]),
          meta=json.dumps(dict(fire=fz, run=f"{fz}_M5_72h_ens", model="M5 (A38 runs)", record=note, extras=int(len(ex)), records=int(len(lab)),
@@ -168,8 +172,8 @@ def blind(fz, data, runs, out):
 
 
 if __name__ == "__main__":
-    data, runs, out = sys.argv[1:4]; os.makedirs(out, exist_ok=True)
-    for fz in (sys.argv[4:] or CAL + BLIND):
+    argv = [a for a in sys.argv[1:] if not a.startswith("--")]; data, runs, out = argv[:3]; os.makedirs(out, exist_ok=True)
+    for fz in (argv[3:] or CAL + BLIND):
         p = os.path.join(out, f"{fz}.npz")
         if os.path.exists(p):
             print(fz, "exists, kept", flush=True); continue
