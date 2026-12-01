@@ -74,8 +74,7 @@ ax[1].set_title("Space to the nearest building:\nwhich way does it point?" + (""
 w = 0.27
 for k, (key, labk, col) in enumerate((("spacing_only", "Spacing-only (no M5 starting point)", "#2e86c1"), ("M5", "Fire model M5", "#c0392b"), ("B0", "Flat rate (28 % lost)", "#7f8c8d"))):
     ax[2].barh(yy + w - k * w, [so["per_fire"][f][key] for f in fires], w, color=col, label=labk)
-ax[2].set_yticks(yy); ax[2].set_yticklabels(lab); ax[2].set_xlabel("Bits per house on an unseen fire
-(lower is better)")
+ax[2].set_yticks(yy); ax[2].set_yticklabels(lab); ax[2].set_xlabel("Bits per house on an unseen fire (lower is better)")
 ax[2].set_title("Which way of guessing loses fewer bits\n(pre-fire outlines)"); ax[2].legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.16))
 for a in (ax[0], ax[2]): a.grid(axis="x", alpha=0.3)
 fig.suptitle("Which houses burned, with house spacing measured on outlines mapped BEFORE each fire (five fires; Tubbs and Camp have none)", fontsize=11)
