@@ -1,0 +1,232 @@
+{
+ "fire": "almeda_2020",
+ "runs": [
+  "/mnt/c/Users/kylew/Desktop/FireSim/runs/almeda_2020_M5_72h_ens"
+ ],
+ "run_commits": [
+  "3994e57b770cb6881ad6e64febc8714c9d739f84",
+  "56691820416a1a389764d39e1bb2ea53f8756f82"
+ ],
+ "freeze_code_commit": "52a2c69744d817d916e5601eeb0389461c490668",
+ "scored_utc": "2026-12-01T01:18:52+00:00",
+ "lahaina_pm_lag_min": null,
+ "outline_sources": [
+  {
+   "source": "NASA_FEDS_archive",
+   "used": true,
+   "time_field": "t_pass_utc",
+   "outlines": 2
+  },
+  {
+   "source": "WFIGS_Daily_Perimeters_Public",
+   "used": true,
+   "time_field": "poly_PolygonDateTime",
+   "outlines": 1
+  }
+ ],
+ "outlines_all": [
+  {
+   "source": "NASA_FEDS_archive",
+   "hours": 4.15,
+   "observed_km2": 15.5313
+  },
+  {
+   "source": "NASA_FEDS_archive",
+   "hours": 17.25,
+   "observed_km2": 23.063399999999998
+  },
+  {
+   "source": "WFIGS_Daily_Perimeters_Public",
+   "hours": 25.89,
+   "observed_km2": 11.106
+  }
+ ],
+ "window_rule": "last outline inside 24 h",
+ "window": [
+  {
+   "source": "NASA_FEDS_archive",
+   "time_field": "t_pass_utc",
+   "hours": 4.15,
+   "observed_km2": 15.5313,
+   "model_km2_mean": 17.1626625,
+   "area_ratio": 1.1050370863997219,
+   "jaccard_seeds": [
+    0.0,
+    0.12090404216114525,
+    0.0,
+    0.0,
+    0.11613615578505944,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "jaccard": 0.029630024743275585,
+   "sorensen": 0.0529787334461793,
+   "baseline_no_spread": {
+    "jaccard": 0.0,
+    "area_ratio": 5.794749956539375e-05
+   },
+   "baseline_circle": {
+    "jaccard": 0.0,
+    "sorensen": 0.0,
+    "area_ratio": 0.04120067219099496
+   }
+  },
+  {
+   "source": "NASA_FEDS_archive",
+   "time_field": "t_pass_utc",
+   "hours": 17.25,
+   "observed_km2": 23.063399999999998,
+   "model_km2_mean": 71.3831625,
+   "area_ratio": 3.0950840942792475,
+   "jaccard_seeds": [
+    0.0,
+    0.06051618912228241,
+    0.0,
+    0.0,
+    0.04732115748098264,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "jaccard": 0.013479668325408131,
+   "sorensen": 0.025561500004645812,
+   "baseline_no_spread": {
+    "jaccard": 0.0,
+    "area_ratio": 3.9022867400296575e-05
+   },
+   "baseline_circle": {
+    "jaccard": 0.0,
+    "sorensen": 0.0,
+    "area_ratio": 0.11554671037227815
+   }
+  }
+ ],
+ "g3_outline": {
+  "source": "NASA_FEDS_archive",
+  "time_field": "t_pass_utc",
+  "hours": 17.25,
+  "observed_km2": 23.063399999999998,
+  "model_km2_mean": 71.3831625,
+  "area_ratio": 3.0950840942792475,
+  "jaccard_seeds": [
+   0.0,
+   0.06051618912228241,
+   0.0,
+   0.0,
+   0.04732115748098264,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "jaccard": 0.013479668325408131,
+  "sorensen": 0.025561500004645812,
+  "baseline_no_spread": {
+   "jaccard": 0.0,
+   "area_ratio": 3.9022867400296575e-05
+  },
+  "baseline_circle": {
+   "jaccard": 0.0,
+   "sorensen": 0.0,
+   "area_ratio": 0.11554671037227815
+  }
+ },
+ "final": {
+  "observed_km2": 11.120140008389367,
+  "model_km2_72h": 151.9615125,
+  "jaccard_72h": 0.0030088292959288302
+ },
+ "arrival_time": "not computed: section 4 needs a calibration-fit sd, none was fitted (A1-A38)",
+ "E0": "E0 not run",
+ "houses": {
+  "record": "USGS CC0 release, Fire_ID OR_2020_ALMEDA_DRIVE; bldg_cond 'B' = destroyed; population A = expos_type Direct, B = Direct + Indirect (A3)",
+  "population_B": "USGS Direct + Indirect (A3)",
+  "n_records": 14976,
+  "records_in_box": 14976,
+  "no_footprint_15m": {
+   "n": 589,
+   "share": 0.039329594017094016,
+   "rule": "p = 0.7121 x share of seeds reaching the record's 30 m cell"
+  },
+  "A": {
+   "n": 4034,
+   "destroyed": 2396,
+   "scores": {
+    "M5": {
+     "bits": 2.370788119886523,
+     "auc": 0.39883041740303843,
+     "sum_p": 547.7829249999999
+    },
+    "B0": {
+     "bits": 1.2736131180546573,
+     "auc": 0.5,
+     "sum_p": 1146.9914550603953
+    },
+    "B2": {
+     "bits": 1.8218689577166833,
+     "auc": 0.38691533610147966,
+     "sum_p": 644.5483911787978
+    },
+    "no_spread": {
+     "bits": 4.5430155530740555,
+     "auc": 0.5,
+     "sum_p": 20.17
+    },
+    "climatology": {
+     "bits": 0.974379010920869,
+     "auc": 0.5,
+     "sum_p": 2396.0
+    }
+   },
+   "joined_only": {
+    "n": 3545,
+    "destroyed": 1941,
+    "M5_bits": 1.775724667898668,
+    "M5_auc": 0.46220101472233893
+   }
+  },
+  "B": {
+   "n": 14976,
+   "destroyed": 2402,
+   "scores": {
+    "M5": {
+     "bits": 0.8079236562038952,
+     "auc": 0.42786149790078704,
+     "sum_p": 2125.6184999999996
+    },
+    "B0": {
+     "bits": 0.6962303379359239,
+     "auc": 0.5,
+     "sum_p": 4258.141802425504
+    },
+    "B2": {
+     "bits": 0.720486134471781,
+     "auc": 0.3698115648284719,
+     "sum_p": 2726.9308068303226
+    },
+    "no_spread": {
+     "bits": 1.2320694657685922,
+     "auc": 0.5,
+     "sum_p": 74.88
+    },
+    "climatology": {
+     "bits": 0.6352416405682288,
+     "auc": 0.5,
+     "sum_p": 2402.0
+    }
+   }
+  },
+  "count": {
+   "modelled": 547.7829249999999,
+   "observed": 2396,
+   "ratio": 0.22862392529215353
+  },
+  "g5_bin": {
+   "n": 0,
+   "observed": null,
+   "mean_p": null,
+   "destroyed": 0,
+   "sum_p": 0.0
+  }
+ }
+}

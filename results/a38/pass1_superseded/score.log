@@ -1,0 +1,12 @@
+20:18:50 almeda_2020 scoring
+20:18:56 almeda_2020 done {"g3": {"source": "NASA_FEDS_archive", "hours": 17.25, "jaccard": 0.013479668325408131, "area_ratio": 3.0950840942792475}, "houses": {"n": 4034, "count": {"modelled": 547.7829249999999, "observed": 2396, "ratio": 0.22862392529215353}}}
+20:18:56 lahaina_2023 scoring
+20:18:59 lahaina_2023 done {"g3": {"source": "WFIGS_Daily_Perimeters_Public", "hours": 13.42, "jaccard": 0.20752968388868534, "area_ratio": 0.5147967735177037}, "houses": "not scored: no open damage record (A1, A2)"}
+20:18:59 smokehouse_creek_2024 scoring
+20:19:02 smokehouse_creek_2024 done {"g3": {"source": "WFIGS_Daily_Perimeters_Public", "hours": 6.0, "jaccard": 0.06990687697358171, "area_ratio": 0.10787946367781936}, "houses": "not scored: no open damage record (A1, A2)"}
+20:19:02 eaton_2025 scoring
+20:19:10 eaton_2025 done {"g3": {"source": "Operational_Data_Archive_2025", "hours": 20.87, "jaccard": 0.32360356700488474, "area_ratio": 2.2941978284270137}, "houses": {"n": 18428, "count": {"modelled": 10515.580699999999, "observed": 9419, "ratio": 1.1164221998088968}}}
+20:19:10 palisades_2025 scoring
+20:19:15 palisades_2025 done {"g3": {"source": "Operational_Data_Archive_2025", "hours": 20.03, "jaccard": 0.2504434808028754, "area_ratio": 2.682982329194912}, "houses": {"n": 12137, "count": {"modelled": 4212.249525, "observed": 6845, "ratio": 0.6153761176040906}}}
+20:19:15 ALL_DONE
+wrote TABLE.md, score.json, gates.png; overall fail
