@@ -39,3 +39,26 @@ Kyle asked for synthetic simulations "to see how it holds up". Moisture D2L2 (6,
 | Y3 cell size | 12 random landscapes (seeds 0-11), 4 km square: fuel in patches on 30 m blocks drawn from GR2, GR4, GS2, SH5, TU5, TL3, TL8 and non-burnable; rolling hills; wind 6 m/s; 60 min. Solver run at 30, 15, 10 and 5 m cells on the same 30 m fuel map | 5 m is the reference | at 10 m: burned area within 5 % (median over landscapes) and 15 % (worst); arrival time at 200 burned points within 5 % (median of medians). 15 m and 30 m are reported, no rule |
 | Y4 more wind | the 12 landscapes at 4 and 8 m/s, 10 m cells | stronger wind never burns less | burned area at 8 m/s >= at 4 m/s on all 12; no non-burnable cell ever burns; a rerun is bit-identical |
 | Y5 wetter fuel | the 12 landscapes at dead moisture 6/7/8 and 10/11/12 %, 10 m cells | wetter fuel never burns more | area (wet) <= area (dry) on all 12 |
+
+## House-to-house sandbox (answers and rules fixed 1 Dec 2026, before `sandbox/houses.py` ran)
+
+Why: the blind score (gridzip-lab FINDINGS-FIRE A36) and the A39 compressor search found that real house loss follows
+whether neighbours burned (r 0.59 to 0.94) while M5's own neighbour signal does not match it (0.04 to 0.53), and that
+spacing came out with the opposite sign to the research, which may be a footprint artifact (outlines mapped after the
+fires). Research rule (project rule 10): research, compressor, then a small sandbox, then real fires. Sources opened by
+the research thread (`/mnt/project-files/model-research/WIND-FIRE-GROUND-RESEARCH.md`): NIST IR 8436 (a burning wall
+lights a neighbour by radiation out to 9.6 m, eaves 8.3 m, at 4 m/s wind, embers excluded) and Zamanialaei et al. 2025
+(structure separation is the strongest driver of loss). House layer = `firesim/structures.py` with M5's priors
+(k_s 1.5, d_s 10 m, r_s 50 m, tau_s 15 min, u_ref 0 so no wind term). No level-set fire and no embers unless stated.
+
+| case | scene | expected answer | pass rule |
+|---|---|---|---|
+| H1 code check | 4,000 separate pairs at each edge distance 2, 4, 6, 8, 10, 12, 15, 20, 30, 40 m, one of each lit | lit share = 1 - exp(-k_s exp(-d/d_s)) | every distance within 3 binomial standard errors |
+| H2 research reach | H1's curve against NIST IR 8436 | radiation lights a close neighbour often and does not reach past about 10 m without embers | **research pass** if share at <= 6 m >= 0.8 and at >= 15 m <= 0.05. Predicted: M5 **fails** both (about 0.6 to 0.7 at 2 to 6 m; 0.18 at 15 m... 0.20 at 15 m, 0.07 at 30 m) |
+| H3 wind | H1 at 20-ft wind 0 and 10 m/s (u_ref as M5) | NIST: wind lengthens the reach downwind | **research pass** if share downwind at 10 m rises with wind. Predicted: M5 **fails** (no wind term, u_ref 0) |
+| H4 block cascade | 15 x 15 blocks of 150 m2 houses on bare ground at edge spacing 5, 10, 20 and 40 m, centre house lit, 200 seeds, 24 h | research: near-total loss at 5 m, little beyond the first ring at 20 m and none past the first house at 40 m | **research pass** if mean share lost >= 0.9 at 5 m, <= 0.05 at 20 m and <= 0.01 at 40 m. Predicted: 5 m passes; 20 m **fails** (M5's step reaches 20 to 50 m, so blocks near critical); 40 m passes or nearly |
+| H5 own neighbour signal | H4's 10 m block with a wind-driven fire from the west edge (S2-type fuel strip, embers on, 100 seeds) | if the house step works as a cascade, M5's own neighbour signal (share of houses within 30 m lit before) tracks its own losses | reported: correlation per seed, median. Predicted >= 0.6: the A39 gap is where M5 lights houses, not the cascade mechanism |
+| H6 footprint artifact | 3,000 houses on a random town (spacing 3 to 40 m); truth: loss = logistic(a - 1.0 ln(SSD / 10 m)); then a share q of destroyed houses loses its outline (never rebuilt) and SSD is re-measured as A39 did (record point to nearest remaining outline); logistic refit, 50 towns | the refit slope is near -1.0 at q = 0 and turns positive as q grows | **artifact confirmed** if median slope within 0.2 of -1.0 at q = 0 and > 0 at q = 0.6. Predicted: confirmed |
+
+H2 to H4 compare M5 with research, not code with itself: a research fail is a finding for the next model amendment,
+not a code bug. H6 tests the A39 explanation only; it changes no model.
