@@ -31,7 +31,7 @@ is run again. A seed stopped by the 115-minute time cap is never rerun (none has
 | 08:56 | almeda_2020_M5_72h_s1 | rerun, rc 0, 1,362 s | `runs/almeda_2020_M5_72h_s1/` |
 | 06:11-06:11 | lahaina_2023_am_M5_72h_s0 | I stopped it 9 s after it started, while stopping the chain. Started again later from scratch | nothing |
 
-No other run stopped. Commit 3994e57's message says "8 seeds" for Almeda, but it held only seed 0 and the stopped
+No other run stopped: Eaton and Palisades had no watchdog stop and no capped seed. The chain finished at 2026-11-30T23:48:30Z. Commit 3994e57's message says "8 seeds" for Almeda, but it held only seed 0 and the stopped
 seeds 1-7 run. The full 8-seed Almeda record is commit cee52b8.
 
 ## Fires
@@ -42,7 +42,9 @@ seeds 1-7 run. The full 8-seed Almeda record is commit cee52b8.
 | Lahaina 2023 AM | 0-7 | 270-296 | none | none | 0 | 8abf5cc |
 | Lahaina 2023 PM | 0-7 | 310-356 | none | none | 0 | c6b39c8 |
 | Smokehouse Creek 2024 | 0-7 | 821-882 | none | all 8 (23.5-24.5 h) | 0 | a645661 |
-| Eaton 2025 | running | 3,191-3,940 (seeds 0-3) | | | 3,453 (F1 check) | |
-| Palisades 2025 | waiting | | | | | |
+| Eaton 2025 | 0-7 | 3,191-3,940 | none | none | 3,453 (3.1 km²) | 01cebf1 |
+| Palisades 2025 | 0-7 | 852-1,475 | none | none | 0 | 356d82b |
 
 Source: `runs_record.json` (`scripts/blind_run_record.py`). The arrival files stay in `runs/`; their sha256 hashes are in that file.
+
+This log was completed and pushed before any outcome (perimeter, progression or damage record) of a blind fire was read (A36 step 3).
