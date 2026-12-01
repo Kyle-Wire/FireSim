@@ -128,3 +128,26 @@ the fire passes a one-cell road line exactly as if it were grass; a two-cell lin
 The rule is off by default (`run_fire.py --road-cross <m>` turns it on). L_cross has no source: it is a number to
 fit on the calibration fires.
 
+
+## House-to-house sandbox H1-H6 (1 Dec 2026)
+
+Cases and answers fixed in `CASES.md` (commits 0ed4a7e, abe3779) before `sandbox/houses.py` ran. Results:
+`sandbox/results_houses.json`; chart `/mnt/project-files/wildfire/26_house_sandbox.png`.
+- **H1 code check: pass.** Lit share at every gap within 3 standard errors of 1 - exp(-k_s exp(-d/d_s)).
+- **H2 research reach: fail, as predicted.** M5 lights a neighbour 0.70 of the time at 2 m and 0.55 at 6 m (NIST IR
+  8436 says a burning wall reaches 9.6 m), but still 0.28 at 15 m and 0.07 at 30 m with no embers: too weak up close and
+  too far-reaching.
+- **H3 wind: fail, as predicted.** M5 runs with u_ref 0, so the neighbour step has no wind term.
+- **H4 block cascade: research pass; the prediction for 20 m was wrong.** One house lit in a 15 x 15 block: 0.99 of
+  the block lost at 5 m gaps, 0.89 at 10 m, 0.017 at 20 m, 0.005 at 40 m. The far tail does not carry a cascade.
+- **H5 own neighbour signal: prediction wrong.** With a wind-driven fire into a 10 m block (88 % lost), the correlation
+  between the model's own neighbour signal and its own losses is -0.26 (median of 100 seeds): M5 lights town houses
+  mostly straight from the front and embers, not house to house, so the signal that tracks real losses (r 0.59 to 0.94,
+  A39) is missing from the model by construction, not only misplaced. Caveat: at 88 % lost the score is dominated by
+  the few houses left standing.
+- **H6 footprint artifact: not confirmed by the rule.** Deleting destroyed houses' outlines weakens the spacing slope
+  (true -1.0; -0.71, -0.46, -0.23 at 20, 40, 60 % deleted) and flips it only near 80 %. So post-fire outlines can explain
+  A39's positive sign only where most destroyed houses were never rebuilt (Camp, where 41 % of records have no outline,
+  is the likeliest); A40's pre-fire outlines decide it.
+- Lead for the next model amendment (not applied): a NIST-shaped neighbour step (near-certain within about 6 to 8 m,
+  close to zero past about 12 m without wind, longer downwind with wind), so that town losses come from the cascade.
