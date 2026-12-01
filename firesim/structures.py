@@ -12,6 +12,9 @@ not burn by the level set. A house lights in one of three ways:
 `s_ember` and `s_flame` are per-house factors (1 = ordinary house). They are how hardening enters: roof, vents and
 the 0-5 ft zone lower s_ember; siding, fences and attachments lower s_flame; spacing enters through d.
 
+Protocol A41 setting N1 (`kernel="nist"`) replaces the neighbour chance by p0 exp(-(d/d_r)^4) with d_r = 9.6 m
+(NIST IR 8436) growing downwind with the 20-ft wind above 4 m/s; see `_n1`.
+
 Every number in `PRIORS` is a starting guess to be CALIBRATED on the calibration fires (gridzip-lab
 `physics/PROTOCOL-FIRE.md`). None is a sourced constant.
 """
@@ -24,6 +27,10 @@ PRIORS = dict(
     p_e=0.05, tau_e=10.0,                           # ember: chance per effective ember on the footprint, delay min
     brands=20.0, i_b=5.0, tau_b=60.0,               # embers thrown by a burning house, their intensity scale MW/m, burn time min
     u_ref=0.0, p_u=2.0,                             # rule H1 (protocol A12): k_s and brands x min(1, U / u_ref)^p_u; u_ref 0 = off
+    kernel="exp",                                   # neighbour step: "exp" (M5, above) or "nist" (protocol A41 setting N1)
+    p0=0.95, d_r=9.6, n_exp=4.0, u0=4.0,            # N1: p0 exp(-(d/d_r)^n_exp); d_r from NIST IR 8436 (9.6 m wall reach at 4 m/s);
+                                                    # downwind d_r x (1 + max(U - u0, 0) / u0); p0, n_exp, growth are stated choices
+    u_nb=0.0, to_nb=0.0,                            # N1 wind when no ember object carries wind (sandbox): 20-ft m/s, rad (0 = +x)
 )
 FLAME, EMBER, NEIGHBOUR, GIVEN = 1, 2, 3, 4
 
@@ -66,6 +73,30 @@ class Structures:
         better = t < self.t_sched[j]
         self.t_sched[j] = np.where(better, t, self.t_sched[j]); self.c_sched[j] = np.where(better, cause, self.c_sched[j])
 
+    def _n1(self, i, ti):
+        """Protocol A41 setting N1: research-shaped house-to-house step (no fitted number)."""
+        p = self.p
+        u, to = p["u_nb"], p["to_nb"]
+        if self.embers is not None:
+            e = self.embers; ny, nx = e.burnable.shape
+            ri = min(max(int(round(self.y[i] / self.cell)), 0), ny - 1); ci = min(max(int(round(self.x[i] / self.cell)), 0), nx - 1)
+            u = float(np.asarray(e._s(ti, e.wind)[np.array([ri]), np.array([ci])])[0])
+            to = float(np.asarray(e._s(ti, e.wdir)[np.array([ri]), np.array([ci])])[0])
+        d_dn = p["d_r"] * (1.0 + max(u - p["u0"], 0.0) / p["u0"])
+        nb = np.asarray(self.tree.query_ball_point([self.x[i], self.y[i]], 3 * d_dn + self.rad[i] + self.rmax), int)
+        nb = nb[~np.isfinite(self.t_ign[nb]) & (nb != i)]
+        if not len(nb):
+            return
+        dx, dy = self.x[nb] - self.x[i], self.y[nb] - self.y[i]
+        d = np.maximum(np.hypot(dx, dy) - self.rad[nb] - self.rad[i], 0.0)
+        down = (dx * np.cos(to) + dy * np.sin(to)) > 0
+        dr = np.where(down, d_dn, p["d_r"])
+        keep = d <= 3 * dr
+        nb, d, dr = nb[keep], d[keep], dr[keep]
+        pr = p["p0"] * np.exp(-(d / dr) ** p["n_exp"]) * self.s_f[nb]
+        got = nb[self.rng.random(len(nb)) < pr]
+        self._sched(got, ti + p["tau_s"], NEIGHBOUR)
+
     def ember_hits(self, lx, ly, lt):
         """Embers landing at (lx, ly) at times lt. Returns the mask of embers that fell on a footprint."""
         d, j = self.tree.query(np.c_[lx, ly], k=1)
@@ -106,7 +137,9 @@ class Structures:
                 ri = min(max(int(round(self.y[i] / self.cell)), 0), ny - 1); ci = min(max(int(round(self.x[i] / self.cell)), 0), nx - 1)
                 u = float(np.asarray(e._s(ti, e.wind)[np.array([ri]), np.array([ci])])[0])
                 wf = min(1.0, max(u, 0.0) / p["u_ref"]) ** p["p_u"]
-            if p["k_s"] > 0:
+            if p["kernel"] == "nist":
+                self._n1(i, ti)
+            elif p["k_s"] > 0:
                 nb = np.asarray(self.tree.query_ball_point([self.x[i], self.y[i]], p["r_s"] + self.rad[i] + self.rmax), int)
                 nb = nb[~np.isfinite(self.t_ign[nb])]
                 d = np.maximum(np.hypot(self.x[nb] - self.x[i], self.y[nb] - self.y[i]) - self.rad[nb] - self.rad[i], 0.0)
