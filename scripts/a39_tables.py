@@ -15,6 +15,7 @@ Added per house:
 - nbr_lost: the model's share of buildings within 30 m lit before this one, mean over the 8 seeds; per-seed lighting
   minutes are not saved, so "before" uses each building's mean lighting minute (t_mean) and a building the seed did
   not light counts every lit neighbour as before it.
+- nbr_any: the untimed model version (share of buildings within 30 m the model lit at all, seed mean), A40 correction.
 - nbr_lost_obs (diagnostic only, uses the outcome): share of recorded buildings within 30 m that were destroyed.
 - offset = logit(clip(p_M5, 1e-4, 1 - 1e-4)).
 - fp_joined: an outline of the chosen source within 15 m of the point; fp_joined_a39: the same with A39's outlines (A40).
@@ -73,6 +74,20 @@ def neighbours(x, y, lit, tm, qx=None, qy=None, self_idx=None):
     return out
 
 
+def neighbours_any(x, y, lit, qx=None, qy=None, self_idx=None):
+    """Untimed (A40 correction): share of model buildings within 30 m that the model lit at all, seed mean."""
+    tree = cKDTree(np.c_[x, y])
+    if qx is None:
+        qx, qy = x[self_idx], y[self_idx]
+    nb = tree.query_ball_point(np.c_[qx, qy], 30.0); out = np.zeros(len(qx))
+    for k, js in enumerate(nb):
+        i = None if self_idx is None else self_idx[k]
+        js = [j for j in js if j != i]
+        if js:
+            out[k] = lit[:, js].mean()
+    return out
+
+
 def obs_neighbours(x, y, lab):
     tree = cKDTree(np.c_[x, y]); nb = tree.query_ball_point(np.c_[x, y], 30.0); out = np.zeros(len(x))
     for k, js in enumerate(nb):
@@ -121,7 +136,7 @@ def calibration(fz, data, runs, out):
     lab = d["label"].astype(float)
     b1, b2 = b12(YEAR[fz], fire.cfg, os.path.join(data, fire.cfg["folder"]), wx, wy, fire.crs)
     save(os.path.join(out, f"{fz}.npz"), y=lab, p=S * d["p"], popA=(b["expos_type"].astype(str) == "Direct"), joined=j, fp_joined=j, fp_joined_a39=j39, ssd_m=s, b1=b1, b2=b2,
-         nbr_lost=neighbours(x, y, lit, tm, self_idx=np.arange(len(x))), nbr_lost_obs=obs_neighbours(x, y, lab),
+         nbr_lost=neighbours(x, y, lit, tm, self_idx=np.arange(len(x))), nbr_any=neighbours_any(x, y, lit, self_idx=np.arange(len(x))), nbr_lost_obs=obs_neighbours(x, y, lab),
          bld100=d["bld100"], cc30=d["cc30"], flame=d["flame"], embers=d["embers"], wild_d=d["wild_d"], blk=d["blk"], blk3=d["blk3"],
          meta=json.dumps(dict(fire=fz, run=m["run"], model="M5 = M4 lit share x 0.7121 (A35)", buildings="USGS points (model and record)")))
 
@@ -149,6 +164,9 @@ def blind(fz, data, runs, out):
     nbr = np.where(joined, 0.0, neighbours(bx, by, lit, tm, qx=gx, qy=gy))
     if joined.any():
         nbr[joined] = neighbours(bx, by, lit, tm, self_idx=ii[joined])
+    nba = np.where(joined, 0.0, neighbours_any(bx, by, lit, qx=gx, qy=gy))
+    if joined.any():
+        nba[joined] = neighbours_any(bx, by, lit, self_idx=ii[joined])
     ex = np.zeros(0, int)
     if BS.FIRES[fz]["record"] == "dins":                        # population B extras, as blind_score.py
         fu = shapely.union_all(fin.geometry.values); ring = shapely.difference(shapely.buffer(fu, 2000.0), fu)
@@ -165,7 +183,7 @@ def blind(fz, data, runs, out):
     b1, b2 = b12(YEAR[fz], cfg, fd, qx, qy, fire.crs)
     obs = obs_neighbours(np.r_[gx, bx[ex]], np.r_[gy, by[ex]], yy)
     save(os.path.join(out, f"{fz}.npz"), y=yy, p=np.r_[p, pm[ex]], popA=np.r_[popA, np.zeros(len(ex), bool)], joined=np.r_[joined, np.ones(len(ex), bool)], fp_joined=jfp, fp_joined_a39=j39, ssd_m=s, b1=b1, b2=b2,
-         nbr_lost=np.r_[nbr, neighbours(bx, by, lit, tm, self_idx=ex)], nbr_lost_obs=obs, bld100=col(T["bld100"]), cc30=col(T["cc30"]), flame=flame, embers=emb,
+         nbr_lost=np.r_[nbr, neighbours(bx, by, lit, tm, self_idx=ex)], nbr_any=np.r_[nba, neighbours_any(bx, by, lit, self_idx=ex)], nbr_lost_obs=obs, bld100=col(T["bld100"]), cc30=col(T["cc30"]), flame=flame, embers=emb,
          wild_d=col(T["wild_d"]), blk=col(T["blk"]), blk3=col(T["blk3"]),
          meta=json.dumps(dict(fire=fz, run=f"{fz}_M5_72h_ens", model="M5 (A38 runs)", record=note, extras=int(len(ex)), records=int(len(lab)),
                               no_footprint_15m=int((~joined).sum()))))
