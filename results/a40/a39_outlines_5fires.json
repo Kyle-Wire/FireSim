@@ -1,0 +1,1026 @@
+{
+ "protocol": "A39 with the Bernoulli code (exploration; A39's own run is physics/fire_a39.py)",
+ "thin": 5,
+ "checks": {
+  "planted": {
+   "fire": "eaton_2025",
+   "true_coef": -0.8,
+   "pooled_winner": [
+    "ssd"
+   ],
+   "pooled_ssd_coef": -0.45270076059018916,
+   "fire_alone_ssd_coef": -0.7995547136183471,
+   "pass_": true
+  },
+  "noise_twin": {
+   "offset": {
+    "pooled_winner": [
+     "building_density",
+     "house_flame",
+     "house_embers",
+     "wildland_edge"
+    ],
+    "pass_": true
+   },
+   "no_offset": {
+    "pooled_winner": [
+     "building_density",
+     "house_neighbours_lost"
+    ],
+    "pass_": true
+   },
+   "pass_": true
+  }
+ },
+ "lead_rule": {
+  "keeps_sign_at_least": 5,
+  "lowers_heldout_at_least": 4,
+  "fires": 5
+ },
+ "passes": {
+  "offset": {
+   "winner": [
+    "building_density",
+    "house_flame",
+    "house_embers",
+    "wildland_edge",
+    "ssd"
+   ],
+   "coef": {
+    "building_density": -0.023164253948434327,
+    "house_flame": -1.0472805540176966,
+    "house_embers": -0.868065582669923,
+    "wildland_edge": -0.6909968487562869,
+    "ssd": 0.5253779102295497
+   },
+   "bits_saved_per_reading": 0.13288464776736178,
+   "null_bits_saved": {
+    "max": 0.11278975745304731,
+    "mean": 0.10216132153939038
+   },
+   "bootstrap_by_term": {
+    "building_density": 0.8333333333333334,
+    "house_flame": 1.0,
+    "house_embers": 1.0,
+    "wildland_edge": 0.5666666666666667,
+    "ssd": 0.9,
+    "ssd_close": 0.5666666666666667,
+    "house_canopy": 0.03333333333333333,
+    "house_neighbours_lost": 0.1
+   },
+   "each_fire_alone": {
+    "marshall_2021": {
+     "winner": [
+      "house_flame",
+      "house_embers",
+      "wildland_edge",
+      "ssd"
+     ],
+     "coef": {
+      "house_flame": -0.68911134089764,
+      "house_embers": -0.7741345420452713,
+      "wildland_edge": -1.2713977135776036,
+      "ssd": 0.4925633742731364
+     }
+    },
+    "east_troublesome_2020": {
+     "winner": [
+      "building_density",
+      "house_flame"
+     ],
+     "coef": {
+      "building_density": -0.14254032842797387,
+      "house_flame": -2.6587540487408994
+     }
+    },
+    "almeda_2020": {
+     "winner": [
+      "house_flame",
+      "house_embers",
+      "ssd_close"
+     ],
+     "coef": {
+      "house_flame": -0.7621846899910028,
+      "house_embers": -0.6947033348076956,
+      "ssd_close": -1.796416650886136
+     }
+    },
+    "eaton_2025": {
+     "winner": [
+      "building_density",
+      "house_flame",
+      "house_embers",
+      "wildland_edge",
+      "ssd"
+     ],
+     "coef": {
+      "building_density": -0.03693128103293318,
+      "house_flame": -0.72536747415427,
+      "house_embers": -0.4504836533238047,
+      "wildland_edge": -1.1494871698032725,
+      "ssd": 0.17729617594665756
+     }
+    },
+    "palisades_2025": {
+     "winner": [
+      "house_canopy",
+      "house_flame",
+      "house_embers",
+      "ssd_close",
+      "house_neighbours_lost"
+     ],
+     "coef": {
+      "house_canopy": -9.921966245085487,
+      "house_flame": -1.548854214386178,
+      "house_embers": -2.1312069760854593,
+      "ssd_close": -4.909765133731457,
+      "house_neighbours_lost": 2.297863706366685
+     }
+    }
+   },
+   "terms": {
+    "building_density": {
+     "in_winner": true,
+     "bootstrap_share": 0.8333333333333334,
+     "named": true,
+     "pooled_sign": -1,
+     "keeps_sign_on": 4,
+     "lowers_heldout_on": 3,
+     "heldout": {
+      "marshall_2021": {
+       "formula_bpr": 0.39645716312295043,
+       "constants_bpr": 0.3839816071828759,
+       "transfers": false
+      },
+      "east_troublesome_2020": {
+       "formula_bpr": 1.309016314877205,
+       "constants_bpr": 1.452807243610774,
+       "transfers": true
+      },
+      "almeda_2020": {
+       "formula_bpr": 1.2888149719999296,
+       "constants_bpr": 1.1000756523344233,
+       "transfers": false
+      },
+      "eaton_2025": {
+       "formula_bpr": 2.6022983678657474,
+       "constants_bpr": 2.9446163687141214,
+       "transfers": true
+      },
+      "palisades_2025": {
+       "formula_bpr": 1.6121146047196946,
+       "constants_bpr": 1.6891800049615793,
+       "transfers": true
+      }
+     },
+     "lead": false,
+     "model_derived": false
+    },
+    "house_canopy": {
+     "in_winner": false,
+     "bootstrap_share": 0.03333333333333333,
+     "named": false,
+     "pooled_sign": 1,
+     "keeps_sign_on": 3,
+     "lowers_heldout_on": 3,
+     "heldout": {
+      "marshall_2021": {
+       "formula_bpr": 0.3793733490970181,
+       "constants_bpr": 0.3839816071828759,
+       "transfers": true
+      },
+      "east_troublesome_2020": {
+       "formula_bpr": 1.4336668503484056,
+       "constants_bpr": 1.452807243610774,
+       "transfers": true
+      },
+      "almeda_2020": {
+       "formula_bpr": 1.1039360591256964,
+       "constants_bpr": 1.1000756523344233,
+       "transfers": false
+      },
+      "eaton_2025": {
+       "formula_bpr": 3.0977435253672008,
+       "constants_bpr": 2.9446163687141214,
+       "transfers": false
+      },
+      "palisades_2025": {
+       "formula_bpr": 1.6889236048098706,
+       "constants_bpr": 1.6891800049615793,
+       "transfers": true
+      }
+     },
+     "lead": false,
+     "model_derived": false
+    },
+    "house_flame": {
+     "in_winner": true,
+     "bootstrap_share": 1.0,
+     "named": true,
+     "pooled_sign": -1,
+     "keeps_sign_on": 4,
+     "lowers_heldout_on": 3,
+     "heldout": {
+      "marshall_2021": {
+       "formula_bpr": 0.37904251092541436,
+       "constants_bpr": 0.3839816071828759,
+       "transfers": true
+      },
+      "east_troublesome_2020": {
+       "formula_bpr": 1.4269977241841894,
+       "constants_bpr": 1.452807243610774,
+       "transfers": true
+      },
+      "almeda_2020": {
+       "formula_bpr": 1.0612416146581798,
+       "constants_bpr": 1.1000756523344233,
+       "transfers": true
+      },
+      "eaton_2025": {
+       "formula_bpr": 3.104714492736916,
+       "constants_bpr": 2.9446163687141214,
+       "transfers": false
+      },
+      "palisades_2025": {
+       "formula_bpr": 1.6931432341890227,
+       "constants_bpr": 1.6891800049615793,
+       "transfers": false
+      }
+     },
+     "lead": false,
+     "model_derived": true
+    },
+    "house_embers": {
+     "in_winner": true,
+     "bootstrap_share": 1.0,
+     "named": true,
+     "pooled_sign": -1,
+     "keeps_sign_on": 5,
+     "lowers_heldout_on": 4,
+     "heldout": {
+      "marshall_2021": {
+       "formula_bpr": 0.36288165131650335,
+       "constants_bpr": 0.3839816071828759,
+       "transfers": true
+      },
+      "east_troublesome_2020": {
+       "formula_bpr": 1.2431247814500805,
+       "constants_bpr": 1.452807243610774,
+       "transfers": true
+      },
+      "almeda_2020": {
+       "formula_bpr": 1.2425094393848697,
+       "constants_bpr": 1.1000756523344233,
+       "transfers": false
+      },
+      "eaton_2025": {
+       "formula_bpr": 1.3323259876333355,
+       "constants_bpr": 2.9446163687141214,
+       "transfers": true
+      },
+      "palisades_2025": {
+       "formula_bpr": 1.4719165165429142,
+       "constants_bpr": 1.6891800049615793,
+       "transfers": true
+      }
+     },
+     "lead": true,
+     "model_derived": true
+    },
+    "wildland_edge": {
+     "in_winner": true,
+     "bootstrap_share": 0.5666666666666667,
+     "named": true,
+     "pooled_sign": -1,
+     "keeps_sign_on": 3,
+     "lowers_heldout_on": 3,
+     "heldout": {
+      "marshall_2021": {
+       "formula_bpr": 0.3800356733815692,
+       "constants_bpr": 0.3839816071828759,
+       "transfers": true
+      },
+      "east_troublesome_2020": {
+       "formula_bpr": 1.4110639334195176,
+       "constants_bpr": 1.452807243610774,
+       "transfers": true
+      },
+      "almeda_2020": {
+       "formula_bpr": 1.1505212922317716,
+       "constants_bpr": 1.1000756523344233,
+       "transfers": false
+      },
+      "eaton_2025": {
+       "formula_bpr": 3.1808495621597315,
+       "constants_bpr": 2.9446163687141214,
+       "transfers": false
+      },
+      "palisades_2025": {
+       "formula_bpr": 1.6688957926760946,
+       "constants_bpr": 1.6891800049615793,
+       "transfers": true
+      }
+     },
+     "lead": false,
+     "model_derived": false
+    },
+    "ssd": {
+     "in_winner": true,
+     "bootstrap_share": 0.9,
+     "named": true,
+     "pooled_sign": 1,
+     "keeps_sign_on": 5,
+     "lowers_heldout_on": 4,
+     "heldout": {
+      "marshall_2021": {
+       "formula_bpr": 0.3667175988615232,
+       "constants_bpr": 0.3839816071828759,
+       "transfers": true
+      },
+      "east_troublesome_2020": {
+       "formula_bpr": 1.2621536480383793,
+       "constants_bpr": 1.452807243610774,
+       "transfers": true
+      },
+      "almeda_2020": {
+       "formula_bpr": 1.121982232717111,
+       "constants_bpr": 1.1000756523344233,
+       "transfers": false
+      },
+      "eaton_2025": {
+       "formula_bpr": 2.452442238423278,
+       "constants_bpr": 2.9446163687141214,
+       "transfers": true
+      },
+      "palisades_2025": {
+       "formula_bpr": 1.592869334650497,
+       "constants_bpr": 1.6891800049615793,
+       "transfers": true
+      }
+     },
+     "lead": true,
+     "model_derived": false
+    },
+    "ssd_close": {
+     "in_winner": false,
+     "bootstrap_share": 0.5666666666666667,
+     "named": false,
+     "pooled_sign": -1,
+     "keeps_sign_on": 5,
+     "lowers_heldout_on": 4,
+     "heldout": {
+      "marshall_2021": {
+       "formula_bpr": 0.3659905207525838,
+       "constants_bpr": 0.3839816071828759,
+       "transfers": true
+      },
+      "east_troublesome_2020": {
+       "formula_bpr": 1.3161698808107039,
+       "constants_bpr": 1.452807243610774,
+       "transfers": true
+      },
+      "almeda_2020": {
+       "formula_bpr": 1.1005462812290554,
+       "constants_bpr": 1.1000756523344233,
+       "transfers": false
+      },
+      "eaton_2025": {
+       "formula_bpr": 2.532326564127466,
+       "constants_bpr": 2.9446163687141214,
+       "transfers": true
+      },
+      "palisades_2025": {
+       "formula_bpr": 1.6222103490222295,
+       "constants_bpr": 1.6891800049615793,
+       "transfers": true
+      }
+     },
+     "lead": false,
+     "model_derived": false
+    },
+    "house_neighbours_lost": {
+     "in_winner": false,
+     "bootstrap_share": 0.1,
+     "named": false,
+     "pooled_sign": -1,
+     "keeps_sign_on": 4,
+     "lowers_heldout_on": 4,
+     "heldout": {
+      "marshall_2021": {
+       "formula_bpr": 0.383949391875953,
+       "constants_bpr": 0.3839816071828759,
+       "transfers": true
+      },
+      "east_troublesome_2020": {
+       "formula_bpr": 1.4309389256372675,
+       "constants_bpr": 1.452807243610774,
+       "transfers": true
+      },
+      "almeda_2020": {
+       "formula_bpr": 1.120826295714285,
+       "constants_bpr": 1.1000756523344233,
+       "transfers": false
+      },
+      "eaton_2025": {
+       "formula_bpr": 2.576090324449618,
+       "constants_bpr": 2.9446163687141214,
+       "transfers": true
+      },
+      "palisades_2025": {
+       "formula_bpr": 1.682264204178923,
+       "constants_bpr": 1.6891800049615793,
+       "transfers": true
+      }
+     },
+     "lead": false,
+     "model_derived": true
+    }
+   },
+   "winner_heldout": {
+    "marshall_2021": {
+     "formula_bpr": 0.3290671947288417,
+     "constants_bpr": 0.3839816071828759,
+     "transfers": true
+    },
+    "east_troublesome_2020": {
+     "formula_bpr": 0.7594767939969325,
+     "constants_bpr": 1.452807243610774,
+     "transfers": true
+    },
+    "almeda_2020": {
+     "formula_bpr": 1.0740183339633722,
+     "constants_bpr": 1.1000756523344233,
+     "transfers": true
+    },
+    "eaton_2025": {
+     "formula_bpr": 1.0322316596821333,
+     "constants_bpr": 2.9446163687141214,
+     "transfers": true
+    },
+    "palisades_2025": {
+     "formula_bpr": 1.3172678062312866,
+     "constants_bpr": 1.6891800049615793,
+     "transfers": true
+    }
+   }
+  },
+  "no_offset": {
+   "winner": [
+    "building_density",
+    "house_canopy",
+    "ssd",
+    "house_neighbours_lost"
+   ],
+   "coef": {
+    "building_density": -0.011081511544054021,
+    "house_canopy": -1.3733749183992066,
+    "ssd": 0.24720377234381302,
+    "house_neighbours_lost": 1.413078151687434
+   },
+   "bits_saved_per_reading": 0.019700852006403275,
+   "null_bits_saved": {
+    "max": 0.0,
+    "mean": 0.0
+   },
+   "bootstrap_by_term": {
+    "building_density": 0.7333333333333333,
+    "wildland_edge": 0.4666666666666667,
+    "ssd": 0.8333333333333334,
+    "house_neighbours_lost": 1.0,
+    "house_canopy": 0.5333333333333333,
+    "house_flame": 0.43333333333333335,
+    "house_embers": 0.26666666666666666,
+    "ssd_close": 0.3
+   },
+   "each_fire_alone": {
+    "marshall_2021": {
+     "winner": [
+      "house_flame",
+      "house_embers",
+      "house_neighbours_lost"
+     ],
+     "coef": {
+      "house_flame": 0.6633631286750281,
+      "house_embers": 0.5914693672948576,
+      "house_neighbours_lost": 2.8961262458908257
+     }
+    },
+    "east_troublesome_2020": {
+     "winner": [
+      "building_density",
+      "ssd"
+     ],
+     "coef": {
+      "building_density": -0.10751781610574451,
+      "ssd": 0.43792293578916935
+     }
+    },
+    "almeda_2020": {
+     "winner": [
+      "house_flame",
+      "ssd_close",
+      "house_neighbours_lost"
+     ],
+     "coef": {
+      "house_flame": -0.383439484209832,
+      "ssd_close": -1.0130101097084845,
+      "house_neighbours_lost": 3.1788250360588797
+     }
+    },
+    "eaton_2025": {
+     "winner": [
+      "building_density",
+      "house_flame",
+      "wildland_edge",
+      "house_neighbours_lost"
+     ],
+     "coef": {
+      "building_density": -0.02327103927756926,
+      "house_flame": -0.2611931755814559,
+      "wildland_edge": -0.9323870696885733,
+      "house_neighbours_lost": 0.8568140334197343
+     }
+    },
+    "palisades_2025": {
+     "winner": [
+      "building_density",
+      "house_canopy",
+      "wildland_edge",
+      "ssd_close",
+      "house_neighbours_lost"
+     ],
+     "coef": {
+      "building_density": -0.017307482782791317,
+      "house_canopy": -7.927210515508008,
+      "wildland_edge": 0.6638148143008411,
+      "ssd_close": -1.4819388350413578,
+      "house_neighbours_lost": 2.801805522083424
+     }
+    }
+   },
+   "terms": {
+    "building_density": {
+     "in_winner": true,
+     "bootstrap_share": 0.7333333333333333,
+     "named": true,
+     "pooled_sign": -1,
+     "keeps_sign_on": 2,
+     "lowers_heldout_on": 0,
+     "heldout": {
+      "marshall_2021": {
+       "formula_bpr": 0.4643068454859844,
+       "constants_bpr": 0.4514939902952117,
+       "transfers": false
+      },
+      "east_troublesome_2020": {
+       "formula_bpr": 0.520411155326146,
+       "constants_bpr": 0.5076558427923687,
+       "transfers": false
+      },
+      "almeda_2020": {
+       "formula_bpr": 0.6989074724544739,
+       "constants_bpr": 0.6389750616841399,
+       "transfers": false
+      },
+      "eaton_2025": {
+       "formula_bpr": 0.6033490251431839,
+       "constants_bpr": 0.5955005118295464,
+       "transfers": false
+      },
+      "palisades_2025": {
+       "formula_bpr": 0.8741063141812829,
+       "constants_bpr": 0.86779504767033,
+       "transfers": false
+      }
+     },
+     "lead": false,
+     "model_derived": false
+    },
+    "house_canopy": {
+     "in_winner": true,
+     "bootstrap_share": 0.5333333333333333,
+     "named": true,
+     "pooled_sign": -1,
+     "keeps_sign_on": 3,
+     "lowers_heldout_on": 1,
+     "heldout": {
+      "marshall_2021": {
+       "formula_bpr": 0.44986155580059556,
+       "constants_bpr": 0.4514939902952117,
+       "transfers": true
+      },
+      "east_troublesome_2020": {
+       "formula_bpr": 0.5079628121279756,
+       "constants_bpr": 0.5076558427923687,
+       "transfers": false
+      },
+      "almeda_2020": {
+       "formula_bpr": 0.6455400853561157,
+       "constants_bpr": 0.6389750616841399,
+       "transfers": false
+      },
+      "eaton_2025": {
+       "formula_bpr": 0.6220520048923811,
+       "constants_bpr": 0.5955005118295464,
+       "transfers": false
+      },
+      "palisades_2025": {
+       "formula_bpr": 0.9127939308363192,
+       "constants_bpr": 0.86779504767033,
+       "transfers": false
+      }
+     },
+     "lead": false,
+     "model_derived": false
+    },
+    "house_flame": {
+     "in_winner": false,
+     "bootstrap_share": 0.43333333333333335,
+     "named": false,
+     "pooled_sign": 1,
+     "keeps_sign_on": 3,
+     "lowers_heldout_on": 2,
+     "heldout": {
+      "marshall_2021": {
+       "formula_bpr": 0.4402933641262885,
+       "constants_bpr": 0.4514939902952117,
+       "transfers": true
+      },
+      "east_troublesome_2020": {
+       "formula_bpr": 0.5013983159235633,
+       "constants_bpr": 0.5076558427923687,
+       "transfers": true
+      },
+      "almeda_2020": {
+       "formula_bpr": 0.6824727665190433,
+       "constants_bpr": 0.6389750616841399,
+       "transfers": false
+      },
+      "eaton_2025": {
+       "formula_bpr": 0.5981246167240483,
+       "constants_bpr": 0.5955005118295464,
+       "transfers": false
+      },
+      "palisades_2025": {
+       "formula_bpr": 0.8766477616171017,
+       "constants_bpr": 0.86779504767033,
+       "transfers": false
+      }
+     },
+     "lead": false,
+     "model_derived": true
+    },
+    "house_embers": {
+     "in_winner": false,
+     "bootstrap_share": 0.26666666666666666,
+     "named": false,
+     "pooled_sign": 1,
+     "keeps_sign_on": 4,
+     "lowers_heldout_on": 0,
+     "heldout": {
+      "marshall_2021": {
+       "formula_bpr": 0.4835448078874297,
+       "constants_bpr": 0.4514939902952117,
+       "transfers": false
+      },
+      "east_troublesome_2020": {
+       "formula_bpr": 0.5182120549230844,
+       "constants_bpr": 0.5076558427923687,
+       "transfers": false
+      },
+      "almeda_2020": {
+       "formula_bpr": 0.6413748953207475,
+       "constants_bpr": 0.6389750616841399,
+       "transfers": false
+      },
+      "eaton_2025": {
+       "formula_bpr": 0.6238119219495104,
+       "constants_bpr": 0.5955005118295464,
+       "transfers": false
+      },
+      "palisades_2025": {
+       "formula_bpr": 0.8801377969971028,
+       "constants_bpr": 0.86779504767033,
+       "transfers": false
+      }
+     },
+     "lead": false,
+     "model_derived": true
+    },
+    "wildland_edge": {
+     "in_winner": false,
+     "bootstrap_share": 0.4666666666666667,
+     "named": false,
+     "pooled_sign": -1,
+     "keeps_sign_on": 3,
+     "lowers_heldout_on": 1,
+     "heldout": {
+      "marshall_2021": {
+       "formula_bpr": 0.44651520740136735,
+       "constants_bpr": 0.4514939902952117,
+       "transfers": true
+      },
+      "east_troublesome_2020": {
+       "formula_bpr": 0.5185297160783897,
+       "constants_bpr": 0.5076558427923687,
+       "transfers": false
+      },
+      "almeda_2020": {
+       "formula_bpr": 0.6616159583607633,
+       "constants_bpr": 0.6389750616841399,
+       "transfers": false
+      },
+      "eaton_2025": {
+       "formula_bpr": 0.636396189836352,
+       "constants_bpr": 0.5955005118295464,
+       "transfers": false
+      },
+      "palisades_2025": {
+       "formula_bpr": 0.9788296053382988,
+       "constants_bpr": 0.86779504767033,
+       "transfers": false
+      }
+     },
+     "lead": false,
+     "model_derived": false
+    },
+    "ssd": {
+     "in_winner": true,
+     "bootstrap_share": 0.8333333333333334,
+     "named": true,
+     "pooled_sign": 1,
+     "keeps_sign_on": 5,
+     "lowers_heldout_on": 3,
+     "heldout": {
+      "marshall_2021": {
+       "formula_bpr": 0.4510653617291427,
+       "constants_bpr": 0.4514939902952117,
+       "transfers": true
+      },
+      "east_troublesome_2020": {
+       "formula_bpr": 0.5073331209057129,
+       "constants_bpr": 0.5076558427923687,
+       "transfers": true
+      },
+      "almeda_2020": {
+       "formula_bpr": 0.6514912567334628,
+       "constants_bpr": 0.6389750616841399,
+       "transfers": false
+      },
+      "eaton_2025": {
+       "formula_bpr": 0.591400558319088,
+       "constants_bpr": 0.5955005118295464,
+       "transfers": true
+      },
+      "palisades_2025": {
+       "formula_bpr": 0.8705629398356671,
+       "constants_bpr": 0.86779504767033,
+       "transfers": false
+      }
+     },
+     "lead": false,
+     "model_derived": false
+    },
+    "ssd_close": {
+     "in_winner": false,
+     "bootstrap_share": 0.3,
+     "named": false,
+     "pooled_sign": -1,
+     "keeps_sign_on": 5,
+     "lowers_heldout_on": 3,
+     "heldout": {
+      "marshall_2021": {
+       "formula_bpr": 0.44731643936040244,
+       "constants_bpr": 0.4514939902952117,
+       "transfers": true
+      },
+      "east_troublesome_2020": {
+       "formula_bpr": 0.5167703256096473,
+       "constants_bpr": 0.5076558427923687,
+       "transfers": false
+      },
+      "almeda_2020": {
+       "formula_bpr": 0.6378853362052246,
+       "constants_bpr": 0.6389750616841399,
+       "transfers": true
+      },
+      "eaton_2025": {
+       "formula_bpr": 0.5971011353989373,
+       "constants_bpr": 0.5955005118295464,
+       "transfers": false
+      },
+      "palisades_2025": {
+       "formula_bpr": 0.8602728331879916,
+       "constants_bpr": 0.86779504767033,
+       "transfers": true
+      }
+     },
+     "lead": false,
+     "model_derived": false
+    },
+    "house_neighbours_lost": {
+     "in_winner": true,
+     "bootstrap_share": 1.0,
+     "named": true,
+     "pooled_sign": 1,
+     "keeps_sign_on": 5,
+     "lowers_heldout_on": 3,
+     "heldout": {
+      "marshall_2021": {
+       "formula_bpr": 0.42196288168567225,
+       "constants_bpr": 0.4514939902952117,
+       "transfers": true
+      },
+      "east_troublesome_2020": {
+       "formula_bpr": 0.49972444869627985,
+       "constants_bpr": 0.5076558427923687,
+       "transfers": true
+      },
+      "almeda_2020": {
+       "formula_bpr": 0.6400253832585396,
+       "constants_bpr": 0.6389750616841399,
+       "transfers": false
+      },
+      "eaton_2025": {
+       "formula_bpr": 0.6798345384031438,
+       "constants_bpr": 0.5955005118295464,
+       "transfers": false
+      },
+      "palisades_2025": {
+       "formula_bpr": 0.8461316153168172,
+       "constants_bpr": 0.86779504767033,
+       "transfers": true
+      }
+     },
+     "lead": false,
+     "model_derived": true
+    }
+   },
+   "winner_heldout": {
+    "marshall_2021": {
+     "formula_bpr": 0.42471497973158306,
+     "constants_bpr": 0.4514939902952117,
+     "transfers": true
+    },
+    "east_troublesome_2020": {
+     "formula_bpr": 0.4917741687793058,
+     "constants_bpr": 0.5076558427923687,
+     "transfers": true
+    },
+    "almeda_2020": {
+     "formula_bpr": 0.7270437313130425,
+     "constants_bpr": 0.6389750616841399,
+     "transfers": false
+    },
+    "eaton_2025": {
+     "formula_bpr": 0.7217831889857353,
+     "constants_bpr": 0.5955005118295464,
+     "transfers": false
+    },
+    "palisades_2025": {
+     "formula_bpr": 0.8593722490717385,
+     "constants_bpr": 0.86779504767033,
+     "transfers": true
+    }
+   }
+  }
+ },
+ "spacing_only": {
+  "terms": [
+   "building_density",
+   "house_canopy",
+   "ssd",
+   "house_neighbours_lost"
+  ],
+  "terms_no_model": [
+   "building_density",
+   "house_canopy",
+   "ssd"
+  ],
+  "per_fire": {
+   "marshall_2021": {
+    "spacing_only": 0.42596057763830975,
+    "spacing_only_no_model_terms": 0.45426495681128415,
+    "M5": 0.27984254798360103,
+    "B0": 0.5948477675929614,
+    "B1": 0.5098582901131936,
+    "B2": 0.4593569568370907,
+    "n": 14194
+   },
+   "east_troublesome_2020": {
+    "spacing_only": 0.4776195424924096,
+    "spacing_only_no_model_terms": 0.4838408430091373,
+    "M5": 0.8080648255603088,
+    "B0": 0.628351608156412,
+    "B1": null,
+    "B2": 0.6286523391587457,
+    "n": 5648
+   },
+   "almeda_2020": {
+    "spacing_only": 0.7081240784278162,
+    "spacing_only_no_model_terms": 0.6839118146437446,
+    "M5": 0.8079236562038952,
+    "B0": 0.6962303379359239,
+    "B1": null,
+    "B2": 0.720486134471781,
+    "n": 14976
+   },
+   "eaton_2025": {
+    "spacing_only": 0.6543671978253685,
+    "spacing_only_no_model_terms": 0.6302922682601932,
+    "M5": 1.4578271451661375,
+    "B0": 0.674769850356701,
+    "B1": 0.6088130808947428,
+    "B2": 0.5607968897494156,
+    "n": 65285
+   },
+   "palisades_2025": {
+    "spacing_only": 0.8625329545632819,
+    "spacing_only_no_model_terms": 0.8908515055043851,
+    "M5": 1.133639753177095,
+    "B0": 0.8002534214628461,
+    "B1": 0.8063854048630545,
+    "B2": 0.949698201773898,
+    "n": 28700
+   }
+  },
+  "beats_M5_on": 4,
+  "beats_B0_on": 3,
+  "beats_B1_on": 1,
+  "B1_fires": 3,
+  "beats_B2_on": 4,
+  "note": "leave-one-fire-out logistic (fire_a39.lofo_bits), bits clipped to [0.005, 0.995] as A39"
+ },
+ "tables": {
+  "marshall_2021": {
+   "n": 14194,
+   "destroyed": 1196,
+   "ssd_median_m": 3.9405403928560117,
+   "ssd_close_share": 0.846836691559814,
+   "meta": {
+    "fire": "marshall_2021",
+    "run": "marshall_M3_14h_hrrr_g0_road0_E0_H3E3F1_ens8",
+    "model": "M5 = M4 lit share x 0.7121 (A35)",
+    "buildings": "USGS points (model and record)"
+   }
+  },
+  "east_troublesome_2020": {
+   "n": 5648,
+   "destroyed": 618,
+   "ssd_median_m": 11.864929133763866,
+   "ssd_close_share": 0.4222733711048159,
+   "meta": {
+    "fire": "east_troublesome_2020",
+    "run": "et_M3_43h_hrrr_g0_road0_E0_H3E3F1_ens8",
+    "model": "M5 = M4 lit share x 0.7121 (A35)",
+    "buildings": "USGS points (model and record)"
+   }
+  },
+  "almeda_2020": {
+   "n": 14976,
+   "destroyed": 2402,
+   "ssd_median_m": 3.5518653274265817,
+   "ssd_close_share": 0.8106971153846154,
+   "meta": {
+    "fire": "almeda_2020",
+    "run": "almeda_2020_M5_72h_ens",
+    "model": "M5 (A38 runs)",
+    "record": "USGS CC0 release, Fire_ID OR_2020_ALMEDA_DRIVE; bldg_cond 'B' = destroyed; population A = expos_type Direct, B = Direct + Indirect (A3)",
+    "extras": 0,
+    "records": 14976,
+    "no_footprint_15m": 589
+   }
+  },
+  "eaton_2025": {
+   "n": 65285,
+   "destroyed": 9419,
+   "ssd_median_m": 2.4113098476998367,
+   "ssd_close_share": 0.9503867657195374,
+   "meta": {
+    "fire": "eaton_2025",
+    "run": "eaton_2025_M5_72h_ens",
+    "model": "M5 (A38 runs)",
+    "record": "CAL FIRE DINS (dins_eaton_2025.geojson), field DAMAGE; destroyed = 'Destroyed (>50%)'",
+    "extras": 46857,
+    "records": 18428,
+    "no_footprint_15m": 1396
+   }
+  },
+  "palisades_2025": {
+   "n": 28700,
+   "destroyed": 6845,
+   "ssd_median_m": 3.220024740488413,
+   "ssd_close_share": 0.8066202090592335,
+   "meta": {
+    "fire": "palisades_2025",
+    "run": "palisades_2025_M5_72h_ens",
+    "model": "M5 (A38 runs)",
+    "record": "CAL FIRE DINS (dins_palisades_2025.geojson), field DAMAGE; destroyed = 'Destroyed (>50%)'",
+    "extras": 16563,
+    "records": 12137,
+    "no_footprint_15m": 2261
+   }
+  }
+ },
+ "seconds_last": 118.3
+}

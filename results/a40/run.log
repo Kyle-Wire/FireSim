@@ -1,0 +1,23 @@
+[1/4] 04:41:05 A40 tables
+marshall_2021 exists, kept
+east_troublesome_2020 exists, kept
+almeda_2020 exists, kept
+eaton_2025 exists, kept
+palisades_2025 exists, kept
+[2/4] 04:41:05 Bernoulli search, pre-fire outlines
+checks {"planted": {"fire": "eaton_2025", "true_coef": -0.8, "pooled_winner": ["ssd", "ssd_close"], "pooled_ssd_coef": -0.5532690999512508, "fire_alone_ssd_coef": -0.8078161647790897, "pass_": true}, "noise_twin": {"offset": {"pooled_winner": ["building_density", "house_flame", "house_embers", "wildland_edge"], "pass_": true}, "no_offset": {"pooled_winner": ["building_density", "house_neighbours_lost"], "pass_": true}, "pass_": true}}
+  def _lg(z): return 1.0 / (1.0 + np.exp(-z))
+offset winner ['building_density', 'house_flame', 'house_embers', 'wildland_edge', 'ssd'] {'building_density': -0.032, 'house_flame': -0.931, 'house_embers': -0.893, 'wildland_edge': -0.822, 'ssd': -0.451} leads ['house_embers']
+no_offset winner ['building_density', 'ssd', 'house_neighbours_lost'] {'building_density': -0.018, 'ssd': -0.361, 'house_neighbours_lost': 1.316} leads []
+spacing_only {"terms": ["building_density", "ssd", "house_neighbours_lost"], "terms_no_model": ["building_density", "ssd"], "beats_M5_on": 4, "beats_B0_on": 4, "beats_B1_on": 2, "B1_fires": 3, "beats_B2_on": 4, "note": "leave-one-fire-out logistic (fire_a39.lofo_bits), bits clipped to [0.005, 0.995] as A39"}
+wrote /mnt/c/Users/kylew/Desktop/FireSim/repo/results/a40/search.json
+[3/4] 04:43:00 Bernoulli search, A39 2026 outlines, same five fires
+checks {"planted": {"fire": "eaton_2025", "true_coef": -0.8, "pooled_winner": ["ssd"], "pooled_ssd_coef": -0.45270076059018916, "fire_alone_ssd_coef": -0.7995547136183471, "pass_": true}, "noise_twin": {"offset": {"pooled_winner": ["building_density", "house_flame", "house_embers", "wildland_edge"], "pass_": true}, "no_offset": {"pooled_winner": ["building_density", "house_neighbours_lost"], "pass_": true}, "pass_": true}}
+  def _lg(z): return 1.0 / (1.0 + np.exp(-z))
+offset winner ['building_density', 'house_flame', 'house_embers', 'wildland_edge', 'ssd'] {'building_density': -0.023, 'house_flame': -1.047, 'house_embers': -0.868, 'wildland_edge': -0.691, 'ssd': 0.525} leads ['house_embers', 'ssd']
+no_offset winner ['building_density', 'house_canopy', 'ssd', 'house_neighbours_lost'] {'building_density': -0.011, 'house_canopy': -1.373, 'ssd': 0.247, 'house_neighbours_lost': 1.413} leads []
+spacing_only {"terms": ["building_density", "house_canopy", "ssd", "house_neighbours_lost"], "terms_no_model": ["building_density", "house_canopy", "ssd"], "beats_M5_on": 4, "beats_B0_on": 3, "beats_B1_on": 1, "B1_fires": 3, "beats_B2_on": 4, "note": "leave-one-fire-out logistic (fire_a39.lofo_bits), bits clipped to [0.005, 0.995] as A39"}
+wrote /mnt/c/Users/kylew/Desktop/FireSim/repo/results/a40/a39_outlines_5fires.json
+[4/4] 04:44:58 report
+wrote TABLE.md and a40.png
+2026-12-01T04:44:59Z ALL_DONE rc=0
