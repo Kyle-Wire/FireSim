@@ -62,3 +62,11 @@ lights a neighbour by radiation out to 9.6 m, eaves 8.3 m, at 4 m/s wind, embers
 
 H2 to H4 compare M5 with research, not code with itself: a research fail is a finding for the next model amendment,
 not a code bug. H6 tests the A39 explanation only; it changes no model.
+
+## N1 house step sandbox (answers and rules fixed 1 Dec 2026, under gridzip-lab PROTOCOL-FIRE A41, before N1 ran)
+
+| case | scene | expected answer | pass rule |
+|---|---|---|---|
+| H7 N1 reach | H1's pairs with `neighbour_kernel="nist"`, wind 0, 4 and 10 m/s, second house downwind and (at 10 m/s) upwind | p = 0.95 exp(-(d/d_r)^4), d_r = 9.6 m at <= 4 m/s and upwind, 9.6 x 2.5 = 24 m downwind at 10 m/s | code: every share within 3 SE of p; research: share >= 0.8 at <= 6 m and <= 0.05 at >= 15 m (wind <= 4 m/s); downwind share at 15 m higher at 10 m/s than at 4 m/s; upwind at 10 m/s same as calm |
+| H8 N1 town | H5's town fire with N1, same seeds | the cascade now carries town losses | reported: own-neighbour correlation, mean lost, share lit by neighbours. Predicted correlation >= 0.3 |
+| H4b N1 blocks | H4's blocks with N1, calm | 5 m burns out; 20 and 40 m stay at the first house | share lost >= 0.9 at 5 m, beyond-first <= 0.05 at 20 m and <= 0.01 at 40 m |
