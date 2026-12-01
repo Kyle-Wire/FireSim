@@ -1,0 +1,66 @@
+{
+ "protocol": "PROTOCOL-FIRE section 3 baselines, fitted on the calibration fires only",
+ "fires": [
+  "marshall_2021",
+  "tubbs_2017",
+  "east_troublesome_2020",
+  "camp_2018"
+ ],
+ "B0": {
+  "p": 0.2843310498414466,
+  "note": "pooled destroyed fraction of the calibration buildings (USGS points in each box)"
+ },
+ "B1": {
+  "a": -1.3181472567130395,
+  "b": 0.12257808024115605,
+  "rps_median": 0.009559869766235352,
+  "x": "ln(1 + RPS / rps_median); RPS 0 or no data -> 0",
+  "source": "data/<fire>/wrc/RPS.tif (WRC 2nd edition, RDS-2020-0016-2)",
+  "note": "A1: built on LANDFIRE 2020 fuels; scored on blind fires of 2021 or later only"
+ },
+ "B2": {
+  "a": -0.7988069484761061,
+  "b": -0.8717045402229165,
+  "x": "ln(1 + d / 30), d = metres to the nearest FBFM40 cell with code > 100",
+  "source": "the fire's own pre-fire LANDFIRE FBFM40"
+ },
+ "per_fire": {
+  "marshall_2021": {
+   "n": 14194,
+   "destroyed": 1196,
+   "rps_missing": 0,
+   "bits_B0": 0.5948477675929614,
+   "bits_B1": 0.5098582901131935,
+   "bits_B2": 0.4593569568370907,
+   "bits_own_rate": 0.4170177968178956
+  },
+  "tubbs_2017": {
+   "n": 32832,
+   "destroyed": 5185,
+   "rps_missing": 0,
+   "bits_B0": 0.6929479628320604,
+   "bits_B1": 0.6418016883541888,
+   "bits_B2": 0.6191209542235084,
+   "bits_own_rate": 0.6293227762521323
+  },
+  "east_troublesome_2020": {
+   "n": 5648,
+   "destroyed": 618,
+   "rps_missing": 0,
+   "bits_B0": 0.628351608156412,
+   "bits_B1": 0.5620455387960522,
+   "bits_B2": 0.6286523391587457,
+   "bits_own_rate": 0.4981617926674024
+  },
+  "camp_2018": {
+   "n": 29948,
+   "destroyed": 16493,
+   "rps_missing": 0,
+   "bits_B0": 1.2160426138828795,
+   "bits_B1": 1.3614964540565269,
+   "bits_B2": 1.2449602038739758,
+   "bits_own_rate": 0.9925641309974034
+  }
+ },
+ "fit": "maximum likelihood, each fire's buildings weighted equally (mean log-likelihood per fire, summed)"
+}
