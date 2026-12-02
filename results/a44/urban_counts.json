@@ -1,0 +1,96 @@
+{
+ "rule": "A43 step 3 / A44: FBFM 91 cells whose LANDFIRE EVT is named Developed-Low Intensity, Developed-Medium Intensity or Developed-Open Space burn as FM9 (firesim/urban.py); class rule unchanged",
+ "fires": {
+  "marshall_2021": {
+   "evt_raster": "LF2016_EVT.tif",
+   "cells_91": 127108,
+   "cells_made_fm9": 61295,
+   "by_evt_name": {
+    "Developed-Low Intensity": 39160,
+    "Developed-Medium Intensity": 22135,
+    "Developed-Open Space": 0
+   },
+   "fuels_version": "**LF 2020 (LF 2.2.0)**",
+   "evt_legend": "data/_national/landfire_frdb/LF16_EVT_200.csv (LF 2016 EVT legend)",
+   "note": "EVT (LF 2016) is older than the fuels"
+  },
+  "east_troublesome_2020": {
+   "evt_raster": "LF2016_EVT.tif",
+   "cells_91": 21074,
+   "cells_made_fm9": 5970,
+   "by_evt_name": {
+    "Developed-Low Intensity": 4792,
+    "Developed-Medium Intensity": 1178,
+    "Developed-Open Space": 0
+   },
+   "fuels_version": "**LF 2016 Remap (LF 2.0.0) - fallback**",
+   "evt_legend": "data/_national/landfire_frdb/LF16_EVT_200.csv (LF 2016 EVT legend)",
+   "note": "EVT and fuels both LF 2016"
+  },
+  "almeda_2020": {
+   "evt_raster": "LF2016_EVT.tif",
+   "cells_91": 225420,
+   "cells_made_fm9": 86746,
+   "by_evt_name": {
+    "Developed-Low Intensity": 54339,
+    "Developed-Medium Intensity": 32407,
+    "Developed-Open Space": 0
+   },
+   "fuels_version": "**LF 2016 Remap (LF 2.0.0) - fallback**",
+   "evt_legend": "data/_national/landfire_frdb/LF16_EVT_200.csv (LF 2016 EVT legend)",
+   "note": "EVT and fuels both LF 2016"
+  },
+  "tubbs_2017": {
+   "evt_raster": "LF2016_EVT.tif",
+   "cells_91": 242676,
+   "cells_made_fm9": 103093,
+   "by_evt_name": {
+    "Developed-Low Intensity": 55656,
+    "Developed-Medium Intensity": 47437,
+    "Developed-Open Space": 0
+   },
+   "fuels_version": "**LF 2016 Remap (LF 2.0.0)**",
+   "evt_legend": "data/_national/landfire_frdb/LF16_EVT_200.csv (LF 2016 EVT legend)",
+   "note": "EVT and fuels both LF 2016"
+  },
+  "camp_2018": {
+   "evt_raster": "LF2016_EVT.tif",
+   "cells_91": 140088,
+   "cells_made_fm9": 57675,
+   "by_evt_name": {
+    "Developed-Low Intensity": 31290,
+    "Developed-Medium Intensity": 26385,
+    "Developed-Open Space": 0
+   },
+   "fuels_version": "**LF 2016 Remap (LF 2.0.0)**",
+   "evt_legend": "data/_national/landfire_frdb/LF16_EVT_200.csv (LF 2016 EVT legend)",
+   "note": "EVT and fuels both LF 2016"
+  },
+  "eaton_2025": {
+   "evt_raster": "LF2016_EVT.tif",
+   "cells_91": 3092156,
+   "cells_made_fm9": 1327819,
+   "by_evt_name": {
+    "Developed-Low Intensity": 467072,
+    "Developed-Medium Intensity": 860747,
+    "Developed-Open Space": 0
+   },
+   "fuels_version": "**LF 2024**",
+   "evt_legend": "data/_national/landfire_frdb/LF16_EVT_200.csv (LF 2016 EVT legend)",
+   "note": "EVT (LF 2016) is older than the fuels"
+  },
+  "palisades_2025": {
+   "evt_raster": "LF2016_EVT.tif",
+   "cells_91": 2044312,
+   "cells_made_fm9": 848708,
+   "by_evt_name": {
+    "Developed-Low Intensity": 319872,
+    "Developed-Medium Intensity": 528836,
+    "Developed-Open Space": 0
+   },
+   "fuels_version": "**LF 2024**",
+   "evt_legend": "data/_national/landfire_frdb/LF16_EVT_200.csv (LF 2016 EVT legend)",
+   "note": "EVT (LF 2016) is older than the fuels"
+  }
+ }
+}

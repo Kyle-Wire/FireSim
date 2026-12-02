@@ -1,0 +1,2 @@
+# UTC windows in which A44 starts no seed (START END, ISO); another job holds the memory
+2026-12-03T09:00:00Z 2026-12-03T21:00:00Z
