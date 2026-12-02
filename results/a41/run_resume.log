@@ -30,3 +30,14 @@ warning: in the working copy of 'results/a41/camp_2018/result_s7.json', LF will 
 13:37:43 eaton_2025 seed 2 done rc=0 "seconds": 3495.0
 "seconds": 3530.3
 13:37:45 eaton_2025 seed 3 (try 1)
+14:30:26 eaton_2025 seed 3 done rc=0 "seconds": 3109.7
+"seconds": 3142.7
+14:30:27 eaton_2025 seed 4 (try 1)
+15:22:48 eaton_2025 seed 4 done rc=0 "seconds": 3091.3
+"seconds": 3125.0
+15:22:50 eaton_2025 seed 5 (try 1)
+16:17:31 eaton_2025 seed 5 done rc=0 "seconds": 3230.2
+"seconds": 3265.3
+16:17:32 eaton_2025 seed 6 (try 1)
+17:07:42 eaton_2025 seed 6: memory watchdog stop
+17:08:02 eaton_2025 seed 6 failed rc=143 killed=1

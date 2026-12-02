@@ -47,6 +47,13 @@
     "cause": "115-minute cap",
     "simulated_hour_at_stop": 63.7,
     "kept_try_seconds": 3530.3
+   },
+   {
+    "seed": 6,
+    "try_": 1,
+    "cause": "memory watchdog stop (WSL MemAvailable under 3 GB; run.sh kills the seed)",
+    "simulated_hour_at_stop": null,
+    "kept_try_seconds": null
    }
   ],
   "m5": {

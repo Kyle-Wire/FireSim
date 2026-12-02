@@ -31,6 +31,7 @@ def m5_capped(fz):
     return dict(source=f"runs/{m['run']} (one 8-seed run)", capped=out, checked=1)
 
 
+LOGS = "".join(open(os.path.join(d, f), errors="replace").read() for f in ("run.log", "run_resume.log", "run_resume2.log") if os.path.exists(os.path.join(d, f)))
 R = {}
 for fz in ORDER:
     rr = []
@@ -38,7 +39,8 @@ for fz in ORDER:
         k, t = re.findall(r"_s(\d)_failed(\d)$", p)[0]
         txt = open(os.path.join(p, "stdout.txt"), errors="replace").read() if os.path.exists(os.path.join(p, "stdout.txt")) else ""
         cap = re.findall(r"stopped by --max-minutes ([0-9.]+) at simulated hour ([0-9.]+)", txt)
-        rr.append(dict(seed=int(k), try_=int(t), cause=("115-minute cap" if cap else "no result.json (see stdout.txt)"),
+        rr.append(dict(seed=int(k), try_=int(t), cause=("115-minute cap" if cap else ("memory watchdog stop (WSL MemAvailable under 3 GB; run.sh kills the seed)"
+                                                                if f"{fz} seed {k}: memory watchdog stop" in LOGS else "no result.json (see stdout.txt)")),
                        simulated_hour_at_stop=float(cap[0][1]) if cap else None,
                        kept_try_seconds=(json.load(open(os.path.join(runs, f"{fz}_M5N1_s{k}", "result.json")))["seconds"]
                                          if os.path.exists(os.path.join(runs, f"{fz}_M5N1_s{k}", "result.json")) else None)))

@@ -1,0 +1,240 @@
+{
+ "rule": {
+  "fires_scored": 5,
+  "house_part_better_on": 1,
+  "house_part_better": [
+   "marshall_2021"
+  ],
+  "median_auc_M5": 0.7654588279211637,
+  "median_auc_N1": 0.7557481149790404,
+  "median_auc_rise": -0.009710712942123334,
+  "median_of_per_fire_auc_change": -0.0065273408095118945,
+  "median_jaccard_M5": 0.4322566646350504,
+  "median_jaccard_N1": 0.429759736319814,
+  "median_jaccard_change": -0.002496928315236402,
+  "median_of_per_fire_jaccard_change": -0.0025488987297932857,
+  "parts": {
+   "house_part_5_of_7": false,
+   "auc_rise_0_05": false,
+   "jaccard_fall_le_0_02": true
+  },
+  "kept": false,
+  "label": "exploration: every fire here was seen before (four calibration, three spent blind)"
+ },
+ "fires": {
+  "marshall_2021": {
+   "M5": {
+    "run": "marshall_M3_14h_hrrr_g0_road0_E0_H3E3F1_ens8",
+    "seeds": 8,
+    "commit": "bad0184591828f3250cbada787b06af69244376a",
+    "n": 14194,
+    "destroyed": 1196,
+    "house_bits": 0.27984254798360103,
+    "own_rate_bits": 0.4170177968178956,
+    "house_part": 0.6710566074612959,
+    "auc": 0.8788869177712445,
+    "sum_p": 1238.519925,
+    "fit_outline": {
+     "source": "NASA FEDS",
+     "hours": 2.95
+    },
+    "jaccard": 0.44536033244290235,
+    "nbr": {
+     "vs_record": 0.5728323056012741,
+     "vs_loss": 0.5647667028605591,
+     "n": 11526
+    }
+   },
+   "N1": {
+    "run": "marshall_2021_M5N1_ens",
+    "seeds": 8,
+    "commit": "74e0f31067d308f5ed611c9fc7830d886fd8e440",
+    "n": 14194,
+    "destroyed": 1196,
+    "house_bits": 0.2740871064623793,
+    "own_rate_bits": 0.4170177968178956,
+    "house_part": 0.6572551784452221,
+    "auc": 0.8903898129941267,
+    "sum_p": 1456.6005499999999,
+    "fit_outline": {
+     "source": "NASA FEDS",
+     "hours": 2.95
+    },
+    "jaccard": 0.429759736319814,
+    "nbr": {
+     "vs_record": 0.6033462261152512,
+     "vs_loss": 0.5946250603089894,
+     "n": 11526
+    }
+   }
+  },
+  "east_troublesome_2020": {
+   "M5": {
+    "run": "et_M3_43h_hrrr_g0_road0_E0_H3E3F1_ens8",
+    "seeds": 8,
+    "commit": "ae47b04b13dcb42f1891360229f922ab59d81f33",
+    "n": 5648,
+    "destroyed": 618,
+    "house_bits": 0.8080648255603088,
+    "own_rate_bits": 0.4981617926674024,
+    "house_part": 1.6220931381219215,
+    "auc": 0.5302630817039511,
+    "sum_p": 73.3463,
+    "fit_outline": {
+     "source": "NASA FEDS",
+     "hours": 36.83
+    },
+    "jaccard": 0.40663342625348126,
+    "nbr": {
+     "vs_record": 0.040302258497054606,
+     "vs_loss": 0.040319222878959796,
+     "n": 3305
+    }
+   },
+   "N1": {
+    "run": "east_troublesome_2020_M5N1_ens",
+    "seeds": 8,
+    "commit": "cb001cf4382c6935beb47236e1f0f67cf9ef8c08",
+    "n": 5648,
+    "destroyed": 618,
+    "house_bits": 0.817527098241209,
+    "own_rate_bits": 0.4981617926674024,
+    "house_part": 1.6410875146882866,
+    "auc": 0.5237357408944392,
+    "sum_p": 66.4923375,
+    "fit_outline": {
+     "source": "NASA FEDS",
+     "hours": 36.83
+    },
+    "jaccard": 0.4070324021878266,
+    "nbr": {
+     "vs_record": 0.019223750546919695,
+     "vs_loss": 0.01934973646891826,
+     "n": 3305
+    }
+   }
+  },
+  "almeda_2020": {
+   "M5": {
+    "n": 14976,
+    "destroyed": 2402,
+    "house_bits": 0.8079236562038952,
+    "own_rate_bits": 0.6352416405682288,
+    "house_part": 1.2718367383492066,
+    "auc": 0.42786149790078704,
+    "sum_p": 2125.6184999999996,
+    "fit_outline": {
+     "source": "NASA_FEDS_archive",
+     "hours": 17.25
+    },
+    "jaccard": 0.013479668325408131
+   },
+   "N1": {
+    "n": 14976,
+    "destroyed": 2402,
+    "house_bits": 0.8357405483575125,
+    "own_rate_bits": 0.6352416405682288,
+    "house_part": 1.3156262042424294,
+    "auc": 0.4297553487517096,
+    "sum_p": 1908.1609624999996,
+    "fit_outline": {
+     "source": "NASA_FEDS_archive",
+     "hours": 17.25
+    },
+    "jaccard": 0.010930769595614846
+   }
+  },
+  "tubbs_2017": {
+   "M5": {
+    "run": "tubbs_M3_44h_hrrr_g0_road0_E0_H3E3F1_ens8",
+    "seeds": 8,
+    "commit": "00b10233c2cba5adfde0df9860a62eff33ec7944",
+    "n": 32832,
+    "destroyed": 5185,
+    "house_bits": 0.5730423790239131,
+    "own_rate_bits": 0.6293227762521323,
+    "house_part": 0.9105699025174468,
+    "auc": 0.8110288933645795,
+    "sum_p": 7407.531237499999,
+    "fit_outline": {
+     "source": "GeoMAC",
+     "hours": 42.98
+    },
+    "jaccard": 0.5439537914692516,
+    "nbr": {
+     "vs_record": 0.3918581827979239,
+     "vs_loss": 0.3881599553828871,
+     "n": 25727
+    }
+   },
+   "N1": {
+    "run": "tubbs_2017_M5N1_ens",
+    "seeds": 8,
+    "commit": "855c513c17ff6c2fa3c44d1c68197166b6b7ddab",
+    "n": 32832,
+    "destroyed": 5185,
+    "house_bits": 0.6440851734435058,
+    "own_rate_bits": 0.6293227762521323,
+    "house_part": 1.0234575924286253,
+    "auc": 0.7558945032983851,
+    "sum_p": 6787.025099999999,
+    "fit_outline": {
+     "source": "GeoMAC",
+     "hours": 42.98
+    },
+    "jaccard": 0.5392327583228688,
+    "nbr": {
+     "vs_record": 0.3291741877680336,
+     "vs_loss": 0.32625165107238213,
+     "n": 25727
+    }
+   }
+  },
+  "camp_2018": {
+   "M5": {
+    "run": "camp_M3_24h_hrrr_g0_road0_E0_F1_ens8",
+    "seeds": 8,
+    "commit": "42ae6dec88f9e7100ff91feca31ac0efd117aee6",
+    "n": 29948,
+    "destroyed": 16493,
+    "house_bits": 1.1317452710547125,
+    "own_rate_bits": 0.9925641309974034,
+    "house_part": 1.1402238260589261,
+    "auc": 0.7654588279211637,
+    "sum_p": 10129.533487499999,
+    "fit_outline": {
+     "source": "NASA FEDS",
+     "hours": 20.08
+    },
+    "jaccard": 0.4322566646350504,
+    "nbr": {
+     "vs_record": 0.5648366500848016,
+     "vs_loss": 0.5530763366930449,
+     "n": 19216
+    }
+   },
+   "N1": {
+    "run": "camp_2018_M5N1_ens",
+    "seeds": 8,
+    "commit": "bb2d9dbaccad2f5fce0eacbf379e23e115b40f88",
+    "n": 29948,
+    "destroyed": 16493,
+    "house_bits": 1.2661205026351938,
+    "own_rate_bits": 0.9925641309974034,
+    "house_part": 1.2756057398154217,
+    "auc": 0.7557481149790404,
+    "sum_p": 9556.1149625,
+    "fit_outline": {
+     "source": "NASA FEDS",
+     "hours": 20.08
+    },
+    "jaccard": 0.4485584908800677,
+    "nbr": {
+     "vs_record": 0.5321344209862338,
+     "vs_loss": 0.5210568520155748,
+     "n": 19216
+    }
+   }
+  }
+ }
+}
