@@ -9,6 +9,14 @@ d = sys.argv[1]; sd = os.path.join(d, "score")
 ORDER = ["marshall_2021", "east_troublesome_2020", "almeda_2020", "tubbs_2017", "camp_2018", "eaton_2025", "palisades_2025"]
 R = {f: json.load(open(os.path.join(sd, f"{f}.json"))) for f in ORDER if os.path.exists(os.path.join(sd, f"{f}.json"))}
 fires = [f for f in ORDER if f in R]; n = len(fires)
+RL = json.load(open(os.path.join(d, "runlog.json"))) if os.path.exists(os.path.join(d, "runlog.json")) else {}
+
+
+def rerun(f):   # N1 seeds rerun after the cap, and M5 capped seeds, on this fire (RUNLOG.md)
+    if f not in RL:
+        return "not logged"
+    a = [f"s{r['seed']} capped at h{r['simulated_hour_at_stop']:.1f}, rerun" if r["simulated_hour_at_stop"] is not None else f"s{r['seed']} failed, rerun" for r in RL[f]["n1_reruns"]]
+    return (", ".join(a) or "none") + " / M5: " + ("none capped" if not RL[f]["m5"]["capped"] else f"{len(RL[f]['m5']['capped'])} capped")
 f3 = lambda v: "-" if v is None else f"{v:.3f}"; sg = lambda v: "-" if v is None else f"{v:+.3f}"
 better = [f for f in fires if R[f]["N1"]["house_part"] < R[f]["M5"]["house_part"]]
 med = lambda k, m: float(np.median([R[f][m][k] for f in fires]))
@@ -35,13 +43,13 @@ L = ["# A41: M5 + N1 (research-shaped house-to-house step) against M5 on the sev
      "", (f"**N1 {'is kept as a candidate' if kept else 'is not kept'}.**" if n == 7 else f"**No verdict yet: {n} of 7 fires scored.**"), "",
      "## Per fire", "", "House part = bits per house / bits at the fire's own loss rate (lower is better; 1 = no better than the rate). "
      "Calibration fires: every labelled USGS point, fit outline = last in-window outline not from GeoMAC. Blind fires: population B, G3 outline.", "",
-     "| Fire | Kind | Houses (lost) | House part M5 | N1 | Change | AUC M5 | N1 | Change | Outline | Jaccard M5 | N1 | Change | Houses expected lost M5 / N1 |",
-     "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+     "| Fire | Kind | Houses (lost) | House part M5 | N1 | Change | AUC M5 | N1 | Change | Outline | Jaccard M5 | N1 | Change | Houses expected lost M5 / N1 | N1 seeds rerun / M5 seeds capped |",
+     "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
 for f in fires:
     a, b = R[f]["M5"], R[f]["N1"]
     L.append(f"| {f} | {R[f]['kind']} | {a['n']} ({a['destroyed']}) | {f3(a['house_part'])} | {f3(b['house_part'])} | {sg(b['house_part'] - a['house_part'])} | "
              f"{f3(a['auc'])} | {f3(b['auc'])} | {sg(b['auc'] - a['auc'])} | {a['fit_outline']['source']} {a['fit_outline']['hours']} h | "
-             f"{f3(a['jaccard'])} | {f3(b['jaccard'])} | {sg(b['jaccard'] - a['jaccard'])} | {a['sum_p']:.0f} / {b['sum_p']:.0f} |")
+             f"{f3(a['jaccard'])} | {f3(b['jaccard'])} | {sg(b['jaccard'] - a['jaccard'])} | {a['sum_p']:.0f} / {b['sum_p']:.0f} | {rerun(f)} |")
 cal = [f for f in fires if "nbr" in R[f]["M5"]]
 if cal:
     L += ["", "## Neighbours-lost, model against record (calibration fires; A40-correction diagnostic, untimed)", "",
@@ -56,6 +64,8 @@ L += ["", "## Disclosures", "",
       "- Blind M5 numbers are A38's stored scores; the N1 blind numbers come from the same `blind_score.score` with only the run folder changed and the seal check widened to allow `firesim/structures.py` (the N1 option).",
       "- \"Median AUC rises\" and \"median Jaccard falls\" are read as the change between the two medians; the median of per-fire changes is shown beside them.",
       "- Tubbs and Camp have no pre-fire outlines (A40); N1 runs on the model's buildings as M5 does (USGS points on calibration fires, Overture 2026 points on blind fires).",
+      "- run.sh reruns a seed whole when it ends without a result (the 115-minute cap included); the M5 runs kept a capped seed as a partial result. "
+      "A rerun uses the same seed number and so the same random draws; only wall time differs. Every rerun and every capped M5 seed is in `RUNLOG.md` and in the last column above.",
       "- No address, parcel or value in any output."]
 open(os.path.join(d, "TABLE.md"), "w", encoding="utf-8", newline="\n").write("\n".join(L) + "\n")
 

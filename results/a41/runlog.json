@@ -1,0 +1,66 @@
+{
+ "marshall_2021": {
+  "n1_reruns": [],
+  "m5": {
+   "source": "runs/marshall_M3_14h_hrrr_g0_road0_E0_H3E3F1_ens8 (one 8-seed run)",
+   "capped": [],
+   "checked": 1
+  }
+ },
+ "east_troublesome_2020": {
+  "n1_reruns": [],
+  "m5": {
+   "source": "runs/et_M3_43h_hrrr_g0_road0_E0_H3E3F1_ens8 (one 8-seed run)",
+   "capped": [],
+   "checked": 1
+  }
+ },
+ "almeda_2020": {
+  "n1_reruns": [],
+  "m5": {
+   "source": "results/a38/almeda_2020/runs (8 one-seed runs)",
+   "capped": [],
+   "checked": 8
+  }
+ },
+ "tubbs_2017": {
+  "n1_reruns": [],
+  "m5": {
+   "source": "runs/tubbs_M3_44h_hrrr_g0_road0_E0_H3E3F1_ens8 (one 8-seed run)",
+   "capped": [],
+   "checked": 1
+  }
+ },
+ "camp_2018": {
+  "n1_reruns": [],
+  "m5": {
+   "source": "runs/camp_M3_24h_hrrr_g0_road0_E0_F1_ens8 (one 8-seed run)",
+   "capped": [],
+   "checked": 1
+  }
+ },
+ "eaton_2025": {
+  "n1_reruns": [
+   {
+    "seed": 2,
+    "try_": 1,
+    "cause": "115-minute cap",
+    "simulated_hour_at_stop": 63.7,
+    "kept_try_seconds": 3530.3
+   }
+  ],
+  "m5": {
+   "source": "results/a38/eaton_2025/runs (8 one-seed runs)",
+   "capped": [],
+   "checked": 8
+  }
+ },
+ "palisades_2025": {
+  "n1_reruns": [],
+  "m5": {
+   "source": "results/a38/palisades_2025/runs (8 one-seed runs)",
+   "capped": [],
+   "checked": 8
+  }
+ }
+}
