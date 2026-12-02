@@ -31,6 +31,7 @@ ap.add_argument("--r-ref", type=float, help="protocol A28 setting E2: the refere
 ap.add_argument("--hold-flame", type=float, help="protocol A22 held-edge rule H2: flame length (m) under which a cell does not carry fire in that hour; omitted = rule off")
 ap.add_argument("--hold-after-event", action="store_true", help="protocol A24 rule H3: --hold-flame only from the end of the wind event (A17's cut on the HRRR box wind)")
 ap.add_argument("--fuel-disturbance", choices=("ads",), help="protocol A32 setting F1: ads = LANDFIRE's insect-and-disease fuel rules (Fuel Rulesets Database, LF 2016 Remap) on cells the USFS aerial detection survey maps as mountain pine beetle mortality; omitted = fuels as LANDFIRE maps them")
+ap.add_argument("--urban-fuel", choices=("fm9",), help="protocol A43 setting U1: fm9 = FBFM 91 cells on LANDFIRE Developed-Low/-Medium/-Open Space burn as Anderson FM9; omitted = towns non-burnable (M5)")
 ap.add_argument("--neighbour-kernel", choices=["exp", "nist"], default="exp", help="protocol A41: house-to-house step; exp = M5, nist = setting N1")
 ap.add_argument("--house-survival", type=float, help="protocol A35 setting S1: P(loss | lit) = s for every house (M5: 0.7121, fitted on the four calibration fires); omitted = every lit house lost")
 ap.add_argument("--road-cross", type=float, help="protocol A8 road rule R1: flame length (m) at which thin road lines burn; omitted = rule off")
@@ -45,6 +46,10 @@ fuel_dist = None
 if a.fuel_disturbance:                                          # A32: before the road rule and everything that reads the fuels
     fuel_dist = fire.use_fuel_disturbance(a.fuel_disturbance, a.data)
     print("fuel disturbance F1:", json.dumps(fuel_dist), flush=True)
+urban = None
+if a.urban_fuel:                                                # A43: after A32's fuels, before the road rule
+    urban = fire.use_urban_fuel(a.urban_fuel, a.data)
+    print("urban fuel U1:", json.dumps(urban), flush=True)
 wind_check = None
 if a.wind == "hrrr":
     fire.use_hrrr(gust_share=a.gust_share)
@@ -155,7 +160,7 @@ for seed in range(a.seed_start, a.seed_start + a.seeds):
                     else:
                         outl.append(dict(source=name, hours=mins / 60, reached=False))
                 json.dump(dict(stopped=str(e), stop_hours=tz / 60, seed=0, embers=live["embers"], spot_fires=live["spots"], hourly=live.get("hourly", []),
-                               outlines=outl, commit=commit, crown_rate=a.crown_rate, fuel_disturbance=a.fuel_disturbance, fuel_disturbance_stats=fuel_dist, house_survival=a.house_survival, neighbour_kernel=a.neighbour_kernel, ember_source=a.ember_source, ember_cut=ember_cut, r_ref=a.r_ref, hold_flame=a.hold_flame, hold_from=getattr(fire, "hold_from", None), cell=fire.cell, wind_source=a.wind, gust_share=a.gust_share, wind_scale=a.wind_scale), open(os.path.join(a.out, "result_partial.json"), "w"), indent=1)
+                               outlines=outl, commit=commit, crown_rate=a.crown_rate, fuel_disturbance=a.fuel_disturbance, fuel_disturbance_stats=fuel_dist, house_survival=a.house_survival, neighbour_kernel=a.neighbour_kernel, urban_fuel=a.urban_fuel, urban_fuel_stats=urban, ember_source=a.ember_source, ember_cut=ember_cut, r_ref=a.r_ref, hold_flame=a.hold_flame, hold_from=getattr(fire, "hold_from", None), cell=fire.cell, wind_source=a.wind, gust_share=a.gust_share, wind_scale=a.wind_scale), open(os.path.join(a.out, "result_partial.json"), "w"), indent=1)
                 print("partial result for seed 0 written (result_partial.json, arrival_seed0_partial.npz)", flush=True)
             raise SystemExit("no seed finished; seed 0 partial written")
         stopped = f"{e}; scored on the {seed - a.seed_start} seed(s) that finished, {a.seeds} were asked for"; a.seeds = seed - a.seed_start
@@ -191,7 +196,7 @@ for mins, dr, dc in fire.detections():                     # A11 first-night che
     det.append(dict(hours=round(mins / 60, 2), detections=int(len(dr)), share_on_modelled_fire=float(near.mean()), model_km2=float(b.sum() * fire.res ** 2 / 1e6)))
     print("detections", det[-1], flush=True)
 res = dict(fire=fire.cfg["name"], role=fire.cfg["role"], candidate=a.candidate, firesim=__version__, commit=commit, dirty=dirty, seeds=a.seeds, seed_start=a.seed_start, stopped_early=stopped,
-           hours=T / 60, cell=fire.cell, wind_scale=a.wind_scale, wind_source=a.wind, gust_share=a.gust_share, road_cross=a.road_cross, hold_flame=a.hold_flame, hold_from=getattr(fire, 'hold_from', None), crown_rate=a.crown_rate, fuel_disturbance=a.fuel_disturbance, fuel_disturbance_stats=fuel_dist, house_survival=a.house_survival, neighbour_kernel=a.neighbour_kernel, ember_source=a.ember_source, ember_cut=ember_cut, r_ref=a.r_ref, windsim=[os.path.basename(os.path.dirname(os.path.dirname(os.path.abspath(p)))) for p in a.windsim] if a.windsim else None,
+           hours=T / 60, cell=fire.cell, wind_scale=a.wind_scale, wind_source=a.wind, gust_share=a.gust_share, road_cross=a.road_cross, hold_flame=a.hold_flame, hold_from=getattr(fire, 'hold_from', None), crown_rate=a.crown_rate, fuel_disturbance=a.fuel_disturbance, fuel_disturbance_stats=fuel_dist, house_survival=a.house_survival, neighbour_kernel=a.neighbour_kernel, urban_fuel=a.urban_fuel, urban_fuel_stats=urban, ember_source=a.ember_source, ember_cut=ember_cut, r_ref=a.r_ref, windsim=[os.path.basename(os.path.dirname(os.path.dirname(os.path.abspath(p)))) for p in a.windsim] if a.windsim else None,
            windsim_hours=dict(used=fire._ws.hours_used, kept_hrrr=fire._ws.hours_kept) if a.windsim else None, ember_wind=a.ember_wind, loft_mw=a.loft_mw if blend else None, hrrr_vs_stations=wind_check, params=params, convergence_deg=fire.convergence,
            weather=[dict(hour=h, temp_f=fire.met[h][0], rh=fire.met[h][1], stick=fire.met[h][2], moist=fire.moist[h]) for h in range(fire.hours)],
            runs=stats, perimeters=per, detections=det, seconds=round(time.time() - t_start, 1))

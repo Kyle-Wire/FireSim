@@ -89,6 +89,16 @@ class Fire:
         st.update(ads_polygons=M["polygons"], ads_years=[M["years"][0], M["years"][-1]])
         return st
 
+    def use_urban_fuel(self, kind, data_root):
+        """Protocol A43 setting U1: "fm9" burns FBFM 91 cells whose LANDFIRE EVT is Developed-Low, -Medium or -Open Space
+        as Anderson FM9 (firesim/urban.py). Call after use_fuel_disturbance and before use_roads. Returns counts."""
+        if kind != "fm9":
+            raise ValueError(kind)
+        from .urban import apply
+        st = apply(self, data_root)
+        self.fuel_road = self.fuel; self.urban_fuel = kind; self._cache = {}; self._coarse = {}
+        return st
+
     def use_crown_rate(self, name):
         """Protocol A25 setting C1: "cruz05" uses the Cruz et al. 2005 crown fire rate once a cell torches."""
         self.crown_rate = str(name); self._cache = {}; self._coarse = {}

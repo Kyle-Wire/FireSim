@@ -56,6 +56,10 @@ def load_fuels(path=None):
 
 
 FUELS = load_fuels()
+try:                                     # protocol A43 U1: FM9, only once every column has a quoted source
+    FUELS.update(load_fuels(os.path.join(os.path.dirname(__file__), "data", "urban_fuels.csv")))
+except ValueError:
+    pass                                 # a PENDING value: FM9 stays unloaded and firesim.urban refuses to run
 BY_NUMBER = {f.number: f for f in FUELS.values()}
 _BREAKS = (1200.0, 192.0, 96.0, 48.0, 16.0)      # SAV subclass breaks for the g weights (GTR-371 p. 22-23)
 

@@ -1,0 +1,12 @@
+# Burnable town fuel for protocol A43 setting U1 (gridzip-lab physics/PROTOCOL-FIRE.md A43). Same columns as fbfm40.csv.
+# FM9 = Anderson 1982 / Albini 1976 fuel model 9, Hardwood litter, the nearest stock match to Moran et al. 2025 (IJWF 34,
+# WF24132) burnable urban model. Sources opened, quotes in docs/sources/fuels/:
+#   loads 2.92 / 0.41 / 0.15 / 0 t/ac, depth 0.2 ft, dead extinction 25 %: Anderson 1982 GTR INT-122 Table 1 ("9 Hardwood
+#   litter 2.92 .41 .15 .00 .2 25"; the value box on its p. 12 rounds the 1-h load to 2.9);
+#   heat 8000 Btu/lb: Scott and Burgan 2005 GTR-153 Introduction ("the original 13 fire behavior fuel models still used
+#   a single value of 8000 BTU/lb");
+#   1-h SAV 2500 1/ft (and 10-h 109, 100-h 30; loads 0.134, 0.019, 0.007 lb/ft2 = 2.92, 0.41, 0.15 t/ac): Albini 1976 GTR
+#   INT-30 Table 7, PDF page 98 (OCR layer: "9 Hardwood litter 2500/. 134 109/. 019 301.007 - - .2 25", 301.007 read as 30/.007), docs/sources/fuels/int30_table7_fm9.txt.
+# number 9 is free in fbfm40.csv (codes 91-99 non-burnable, 101-204 burnable).
+code,number,load_1h,load_10h,load_100h,load_herb,load_woody,dynamic,sav_1h,sav_herb,sav_woody,depth_ft,mx_dead,heat
+FM9,9,2.92,0.41,0.15,0.00,0.00,N/A,2500,9999,9999,0.2,25,8000
