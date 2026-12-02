@@ -92,7 +92,7 @@ class Fire:
     def use_urban_fuel(self, kind, data_root):
         """Protocol A43 setting U1: "fm9" burns FBFM 91 cells whose LANDFIRE EVT is Developed-Low, -Medium or -Open Space
         as Anderson FM9 (firesim/urban.py). Call after use_fuel_disturbance and before use_roads. Returns counts."""
-        if kind != "fm9":
+        if kind not in ("fm9", "fm9n"):          # fm9n (A44 U1b): same fuel; run_fire.py keeps embers off town cells
             raise ValueError(kind)
         from .urban import apply
         st = apply(self, data_root)

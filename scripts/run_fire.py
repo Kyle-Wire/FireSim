@@ -31,7 +31,7 @@ ap.add_argument("--r-ref", type=float, help="protocol A28 setting E2: the refere
 ap.add_argument("--hold-flame", type=float, help="protocol A22 held-edge rule H2: flame length (m) under which a cell does not carry fire in that hour; omitted = rule off")
 ap.add_argument("--hold-after-event", action="store_true", help="protocol A24 rule H3: --hold-flame only from the end of the wind event (A17's cut on the HRRR box wind)")
 ap.add_argument("--fuel-disturbance", choices=("ads",), help="protocol A32 setting F1: ads = LANDFIRE's insect-and-disease fuel rules (Fuel Rulesets Database, LF 2016 Remap) on cells the USFS aerial detection survey maps as mountain pine beetle mortality; omitted = fuels as LANDFIRE maps them")
-ap.add_argument("--urban-fuel", choices=("fm9",), help="protocol A43 setting U1: fm9 = FBFM 91 cells on LANDFIRE Developed-Low/-Medium/-Open Space burn as Anderson FM9; omitted = towns non-burnable (M5)")
+ap.add_argument("--urban-fuel", choices=("fm9", "fm9n"), help="protocol A43 setting U1: fm9 = FBFM 91 cells on LANDFIRE Developed-Low/-Medium/-Open Space burn as Anderson FM9; A44 setting U1b: fm9n = the same, but embers cannot light those cells (FlamMap's convention, Moran et al. 2025); omitted = towns non-burnable (M5)")
 ap.add_argument("--neighbour-kernel", choices=["exp", "nist"], default="exp", help="protocol A41: house-to-house step; exp = M5, nist = setting N1")
 ap.add_argument("--house-survival", type=float, help="protocol A35 setting S1: P(loss | lit) = s for every house (M5: 0.7121, fitted on the four calibration fires); omitted = every lit house lost")
 ap.add_argument("--road-cross", type=float, help="protocol A8 road rule R1: flame length (m) at which thin road lines burn; omitted = rule off")
@@ -73,6 +73,8 @@ print(f"buildings {len(bx)}", flush=True)
 kw = dict(wind_scale=a.wind_scale)
 prov = fire.provider(**kw)
 burnable = (fire.slice(0, **kw)["rate"] > 0) & ~np.repeat(np.repeat(fire.thin, fire.k, 0), fire.k, 1)   # embers cannot light a road
+if a.urban_fuel == "fm9n":                                      # A44 U1b: embers cannot light a town cell
+    burnable &= ~np.repeat(np.repeat(fire.fuel == 9, fire.k, 0), fire.k, 1)
 if a.crown_rate != "r91":
     fire.use_crown_rate(a.crown_rate); prov = fire.provider(**kw)
     print(f"crown rate: {a.crown_rate} (protocol A25 C1)", flush=True)

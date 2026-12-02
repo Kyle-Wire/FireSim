@@ -88,3 +88,22 @@ as FM9. FM9's parameters are taken only from sources opened and quoted in `docs/
 | U4 nonburnable kept | U1's scene with a 60 m river and a 40 m Developed-High strip across the run | water and Developed-High never burn; a front with no embers stops at them | **pass** if no water or Developed-High cell burns and, with embers off, nothing burns past the strip |
 
 U1 to U3 compare U1 with research and with M5; U4 is a code check. A fail is a finding for A43, written up before step 5.
+
+### What U1 to U4 showed (run 2 Dec 2026, c294598; `sandbox/results_town_u1.json`, chart 29_town_fuel_sandbox.png)
+
+U1 passed (0.86 km/h at 64 km/h, very dry; 0.51 km/h at 56 km/h, dry). U2 **failed**: under U1 the fire survived in 8 of 8
+seeds (M5 died in 8 of 8 at 0.008 km2) but reached only 0.66 to 0.69 km2 in 3 h, under the 1 km2 bar; the bar was set
+without working out the ellipse at that wind, and it stands. U3 passed its rule, but under U1 the front crossed 1 km of
+town in a median 22 min (about 2.7 km/h), three times the research pace of 0.81 km/h, and every house burned in every
+seed: embers landing on burnable town cells start spot fires everywhere ahead of the front. U4 passed. U1 does not go
+to the fires.
+
+## Town fuel without ember spot fires, U1b (answers and rules fixed 2 Dec 2026 under PROTOCOL-FIRE A44, before U1b ran)
+
+U1b = U1's fuel, but embers cannot light a town (FM9) cell; they still light houses and wildland cells, and a burning
+house still lights its cell. This is FlamMap's convention as Moran et al. 2025 describe it (no spotting into urban cells).
+
+| case | scene | expected answer | pass rule |
+|---|---|---|---|
+| U5 grass to town, U1b | U3's scene and seeds with U1b | the front crosses the town near the research pace: 1 km at 0.81 km/h is 74 min | **pass** if the median time to cross 1 km of town is 37 to 111 min (74 min +- 50 %) and houses lost under U1b >= under M5 in every seed. Predicted: pass, near 70 min (FM9 alone gives 0.86 km/h at 64 km/h; U5's wind is 54 km/h, so a little slower) |
+| U6 field in town, U1b | U2's scene and seeds with U1b | the fire does not die at the field's edge | **pass** if burned area at 3 h > 0.1 km2 (over 10 times the field) in >= 7 of 8 seeds. Predicted: pass |

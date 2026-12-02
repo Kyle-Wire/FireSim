@@ -1,0 +1,179 @@
+{
+ "U1": {
+  "rows": {
+   "very_low_64kmh": {
+    "head_kmh_fields": 0.8559405528660425,
+    "head_kmh_solver": 0.8559405632106207,
+    "lb": 3.7363198653606937,
+    "flame_m": 2.0313206141877056
+   },
+   "low_56kmh": {
+    "head_kmh_fields": 0.505307277587192,
+    "head_kmh_solver": 0.5053072833171508,
+    "lb": 3.394279882190607,
+    "flame_m": 1.458951878546637
+   }
+  },
+  "target_kmh": 0.81,
+  "band": [
+   0.4,
+   1.22
+  ],
+  "pass_": 1.0
+ },
+ "U2": {
+  "area_km2": {
+   "M5": [
+    0.0081,
+    0.0081,
+    0.0081,
+    0.0081,
+    0.0081,
+    0.0081,
+    0.0081,
+    0.0081
+   ],
+   "U1": [
+    0.6805,
+    0.6813,
+    0.66,
+    0.6881,
+    0.6672,
+    0.6765,
+    0.66,
+    0.6615
+   ]
+  },
+  "m5_dead": 8,
+  "u1_over_1km2": 0,
+  "pass_": false
+ },
+ "U3": {
+  "runs": {
+   "M5": [
+    {
+     "t_edge_min": Infinity,
+     "t_1km_min": Infinity,
+     "lag_h": null,
+     "houses": 11039,
+     "lost": 5295
+    },
+    {
+     "t_edge_min": Infinity,
+     "t_1km_min": Infinity,
+     "lag_h": null,
+     "houses": 11039,
+     "lost": 5487
+    },
+    {
+     "t_edge_min": Infinity,
+     "t_1km_min": Infinity,
+     "lag_h": null,
+     "houses": 11039,
+     "lost": 6950
+    },
+    {
+     "t_edge_min": Infinity,
+     "t_1km_min": Infinity,
+     "lag_h": null,
+     "houses": 11039,
+     "lost": 6740
+    },
+    {
+     "t_edge_min": Infinity,
+     "t_1km_min": Infinity,
+     "lag_h": null,
+     "houses": 11039,
+     "lost": 5732
+    },
+    {
+     "t_edge_min": Infinity,
+     "t_1km_min": Infinity,
+     "lag_h": null,
+     "houses": 11039,
+     "lost": 6054
+    },
+    {
+     "t_edge_min": Infinity,
+     "t_1km_min": Infinity,
+     "lag_h": null,
+     "houses": 11039,
+     "lost": 5531
+    },
+    {
+     "t_edge_min": Infinity,
+     "t_1km_min": Infinity,
+     "lag_h": null,
+     "houses": 11039,
+     "lost": 5517
+    }
+   ],
+   "U1": [
+    {
+     "t_edge_min": 12.825615652438222,
+     "t_1km_min": 34.94509091948722,
+     "lag_h": 0.3686579211174833,
+     "houses": 11039,
+     "lost": 11038
+    },
+    {
+     "t_edge_min": 11.716624864245741,
+     "t_1km_min": 33.417631804566035,
+     "lag_h": 0.3616834490053382,
+     "houses": 11039,
+     "lost": 11038
+    },
+    {
+     "t_edge_min": 11.813168857043083,
+     "t_1km_min": 34.27487563936745,
+     "lag_h": 0.3743617797054062,
+     "houses": 11039,
+     "lost": 11038
+    },
+    {
+     "t_edge_min": 12.963589804805604,
+     "t_1km_min": 34.073229238404345,
+     "lag_h": 0.35182732389331234,
+     "houses": 11039,
+     "lost": 11037
+    },
+    {
+     "t_edge_min": 13.251256339152167,
+     "t_1km_min": 31.643324082751242,
+     "lag_h": 0.3065344623933179,
+     "houses": 11039,
+     "lost": 11037
+    },
+    {
+     "t_edge_min": 12.44576181993623,
+     "t_1km_min": 35.5146222250563,
+     "lag_h": 0.38448100675200114,
+     "houses": 11039,
+     "lost": 11039
+    },
+    {
+     "t_edge_min": 12.482811126741964,
+     "t_1km_min": 34.3537063497388,
+     "lag_h": 0.3645149203832806,
+     "houses": 11039,
+     "lost": 11036
+    },
+    {
+     "t_edge_min": 12.312266052350271,
+     "t_1km_min": 32.82320175920436,
+     "lag_h": 0.34184892844756815,
+     "houses": 11039,
+     "lost": 11038
+    }
+   ]
+  },
+  "u1_median_lag_h": 0.3630991846943094,
+  "pass_": true
+ },
+ "U4": {
+  "nonburnable_cells_burned": 0,
+  "cells_burned_past_river": 0,
+  "rate_on_water": 0.0,
+  "pass_": true
+ }
+}
