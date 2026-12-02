@@ -12,7 +12,7 @@ vals = [np.median([r["lag_h"] for r in u1]) * 60, b["U5"]["median_cross_min"]]
 a.axhspan(37, 111, color="#d5f5e3"); a.axhline(74, ls="--", color="#1e8449")
 a.bar(["town fuel,\nembers light town ground", "town fuel,\nembers light houses only"], vals, color=["#e59866", "#c0392b"], width=0.5)
 a.text(0.5, 118, "green band: research pace (74 min per km +- 50 %)", ha="center", fontsize=9, color="#1e8449")
-a.text(-0.25, 5, "current model: front never\ncrosses the town edge", fontsize=8.5, color="#555")
+a.set_xlabel("(current model: the front never crosses the town edge)", fontsize=9, color="#555")
 a.set_ylabel("minutes for the front to cross 1 km of town"); a.set_ylim(0, 130)
 a.set_title("Made-up grass fire running into a town (54 km/h wind)\nfirst try too fast; second try inside the research band")
 a = ax[1]; x = np.arange(8)
