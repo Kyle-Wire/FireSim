@@ -1,0 +1,1152 @@
+{
+ "fire": "almeda_2020",
+ "protocol": "PROTOCOL-FIRE A43 step 1 (diagnosis; no model change, no new runs)",
+ "landfire": "LF 2016 Remap FBFM40 and EVT (data/almeda_2020/landfire/VERSION.md)",
+ "fuel_disturbance_F1": {
+  "burnable_cells": 5835911,
+  "ads_mapped_burnable": 35690,
+  "rule_found": 11903,
+  "no_rule": 23787,
+  "fuel_model_changed": 953,
+  "changed_share_of_burnable": 0.00016,
+  "tsd_over_10y_put_in_oldest_class": 3191,
+  "severity_cells": {
+   "low": 11437,
+   "moderate": 82,
+   "high": 384
+  },
+  "tsd_class_cells": {
+   "1": 0,
+   "2": 734,
+   "3": 11169
+  },
+  "from_to": {
+   "165->147": 367,
+   "188->165": 115,
+   "165->188": 57,
+   "142->122": 51,
+   "183->188": 39,
+   "142->188": 36,
+   "165->187": 35,
+   "185->122": 32,
+   "122->188": 29,
+   "188->162": 23
+  },
+  "rules_used": 358,
+  "ads_polygons": 1037,
+  "ads_years": [
+   2000,
+   2020
+  ]
+ },
+ "ignition": {
+  "lat": 42.200561,
+  "lon": -122.702236,
+  "source": "WFIGS Incident Locations point (IRWIN point of origin), 2020-OR711S-025921: an incident point, not a surveyed origin"
+ },
+ "rings": {
+  "100m": {
+   "fbfm40_after_F1": {
+    "n_cells": 35,
+    "classes": [
+     {
+      "code": 91,
+      "name": "NB1 urban/developed",
+      "cells": 33,
+      "share": 0.9428571428571428
+     },
+     {
+      "code": 183,
+      "name": "TL3",
+      "cells": 2,
+      "share": 0.05714285714285714
+     }
+    ]
+   },
+   "evt": {
+    "n_cells": 35,
+    "classes": [
+     {
+      "code": 7297,
+      "name": "Developed-Medium Intensity",
+      "cells": 13,
+      "share": 0.37142857142857144
+     },
+     {
+      "code": 7296,
+      "name": "Developed-Low Intensity",
+      "cells": 11,
+      "share": 0.3142857142857143
+     },
+     {
+      "code": 7299,
+      "name": "Developed-Roads",
+      "cells": 5,
+      "share": 0.14285714285714285
+     },
+     {
+      "code": 7298,
+      "name": "Developed-High Intensity",
+      "cells": 4,
+      "share": 0.11428571428571428
+     },
+     {
+      "code": 7901,
+      "name": "Western Cool Temperate Urban Evergreen Forest",
+      "cells": 2,
+      "share": 0.05714285714285714
+     }
+    ]
+   },
+   "nonburnable_share": 0.9428571428571428,
+   "fbfm91_share": 0.9428571428571428,
+   "road_rule_thin_cells": 0,
+   "u1_would_burn_share": 0.6857142857142857,
+   "burnable_now_or_u1_share": 0.7428571428571429
+  },
+  "250m": {
+   "fbfm40_after_F1": {
+    "n_cells": 216,
+    "classes": [
+     {
+      "code": 91,
+      "name": "NB1 urban/developed",
+      "cells": 161,
+      "share": 0.7453703703703703
+     },
+     {
+      "code": 102,
+      "name": "GR2",
+      "cells": 29,
+      "share": 0.13425925925925927
+     },
+     {
+      "code": 185,
+      "name": "TL5",
+      "cells": 9,
+      "share": 0.041666666666666664
+     },
+     {
+      "code": 183,
+      "name": "TL3",
+      "cells": 8,
+      "share": 0.037037037037037035
+     },
+     {
+      "code": 101,
+      "name": "GR1",
+      "cells": 5,
+      "share": 0.023148148148148147
+     },
+     {
+      "code": 121,
+      "name": "GS1",
+      "cells": 1,
+      "share": 0.004629629629629629
+     },
+     {
+      "code": 182,
+      "name": "TL2",
+      "cells": 1,
+      "share": 0.004629629629629629
+     },
+     {
+      "code": 122,
+      "name": "GS2",
+      "cells": 1,
+      "share": 0.004629629629629629
+     },
+     {
+      "code": 93,
+      "name": "NB3 agricultural",
+      "cells": 1,
+      "share": 0.004629629629629629
+     }
+    ]
+   },
+   "evt": {
+    "n_cells": 216,
+    "classes": [
+     {
+      "code": 7297,
+      "name": "Developed-Medium Intensity",
+      "cells": 66,
+      "share": 0.3055555555555556
+     },
+     {
+      "code": 7296,
+      "name": "Developed-Low Intensity",
+      "cells": 55,
+      "share": 0.25462962962962965
+     },
+     {
+      "code": 7299,
+      "name": "Developed-Roads",
+      "cells": 33,
+      "share": 0.1527777777777778
+     },
+     {
+      "code": 7924,
+      "name": "Western Cool Temperate Developed Ruderal Grassland",
+      "cells": 19,
+      "share": 0.08796296296296297
+     },
+     {
+      "code": 7944,
+      "name": "Western Cool Temperate Developed Ruderal Herbaceous Wetland",
+      "cells": 10,
+      "share": 0.046296296296296294
+     },
+     {
+      "code": 7921,
+      "name": "Western Cool Temperate Developed Ruderal Evergreen Forest",
+      "cells": 9,
+      "share": 0.041666666666666664
+     },
+     {
+      "code": 7901,
+      "name": "Western Cool Temperate Urban Evergreen Forest",
+      "cells": 8,
+      "share": 0.037037037037037035
+     },
+     {
+      "code": 7298,
+      "name": "Developed-High Intensity",
+      "cells": 7,
+      "share": 0.032407407407407406
+     },
+     {
+      "code": 7903,
+      "name": "Western Cool Temperate Urban Herbaceous",
+      "cells": 5,
+      "share": 0.023148148148148147
+     },
+     {
+      "code": 7904,
+      "name": "Western Cool Temperate Urban Shrubland",
+      "cells": 1,
+      "share": 0.004629629629629629
+     },
+     {
+      "code": 7900,
+      "name": "Western Cool Temperate Urban Deciduous Forest",
+      "cells": 1,
+      "share": 0.004629629629629629
+     },
+     {
+      "code": 7923,
+      "name": "Western Cool Temperate Developed Ruderal Shrubland",
+      "cells": 1,
+      "share": 0.004629629629629629
+     },
+     {
+      "code": 7965,
+      "name": "Western Cool Temperate Close Grown Crop",
+      "cells": 1,
+      "share": 0.004629629629629629
+     }
+    ]
+   },
+   "nonburnable_share": 0.75,
+   "fbfm91_share": 0.7453703703703703,
+   "road_rule_thin_cells": 6,
+   "u1_would_burn_share": 0.5601851851851852,
+   "burnable_now_or_u1_share": 0.8101851851851852
+  },
+  "500m": {
+   "fbfm40_after_F1": {
+    "n_cells": 874,
+    "classes": [
+     {
+      "code": 91,
+      "name": "NB1 urban/developed",
+      "cells": 538,
+      "share": 0.6155606407322655
+     },
+     {
+      "code": 102,
+      "name": "GR2",
+      "cells": 123,
+      "share": 0.14073226544622425
+     },
+     {
+      "code": 186,
+      "name": "TL6",
+      "cells": 47,
+      "share": 0.05377574370709382
+     },
+     {
+      "code": 188,
+      "name": "TL8",
+      "cells": 32,
+      "share": 0.036613272311212815
+     },
+     {
+      "code": 122,
+      "name": "GS2",
+      "cells": 27,
+      "share": 0.030892448512585814
+     },
+     {
+      "code": 185,
+      "name": "TL5",
+      "cells": 20,
+      "share": 0.02288329519450801
+     },
+     {
+      "code": 101,
+      "name": "GR1",
+      "cells": 20,
+      "share": 0.02288329519450801
+     },
+     {
+      "code": 182,
+      "name": "TL2",
+      "cells": 16,
+      "share": 0.018306636155606407
+     },
+     {
+      "code": 121,
+      "name": "GS1",
+      "cells": 15,
+      "share": 0.017162471395881007
+     },
+     {
+      "code": 183,
+      "name": "TL3",
+      "cells": 15,
+      "share": 0.017162471395881007
+     },
+     {
+      "code": 93,
+      "name": "NB3 agricultural",
+      "cells": 10,
+      "share": 0.011441647597254004
+     },
+     {
+      "code": 189,
+      "name": "TL9",
+      "cells": 10,
+      "share": 0.011441647597254004
+     },
+     {
+      "code": 165,
+      "name": "TU5",
+      "cells": 1,
+      "share": 0.0011441647597254005
+     }
+    ]
+   },
+   "evt": {
+    "n_cells": 874,
+    "classes": [
+     {
+      "code": 7296,
+      "name": "Developed-Low Intensity",
+      "cells": 218,
+      "share": 0.2494279176201373
+     },
+     {
+      "code": 7297,
+      "name": "Developed-Medium Intensity",
+      "cells": 160,
+      "share": 0.18306636155606407
+     },
+     {
+      "code": 7299,
+      "name": "Developed-Roads",
+      "cells": 141,
+      "share": 0.16132723112128147
+     },
+     {
+      "code": 7924,
+      "name": "Western Cool Temperate Developed Ruderal Grassland",
+      "cells": 89,
+      "share": 0.10183066361556065
+     },
+     {
+      "code": 7942,
+      "name": "Western Cool Temperate Developed Ruderal Mixed Forested Wetland",
+      "cells": 43,
+      "share": 0.04919908466819222
+     },
+     {
+      "code": 9129,
+      "name": "Mediterranean California Foothill and Lower Montane Riparian Woodland",
+      "cells": 32,
+      "share": 0.036613272311212815
+     },
+     {
+      "code": 7921,
+      "name": "Western Cool Temperate Developed Ruderal Evergreen Forest",
+      "cells": 20,
+      "share": 0.02288329519450801
+     },
+     {
+      "code": 7903,
+      "name": "Western Cool Temperate Urban Herbaceous",
+      "cells": 20,
+      "share": 0.02288329519450801
+     },
+     {
+      "code": 7298,
+      "name": "Developed-High Intensity",
+      "cells": 19,
+      "share": 0.021739130434782608
+     },
+     {
+      "code": 7900,
+      "name": "Western Cool Temperate Urban Deciduous Forest",
+      "cells": 16,
+      "share": 0.018306636155606407
+     },
+     {
+      "code": 7944,
+      "name": "Western Cool Temperate Developed Ruderal Herbaceous Wetland",
+      "cells": 16,
+      "share": 0.018306636155606407
+     },
+     {
+      "code": 7904,
+      "name": "Western Cool Temperate Urban Shrubland",
+      "cells": 15,
+      "share": 0.017162471395881007
+     },
+     {
+      "code": 7967,
+      "name": "Western Cool Temperate Pasture and Hayland",
+      "cells": 15,
+      "share": 0.017162471395881007
+     },
+     {
+      "code": 7901,
+      "name": "Western Cool Temperate Urban Evergreen Forest",
+      "cells": 14,
+      "share": 0.016018306636155607
+     },
+     {
+      "code": 7923,
+      "name": "Western Cool Temperate Developed Ruderal Shrubland",
+      "cells": 11,
+      "share": 0.012585812356979404
+     },
+     {
+      "code": 7105,
+      "name": "Northern and Central California Dry-Mesic Chaparral",
+      "cells": 8,
+      "share": 0.009153318077803204
+     },
+     {
+      "code": 7008,
+      "name": "North Pacific Oak Woodland",
+      "cells": 8,
+      "share": 0.009153318077803204
+     },
+     {
+      "code": 7965,
+      "name": "Western Cool Temperate Close Grown Crop",
+      "cells": 8,
+      "share": 0.009153318077803204
+     },
+     {
+      "code": 7920,
+      "name": "Western Cool Temperate Developed Ruderal Deciduous Forest",
+      "cells": 7,
+      "share": 0.008009153318077803
+     },
+     {
+      "code": 7030,
+      "name": "Mediterranean California Lower Montane Conifer Forest and Woodland",
+      "cells": 7,
+      "share": 0.008009153318077803
+     },
+     {
+      "code": 7943,
+      "name": "Western Cool Temperate Developed Ruderal Shrub Wetland",
+      "cells": 3,
+      "share": 0.003432494279176201
+     },
+     {
+      "code": 7961,
+      "name": "Western Cool Temperate Vineyard",
+      "cells": 2,
+      "share": 0.002288329519450801
+     },
+     {
+      "code": 9301,
+      "name": "California Ruderal Grassland and Meadow",
+      "cells": 1,
+      "share": 0.0011441647597254005
+     },
+     {
+      "code": 7902,
+      "name": "Western Cool Temperate Urban Mixed Forest",
+      "cells": 1,
+      "share": 0.0011441647597254005
+     }
+    ]
+   },
+   "nonburnable_share": 0.6270022883295194,
+   "fbfm91_share": 0.6155606407322655,
+   "road_rule_thin_cells": 34,
+   "u1_would_burn_share": 0.43249427917620137,
+   "burnable_now_or_u1_share": 0.8054919908466819
+  }
+ },
+ "ignition_circle": {
+  "radius_m": 15.0,
+  "solver_cells_lit": 9,
+  "point_cell_30m": [
+   922,
+   1333
+  ],
+  "cells_30m": [
+   {
+    "row": 921,
+    "col": 1333,
+    "fbfm40_raw": 91,
+    "fbfm40_after_F1": 91,
+    "name": "NB1 urban/developed",
+    "fuel_road": 91,
+    "thin": false,
+    "evt": 7296,
+    "evt_name": "Developed-Low Intensity",
+    "distance_m": 17.71747590664653
+   },
+   {
+    "row": 922,
+    "col": 1333,
+    "fbfm40_raw": 183,
+    "fbfm40_after_F1": 183,
+    "name": "TL3",
+    "fuel_road": 183,
+    "thin": false,
+    "evt": 7901,
+    "evt_name": "Western Cool Temperate Urban Evergreen Forest",
+    "distance_m": 15.27652530787297
+   }
+  ],
+  "all_nonburnable": false,
+  "nearest_burnable_cell_centre_m": 15.27652530787297
+ },
+ "seeds": {
+  "M5+N1 (A41)": [
+   {
+    "run": "almeda_2020_M5N1_s0",
+    "hours": {
+     "0": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "1": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "2": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "3": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     }
+    },
+    "final_hour": 72,
+    "final": {
+     "area_km2": 0.0,
+     "embers": 0,
+     "spot_fires": 0
+    }
+   },
+   {
+    "run": "almeda_2020_M5N1_s1",
+    "hours": {
+     "0": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "1": {
+      "area_km2": 0.1,
+      "embers": 1160,
+      "spot_fires": 16
+     },
+     "2": {
+      "area_km2": 10.3,
+      "embers": 29315,
+      "spot_fires": 472
+     },
+     "3": {
+      "area_km2": 52.3,
+      "embers": 101613,
+      "spot_fires": 2080
+     }
+    },
+    "final_hour": 72,
+    "final": {
+     "area_km2": 593.6,
+     "embers": 1102325,
+     "spot_fires": 30756
+    }
+   },
+   {
+    "run": "almeda_2020_M5N1_s2",
+    "hours": {
+     "0": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "1": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "2": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "3": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     }
+    },
+    "final_hour": 72,
+    "final": {
+     "area_km2": 0.0,
+     "embers": 0,
+     "spot_fires": 0
+    }
+   },
+   {
+    "run": "almeda_2020_M5N1_s3",
+    "hours": {
+     "0": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "1": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "2": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "3": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     }
+    },
+    "final_hour": 72,
+    "final": {
+     "area_km2": 0.0,
+     "embers": 0,
+     "spot_fires": 0
+    }
+   },
+   {
+    "run": "almeda_2020_M5N1_s4",
+    "hours": {
+     "0": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "1": {
+      "area_km2": 0.1,
+      "embers": 437,
+      "spot_fires": 9
+     },
+     "2": {
+      "area_km2": 5.5,
+      "embers": 19355,
+      "spot_fires": 270
+     },
+     "3": {
+      "area_km2": 46.8,
+      "embers": 86187,
+      "spot_fires": 1858
+     }
+    },
+    "final_hour": 72,
+    "final": {
+     "area_km2": 834.7,
+     "embers": 1175265,
+     "spot_fires": 40118
+    }
+   },
+   {
+    "run": "almeda_2020_M5N1_s5",
+    "hours": {
+     "0": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "1": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "2": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "3": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     }
+    },
+    "final_hour": 72,
+    "final": {
+     "area_km2": 0.0,
+     "embers": 0,
+     "spot_fires": 0
+    }
+   },
+   {
+    "run": "almeda_2020_M5N1_s6",
+    "hours": {
+     "0": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "1": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "2": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "3": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     }
+    },
+    "final_hour": 72,
+    "final": {
+     "area_km2": 0.0,
+     "embers": 0,
+     "spot_fires": 0
+    }
+   },
+   {
+    "run": "almeda_2020_M5N1_s7",
+    "hours": {
+     "0": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "1": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "2": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "3": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     }
+    },
+    "final_hour": 72,
+    "final": {
+     "area_km2": 0.0,
+     "embers": 0,
+     "spot_fires": 0
+    }
+   }
+  ],
+  "M5 (A38)": [
+   {
+    "run": "almeda_2020_M5_72h_s0",
+    "hours": {
+     "0": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "1": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "2": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "3": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     }
+    },
+    "final_hour": 72,
+    "final": {
+     "area_km2": 0.0,
+     "embers": 0,
+     "spot_fires": 0
+    }
+   },
+   {
+    "run": "almeda_2020_M5_72h_s1",
+    "hours": {
+     "0": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "1": {
+      "area_km2": 0.0,
+      "embers": 101,
+      "spot_fires": 1
+     },
+     "2": {
+      "area_km2": 0.8,
+      "embers": 5020,
+      "spot_fires": 67
+     },
+     "3": {
+      "area_km2": 23.8,
+      "embers": 41180,
+      "spot_fires": 1030
+     }
+    },
+    "final_hour": 72,
+    "final": {
+     "area_km2": 550.0,
+     "embers": 1502464,
+     "spot_fires": 31787
+    }
+   },
+   {
+    "run": "almeda_2020_M5_72h_s2",
+    "hours": {
+     "0": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "1": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "2": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "3": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     }
+    },
+    "final_hour": 72,
+    "final": {
+     "area_km2": 0.0,
+     "embers": 0,
+     "spot_fires": 0
+    }
+   },
+   {
+    "run": "almeda_2020_M5_72h_s3",
+    "hours": {
+     "0": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "1": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "2": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "3": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     }
+    },
+    "final_hour": 72,
+    "final": {
+     "area_km2": 0.0,
+     "embers": 0,
+     "spot_fires": 0
+    }
+   },
+   {
+    "run": "almeda_2020_M5_72h_s4",
+    "hours": {
+     "0": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "1": {
+      "area_km2": 0.0,
+      "embers": 151,
+      "spot_fires": 2
+     },
+     "2": {
+      "area_km2": 5.0,
+      "embers": 16765,
+      "spot_fires": 236
+     },
+     "3": {
+      "area_km2": 49.1,
+      "embers": 83931,
+      "spot_fires": 1834
+     }
+    },
+    "final_hour": 72,
+    "final": {
+     "area_km2": 665.8,
+     "embers": 1607688,
+     "spot_fires": 38801
+    }
+   },
+   {
+    "run": "almeda_2020_M5_72h_s5",
+    "hours": {
+     "0": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "1": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "2": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "3": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     }
+    },
+    "final_hour": 72,
+    "final": {
+     "area_km2": 0.0,
+     "embers": 0,
+     "spot_fires": 0
+    }
+   },
+   {
+    "run": "almeda_2020_M5_72h_s6",
+    "hours": {
+     "0": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "1": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "2": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "3": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     }
+    },
+    "final_hour": 72,
+    "final": {
+     "area_km2": 0.0,
+     "embers": 0,
+     "spot_fires": 0
+    }
+   },
+   {
+    "run": "almeda_2020_M5_72h_s7",
+    "hours": {
+     "0": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "1": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "2": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     },
+     "3": {
+      "area_km2": 0.0,
+      "embers": 0,
+      "spot_fires": 0
+     }
+    },
+    "final_hour": 72,
+    "final": {
+     "area_km2": 0.0,
+     "embers": 0,
+     "spot_fires": 0
+    }
+   }
+  ]
+ },
+ "outlines_to_24h": [
+  {
+   "source": "NASA_FEDS_archive",
+   "hours": 4.15,
+   "cells": 17257,
+   "fbfm91_share": 0.2985455177609086,
+   "nonburnable_share": 0.30184852523613603,
+   "u1_would_burn_share": 0.14052268644607985,
+   "fbfm40": [
+    {
+     "code": 102,
+     "name": "GR2",
+     "cells": 7833,
+     "share": 0.45390276409572927
+    },
+    {
+     "code": 91,
+     "name": "NB1 urban/developed",
+     "cells": 5152,
+     "share": 0.2985455177609086
+    },
+    {
+     "code": 122,
+     "name": "GS2",
+     "cells": 1077,
+     "share": 0.06240945703192907
+    },
+    {
+     "code": 186,
+     "name": "TL6",
+     "cells": 893,
+     "share": 0.05174711711189662
+    },
+    {
+     "code": 188,
+     "name": "TL8",
+     "cells": 876,
+     "share": 0.050762009619284926
+    },
+    {
+     "code": 101,
+     "name": "GR1",
+     "cells": 314,
+     "share": 0.01819551486353364
+    },
+    {
+     "code": 182,
+     "name": "TL2",
+     "cells": 273,
+     "share": 0.015819667381352494
+    },
+    {
+     "code": 121,
+     "name": "GS1",
+     "cells": 228,
+     "share": 0.013212029900909776
+    }
+   ]
+  },
+  {
+   "source": "NASA_FEDS_archive",
+   "hours": 17.25,
+   "cells": 25626,
+   "fbfm91_share": 0.35924451728713025,
+   "nonburnable_share": 0.36295168969015845,
+   "u1_would_burn_share": 0.16908608444548506,
+   "fbfm40": [
+    {
+     "code": 102,
+     "name": "GR2",
+     "cells": 10461,
+     "share": 0.40821821587450247
+    },
+    {
+     "code": 91,
+     "name": "NB1 urban/developed",
+     "cells": 9206,
+     "share": 0.35924451728713025
+    },
+    {
+     "code": 122,
+     "name": "GS2",
+     "cells": 1714,
+     "share": 0.06688519472410832
+    },
+    {
+     "code": 186,
+     "name": "TL6",
+     "cells": 1113,
+     "share": 0.043432451416530085
+    },
+    {
+     "code": 188,
+     "name": "TL8",
+     "cells": 1065,
+     "share": 0.04155935378131585
+    },
+    {
+     "code": 101,
+     "name": "GR1",
+     "cells": 411,
+     "share": 0.016038398501521892
+    },
+    {
+     "code": 182,
+     "name": "TL2",
+     "cells": 382,
+     "share": 0.01490673534691329
+    },
+    {
+     "code": 121,
+     "name": "GS1",
+     "cells": 373,
+     "share": 0.014555529540310622
+    }
+   ]
+  }
+ ]
+}

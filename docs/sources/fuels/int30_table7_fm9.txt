@@ -1,0 +1,43 @@
+Source: Albini, F.A. 1976. Estimating wildfire behavior and effects. USDA Forest Service General Technical Report
+INT-30, 92 p. Intermountain Forest and Range Experiment Station, Ogden, Utah.
+URL: https://www.fs.usda.gov/rm/pubs_int/int_gtr030.pdf (opened 2 Dec 2026; public domain, US government work).
+The PDF is a scan (JBIG2 page images) with an OCR text layer. Text below is the OCR layer, read with pypdf, checked
+by hand; the PDF itself is not kept here.
+
+Where: Table 7 is on PDF page 98 of 100. The OCR layer carries no printed page number for that page; the report is
+92 printed pages, so Table 7 is on its last text page (the brief said printed page 91: not confirmed from the scan).
+
+Table caption, as in the OCR layer (the scan's own typo "nonographs" for "nomographs" kept):
+  "Table 7. -- Description of fuel models used in constructing the nonographs"
+
+Column headers (OCR layer):
+  Model : Typical fuel complexes : Surface-to-volume ratio (ft-1) / Loading (lb/ft2) : Dead fuel 1-h : 10-h : 100-h :
+  Live fuel (Foliage) : Depth (ft) : Moisture of extinction, dead fuel (percent)
+
+Row for model 9, OCR layer verbatim:
+  "9 Hardwood litter 2500/. 134 109/. 019 301.007 - - .2 25"
+
+Read as (OCR spaces removed; "301.007" is "30/.007", the slash read as a 1, as in the other rows' 100-h column "30/"):
+  1-h:    SAV 2500 1/ft, loading 0.134 lb/ft2
+  10-h:   SAV 109 1/ft,  loading 0.019 lb/ft2
+  100-h:  SAV 30 1/ft,   loading 0.007 lb/ft2
+  live:   none ("--")
+  depth:  0.2 ft
+  dead moisture of extinction: 25 percent
+
+Converted to tons/acre (x 21.78 = 43,560 ft2/acre / 2,000 lb/ton; my arithmetic, not in the source):
+  1-h 2.92, 10-h 0.41, 100-h 0.15, live 0.
+
+Heat content and other constants, held the same for all 13 models (PDF page 97, text above Table 7, OCR layer):
+  "Ovendry fuel density : 32 lb/ft3
+   Heat of combustion (low heat value) : 8,000 Btu/lb
+   Total mineral content : 5.55 percent
+   Silica-free ash content (effective mineral content) : 1.00 percent"
+
+Cross-check row, model 8, OCR layer verbatim:
+  "8 Closed timber litter 2000/.069 109/.046 30/.115 - - 0.2 3 0"
+  (read: 1-h 2000/0.069, 10-h 109/0.046, 100-h 30/0.115, no live, depth 0.2 ft, extinction 30 percent)
+
+Description of model 9 (PDF page 47, OCR layer): "9. Hardwood Litter. Best fits: Fresh, uncompacted oak/hickory
+litter. Also use for: Fresh, uncompacted litter under maple, tulip poplar, aspen, etc. NOTE: Blown, burning leaves
+may increase spread rate above chart predictions."
