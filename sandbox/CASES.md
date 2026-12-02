@@ -70,3 +70,21 @@ not a code bug. H6 tests the A39 explanation only; it changes no model.
 | H7 N1 reach | H1's pairs with `neighbour_kernel="nist"`, wind 0, 4 and 10 m/s, second house downwind and (at 10 m/s) upwind | p = 0.95 exp(-(d/d_r)^4), d_r = 9.6 m at <= 4 m/s and upwind, 9.6 x 2.5 = 24 m downwind at 10 m/s | code: every share within 3 SE of p; research: share >= 0.8 at <= 6 m and <= 0.05 at >= 15 m (wind <= 4 m/s); downwind share at 15 m higher at 10 m/s than at 4 m/s; upwind at 10 m/s same as calm |
 | H8 N1 town | H5's town fire with N1, same seeds | the cascade now carries town losses | reported: own-neighbour correlation, mean lost, share lit by neighbours. Predicted correlation >= 0.3 |
 | H4b N1 blocks | H4's blocks with N1, calm | 5 m burns out; 20 and 40 m stay at the first house | share lost >= 0.9 at 5 m, beyond-first <= 0.05 at 20 m and <= 0.01 at 40 m |
+
+## Burnable town fuel sandbox (answers and rules fixed 2 Dec 2026, under gridzip-lab PROTOCOL-FIRE A43, before U1 is coded)
+
+Why: N1 failed A41 (worse on 4 of 5 fires). Where the modelled front reaches a town, house AUC is 0.76 to 0.89; where it
+does not (East Troublesome, Almeda) it is 0.43 to 0.53, and Almeda's seeds either die at ignition (6 of 8) or run 25 to 36
+times too far. Research (A43): Rothermel systems treat towns as nonburnable (FBFM 91); Moran et al. 2025 (IJWF 34,
+WF24132) give a burnable urban fuel whose nearest stock match is Anderson FM9 (hardwood litter), against a mean urban
+spread of 0.81 km/h over seven fires. U1 burns FBFM 91 cells whose LANDFIRE EVT is Developed-Low, -Medium or -Open Space
+as FM9. FM9's parameters are taken only from sources opened and quoted in `docs/sources/fuels/`.
+
+| case | scene | expected answer | pass rule |
+|---|---|---|---|
+| U1 town rate | flat 6 km x 3 km of U1 town cells, 10 m solver cells, 20-ft wind 17.8 m/s (64 km/h, Moran's very-low case), moisture D1L1 (3, 4, 5, 30, 60 %), line ignition at the upwind edge, no houses, no embers | head rate near Moran's 0.81 km/h target | **pass** if head rate is within 0.40 to 1.22 km/h (target +- 50 %); also reported at 15.6 m/s, low moisture (Moran 56 km/h case). Predicted: pass |
+| U2 field next to town | a 90 m square of GR2 grass with the ignition at its centre, surrounded by town cells, 20-ft wind 12 m/s toward +x, D1L1, embers on, 8 seeds, 3 h | M5: the grass burns out and the fire stops at the town edge unless a brand lands in burnable fuel; U1: the fire continues into the town | **pass** if under U1 burned area at 3 h > 1 km2 in >= 7 of 8 seeds. Reported: M5 seeds that die. Predicted: M5 dies in most seeds, U1 passes |
+| U3 grass to town | 1 km of GR2 then 3 km of town (houses of 150 m2 at 10 m edge spacing on town cells), line ignition at the grass's upwind edge, 20-ft wind 15 m/s, D1L1, embers and houses on, 8 seeds, 4 h | M5: the front stops at the town edge and the town burns only by brands and the house step; U1: the front crosses the town | **pass** if under U1 the front's median arrival 1 km inside the town comes within 2.5 h of reaching the edge, and houses lost under U1 >= under M5 in every seed. Reported: M5's arrival at the same line (none if it never gets there) |
+| U4 nonburnable kept | U1's scene with a 60 m river and a 40 m Developed-High strip across the run | water and Developed-High never burn; a front with no embers stops at them | **pass** if no water or Developed-High cell burns and, with embers off, nothing burns past the strip |
+
+U1 to U3 compare U1 with research and with M5; U4 is a code check. A fail is a finding for A43, written up before step 5.
