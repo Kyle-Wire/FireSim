@@ -57,4 +57,9 @@ for fz in ORDER:
     for r in R[fz]["n1_reruns"]:
         h = "-" if r["simulated_hour_at_stop"] is None else f"{r['simulated_hour_at_stop']:.1f}"
         L.append(f"| {fz} | {r['seed']} | {r['try_']} | {r['cause']} | {h} | {r['kept_try_seconds'] or 'not yet'} | {mc} |")
+L += ["", "## Pauses", "",
+      "- 1 Dec 2026 21:58Z to about 2 Dec 01:47Z: WSL disk compaction. `pause_at_boundary.sh` wrote the shared hold after Camp seed 5 was saved; the chain was relaunched after (log `run_resume.log`). No seed was cut.",
+      "- 2 Dec 2026 17:07Z: Eaton seed 6 stopped by the memory watchdog when another session's WindSim benchmark took WSL memory; run.sh waited at its gate for 21 GB free and reruns the seed.",
+      "- 3 Dec 2026 09:00Z to 21:00Z (planned, coordinator note 2 Dec 19:04Z): no new seeds while an InSAR run needs about 18 GB. `pause_window.sh` lets a running seed finish "
+      "(or the memory watchdog stop it, preferred over InSAR), stops run.sh before the next seed, and relaunches it at 21:00Z (log `run_resume2.log`). The shared no-wsl hold is not used, so InSAR is not blocked."]
 open(os.path.join(d, "RUNLOG.md"), "w", encoding="utf-8", newline="\n").write("\n".join(L) + "\n"); print("\n".join(L))

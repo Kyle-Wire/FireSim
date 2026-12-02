@@ -12,3 +12,9 @@ run.sh reruns a seed whole when it ends without a result (the 115-minute cap inc
 | eaton_2025 | 2 | 1 | 115-minute cap | 63.7 | 3530.3 | none (results/a38/eaton_2025/runs (8 one-seed runs)) |
 | eaton_2025 | 6 | 1 | memory watchdog stop (WSL MemAvailable under 3 GB; run.sh kills the seed) | - | not yet | none (results/a38/eaton_2025/runs (8 one-seed runs)) |
 | palisades_2025 | none | - | - | - | - | none (results/a38/palisades_2025/runs (8 one-seed runs)) |
+
+## Pauses
+
+- 1 Dec 2026 21:58Z to about 2 Dec 01:47Z: WSL disk compaction. `pause_at_boundary.sh` wrote the shared hold after Camp seed 5 was saved; the chain was relaunched after (log `run_resume.log`). No seed was cut.
+- 2 Dec 2026 17:07Z: Eaton seed 6 stopped by the memory watchdog when another session's WindSim benchmark took WSL memory; run.sh waited at its gate for 21 GB free and reruns the seed.
+- 3 Dec 2026 09:00Z to 21:00Z (planned, coordinator note 2 Dec 19:04Z): no new seeds while an InSAR run needs about 18 GB. `pause_window.sh` lets a running seed finish (or the memory watchdog stop it, preferred over InSAR), stops run.sh before the next seed, and relaunches it at 21:00Z (log `run_resume2.log`). The shared no-wsl hold is not used, so InSAR is not blocked.
