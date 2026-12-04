@@ -68,7 +68,7 @@ def calib_one(cfg, data, run, scale):
     pers = fire.perimeters(); inside = [p for p in pers if p[0] <= T + 1e-6]
     sat = [p for p in inside if p[2] != "GeoMAC"] or inside; fit = max(sat, key=lambda p: p[0])
     js = [overlap(A <= fit[0], fit[1])[0] for A in arrs]
-    km2 = float(old.get("cell", 10.0)) ** 2 / 1e6; mk = [float((A <= fit[0]).sum()) * km2 for A in arrs]; ob = float(np.asarray(fit[1]).sum()) * km2
+    km2 = float(fire.res) ** 2 / 1e6; mk = [float((A <= fit[0]).sum()) * km2 for A in arrs]; ob = float(np.asarray(fit[1]).sum()) * km2
     b = np.load(os.path.join(run, "buildings.npz")); known = b["label"] >= 0
     y = b["label"][known].astype(float); p = scale * b["p_model"][known]
     own = float(np.clip(y.mean(), 0.005, 0.995))

@@ -1,0 +1,5 @@
+over checks {"planted": {"fire": "camp_2018", "term": "wind_arrival", "true_coef_per_sd": 0.8, "pooled_winner": ["wind_arrival", "wind_window"], "pooled_coef": {"wind_arrival": 0.30540110626729083, "wind_window": 0.44905771035747855}, "fire_alone_coef_per_sd": 0.800203192491494, "pass_": true}, "noise_twin": {"pooled_winner": [], "pass_": true}}
+over winner ['wind_window', 'fuel_shrub', 'spot_origin', 'rh_arrival', 'rh_window'] {'wind_window': -2.592, 'fuel_shrub': -1.413, 'spot_origin': -1.502, 'rh_arrival': 0.166, 'rh_window': -0.439} leads ['wind_arrival', 'roughness', 'slope']
+miss checks {"planted": {"fire": "marshall_2021", "term": "fuel_timber", "true_coef_per_sd": 0.8, "pooled_winner": ["wind_window_x_roughness", "fuel_timber"], "pooled_coef": {"fuel_timber": 0.21675555397008997}, "fire_alone_coef_per_sd": 0.8336437805724756, "pass_": true}, "noise_twin": {"pooled_winner": [], "pass_": true}}
+miss winner ['wind_window', 'roughness', 'canopy_cover', 'fuel_urban', 'ign_distance'] {'wind_window': -1.561, 'roughness': -0.331, 'canopy_cover': 1.457, 'fuel_urban': 2.921, 'ign_distance': 1.57} leads ['fuel_slash', 'fuel_urban']
+wrote results/a45/search.json
