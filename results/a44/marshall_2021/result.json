@@ -1,0 +1,425 @@
+{
+ "fire": "Marshall 2021",
+ "role": "calibration",
+ "candidate": "M3",
+ "firesim": "0.1.0",
+ "commit": "d1349b4048b67010c5726e88a99b9d4b67bd7354",
+ "dirty": true,
+ "seeds": 8,
+ "seed_start": 0,
+ "stopped_early": null,
+ "hours": 14.0,
+ "cell": 10.0,
+ "wind_scale": 1.0,
+ "wind_source": "hrrr",
+ "gust_share": 0.0,
+ "road_cross": 0.0,
+ "hold_flame": 2.44,
+ "hold_from": 6,
+ "crown_rate": "r91",
+ "fuel_disturbance": "ads",
+ "fuel_disturbance_stats": {
+  "burnable_cells": 245707,
+  "ads_mapped_burnable": 4847,
+  "rule_found": 4355,
+  "no_rule": 492,
+  "fuel_model_changed": 1126,
+  "changed_share_of_burnable": 0.00458,
+  "tsd_over_10y_put_in_oldest_class": 2296,
+  "severity_cells": {
+   "low": 2747,
+   "moderate": 1594,
+   "high": 14
+  },
+  "tsd_class_cells": {
+   "1": 0,
+   "2": 8,
+   "3": 4347
+  },
+  "from_to": {
+   "122->161": 864,
+   "188->142": 82,
+   "122->121": 61,
+   "165->161": 40,
+   "165->188": 23,
+   "165->122": 10,
+   "165->183": 7,
+   "161->102": 7,
+   "183->165": 6,
+   "122->165": 4
+  },
+  "rules_used": 198,
+  "ads_polygons": 62,
+  "ads_years": [
+   2000,
+   2021
+  ]
+ },
+ "house_survival": 0.7121,
+ "neighbour_kernel": "exp",
+ "urban_fuel": "fm9n",
+ "urban_fuel_stats": {
+  "evt_raster": "LF2016_EVT.tif",
+  "cells_91": 127108,
+  "cells_made_fm9": 61295,
+  "by_evt_name": {
+   "Developed-Low Intensity": 39160,
+   "Developed-Medium Intensity": 22135,
+   "Developed-Open Space": 0
+  }
+ },
+ "ember_source": "fuel-after-event",
+ "ember_cut": 6,
+ "r_ref": null,
+ "windsim": null,
+ "windsim_hours": null,
+ "ember_wind": "surface",
+ "loft_mw": null,
+ "hrrr_vs_stations": [
+  {
+   "station": "BTAC2",
+   "hrrr_mean": 15.172496416932747,
+   "station_mean": 7.1207085714285725,
+   "ratio": 2.130756548275477,
+   "dir_diff_deg": 41.25284813293778
+  },
+  {
+   "station": "CEKC2",
+   "hrrr_mean": NaN,
+   "station_mean": NaN,
+   "ratio": NaN,
+   "dir_diff_deg": NaN
+  },
+  {
+   "station": "ESPC2",
+   "hrrr_mean": NaN,
+   "station_mean": NaN,
+   "ratio": NaN,
+   "dir_diff_deg": NaN
+  },
+  {
+   "station": "BJC",
+   "hrrr_mean": 6.337215065363206,
+   "station_mean": 4.356769691292395,
+   "ratio": 1.454567377759032,
+   "dir_diff_deg": 7.861339920482251
+  },
+  {
+   "station": "BDU",
+   "hrrr_mean": 8.645695226497883,
+   "station_mean": 11.837717058941434,
+   "ratio": 0.7303515689258253,
+   "dir_diff_deg": -34.03990015985909
+  },
+  {
+   "station": "EIK",
+   "hrrr_mean": 4.893607324453371,
+   "station_mean": 5.757867101759283,
+   "ratio": 0.8498993182663347,
+   "dir_diff_deg": -8.626690543235457
+  }
+ ],
+ "params": {},
+ "convergence_deg": -5.536154676938802,
+ "weather": [
+  {
+   "hour": 0,
+   "temp_f": 43.741576789967425,
+   "rh": 19.83710256169077,
+   "stick": null,
+   "moist": [
+    0.04899759929135573,
+    0.060890220478577985,
+    0.06899759929135572,
+    0.3,
+    0.6
+   ]
+  },
+  {
+   "hour": 1,
+   "temp_f": 43.837094524425375,
+   "rh": 21.421267335606693,
+   "stick": null,
+   "moist": [
+    0.05159550769997903,
+    0.06411868918055647,
+    0.07159550769997904,
+    0.3,
+    0.6
+   ]
+  },
+  {
+   "hour": 2,
+   "temp_f": 43.721442182353435,
+   "rh": 21.111277019935056,
+   "stick": null,
+   "moist": [
+    0.051101908238068254,
+    0.06350528402400715,
+    0.07110190823806825,
+    0.3,
+    0.6
+   ]
+  },
+  {
+   "hour": 3,
+   "temp_f": 44.25952945274465,
+   "rh": 18.92521785781536,
+   "stick": null,
+   "moist": [
+    0.047414958305571686,
+    0.05892344333119588,
+    0.06741495830557169,
+    0.3,
+    0.6
+   ]
+  },
+  {
+   "hour": 4,
+   "temp_f": 43.630064047520875,
+   "rh": 20.546939800072316,
+   "stick": null,
+   "moist": [
+    0.050185169402662544,
+    0.06236603576253209,
+    0.07018516940266255,
+    0.3,
+    0.6
+   ]
+  },
+  {
+   "hour": 5,
+   "temp_f": 41.266968940282716,
+   "rh": 24.58335708353519,
+   "stick": null,
+   "moist": [
+    0.057201377041852755,
+    0.07108520642094324,
+    0.07720137704185276,
+    0.3,
+    0.6
+   ]
+  },
+  {
+   "hour": 6,
+   "temp_f": 40.73279795889483,
+   "rh": 26.17490865440864,
+   "stick": null,
+   "moist": [
+    0.05990732706481906,
+    0.0744479404300664,
+    0.07990732706481907,
+    0.3,
+    0.6
+   ]
+  },
+  {
+   "hour": 7,
+   "temp_f": 40.235939540839645,
+   "rh": 28.12408609765343,
+   "stick": null,
+   "moist": [
+    0.0631973584241609,
+    0.07853652309021936,
+    0.0831973584241609,
+    0.3,
+    0.6
+   ]
+  },
+  {
+   "hour": 8,
+   "temp_f": 40.58988844718028,
+   "rh": 27.49864182739498,
+   "stick": null,
+   "moist": [
+    0.062112053906836856,
+    0.07718779514636037,
+    0.08211205390683686,
+    0.3,
+    0.6
+   ]
+  },
+  {
+   "hour": 9,
+   "temp_f": 40.14197820195471,
+   "rh": 28.49769575738393,
+   "stick": null,
+   "moist": [
+    0.06382778300906655,
+    0.079319963351073,
+    0.08382778300906654,
+    0.3,
+    0.6
+   ]
+  },
+  {
+   "hour": 10,
+   "temp_f": 39.64511978389952,
+   "rh": 30.982823836851892,
+   "stick": null,
+   "moist": [
+    0.06800165168810036,
+    0.0845069069522024,
+    0.08800165168810035,
+    0.3,
+    0.6
+   ]
+  },
+  {
+   "hour": 11,
+   "temp_f": 38.845085621074816,
+   "rh": 35.422766949158394,
+   "stick": null,
+   "moist": [
+    0.07544536359922899,
+    0.09375734505535252,
+    0.09544536359922898,
+    0.3,
+    0.6
+   ]
+  },
+  {
+   "hour": 12,
+   "temp_f": 39.16300989732906,
+   "rh": 34.39718970677635,
+   "stick": null,
+   "moist": [
+    0.07370568313083327,
+    0.09159541204608405,
+    0.09370568313083327,
+    0.3,
+    0.6
+   ]
+  },
+  {
+   "hour": 13,
+   "temp_f": 38.555068168533346,
+   "rh": 36.46219114714042,
+   "stick": null,
+   "moist": [
+    0.07720363074378217,
+    0.0959423760699429,
+    0.09720363074378216,
+    0.3,
+    0.6
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "seed": 0,
+   "seconds": 20.1,
+   "burned_km2": 31.193,
+   "houses_lit": 3832,
+   "embers": 78373,
+   "spot_fires": 1180,
+   "jaccard_fit_perimeter": 0.5140982105383647
+  },
+  {
+   "seed": 1,
+   "seconds": 22.4,
+   "burned_km2": 35.7629,
+   "houses_lit": 4730,
+   "embers": 96373,
+   "spot_fires": 1464,
+   "jaccard_fit_perimeter": 0.4963672049860542
+  },
+  {
+   "seed": 2,
+   "seconds": 20.6,
+   "burned_km2": 33.3782,
+   "houses_lit": 4109,
+   "embers": 83260,
+   "spot_fires": 1317,
+   "jaccard_fit_perimeter": 0.5149745918477673
+  },
+  {
+   "seed": 3,
+   "seconds": 19.1,
+   "burned_km2": 31.7108,
+   "houses_lit": 3940,
+   "embers": 80324,
+   "spot_fires": 1248,
+   "jaccard_fit_perimeter": 0.5263936496482049
+  },
+  {
+   "seed": 4,
+   "seconds": 22.0,
+   "burned_km2": 35.3255,
+   "houses_lit": 5113,
+   "embers": 103960,
+   "spot_fires": 1521,
+   "jaccard_fit_perimeter": 0.5124437384167329
+  },
+  {
+   "seed": 5,
+   "seconds": 19.0,
+   "burned_km2": 32.2683,
+   "houses_lit": 4303,
+   "embers": 87462,
+   "spot_fires": 1274,
+   "jaccard_fit_perimeter": 0.5114242051511424
+  },
+  {
+   "seed": 6,
+   "seconds": 24.4,
+   "burned_km2": 39.343,
+   "houses_lit": 6591,
+   "embers": 133508,
+   "spot_fires": 1834,
+   "jaccard_fit_perimeter": 0.5232292704883773
+  },
+  {
+   "seed": 7,
+   "seconds": 20.2,
+   "burned_km2": 32.7192,
+   "houses_lit": 3695,
+   "embers": 75064,
+   "spot_fires": 1071,
+   "jaccard_fit_perimeter": 0.48894079343171604
+  }
+ ],
+ "perimeters": [
+  {
+   "source": "NASA FEDS",
+   "hours": 2.95,
+   "observed_km2": 19.854,
+   "model_km2": 15.8607,
+   "jaccard": 0.5140982105383647,
+   "sorensen": 0.6790817226520173
+  }
+ ],
+ "detections": [],
+ "seconds": 235.4,
+ "buildings": {
+  "n": 14194,
+  "destroyed_observed": 1196,
+  "destroyed_model_mean": 3232.3109124999996,
+  "bits_per_building": 0.4712308100326283,
+  "bits_same_fire_rate": 0.4170177968178956,
+  "auc": 0.8775818546305811,
+  "cause_share": {
+   "flame": 0.5393385289014954,
+   "ember": 0.026023738055241923,
+   "neighbour": 0.43463773304326275
+  },
+  "note": "bits_same_fire_rate uses this fire's own destroyed fraction (not baseline B0, which uses the calibration fires' pooled fraction)"
+ },
+ "fit": {
+  "perimeter": "NASA FEDS",
+  "hours": 2.95,
+  "area_bits_per_building": 5.55103920898743,
+  "score": 6.022270019020058,
+  "note": "protocol A7: bits per building + area bits / buildings; lower is better",
+  "bits_per_cell": 0.19463906477235526,
+  "bits_per_cell_no_skill": 0.305192769095678,
+  "building_ratio": 1.1300016776943613,
+  "area_ratio": 0.6377577861660801,
+  "score_a8": 1.7677594638604415,
+  "note_a8": "protocol A8: building bits / own-rate bits + cell bits / mapped-share bits; 2.0 = no skill, lower is better"
+ },
+ "merged_from": [
+  "marshall_2021_M5U1b_merge6",
+  "marshall_2021_M5U1b_s7"
+ ]
+}
