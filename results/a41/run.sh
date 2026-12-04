@@ -21,8 +21,10 @@ gate() {   # holds, 21 GB free in WSL, and Windows CPU under 60 % before a seed 
   done; }
 cfg() { case $1 in almeda_2020|eaton_2025|palisades_2025) echo fires/blind/$1.json;; *) echo fires/$1.json;; esac; }
 cd $REPO
-# seal: model code = FREEZE code_commit except the A41 kernel option (exp default unchanged)
-"$G" diff --quiet 52a2c69 HEAD -- firesim scripts/wind_event.py ':!firesim/structures.py' || { echo "seal: model code moved beyond A41" | tee -a $FL; exit 1; }
+# seal: model code = FREEZE code_commit except the A41 kernel option (exp default unchanged) and, from 4 Dec 2026, the
+# A43/A44 U1 option files (urban.py, real.py, rothermel.py, data/urban_fuels.csv, run_fire.py): they add --urban-fuel,
+# which this command does not pass, and FM9's fuel number 9, which no LANDFIRE FBFM40 cell carries (RUNLOG.md)
+"$G" diff --quiet 52a2c69 HEAD -- firesim scripts/wind_event.py ':!firesim/structures.py' ':!firesim/urban.py' ':!firesim/real.py' ':!firesim/rothermel.py' ':!firesim/data/urban_fuels.csv' ':!scripts/run_fire.py' || { echo "seal: model code moved beyond A41" | tee -a $FL; exit 1; }
 echo "[start] $(date -u +%FT%TZ) A41 M5+N1, seven fires, 8 seeds" > $FL
 card fire-a41 --owner Fire --name "A41 M5+N1 seven fires (WSL)" --log $FL --where wsl --state running
 for fz in $FIRES; do

@@ -64,5 +64,9 @@ L += ["", "## Pauses", "",
       "(or the memory watchdog stop it, preferred over InSAR), stops run.sh before the next seed, and relaunches it at 21:00Z (log `run_resume2.log`). The shared no-wsl hold is not used, so InSAR is not blocked.",
       "- 3 Dec 2026 21:00Z: the relaunch refused at run.sh's own seal (\"model code moved beyond A41\", run_resume2.log): HEAD now carries the A43/A44 U1 option code "
       "(firesim/urban.py, real.py, rothermel.py, data/urban_fuels.csv; defaults unchanged), and run.sh allows only firesim/structures.py to differ from FREEZE. "
-      "Nothing has run since; Eaton seeds 6-7 and Palisades 0-7 wait for a decision (owner made flood the single priority on 3 Dec)."]
+      "Nothing has run since; Eaton seeds 6-7 and Palisades 0-7 wait for a decision (owner made flood the single priority on 3 Dec).",
+      "- 4 Dec 2026 (coordinator note 13:01Z): seal widened to allow firesim/urban.py, real.py, rothermel.py, data/urban_fuels.csv and scripts/run_fire.py. Checked first: "
+      "run.sh passes no --urban-fuel; since the last A41 seed's commit (b2ba7e9) these files only add the --urban-fuel option (use_urban_fuel, applied only when the flag is given), "
+      "the result fields that record it, and FM9 as fuel number 9 in the fuel table, a number no LANDFIRE FBFM40 cell carries (codes 91-99 and 101-204). "
+      "So the command's path is unchanged; nothing was rerun to show it. Chain relaunched the documented way (log run_resume3.log)."]
 open(os.path.join(d, "RUNLOG.md"), "w", encoding="utf-8", newline="\n").write("\n".join(L) + "\n"); print("\n".join(L))
