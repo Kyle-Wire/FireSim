@@ -50,6 +50,18 @@ for f in fires:
     L.append(f"| {f} | {R[f]['kind']} | {a['n']} ({a['destroyed']}) | {f3(a['house_part'])} | {f3(b['house_part'])} | {sg(b['house_part'] - a['house_part'])} | "
              f"{f3(a['auc'])} | {f3(b['auc'])} | {sg(b['auc'] - a['auc'])} | {a['fit_outline']['source']} {a['fit_outline']['hours']} h | "
              f"{f3(a['jaccard'])} | {f3(b['jaccard'])} | {sg(b['jaccard'] - a['jaccard'])} | {a['sum_p']:.0f} / {b['sum_p']:.0f} | {rerun(f)} |")
+ar = lambda v: "-" if v is None else f"{v:.2f}"; km = lambda v: "-" if v is None else f"{v:.1f}"
+L += ["", "## Burned area and houses lost, model against record", "",
+      "Area: model burned area at the scored outline's time (seed mean) over the mapped area of that outline (1 = right size; "
+      "it says nothing about place, which Jaccard measures). Houses: the model's expected houses lost (sum of p) against the record's "
+      "destroyed count, on the scored population (every labelled USGS point on calibration fires, population B on blind fires).", "",
+      "| Fire | Outline | Mapped km2 | Model km2 M5 / N1 | Area ratio M5 | N1 | Houses scored | Recorded lost | Expected lost M5 | N1 | Ratio M5 | N1 |",
+      "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+for f in fires:
+    a, b = R[f]["M5"], R[f]["N1"]
+    L.append(f"| {f} | {a['fit_outline']['source']} {a['fit_outline']['hours']} h | {km(a.get('observed_km2'))} | {km(a.get('model_km2'))} / {km(b.get('model_km2'))} | "
+             f"{ar(a.get('area_ratio'))} | {ar(b.get('area_ratio'))} | {a['n']} | {a['destroyed']} | {a['sum_p']:.0f} | {b['sum_p']:.0f} | "
+             f"{a['sum_p'] / a['destroyed']:.2f} | {b['sum_p'] / b['destroyed']:.2f} |")
 cal = [f for f in fires if "nbr" in R[f]["M5"]]
 if cal:
     L += ["", "## Neighbours-lost, model against record (calibration fires; A40-correction diagnostic, untimed)", "",
@@ -61,7 +73,8 @@ if cal:
         L.append(f"| {f} | {sg(a['vs_record'])} | {sg(b['vs_record'])} | {sg(a['vs_loss'])} | {sg(b['vs_loss'])} |")
 L += ["", "## Disclosures", "",
       "- Calibration M5 is the A35 M4 8-seed run with p = 0.7121 x lit share (as A35-A40); N1 runs were made with `--house-survival 0.7121`, so their p already holds S1.",
-      "- Blind M5 numbers are A38's stored scores; the N1 blind numbers come from the same `blind_score.score` with only the run folder changed and the seal check widened to allow `firesim/structures.py` (the N1 option).",
+      "- Blind M5 numbers are A38's stored scores; the N1 blind numbers come from the same `blind_score.score` with only the run folder changed and the seal check widened to allow `firesim/structures.py` (the N1 option) and, from 4 Dec, the U1 option files (firesim/urban.py, real.py, rothermel.py, data/urban_fuels.csv; "
+      "unused by the A41 command, checked and logged in `RUNLOG.md`). Eaton seeds 6-7 and all Palisades seeds were run at a commit carrying that code.",
       "- \"Median AUC rises\" and \"median Jaccard falls\" are read as the change between the two medians; the median of per-fire changes is shown beside them.",
       "- Tubbs and Camp have no pre-fire outlines (A40); N1 runs on the model's buildings as M5 does (USGS points on calibration fires, Overture 2026 points on blind fires).",
       "- run.sh reruns a seed whole when it ends without a result (the 115-minute cap included); the M5 runs kept a capped seed as a partial result. "

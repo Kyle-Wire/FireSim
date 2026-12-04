@@ -1,0 +1,56 @@
+marshall_2021 ensemble kept
+east_troublesome_2020 ensemble kept
+almeda_2020 ensemble kept
+tubbs_2017 ensemble kept
+camp_2018 ensemble kept
+13:02:06 eaton_2025 seed 6 (try 1)
+13:51:27 eaton_2025 seed 6 done rc=0 "seconds": 2894.7
+"seconds": 2929.0
+13:51:28 eaton_2025 seed 7 (try 1)
+14:46:09 eaton_2025 seed 7 done rc=0 "seconds": 3224.5
+"seconds": 3256.0
+warning: in the working copy of 'results/a41/eaton_2025/result.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a41/eaton_2025/result_s0.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a41/eaton_2025/result_s1.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a41/eaton_2025/result_s2.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a41/eaton_2025/result_s3.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a41/eaton_2025/result_s4.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a41/eaton_2025/result_s5.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a41/eaton_2025/result_s6.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a41/eaton_2025/result_s7.json', LF will be replaced by CRLF the next time Git touches it
+14:46:36 eaton_2025 ensemble done and pushed
+14:46:38 palisades_2025 seed 0 (try 1)
+15:01:38 palisades_2025 seed 0 done rc=0 "seconds": 850.9
+"seconds": 881.5
+15:01:39 palisades_2025 seed 1 (try 1)
+15:16:20 palisades_2025 seed 1 done rc=0 "seconds": 835.4
+"seconds": 861.0
+15:16:21 palisades_2025 seed 2 (try 1)
+15:31:21 palisades_2025 seed 2 done rc=0 "seconds": 868.0
+"seconds": 892.9
+15:31:23 palisades_2025 seed 3 (try 1)
+15:47:03 palisades_2025 seed 3 done rc=0 "seconds": 890.8
+"seconds": 915.0
+15:47:04 palisades_2025 seed 4 (try 1)
+16:02:45 palisades_2025 seed 4 done rc=0 "seconds": 907.9
+"seconds": 932.2
+16:02:46 palisades_2025 seed 5 (try 1)
+16:17:06 palisades_2025 seed 5 done rc=0 "seconds": 824.9
+"seconds": 850.6
+16:17:08 palisades_2025 seed 6 (try 1)
+16:31:08 palisades_2025 seed 6 done rc=0 "seconds": 807.4
+"seconds": 830.4
+16:31:09 palisades_2025 seed 7 (try 1)
+16:45:09 palisades_2025 seed 7 done rc=0 "seconds": 800.6
+"seconds": 823.7
+warning: in the working copy of 'results/a41/palisades_2025/result.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a41/palisades_2025/result_s0.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a41/palisades_2025/result_s1.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a41/palisades_2025/result_s2.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a41/palisades_2025/result_s3.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a41/palisades_2025/result_s4.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a41/palisades_2025/result_s5.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a41/palisades_2025/result_s6.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a41/palisades_2025/result_s7.json', LF will be replaced by CRLF the next time Git touches it
+16:45:28 palisades_2025 ensemble done and pushed
+2026-12-04T16:45:28Z RUNS_DONE

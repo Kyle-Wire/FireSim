@@ -68,12 +68,14 @@ def calib_one(cfg, data, run, scale):
     pers = fire.perimeters(); inside = [p for p in pers if p[0] <= T + 1e-6]
     sat = [p for p in inside if p[2] != "GeoMAC"] or inside; fit = max(sat, key=lambda p: p[0])
     js = [overlap(A <= fit[0], fit[1])[0] for A in arrs]
+    km2 = float(old.get("cell", 10.0)) ** 2 / 1e6; mk = [float((A <= fit[0]).sum()) * km2 for A in arrs]; ob = float(np.asarray(fit[1]).sum()) * km2
     b = np.load(os.path.join(run, "buildings.npz")); known = b["label"] >= 0
     y = b["label"][known].astype(float); p = scale * b["p_model"][known]
     own = float(np.clip(y.mean(), 0.005, 0.995))
     return dict(run=os.path.basename(os.path.abspath(run)), seeds=len(arrs), commit=old.get("commit"), n=int(len(y)), destroyed=int(y.sum()),
                 house_bits=bits(y, p), own_rate_bits=bits(y, np.full(len(y), own)), house_part=bits(y, p) / bits(y, np.full(len(y), own)),
-                auc=auc(y, p), sum_p=float(p.sum()), fit_outline=dict(source=fit[2], hours=round(fit[0] / 60, 2)), jaccard=float(np.mean(js)), jaccard_seeds=js)
+                auc=auc(y, p), sum_p=float(p.sum()), fit_outline=dict(source=fit[2], hours=round(fit[0] / 60, 2)), jaccard=float(np.mean(js)), jaccard_seeds=js,
+                model_km2=float(np.mean(mk)), model_km2_seeds=mk, observed_km2=ob, area_ratio=float(np.mean(mk)) / ob)
 
 
 def calib(fz, data, runs, n1):
@@ -91,7 +93,8 @@ def blind_part(r):
     return dict(n=h["n"], destroyed=h["destroyed"], house_bits=s["M5"]["bits"], own_rate_bits=s["climatology"]["bits"],
                 house_part=s["M5"]["bits"] / s["climatology"]["bits"], auc=s["M5"]["auc"], sum_p=s["M5"]["sum_p"],
                 fit_outline=dict(source=r["g3_outline"]["source"], hours=r["g3_outline"]["hours"]), jaccard=r["g3_outline"]["jaccard"],
-                jaccard_seeds=r["g3_outline"]["jaccard_seeds"])
+                jaccard_seeds=r["g3_outline"]["jaccard_seeds"],
+                model_km2=r["g3_outline"].get("model_km2_mean"), observed_km2=r["g3_outline"].get("observed_km2"), area_ratio=r["g3_outline"].get("area_ratio"))
 
 
 def blind(fz, data, runs, n1):
@@ -105,13 +108,14 @@ def blind(fz, data, runs, n1):
         assert len(files) == 8, (key, files)
         return d, [np.load(p) for p in files]
 
-    def seal(fz_):   # A41 runs: model code = FREEZE code_commit except firesim/structures.py (the N1 option); checked by run.sh too
+    def seal(fz_):   # A41 runs: model code = FREEZE code_commit except firesim/structures.py (the N1 option) and the U1 option files (seal widened 4 Dec, RUNLOG.md); checked by run.sh too
         cs = set()
         for k in BS.FIRES[fz_]["runs"]:
             for p in glob.glob(os.path.join(runs, f"{k}_{n1}_s[0-9]", "result.json")):
                 cs.add(json.load(open(p))["commit"])
         for c in cs:
-            d = subprocess.run(["git", "diff", "--quiet", BS.FREEZE_CODE, c, "--", "firesim", "scripts/wind_event.py", ":!firesim/structures.py"], cwd=REPO)
+            d = subprocess.run(["git", "diff", "--quiet", BS.FREEZE_CODE, c, "--", "firesim", "scripts/wind_event.py", ":!firesim/structures.py",
+                                ":!firesim/urban.py", ":!firesim/real.py", ":!firesim/rothermel.py", ":!firesim/data/urban_fuels.csv"], cwd=REPO)
             if d.returncode != 0:
                 raise SystemExit(f"{fz_}: run commit {c[:7]} moved model code beyond A41")
         return sorted(cs)

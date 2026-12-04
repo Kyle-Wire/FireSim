@@ -31,7 +31,7 @@ def m5_capped(fz):
     return dict(source=f"runs/{m['run']} (one 8-seed run)", capped=out, checked=1)
 
 
-LOGS = "".join(open(os.path.join(d, f), errors="replace").read() for f in ("run.log", "run_resume.log", "run_resume2.log") if os.path.exists(os.path.join(d, f)))
+LOGS = "".join(open(os.path.join(d, f), errors="replace").read() for f in ("run.log", "run_resume.log", "run_resume2.log", "run_resume3.log") if os.path.exists(os.path.join(d, f)))
 R = {}
 for fz in ORDER:
     rr = []

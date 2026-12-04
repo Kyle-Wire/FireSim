@@ -53,7 +53,7 @@
     "try_": 1,
     "cause": "memory watchdog stop (WSL MemAvailable under 3 GB; run.sh kills the seed)",
     "simulated_hour_at_stop": null,
-    "kept_try_seconds": null
+    "kept_try_seconds": 2929.0
    }
   ],
   "m5": {
