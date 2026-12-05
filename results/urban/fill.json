@@ -1,0 +1,230 @@
+{
+ "marshall_2021": {
+  "overture_postfire": {
+   "file": "overture_buildings_2026-11-18.0.parquet",
+   "n": 164478,
+   "height": 0.6118204258320261,
+   "num_floors": 0.018567832780067905,
+   "roof_material": 0.0004438283539439647,
+   "roof_shape": 0.0023164192171597486,
+   "facade_material": 0.0008633373460280591,
+   "class": 0.6223263901555223,
+   "height_by_source": {
+    "Esri Community Maps": 0.241,
+    "Microsoft ML Buildings": 0.714,
+    "OpenStreetMap": 0.698
+   }
+  },
+  "prefire": {
+   "file": "ms_buildings_prefire.gpkg",
+   "n": 129506,
+   "fields": [],
+   "height": null
+  },
+  "dins": null
+ },
+ "east_troublesome_2020": {
+  "overture_postfire": {
+   "file": "overture_buildings_2026-11-18.0.parquet",
+   "n": 23651,
+   "height": 0.528983975307598,
+   "num_floors": 0.01695488562851466,
+   "roof_material": 0.000295970572068871,
+   "roof_shape": 0.015982410891717036,
+   "facade_material": 0.0005073781235466202,
+   "class": 0.07280876072893327,
+   "height_by_source": {
+    "Esri Community Maps": 0.264,
+    "Microsoft ML Buildings": 0.51,
+    "OpenStreetMap": 0.561
+   }
+  },
+  "prefire": {
+   "file": "ms_buildings_prefire.gpkg",
+   "n": 17496,
+   "fields": [],
+   "height": null
+  },
+  "dins": null
+ },
+ "almeda_2020": {
+  "overture_postfire": {
+   "file": "overture_buildings_2026-11-18.0.parquet",
+   "n": 104622,
+   "height": 0.5769149891992125,
+   "num_floors": 0.0082869759706371,
+   "roof_material": 0.0,
+   "roof_shape": 0.0017300376593832878,
+   "facade_material": 0.0002676301351531851,
+   "class": 0.19453843359905187,
+   "height_by_source": {
+    "Esri Community Maps": 0.255,
+    "Microsoft ML Buildings": 0.631,
+    "OpenStreetMap": 0.736
+   }
+  },
+  "prefire": {
+   "file": "ms_buildings_prefire.gpkg",
+   "n": 64937,
+   "fields": [],
+   "height": null
+  },
+  "dins": null
+ },
+ "tubbs_2017": {
+  "overture_postfire": {
+   "file": "overture_buildings_2026-11-18.0.parquet",
+   "n": 151130,
+   "height": 0.631357109773043,
+   "num_floors": 0.009018725600476452,
+   "roof_material": 0.00011248593925761163,
+   "roof_shape": 0.0010057566333619983,
+   "facade_material": 0.00029114007807851117,
+   "class": 0.41925494607291736,
+   "height_by_source": {
+    "Esri Community Maps": 0.61,
+    "Microsoft ML Buildings": 0.675,
+    "OpenStreetMap": 0.63
+   }
+  },
+  "prefire": null,
+  "dins": {
+   "n": 6023,
+   "DAMAGE": 1.0,
+   "STRUCTURETYPE": 1.0,
+   "ROOFCONSTRUCTION": 0.9857214012950357,
+   "EAVES": 0.3269134982566827,
+   "VENTSCREEN": 0.5698157064585755,
+   "EXTERIORSIDING": 0.9711107421550722,
+   "WINDOWPANE": 0.6682716254358293,
+   "DECKPORCHONGRADE": 0.0,
+   "DECKPORCHELEVATED": 0.0,
+   "FENCEATTACHEDTOSTRUCTURE": 0.0,
+   "PROPANETANKDISTANCE": 0.0,
+   "UTILITYMISCSTRUCTUREDISTANCE": 0.0,
+   "YEARBUILT": 0.0036526647849908223
+  }
+ },
+ "camp_2018": {
+  "overture_postfire": {
+   "file": "overture_buildings_2026-11-18.0.parquet",
+   "n": 72209,
+   "height": 0.9337340220748106,
+   "num_floors": 0.013267044274259399,
+   "roof_material": 0.0,
+   "roof_shape": 6.924344610781397e-05,
+   "facade_material": 0.0,
+   "class": 0.04788876732817238,
+   "height_by_source": {
+    "Microsoft ML Buildings": 0.993,
+    "OpenStreetMap": 0.812
+   }
+  },
+  "prefire": null,
+  "dins": {
+   "n": 23624,
+   "DAMAGE": 1.0,
+   "STRUCTURETYPE": 1.0,
+   "ROOFCONSTRUCTION": 0.8224263460887233,
+   "EAVES": 0.5759397223162885,
+   "VENTSCREEN": 0.7099559769725703,
+   "EXTERIORSIDING": 0.8248814764646123,
+   "WINDOWPANE": 0.770149001015916,
+   "DECKPORCHONGRADE": 0.8206061632238402,
+   "DECKPORCHELEVATED": 0.8168811378259397,
+   "FENCEATTACHEDTOSTRUCTURE": 0.8220030477480529,
+   "PROPANETANKDISTANCE": 0.5659922113105317,
+   "UTILITYMISCSTRUCTUREDISTANCE": 0.4203775821198781,
+   "YEARBUILT": 0.999195733152726
+  }
+ },
+ "eaton_2025": {
+  "overture_postfire": {
+   "file": "overture_buildings_2026-11-18.0.parquet",
+   "n": 438383,
+   "height": 0.9605025742330336,
+   "num_floors": 0.004952290576961227,
+   "roof_material": 4.56222070654988e-06,
+   "roof_shape": 0.0014621917364496806,
+   "facade_material": 5.930886918514844e-05,
+   "class": 0.898816788059756,
+   "height_by_source": {
+    "Esri Community Maps": 0.152,
+    "Microsoft ML Buildings": 0.997,
+    "OpenStreetMap": 0.971
+   }
+  },
+  "prefire": {
+   "file": "overture_buildings_2024-12-18.0.parquet",
+   "n": 445338,
+   "fields": [
+    "id",
+    "geometry",
+    "bbox",
+    "version",
+    "sources"
+   ],
+   "height": null
+  },
+  "dins": {
+   "n": 18428,
+   "DAMAGE": 1.0,
+   "STRUCTURETYPE": 1.0,
+   "ROOFCONSTRUCTION": 0.9129042761015845,
+   "EAVES": 0.6261124375949643,
+   "VENTSCREEN": 0.7233557629693944,
+   "EXTERIORSIDING": 0.9677121771217713,
+   "WINDOWPANE": 0.7017581940525288,
+   "DECKPORCHONGRADE": 0.948665074886043,
+   "DECKPORCHELEVATED": 0.8921749511612763,
+   "FENCEATTACHEDTOSTRUCTURE": 0.9330909485565444,
+   "PROPANETANKDISTANCE": 0.4247341002821793,
+   "UTILITYMISCSTRUCTUREDISTANCE": 0.4601150423268938,
+   "YEARBUILT": 0.9736813544606034
+  }
+ },
+ "palisades_2025": {
+  "overture_postfire": {
+   "file": "overture_buildings_2026-11-18.0.parquet",
+   "n": 398266,
+   "height": 0.9910386525588426,
+   "num_floors": 0.007467371053517025,
+   "roof_material": 3.013061622136881e-05,
+   "roof_shape": 0.003100942586110822,
+   "facade_material": 7.783742523836956e-05,
+   "class": 0.9261297725640653,
+   "height_by_source": {
+    "Microsoft ML Buildings": 0.97,
+    "OpenStreetMap": 0.992
+   }
+  },
+  "prefire": {
+   "file": "overture_buildings_2024-12-18.0.parquet",
+   "n": 413314,
+   "fields": [
+    "id",
+    "geometry",
+    "bbox",
+    "version",
+    "sources"
+   ],
+   "height": null
+  },
+  "dins": {
+   "n": 12137,
+   "DAMAGE": 1.0,
+   "STRUCTURETYPE": 1.0,
+   "ROOFCONSTRUCTION": 0.9381230946691934,
+   "EAVES": 0.6073164702974376,
+   "VENTSCREEN": 0.7691357007497734,
+   "EXTERIORSIDING": 0.9844277828128862,
+   "WINDOWPANE": 0.8360385597758919,
+   "DECKPORCHONGRADE": 0.9560846996786685,
+   "DECKPORCHELEVATED": 0.8656999258465848,
+   "FENCEATTACHEDTOSTRUCTURE": 0.9501524264645299,
+   "PROPANETANKDISTANCE": 0.29372991678338967,
+   "UTILITYMISCSTRUCTUREDISTANCE": 0.25253357501853835,
+   "YEARBUILT": 0.9586388728680894
+  }
+ }
+}
