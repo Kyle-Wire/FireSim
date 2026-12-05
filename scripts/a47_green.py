@@ -4,15 +4,17 @@ WSL conda env 'green' (pystac-client, odc-stac, planetary-computer, rasterio, ge
 python scripts/a47_green.py <data_root> <runs_root> [fire ...]          composites -> runs/a47_green/<fire>.npz
 python scripts/a47_green.py <data_root> <runs_root> --maps [fire ...]   maps -> results/a47_green/*.png
 
-Source: Landsat Collection 2 Level-2 surface reflectance (Landsat 5, 7, 8 and 9; USGS, public domain) through the
+Source: Landsat Collection 2 Level-2 surface reflectance (Landsat 8 and 9 OLI only; USGS, public domain) through the
 Microsoft Planetary Computer STAC (collection landsat-c2-l2), each scene warped window by window onto the fire grid (no
 scene downloaded whole). Not HLS: the Planetary Computer's HLS v2.0 collections (hls2-l30, hls2-s30) begin in 2020
 (checked 5 Dec 2026: no Marshall item before 2020), and the full HLS archive at NASA LP DAAC needs an Earthdata login.
 Landsat alone keeps one sensor family across the fire year and the five years before it, so the anomalies compare like
-with like; Landsat 7 scan-line gaps after 2003 are simply missing looks.
+with like. Landsat 5 and 7 are left out (Landsat 7 scan-line gaps striped the first Marshall run); so Tubbs (2017)
+has four prior years in its normal, 2013 to 2016.
 
 Per year: the window is the 16 days before ignition (strictly before the ignition time), widened to 32 days when under
-60 % of land cells have a clear look. Clear = QA_PIXEL fill, dilated cloud, cirrus, cloud, shadow, snow and water bits
+60 % of land cells have a clear look, and to 48 days when still under (OLI alone revisits every 8 to 16 days); the
+width used is stored per year. Clear = QA_PIXEL fill, dilated cloud, cirrus, cloud, shadow, snow and water bits
 all unset. Reflectance = DN x 2.75e-5 - 0.2.
 Per scene NDVI = (NIR-Red)/(NIR+Red) and NDMI = (NIR-SWIR1)/(NIR+SWIR1) (assets red, nir08, swir16);
 the composite is the per-cell median of clear scenes. Prior years: the same calendar window in each of the 5 years
@@ -35,6 +37,9 @@ FIRES = {"camp_2018": "camp_2018", "east_troublesome_2020": "east_troublesome_20
 IGN_OVERRIDE = {"east_troublesome_2020": "2020-10-14T00:00:00Z"}
 STAC = "https://planetarycomputer.microsoft.com/api/stac/v1"
 BANDS = {"landsat-c2-l2": dict(red="red", nir="nir08", swir="swir16", qa="qa_pixel")}
+# OLI only (Landsat 8 from April 2013, Landsat 9 from late 2021): Landsat 7's scan-line gaps (SLC-off) striped the
+# first Marshall composites and Landsat 5/7 TM/ETM+ bands differ from OLI, so the normal and the fire year use one sensor.
+OLI = ["landsat-8", "landsat-9"]
 REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 CREDIT = "Landsat Collection 2 Level-2 courtesy of the U.S. Geological Survey ({y}), via Microsoft Planetary Computer"
 
@@ -89,7 +94,7 @@ def composite(cat, g, end, days):
     nd, nm, dates = [], [], []
     ny, nx = g["fuel"].shape; looks = np.zeros((ny, nx), np.int16); snow = np.zeros_like(looks); water = np.zeros_like(looks)
     for col, bd in BANDS.items():
-        items = list(cat.search(collections=[col], bbox=g["box"], datetime=f"{t0:%Y-%m-%dT%H:%M:%SZ}/{end - dt.timedelta(seconds=1):%Y-%m-%dT%H:%M:%SZ}").items())
+        items = list(cat.search(collections=[col], bbox=g["box"], query={"platform": {"in": OLI}}, datetime=f"{t0:%Y-%m-%dT%H:%M:%SZ}/{end - dt.timedelta(seconds=1):%Y-%m-%dT%H:%M:%SZ}").items())
         items = [planetary_computer.sign(i) for i in items if i.datetime < end]
         if not items: continue
         days_ = {}
@@ -119,8 +124,9 @@ def composite(cat, g, end, days):
 def year_composite(cat, g, end, land):
     out = composite(cat, g, end, 16); days = 16
     share = float((out[2][land] > 0).mean())
-    if share < 0.60:
-        out = composite(cat, g, end, 32); days = 32; share = float((out[2][land] > 0).mean())
+    for wide in (32, 48):                                                     # OLI alone revisits every 8-16 days
+        if share >= 0.60: break
+        out = composite(cat, g, end, wide); days = wide; share = float((out[2][land] > 0).mean())
     return out, days, share
 
 
@@ -135,7 +141,7 @@ def peak_ndvi(cat, g, ign, years=5, per_month=2):
     t0 = dt.datetime(start.year, start.month, 1, tzinfo=dt.timezone.utc)
     while t0 < ign:
         t1 = min(dt.datetime(t0.year + (t0.month == 12), t0.month % 12 + 1, 1, tzinfo=dt.timezone.utc), ign)
-        items = [i for i in cat.search(collections=["landsat-c2-l2"], bbox=g["box"], query={"eo:cloud_cover": {"lt": 40}},
+        items = [i for i in cat.search(collections=["landsat-c2-l2"], bbox=g["box"], query={"eo:cloud_cover": {"lt": 40}, "platform": {"in": OLI}},
                                        datetime=f"{t0:%Y-%m-%dT%H:%M:%SZ}/{t1 - dt.timedelta(seconds=1):%Y-%m-%dT%H:%M:%SZ}").items() if i.datetime < ign]
         byday = {}
         for i in items: byday.setdefault(i.datetime.date(), []).append(i)
@@ -245,10 +251,11 @@ def maps(fzs, data, runs):
             im = draw(ax, fz, k, cm, lo, hi, g, z, outline); ax.set_title(t, fontsize=10)
             cb = fig.colorbar(im, ax=ax, orientation="horizontal", fraction=0.05, pad=0.02)
             if k != "curing": cb.set_label("browner = drier than this place's normal   ·   greener = wetter", fontsize=8)
-        yrs = ", ".join(str(p["year"]) for p in m["prior"])
+        yrs = ", ".join(f"{p['year']} ({p['days']} d)" for p in m["prior"])
+        plat = " + ".join(sorted({d.split()[-1].replace("L8", "Landsat 8").replace("L9", "Landsat 9") for d in m["scene_dates"] + [x for p in m["prior"] for x in p["dates"]]}))
         dts = m["scene_dates"]; dshow = f"{dts[0][:10]} to {dts[-1][:10]}, {len(dts)} scene days" if dts else "no clear scene"
         fig.suptitle(f"{NAMES[fz]}: pre-fire greenness, {m['window_days']} days before ignition {m['ignition_used'][:10]} "
-                     f"(scenes {dshow}; clear land {100 * m['clear_share_land']:.0f} %)\nNormal = median of the same window in {yrs}", fontsize=11)
+                     f"(scenes {dshow}; clear land {100 * m['clear_share_land']:.0f} %)\nNormal = median of the same window in {yrs}. Platforms: {plat} (OLI only)", fontsize=11)
         fig.legend(handles=LEG, loc="lower center", ncol=7, fontsize=8, frameon=False, bbox_to_anchor=(0.5, -0.06))
         fig.text(0.995, -0.09, CREDIT.format(y=m["ignition_used"][:4]) + ". Exploratory; no fit to burn outcomes (PROTOCOL-FIRE A47).", ha="right", fontsize=7, color="#444")
         fig.savefig(os.path.join(res, f"{fz}.png"), dpi=130, bbox_inches="tight"); plt.close(fig); print("map", fz, flush=True)
