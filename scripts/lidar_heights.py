@@ -8,6 +8,8 @@ Per fire, the 3DEP projects listed in RES (from the EPT index, usgs.entwine.io/b
 once (the read is network-bound). Where a
 project stores adjusted standard GPS time (values above 1e8 s), only points flown before the fire's ignition are kept;
 older projects store GPS week seconds, and their year (in the name, all before the fire) is the check.
+Z is in metres except where VUNIT says feet: the Sonoma County 2013 projects (their first heights had median 19.4 to
+20.2 against 5.6 to 7.9 on every other project, 3.28x: US survey feet; EPT metadata states no vertical unit).
 Per cell: DSM = highest first return (noise classes 7 and 18 dropped), DTM = lowest ground (class 2), holes in the
 DTM filled from the nearest ground cell. Height of an outline = 90th percentile of DSM - DTM over its cells; kept if it
 has at least 3 cells with both surfaces and the height is 2.0 to 60 m, else left for the next project or the fill.
@@ -23,6 +25,7 @@ RES = {"marshall_2021": ["CO_DRCOG_1_2020", "CO_DRCOG_2_2020", "USGS_LPC_CO_SoPl
        "eaton_2025": ["USGS_LPC_CA_LosAngeles_2016_LAS_2018", "USGS_LPC_CA_SoCal_Wildfires_B1_2018_LAS_2019"],
        "palisades_2025": ["USGS_LPC_CA_LosAngeles_2016_LAS_2018", "USGS_LPC_CA_SoCal_Wildfires_B3_2018_LAS_2019"],
        "camp_2018": [], "almeda_2020": []}           # Camp: every EPT project is post-fire; Almeda: no Oregon project in EPT
+VUNIT = {"USGS_LPC_CA_Sonoma_A2_2013_LAS_2017": 0.3048006, "USGS_LPC_CA_Sonoma_A3_2013_LAS_2017": 0.3048006, "USGS_LPC_CA_Sonoma_A4_2013_LAS_2017": 0.3048006}
 IGN = {"marshall_2021": "2021-12-30", "east_troublesome_2020": "2020-10-14", "tubbs_2017": "2017-10-08", "camp_2018": "2018-11-08",
        "eaton_2025": "2025-01-07", "palisades_2025": "2025-01-07", "almeda_2020": "2020-09-08"}
 URL = "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/{}/ept.json"
@@ -70,7 +73,7 @@ def tile_heights(name, x0, y0, geoms, oids, cut):
         for i in range(len(s) - 1):
             v = h[s[i]:s[i + 1]]
             if len(v) >= 3:
-                q = float(np.percentile(v, 90))
+                q = float(np.percentile(v, 90)) * VUNIT.get(name, 1.0)
                 if 2.0 <= q <= 60.0: out[int(oids[L[s[i]]])] = (q, len(v))
     return out, span
 

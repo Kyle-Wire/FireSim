@@ -102,7 +102,29 @@ def heights(fz, data, runs, fire, ox, oy):
     fill = np.isnan(h); h[fill] = H
     share = {k: float(np.mean(src == k)) for k in ("lidar", "usa_structures", "fill")}
     print(fz, "heights", share, "median", float(np.median(h[~fill])) if (~fill).any() else None, flush=True)
-    return np.clip(h, 2.0, 60.0), fill, share
+    return np.clip(h, 2.0, 60.0), fill, dict(share_all_outlines=share, src=src)
+
+
+def u1b_offset(fz, runs, fire, bx, by, hx, hy, jself, D):
+    """A46 pass 2 offset: M5+U1b's log-odds per row from runs/<fire>_M5U1b_ens/buildings.npz (U1b runs were made with
+    --house-survival 0.7121, so p_model holds S1). Calibration fires: the row's own model building's p_model. Blind fires:
+    blind_score's rule as A39 applies it to M5: the model building within 15 m, else 0.7121 x the share of seeds reaching
+    the row's 30 m cell within 72 h. Self-check: the same rule on the M5 run gives the table's M5 offset."""
+    lo = lambda q: np.log(np.clip(q, 1e-4, 1 - 1e-4) / (1 - np.clip(q, 1e-4, 1 - 1e-4)))
+    U = np.load(os.path.join(runs, f"{fz}_M5U1b_ens", "buildings.npz"), allow_pickle=True)
+    assert len(U["x"]) == len(bx) and np.allclose(U["x"], bx) and np.allclose(U["y"], by), fz
+    pu = U["p_model"].astype(float)
+    if fz in CAL:
+        assert np.all(jself >= 0)
+        return lo(pu[jself]), dict(rule="own model building", m5_rows_matched=None)
+    r30, c30 = cell(fire, hx, hy)
+    def p_of(pb, run):
+        A = [np.load(os.path.join(runs, run, f"arrival_seed{k}.npz"))["arrival_min"].astype(np.float64) for k in range(8)]
+        reach = np.mean([X[r30, c30] <= 72 * 60 for X in A], 0)
+        return np.where(jself >= 0, pb[np.maximum(jself, 0)], 0.7121 * reach)
+    T = np.load(os.path.join(runs, "a39_tables", f"{fz}_all.npz"), allow_pickle=False)
+    chk = float(np.mean(np.abs(lo(p_of(T["p"].astype(float), f"{fz}_M5_72h_ens")) - D["offset"]) < 1e-6))
+    return lo(p_of(pu, f"{fz}_M5U1b_ens")), dict(rule="blind_score join (15 m, else 0.7121 x reach)", m5_rows_matched=chk)
 
 
 def cell(fire, x, y):
@@ -159,6 +181,7 @@ def one(fz, data, runs):
     ha = area_of(hx, hy); hs = np.sqrt(ha)
     # self = nearest model building within 15 m
     btree = cKDTree(np.c_[bx, by]); dself, jself = btree.query(np.c_[hx, hy]); jself = np.where(dself <= 15.0, jself, -1)
+    off_u1b, u1b_check = u1b_offset(fz, runs, fire, bx, by, hx, hy, jself, D)
     L = np.where(p > 0)[0]; lx, ly, lp = bx[L], by[L], p[L]; la = area_of(lx, ly); ls = np.sqrt(la)
     hours = int(fire.hours); lh = np.clip(np.floor(np.nan_to_num(tm[L], nan=0.0) / 60.0).astype(int), 0, hours - 1)
     lr, lc = cell(fire, lx, ly); hr, hc = cell(fire, hx, hy)
@@ -200,7 +223,7 @@ def one(fz, data, runs):
         dwn[ii] = np.where(den[ii] > 0, num[ii] / np.maximum(den[ii], 1e-30), 0.0)
     # outlines within 100 m: density, lambda_p, lambda_f; lee cavity within 60 m
     disc = np.pi * 100.0 ** 2; dens = np.zeros(n); lpn = np.zeros(n); lfn = np.zeros(n); lee = np.zeros(n)
-    os_ = np.sqrt(oa); oh, ofill, hsrc = heights(fz, data, runs, fire, ox, oy) if HEIGHTS else (np.full(len(oa), H), np.ones(len(oa), bool), {})
+    os_ = np.sqrt(oa); oh, ofill, hsrc = heights(fz, data, runs, fire, ox, oy) if HEIGHTS else (np.full(len(oa), H), np.ones(len(oa), bool), dict(src=np.full(len(oa), "fill", dtype=object)))
     lhn = np.zeros(n)
     for s0 in range(0, n, 2000):
         ii = np.arange(s0, min(s0 + 2000, n)); nb = otree.query_ball_point(np.c_[hx[ii], hy[ii]], 100.0)
@@ -215,6 +238,11 @@ def one(fz, data, runs):
     dens /= disc / 1e4; lpn /= disc; lfn /= disc
     lnS = ln_shelter(lpn, lfn, Hm)
     dh, jh = otree.query(np.c_[hx, hy]); hfill = np.where(dh <= 15.0, ofill[jh], True).astype(float)
+    rsrc = np.where(dh <= 15.0, hsrc["src"][jh], "fill"); hown = np.where(dh <= 15.0, oh[jh], np.nan)
+    hsrc = dict(share_all_outlines=hsrc.get("share_all_outlines"), house_rows={k: float(np.mean(rsrc == k)) for k in ("lidar", "usa_structures", "fill")},
+                house_rows_real_height=dict(median=float(np.nanmedian(np.where(hfill == 0, hown, np.nan))) if (hfill == 0).any() else None,
+                                            under_2m=float(np.mean(hown[hfill == 0] < 2.0)) if (hfill == 0).any() else None,
+                                            over_30m=float(np.mean(hown[hfill == 0] > 30.0)) if (hfill == 0).any() else None))
     # midflame wind and psi_crit
     cc = np.asarray(fire.cc, float); cc = cc / (100.0 if cc.max() > 1.5 else 1.0); ch = np.asarray(fire.ch, float)
     ccv, chv = cc[hr, hc], ch[hr, hc]; ff = 0.4 * ccv / 3.0; hft = np.maximum(chv / FT, 1e-6)
@@ -226,13 +254,13 @@ def one(fz, data, runs):
     dr, dc = oyy[ring], oxx[ring]; R2 = hr[:, None] + dr[None, :]; C2 = hc[:, None] + dc[None, :]
     ok = (R2 >= 0) & (R2 < fire.ny30) & (C2 >= 0) & (C2 < fire.nx30)
     ccr = np.where(ok, cc[np.clip(R2, 0, fire.ny30 - 1), np.clip(C2, 0, fire.nx30 - 1)], 0.0).sum(1) / np.maximum(ok.sum(1), 1)
-    cols = dict(y=D["y"].astype(float), off_m5=D["offset"].astype(float), blk3=D["blk3"], h_filled=hfill, h_mean100=Hm,
+    cols = dict(y=D["y"].astype(float), off_m5=D["offset"].astype(float), blk3=D["blk3"], h_filled=hfill, h_src=np.select([rsrc == "lidar", rsrc == "usa_structures"], [0.0, 1.0], 2.0), h_mean100=Hm, off_u1b=off_u1b,
                 gap_close=(D["ssd_m"] < 4.3).astype(float), gap_far=(D["ssd_m"] > 9.0).astype(float), dens100=dens, nlit18=nlit18, nlit100=nlit100,
                 raddose=rad, raddose_wood=((np.maximum(rad - 10, 0) ** 1.6) * 3600 >= 6390).astype(float), hamada=ham, downwind=dwn, embers46=emb,
                 psicrit=psi, lnS=lnS, leecav=lee, cc_ring=ccr)
     meta = dict(fire=fz, run=run, outlines=src, rows=n, destroyed=int(lab.sum()), model_buildings=int(len(bx)), lit_model_buildings=int(len(L)),
                 height=(dict(source_share=hsrc, house_outline_filled=float(hfill.mean())) if HEIGHTS else "6.0 m assumed on every building (h_filled = 1)"), own_building_found=float(np.mean(jself >= 0)),
-                house_outline_within_15m=float(np.mean(otree.query(np.c_[hx, hy])[0] <= 15.0)), wind_hours=hours,
+                house_outline_within_15m=float(np.mean(otree.query(np.c_[hx, hy])[0] <= 15.0)), wind_hours=hours, u1b_offset=u1b_check,
                 means={k: float(np.mean(v)) for k, v in cols.items() if k not in ("y", "off_m5", "blk3")})
     os.makedirs(os.path.join(runs, OUT), exist_ok=True)
     np.savez_compressed(os.path.join(runs, OUT, f"{fz}.npz"), meta=json.dumps(meta), **cols)
