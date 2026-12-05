@@ -83,19 +83,41 @@ def outlines(fz, runs, fire):
     return c.x.values - fire.left - 0.5 * fire.cell, c.y.values - fire.bottom - 0.5 * fire.cell, g.geometry.area.values, src
 
 
+def heights(fz, data, runs, fire, ox, oy):
+    """--heights: per outline, pre-fire height (m) and whether it was filled. Order: USGS 3DEP lidar
+    (runs/a46_heights/<fire>_lidar.csv, scripts/lidar_heights.py), then FEMA USA Structures HEIGHT > 0 (NGA, 2012 imagery,
+    data/<fire>/buildings_usast, scripts/usa_structures_clip.py; nearest centroid within 10 m), else 6.0 m filled."""
+    import csv as _csv, geopandas as gpd
+    n = len(ox); h = np.full(n, np.nan); src = np.full(n, "fill", dtype=object)
+    p = os.path.join(runs, "a46_heights", f"{fz}_lidar.csv")
+    if os.path.exists(p):
+        for r in _csv.DictReader(open(p)):
+            h[int(r["oid"])] = float(r["height_m"]); src[int(r["oid"])] = "lidar"
+    q = os.path.join(data, fz, "buildings_usast", "usa_structures.gpkg")
+    if os.path.exists(q):
+        g = gpd.read_file(q, layer="fp", columns=["HEIGHT"]).to_crs(fire.crs); hv = np.asarray(g["HEIGHT"], float); g = g[hv > 0]
+        if len(g):
+            c = g.geometry.centroid; d, j = cKDTree(np.c_[c.x.values - fire.left - 0.5 * fire.cell, c.y.values - fire.bottom - 0.5 * fire.cell]).query(np.c_[ox, oy])
+            m = np.isnan(h) & (d <= 10.0); h[m] = np.asarray(g["HEIGHT"], float)[j[m]]; src[m] = "usa_structures"
+    fill = np.isnan(h); h[fill] = H
+    share = {k: float(np.mean(src == k)) for k in ("lidar", "usa_structures", "fill")}
+    print(fz, "heights", share, "median", float(np.median(h[~fill])) if (~fill).any() else None, flush=True)
+    return np.clip(h, 2.0, 60.0), fill, share
+
+
 def cell(fire, x, y):
     r = np.clip(((y + 0.5 * fire.cell) // fire.res).astype(int), 0, fire.ny30 - 1)
     c = np.clip(((x + 0.5 * fire.cell) // fire.res).astype(int), 0, fire.nx30 - 1)
     return r, c
 
 
-def ln_shelter(lp, lf):
+def ln_shelter(lp, lf, Hm):
     """ln U(2 m)/U(10 m open), Macdonald 1998 + log law from 60 m + Belcher et al. 2003 below H (formulas in the doc)."""
     z0o = 0.03; open10 = np.log(10 / z0o) / np.log(60 / z0o); open2 = np.log(2 / z0o) / np.log(60 / z0o)
     out = np.full(len(lp), np.log(open2 / open10))
     k = lp >= 0.005
     if k.any():
-        p, f = np.clip(lp[k], 0.005, 0.9), np.maximum(lf[k], 1e-4)
+        p, f, H = np.clip(lp[k], 0.005, 0.9), np.maximum(lf[k], 1e-4), Hm[k]
         zd = H * (1 + 4.43 ** (-p) * (p - 1)); z0 = H * (1 - zd / H) * np.exp(-(0.5 * 1.2 / 0.16 * (1 - zd / H) * f) ** -0.5)
         z0 = np.maximum(z0, 1e-4)
         UH = np.log(np.maximum(H - zd, 1e-3) / z0 + 1) / np.log((60 - zd) / z0 + 1)          # U_H / U_60 (+1: stays finite at H - zd ~ z0)
@@ -178,18 +200,21 @@ def one(fz, data, runs):
         dwn[ii] = np.where(den[ii] > 0, num[ii] / np.maximum(den[ii], 1e-30), 0.0)
     # outlines within 100 m: density, lambda_p, lambda_f; lee cavity within 60 m
     disc = np.pi * 100.0 ** 2; dens = np.zeros(n); lpn = np.zeros(n); lfn = np.zeros(n); lee = np.zeros(n)
-    os_ = np.sqrt(oa)
+    os_ = np.sqrt(oa); oh, ofill, hsrc = heights(fz, data, runs, fire, ox, oy) if HEIGHTS else (np.full(len(oa), H), np.ones(len(oa), bool), {})
+    lhn = np.zeros(n)
     for s0 in range(0, n, 2000):
         ii = np.arange(s0, min(s0 + 2000, n)); nb = otree.query_ball_point(np.c_[hx[ii], hy[ii]], 100.0)
         cnt = np.array([len(v) for v in nb]); rows = np.repeat(ii, cnt); J = np.concatenate([np.asarray(v, int) for v in nb]) if cnt.sum() else np.zeros(0, int)
-        np.add.at(dens, rows, 1.0); np.add.at(lpn, rows, oa[J]); np.add.at(lfn, rows, H * os_[J])
+        np.add.at(dens, rows, 1.0); np.add.at(lpn, rows, oa[J]); np.add.at(lfn, rows, oh[J] * os_[J]); np.add.at(lhn, rows, oh[J] * oa[J])
         dx = hx[rows] - ox[J]; dy = hy[rows] - oy[J]; R = np.hypot(dx, dy)
         c1, s1 = np.cos(hphi[rows]), np.sin(hphi[rows]); xd = dx * c1 + dy * s1; yc = -dx * s1 + dy * c1
-        sj = os_[J]; Lr = 1.8 * sj / ((sj / H) ** 0.3 * (1 + 0.24 * sj / H))
+        sj = os_[J]; hj = oh[J]; Lr = 1.8 * sj / ((sj / hj) ** 0.3 * (1 + 0.24 * sj / hj))
         inside = (R < 60.0) & (R > 1.0) & (xd - sj / 2 > 0) & (xd - sj / 2 < Lr) & (np.abs(yc) < sj / 2)
         np.maximum.at(lee, rows[inside], 1.0)
+    Hm = np.where(lpn > 0, lhn / np.maximum(lpn, 1e-9), H)                                  # plan-area-weighted mean height within 100 m
     dens /= disc / 1e4; lpn /= disc; lfn /= disc
-    lnS = ln_shelter(lpn, lfn)
+    lnS = ln_shelter(lpn, lfn, Hm)
+    dh, jh = otree.query(np.c_[hx, hy]); hfill = np.where(dh <= 15.0, ofill[jh], True).astype(float)
     # midflame wind and psi_crit
     cc = np.asarray(fire.cc, float); cc = cc / (100.0 if cc.max() > 1.5 else 1.0); ch = np.asarray(fire.ch, float)
     ccv, chv = cc[hr, hc], ch[hr, hc]; ff = 0.4 * ccv / 3.0; hft = np.maximum(chv / FT, 1e-6)
@@ -201,28 +226,30 @@ def one(fz, data, runs):
     dr, dc = oyy[ring], oxx[ring]; R2 = hr[:, None] + dr[None, :]; C2 = hc[:, None] + dc[None, :]
     ok = (R2 >= 0) & (R2 < fire.ny30) & (C2 >= 0) & (C2 < fire.nx30)
     ccr = np.where(ok, cc[np.clip(R2, 0, fire.ny30 - 1), np.clip(C2, 0, fire.nx30 - 1)], 0.0).sum(1) / np.maximum(ok.sum(1), 1)
-    cols = dict(y=D["y"].astype(float), off_m5=D["offset"].astype(float), blk3=D["blk3"], h_filled=np.ones(n),
+    cols = dict(y=D["y"].astype(float), off_m5=D["offset"].astype(float), blk3=D["blk3"], h_filled=hfill, h_mean100=Hm,
                 gap_close=(D["ssd_m"] < 4.3).astype(float), gap_far=(D["ssd_m"] > 9.0).astype(float), dens100=dens, nlit18=nlit18, nlit100=nlit100,
                 raddose=rad, raddose_wood=((np.maximum(rad - 10, 0) ** 1.6) * 3600 >= 6390).astype(float), hamada=ham, downwind=dwn, embers46=emb,
                 psicrit=psi, lnS=lnS, leecav=lee, cc_ring=ccr)
     meta = dict(fire=fz, run=run, outlines=src, rows=n, destroyed=int(lab.sum()), model_buildings=int(len(bx)), lit_model_buildings=int(len(L)),
-                height="6.0 m assumed on every building (h_filled = 1)", own_building_found=float(np.mean(jself >= 0)),
+                height=(dict(source_share=hsrc, house_outline_filled=float(hfill.mean())) if HEIGHTS else "6.0 m assumed on every building (h_filled = 1)"), own_building_found=float(np.mean(jself >= 0)),
                 house_outline_within_15m=float(np.mean(otree.query(np.c_[hx, hy])[0] <= 15.0)), wind_hours=hours,
                 means={k: float(np.mean(v)) for k, v in cols.items() if k not in ("y", "off_m5", "blk3")})
-    os.makedirs(os.path.join(runs, "a46_tables"), exist_ok=True)
-    np.savez_compressed(os.path.join(runs, "a46_tables", f"{fz}.npz"), meta=json.dumps(meta), **cols)
+    os.makedirs(os.path.join(runs, OUT), exist_ok=True)
+    np.savez_compressed(os.path.join(runs, OUT, f"{fz}.npz"), meta=json.dumps(meta), **cols)
     print(fz, json.dumps(meta), flush=True)
     if fz in DINS:
         okd, F, nd = dins_join(fz, data, fire, hx, hy)
         ca = {k: v[okd] for k, v in cols.items()}; ca.update({k: v[okd] for k, v in F.items()})
         mc = dict(meta, rows=int(okd.sum()), destroyed=int(lab[okd].sum()), dins_records=nd,
                   dins_fill={k: float(np.mean(v[okd])) for k, v in F.items()})
-        os.makedirs(os.path.join(runs, "a46_tables_ca"), exist_ok=True)
-        np.savez_compressed(os.path.join(runs, "a46_tables_ca", f"{fz}.npz"), meta=json.dumps(mc), **ca)
+        os.makedirs(os.path.join(runs, OUT + "_ca"), exist_ok=True)
+        np.savez_compressed(os.path.join(runs, OUT + "_ca", f"{fz}.npz"), meta=json.dumps(mc), **ca)
         print(fz, "CA rows", int(okd.sum()), "of", n, "destroyed", int(lab[okd].sum()), json.dumps(mc["dins_fill"]), flush=True)
 
 
+HEIGHTS = "--heights" in sys.argv; OUT = "a46h_tables" if HEIGHTS else "a46_tables"
+
 if __name__ == "__main__":
-    data, runs = sys.argv[1:3]
-    for fz in (sys.argv[3:] or ORDER):
+    argv = [a for a in sys.argv[1:] if not a.startswith("--")]; data, runs = argv[:2]
+    for fz in (argv[2:] or ORDER):
         one(fz, data, runs)
