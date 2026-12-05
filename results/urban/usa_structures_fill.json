@@ -1,0 +1,254 @@
+{
+ "marshall_2021": {
+  "n": 74974,
+  "height_filled": 0.4976791954544242,
+  "height_median": 4.909999847412109,
+  "image_date_known": 1.0,
+  "image_before_fire": 0.5255955397871263,
+  "image_year": {
+   "2012": 37313,
+   "2013": 156,
+   "2019": 218,
+   "2020": 1719,
+   "2023": 60,
+   "2024": 35508
+  },
+  "source": {
+   "ORNL": 37661,
+   "NGA": 37313
+  },
+  "val_method": {
+   "Unverified": 37348,
+   "Manual": 35507,
+   "Automated": 2093,
+   "Spatial Intersect": 26
+  },
+  "occ": {
+   "Residential": 68925,
+   "Commercial": 2420,
+   "Industrial": 952,
+   "Education": 887,
+   "Government": 540,
+   "Unclassified": 527
+  }
+ },
+ "east_troublesome_2020": {
+  "n": 21920,
+  "height_filled": 0.0,
+  "height_median": null,
+  "image_date_known": 1.0,
+  "image_before_fire": 0.3197536496350365,
+  "image_year": {
+   "2013": 261,
+   "2015": 25,
+   "2016": 107,
+   "2017": 141,
+   "2018": 15,
+   "2019": 8,
+   "2020": 7239,
+   "2021": 3629,
+   "2022": 8500,
+   "2023": 656,
+   "2024": 1339
+  },
+  "source": {
+   "ORNL": 21920
+  },
+  "val_method": {
+   "Spatial Intersect": 8195,
+   "Automated": 6920,
+   "Manual": 4832,
+   "Unverified": 1973
+  },
+  "occ": {
+   "Residential": 18283,
+   "Agriculture": 1200,
+   "Government": 984,
+   "Commercial": 580,
+   "Unclassified": 394,
+   "Education": 257
+  }
+ },
+ "almeda_2020": {
+  "n": 129255,
+  "height_filled": 0.0,
+  "height_median": null,
+  "image_date_known": 1.0,
+  "image_before_fire": 0.06039998452671076,
+  "image_year": {
+   "2014": 175,
+   "2015": 46,
+   "2016": 9,
+   "2017": 240,
+   "2018": 7337,
+   "2020": 3632,
+   "2021": 2704,
+   "2022": 521,
+   "2023": 492,
+   "2024": 14267,
+   "2025": 99832
+  },
+  "source": {
+   "ORNL": 129255
+  },
+  "val_method": {
+   "Manual": 99534,
+   "Spatial Intersect": 16004,
+   "Automated": 7807,
+   "Unverified": 5910
+  },
+  "occ": {
+   "Residential": 119980,
+   "Commercial": 4873,
+   "Unclassified": 1656,
+   "Industrial": 1103,
+   "Education": 680,
+   "Assembly": 327
+  }
+ },
+ "tubbs_2017": {
+  "n": 175536,
+  "height_filled": 0.0,
+  "height_median": null,
+  "image_date_known": 1.0,
+  "image_before_fire": 0.31422044480904204,
+  "image_year": {
+   "2014": 44,
+   "2015": 24700,
+   "2016": 2806,
+   "2017": 28985,
+   "2018": 14818,
+   "2022": 174,
+   "2024": 104009
+  },
+  "source": {
+   "ORNL": 175536
+  },
+  "val_method": {
+   "Manual": 80091,
+   "Automated": 71353,
+   "Spatial Intersect": 19022,
+   "Unverified": 5070
+  },
+  "occ": {
+   "Residential": 155472,
+   "Agriculture": 6064,
+   "Commercial": 5024,
+   "Industrial": 3214,
+   "Unclassified": 1825,
+   "Education": 1779
+  }
+ },
+ "camp_2018": {
+  "n": 88146,
+  "height_filled": 0.0,
+  "height_median": null,
+  "image_date_known": 1.0,
+  "image_before_fire": 0.42050688630227123,
+  "image_year": {
+   "2014": 1827,
+   "2015": 8,
+   "2016": 190,
+   "2017": 1779,
+   "2018": 33262,
+   "2020": 124,
+   "2021": 761,
+   "2023": 1,
+   "2024": 50194
+  },
+  "source": {
+   "ORNL": 88146
+  },
+  "val_method": {
+   "Spatial Intersect": 42085,
+   "Automated": 37066,
+   "Unverified": 8995
+  },
+  "occ": {
+   "Residential": 78677,
+   "Commercial": 3190,
+   "Agriculture": 1984,
+   "Unclassified": 1631,
+   "Education": 988,
+   "Industrial": 969
+  }
+ },
+ "eaton_2025": {
+  "n": 2859858,
+  "height_filled": 0.46264185144856845,
+  "height_median": 3.5999999046325684,
+  "image_date_known": 1.0,
+  "image_before_fire": 1.0,
+  "image_year": {
+   "2011": 1708,
+   "2012": 1321382,
+   "2014": 19272,
+   "2015": 1801,
+   "2016": 12830,
+   "2017": 28197,
+   "2018": 30569,
+   "2019": 4827,
+   "2020": 995,
+   "2021": 23268,
+   "2022": 146023,
+   "2023": 154344,
+   "2024": 1114642
+  },
+  "source": {
+   "ORNL": 1536768,
+   "NGA": 1323090
+  },
+  "val_method": {
+   "Manual": 1381634,
+   "Unverified": 1361525,
+   "Automated": 97496,
+   "Spatial Intersect": 19203
+  },
+  "occ": {
+   "Residential": 2641601,
+   "Commercial": 92213,
+   "Industrial": 48495,
+   "Education": 40412,
+   "Unclassified": 19139,
+   "Assembly": 8555
+  }
+ },
+ "palisades_2025": {
+  "n": 1880600,
+  "height_filled": 0.439527810273317,
+  "height_median": 3.680000066757202,
+  "image_date_known": 1.0,
+  "image_before_fire": 1.0,
+  "image_year": {
+   "2010": 1012,
+   "2012": 825564,
+   "2014": 13850,
+   "2016": 10557,
+   "2017": 66585,
+   "2018": 12683,
+   "2019": 4832,
+   "2021": 112,
+   "2022": 178221,
+   "2023": 68736,
+   "2024": 698448
+  },
+  "source": {
+   "ORNL": 1054024,
+   "NGA": 826576
+  },
+  "val_method": {
+   "Unverified": 868495,
+   "Manual": 842598,
+   "Automated": 108507,
+   "Spatial Intersect": 61000
+  },
+  "occ": {
+   "Residential": 1736973,
+   "Commercial": 61739,
+   "Industrial": 30226,
+   "Education": 25676,
+   "Unclassified": 11715,
+   "Assembly": 5519
+  }
+ }
+}

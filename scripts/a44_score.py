@@ -74,9 +74,11 @@ def calib_one(cfg, data, run, scale):
     b = np.load(os.path.join(run, "buildings.npz")); known = b["label"] >= 0
     y = b["label"][known].astype(float); p = scale * b["p_model"][known]
     own = float(np.clip(y.mean(), 0.005, 0.995))
+    km2 = float(fire.res) ** 2 / 1e6; mk = [float((A <= fit[0]).sum()) * km2 for A in arrs]; ob = float(np.asarray(fit[1]).sum()) * km2
     return dict(run=os.path.basename(os.path.abspath(run)), seeds=len(arrs), commit=old.get("commit"), n=int(len(y)), destroyed=int(y.sum()),
                 house_bits=bits(y, p), own_rate_bits=bits(y, np.full(len(y), own)), house_part=bits(y, p) / bits(y, np.full(len(y), own)),
-                auc=auc(y, p), sum_p=float(p.sum()), fit_outline=dict(source=fit[2], hours=round(fit[0] / 60, 2)), jaccard=float(np.mean(js)), jaccard_seeds=js)
+                auc=auc(y, p), sum_p=float(p.sum()), fit_outline=dict(source=fit[2], hours=round(fit[0] / 60, 2)), jaccard=float(np.mean(js)), jaccard_seeds=js,
+                model_km2=float(np.mean(mk)), model_km2_seeds=mk, observed_km2=ob, area_ratio=float(np.mean(mk)) / ob)
 
 
 def calib(fz, data, runs, n1):
@@ -94,7 +96,8 @@ def blind_part(r):
     return dict(n=h["n"], destroyed=h["destroyed"], house_bits=s["M5"]["bits"], own_rate_bits=s["climatology"]["bits"],
                 house_part=s["M5"]["bits"] / s["climatology"]["bits"], auc=s["M5"]["auc"], sum_p=s["M5"]["sum_p"],
                 fit_outline=dict(source=r["g3_outline"]["source"], hours=r["g3_outline"]["hours"]), jaccard=r["g3_outline"]["jaccard"],
-                jaccard_seeds=r["g3_outline"]["jaccard_seeds"])
+                jaccard_seeds=r["g3_outline"]["jaccard_seeds"],
+                model_km2=r["g3_outline"].get("model_km2_mean"), observed_km2=r["g3_outline"].get("observed_km2"), area_ratio=r["g3_outline"].get("area_ratio"))
 
 
 def blind(fz, data, runs, n1):

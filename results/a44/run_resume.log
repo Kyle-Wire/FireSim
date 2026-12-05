@@ -1,0 +1,231 @@
+17:47:21 marshall_2021 seed 0 (try 1)
+17:48:21 marshall_2021 seed 0 done rc=0 "seconds": 20.1
+"seconds": 30.3
+17:48:23 marshall_2021 seed 1 (try 1)
+17:49:03 marshall_2021 seed 1 done rc=0 "seconds": 22.4
+"seconds": 30.7
+17:49:04 marshall_2021 seed 2 (try 1)
+17:49:44 marshall_2021 seed 2 done rc=0 "seconds": 20.6
+"seconds": 28.7
+17:49:45 marshall_2021 seed 3 (try 1)
+17:50:25 marshall_2021 seed 3 done rc=0 "seconds": 19.1
+"seconds": 27.2
+17:50:27 marshall_2021 seed 4 (try 1)
+17:51:07 marshall_2021 seed 4 done rc=0 "seconds": 22.0
+"seconds": 30.2
+17:51:08 marshall_2021 seed 5 (try 1)
+17:51:48 marshall_2021 seed 5 done rc=0 "seconds": 19.0
+"seconds": 27.3
+17:51:49 marshall_2021 seed 6 (try 1)
+17:52:29 marshall_2021 seed 6 done rc=0 "seconds": 24.4
+"seconds": 32.6
+17:52:31 marshall_2021 seed 7 (try 1)
+17:53:11 marshall_2021 seed 7 done rc=0 "seconds": 20.2
+"seconds": 28.4
+warning: in the working copy of 'results/a44/marshall_2021/result.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/marshall_2021/result_s0.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/marshall_2021/result_s1.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/marshall_2021/result_s2.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/marshall_2021/result_s3.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/marshall_2021/result_s4.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/marshall_2021/result_s5.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/marshall_2021/result_s6.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/marshall_2021/result_s7.json', LF will be replaced by CRLF the next time Git touches it
+17:53:22 marshall_2021 ensemble done and pushed
+17:53:24 east_troublesome_2020 seed 0 (try 1)
+17:57:44 east_troublesome_2020 seed 0 done rc=0 "seconds": 215.5
+"seconds": 235.8
+17:57:45 east_troublesome_2020 seed 1 (try 1)
+18:01:45 east_troublesome_2020 seed 1 done rc=0 "seconds": 213.8
+"seconds": 233.4
+18:01:47 east_troublesome_2020 seed 2 (try 1)
+18:05:47 east_troublesome_2020 seed 2 done rc=0 "seconds": 206.7
+"seconds": 225.8
+18:05:48 east_troublesome_2020 seed 3 (try 1)
+18:10:08 east_troublesome_2020 seed 3 done rc=0 "seconds": 227.6
+"seconds": 247.6
+18:10:09 east_troublesome_2020 seed 4 (try 1)
+18:14:29 east_troublesome_2020 seed 4 done rc=0 "seconds": 221.1
+"seconds": 241.4
+18:14:31 east_troublesome_2020 seed 5 (try 1)
+18:18:31 east_troublesome_2020 seed 5 done rc=0 "seconds": 206.3
+"seconds": 226.2
+18:18:32 east_troublesome_2020 seed 6 (try 1)
+18:22:52 east_troublesome_2020 seed 6 done rc=0 "seconds": 223.1
+"seconds": 243.3
+18:22:54 east_troublesome_2020 seed 7 (try 1)
+18:27:14 east_troublesome_2020 seed 7 done rc=0 "seconds": 232.8
+"seconds": 252.6
+warning: in the working copy of 'results/a44/east_troublesome_2020/result.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/east_troublesome_2020/result_s0.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/east_troublesome_2020/result_s1.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/east_troublesome_2020/result_s2.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/east_troublesome_2020/result_s3.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/east_troublesome_2020/result_s4.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/east_troublesome_2020/result_s5.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/east_troublesome_2020/result_s6.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/east_troublesome_2020/result_s7.json', LF will be replaced by CRLF the next time Git touches it
+18:27:29 east_troublesome_2020 ensemble done and pushed
+18:27:30 almeda_2020 seed 0 (try 1)
+18:50:51 almeda_2020 seed 0 done rc=0 "seconds": 1366.4
+"seconds": 1390.4
+18:50:52 almeda_2020 seed 1 (try 1)
+19:14:33 almeda_2020 seed 1 done rc=0 "seconds": 1384.6
+"seconds": 1408.7
+19:14:34 almeda_2020 seed 2 (try 1)
+19:36:54 almeda_2020 seed 2 done rc=0 "seconds": 1310.9
+"seconds": 1334.7
+19:36:56 almeda_2020 seed 3 (try 1)
+20:02:16 almeda_2020 seed 3 done rc=0 "seconds": 1486.1
+"seconds": 1513.9
+20:02:18 almeda_2020 seed 4 (try 1)
+20:26:58 almeda_2020 seed 4 done rc=0 "seconds": 1435.8
+"seconds": 1461.9
+20:26:59 almeda_2020 seed 5 (try 1)
+20:51:20 almeda_2020 seed 5 done rc=0 "seconds": 1433.8
+"seconds": 1456.4
+20:51:21 almeda_2020 seed 6 (try 1)
+21:15:02 almeda_2020 seed 6 done rc=0 "seconds": 1383.7
+"seconds": 1406.2
+21:15:03 almeda_2020 seed 7 (try 1)
+21:40:04 almeda_2020 seed 7 done rc=0 "seconds": 1468.5
+"seconds": 1491.2
+warning: in the working copy of 'results/a44/almeda_2020/result.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/almeda_2020/result_s0.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/almeda_2020/result_s1.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/almeda_2020/result_s2.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/almeda_2020/result_s3.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/almeda_2020/result_s4.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/almeda_2020/result_s5.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/almeda_2020/result_s6.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/almeda_2020/result_s7.json', LF will be replaced by CRLF the next time Git touches it
+21:40:16 almeda_2020 ensemble done and pushed
+21:40:17 tubbs_2017 seed 0 (try 1)
+21:44:37 tubbs_2017 seed 0 done rc=0 "seconds": 223.0
+"seconds": 234.1
+21:44:39 tubbs_2017 seed 1 (try 1)
+21:49:39 tubbs_2017 seed 1 done rc=0 "seconds": 273.8
+"seconds": 284.0
+21:49:40 tubbs_2017 seed 2 (try 1)
+21:54:00 tubbs_2017 seed 2 done rc=0 "seconds": 240.6
+"seconds": 251.2
+21:54:01 tubbs_2017 seed 3 (try 1)
+21:58:22 tubbs_2017 seed 3 done rc=0 "seconds": 243.7
+"seconds": 254.3
+21:58:23 tubbs_2017 seed 4 (try 1)
+22:04:04 tubbs_2017 seed 4 done rc=0 "seconds": 323.8
+"seconds": 334.2
+22:04:05 tubbs_2017 seed 5 (try 1)
+22:09:05 tubbs_2017 seed 5 done rc=0 "seconds": 276.9
+"seconds": 292.7
+22:09:07 tubbs_2017 seed 6 (try 1)
+22:13:47 tubbs_2017 seed 6 done rc=0 "seconds": 250.8
+"seconds": 261.3
+22:13:48 tubbs_2017 seed 7 (try 1)
+22:18:28 tubbs_2017 seed 7 done rc=0 "seconds": 262.7
+"seconds": 273.6
+warning: in the working copy of 'results/a44/tubbs_2017/result.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/tubbs_2017/result_s0.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/tubbs_2017/result_s1.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/tubbs_2017/result_s2.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/tubbs_2017/result_s3.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/tubbs_2017/result_s4.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/tubbs_2017/result_s5.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/tubbs_2017/result_s6.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/tubbs_2017/result_s7.json', LF will be replaced by CRLF the next time Git touches it
+22:18:43 tubbs_2017 ensemble done and pushed
+22:18:44 camp_2018 seed 0 (try 1)
+22:27:25 camp_2018 seed 0 done rc=0 "seconds": 479.5
+"seconds": 491.4
+22:27:26 camp_2018 seed 1 (try 1)
+22:35:46 camp_2018 seed 1 done rc=0 "seconds": 476.3
+"seconds": 488.1
+22:35:47 camp_2018 seed 2 (try 1)
+22:44:28 camp_2018 seed 2 done rc=0 "seconds": 498.3
+"seconds": 509.7
+22:44:29 camp_2018 seed 3 (try 1)
+22:52:29 camp_2018 seed 3 done rc=0 "seconds": 448.0
+"seconds": 459.2
+22:52:30 camp_2018 seed 4 (try 1)
+23:02:51 camp_2018 seed 4 done rc=0 "seconds": 587.8
+"seconds": 599.4
+23:02:52 camp_2018 seed 5 (try 1)
+23:11:12 camp_2018 seed 5 done rc=0 "seconds": 481.4
+"seconds": 494.1
+23:16:15 camp_2018 seed 6 (try 1)
+23:24:55 camp_2018 seed 6 done rc=0 "seconds": 490.3
+"seconds": 502.3
+23:24:56 camp_2018 seed 7 (try 1)
+23:33:16 camp_2018 seed 7 done rc=0 "seconds": 472.2
+"seconds": 484.1
+warning: in the working copy of 'results/a44/camp_2018/result.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/camp_2018/result_s0.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/camp_2018/result_s1.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/camp_2018/result_s2.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/camp_2018/result_s3.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/camp_2018/result_s4.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/camp_2018/result_s5.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/camp_2018/result_s6.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/camp_2018/result_s7.json', LF will be replaced by CRLF the next time Git touches it
+23:33:38 camp_2018 ensemble done and pushed
+23:33:39 eaton_2025 seed 0 (try 1)
+00:45:21 eaton_2025 seed 0 done rc=0 "seconds": 4246.5
+"seconds": 4281.0
+00:45:22 eaton_2025 seed 1 (try 1)
+01:50:43 eaton_2025 seed 1 done rc=0 "seconds": 3869.3
+"seconds": 3905.9
+01:50:45 eaton_2025 seed 2 (try 1)
+02:59:46 eaton_2025 seed 2 done rc=0 "seconds": 4081.4
+"seconds": 4117.6
+02:59:47 eaton_2025 seed 3 (try 1)
+04:09:29 eaton_2025 seed 3 done rc=0 "seconds": 4131.8
+"seconds": 4164.6
+04:09:30 eaton_2025 seed 4 (try 1)
+05:17:52 eaton_2025 seed 4 done rc=0 "seconds": 4042.9
+"seconds": 4078.0
+05:17:53 eaton_2025 seed 5 (try 1)
+06:42:55 eaton_2025 seed 5 done rc=0 "seconds": 5043.7
+"seconds": 5084.2
+06:42:56 eaton_2025 seed 6 (try 1)
+07:54:58 eaton_2025 seed 6 done rc=0 "seconds": 4275.2
+"seconds": 4311.8
+07:54:59 eaton_2025 seed 7 (try 1)
+08:56:20 eaton_2025 seed 7 done rc=0 "seconds": 3638.9
+"seconds": 3675.6
+warning: in the working copy of 'results/a44/eaton_2025/result.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/eaton_2025/result_s0.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/eaton_2025/result_s1.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/eaton_2025/result_s2.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/eaton_2025/result_s3.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/eaton_2025/result_s4.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/eaton_2025/result_s5.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/eaton_2025/result_s6.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/a44/eaton_2025/result_s7.json', LF will be replaced by CRLF the next time Git touches it
+08:56:47 eaton_2025 ensemble done and pushed
+08:56:48 palisades_2025 seed 0 (try 1)
+09:13:09 palisades_2025 seed 0 done rc=0 "seconds": 925.6
+"seconds": 952.8
+09:13:10 palisades_2025 seed 1 (try 1)
+09:29:10 palisades_2025 seed 1 done rc=0 "seconds": 915.9
+"seconds": 939.7
+09:29:20 palisades_2025 seed 2 (try 1)
+09:45:21 palisades_2025 seed 2 done rc=0 "seconds": 921.5
+"seconds": 945.1
+09:45:31 palisades_2025 seed 3 (try 1)
+10:01:31 palisades_2025 seed 3 done rc=0 "seconds": 920.5
+"seconds": 943.9
+10:01:41 palisades_2025 seed 4 (try 1)
+10:17:41 palisades_2025 seed 4 done rc=0 "seconds": 927.8
+"seconds": 951.2
+10:17:52 palisades_2025 seed 5 (try 1)
+10:33:32 palisades_2025 seed 5 done rc=0 "seconds": 906.5
+"seconds": 929.6
+10:33:42 palisades_2025 seed 6 (try 1)
+10:49:42 palisades_2025 seed 6 done rc=0 "seconds": 918.0
+"seconds": 941.3
+10:49:52 palisades_2025 seed 7 (try 1)
+11:05:33 palisades_2025 seed 7 done rc=0 "seconds": 907.2
+"seconds": 930.5
+<3>WSL (2455218 - ) ERROR: UtilAcceptVsock:273: accept4 failed 110
+11:05:57 palisades_2025 ensemble done and pushed
+2026-12-05T11:05:57Z RUNS_DONE

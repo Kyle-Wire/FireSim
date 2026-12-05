@@ -1,0 +1,65 @@
+{
+ "marshall_2021": {
+  "n1_reruns": [],
+  "m5": {
+   "source": "runs/marshall_M3_14h_hrrr_g0_road0_E0_H3E3F1_ens8 (one 8-seed run)",
+   "capped": [],
+   "checked": 1
+  },
+  "note": "A44: no U1b seed failed or hit the cap (results/a44/run_resume.log); M5 entry copied from results/a41/runlog.json"
+ },
+ "east_troublesome_2020": {
+  "n1_reruns": [],
+  "m5": {
+   "source": "runs/et_M3_43h_hrrr_g0_road0_E0_H3E3F1_ens8 (one 8-seed run)",
+   "capped": [],
+   "checked": 1
+  },
+  "note": "A44: no U1b seed failed or hit the cap (results/a44/run_resume.log); M5 entry copied from results/a41/runlog.json"
+ },
+ "almeda_2020": {
+  "n1_reruns": [],
+  "m5": {
+   "source": "results/a38/almeda_2020/runs (8 one-seed runs)",
+   "capped": [],
+   "checked": 8
+  },
+  "note": "A44: no U1b seed failed or hit the cap (results/a44/run_resume.log); M5 entry copied from results/a41/runlog.json"
+ },
+ "tubbs_2017": {
+  "n1_reruns": [],
+  "m5": {
+   "source": "runs/tubbs_M3_44h_hrrr_g0_road0_E0_H3E3F1_ens8 (one 8-seed run)",
+   "capped": [],
+   "checked": 1
+  },
+  "note": "A44: no U1b seed failed or hit the cap (results/a44/run_resume.log); M5 entry copied from results/a41/runlog.json"
+ },
+ "camp_2018": {
+  "n1_reruns": [],
+  "m5": {
+   "source": "runs/camp_M3_24h_hrrr_g0_road0_E0_F1_ens8 (one 8-seed run)",
+   "capped": [],
+   "checked": 1
+  },
+  "note": "A44: no U1b seed failed or hit the cap (results/a44/run_resume.log); M5 entry copied from results/a41/runlog.json"
+ },
+ "eaton_2025": {
+  "n1_reruns": [],
+  "m5": {
+   "source": "results/a38/eaton_2025/runs (8 one-seed runs)",
+   "capped": [],
+   "checked": 8
+  },
+  "note": "A44: no U1b seed failed or hit the cap (results/a44/run_resume.log); M5 entry copied from results/a41/runlog.json"
+ },
+ "palisades_2025": {
+  "n1_reruns": [],
+  "m5": {
+   "source": "results/a38/palisades_2025/runs (8 one-seed runs)",
+   "capped": [],
+   "checked": 8
+  },
+  "note": "A44: no U1b seed failed or hit the cap (results/a44/run_resume.log); M5 entry copied from results/a41/runlog.json"
+ }
+}
