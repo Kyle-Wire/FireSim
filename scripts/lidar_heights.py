@@ -111,11 +111,27 @@ def main():
         k = len(jobs)
         if dry: log.append(dict(project=name, tiles=k)); print(fz, log[-1], flush=True); continue
         import multiprocessing as mp
-        with mp.get_context("spawn").Pool(WORKERS, initializer=_worker_init) as P:   # spawn, own TMPDIR: forked PDAL readers drew the same temp names
-            for m, (res, span) in enumerate(P.imap_unordered(run_tile, jobs), 1):
-                for o, (h, nc) in res.items(): done.setdefault(o, (h, name, nc, span))
-                if m % 20 == 0: print(f"  {name} tile {m} of {k}, heights {len(done)} of {len(T)} ({(datetime.datetime.now() - t0).seconds} s)", flush=True)
-        log.append(dict(project=name, tiles=k, seconds=(datetime.datetime.now() - t0).seconds, heights_so_far=len(done)))
+        from concurrent.futures import ProcessPoolExecutor, as_completed
+        from concurrent.futures.process import BrokenProcessPool
+        # spawn, own TMPDIR: forked PDAL readers drew the same temp names. An executor, not mp.Pool: a PDAL worker that
+        # dies (Tubbs, 5 Dec) left mp.Pool waiting forever on its lost tile; here the pool breaks, and the tiles not
+        # finished go to a fresh pool, up to 4 rounds; tiles still unread after that are counted as lost.
+        todo, m, lost = list(range(k)), 0, 0
+        for rnd in range(4):
+            if not todo: break
+            left = []
+            with ProcessPoolExecutor(WORKERS, mp_context=mp.get_context("spawn"), initializer=_worker_init) as P:
+                fut = {P.submit(run_tile, jobs[i]): i for i in todo}
+                for f in as_completed(fut):
+                    try: res, span = f.result()
+                    except BrokenProcessPool: left.append(fut[f]); continue
+                    m += 1
+                    for o, (h, nc) in res.items(): done.setdefault(o, (h, name, nc, span))
+                    if m % 20 == 0: print(f"  {name} tile {m} of {k}, heights {len(done)} of {len(T)} ({(datetime.datetime.now() - t0).seconds} s)", flush=True)
+            if left: print(f"  {name} pool broke, round {rnd + 1}: {len(left)} tiles to a fresh pool", flush=True)
+            todo = left
+        lost = len(todo)
+        log.append(dict(project=name, tiles=k, tiles_lost=lost, seconds=(datetime.datetime.now() - t0).seconds, heights_so_far=len(done)))
         print(fz, log[-1], flush=True)
     if dry: return
     with open(outp, "w", newline="") as f:
