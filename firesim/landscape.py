@@ -37,14 +37,17 @@ CONIFER_TIMBER = (161, 162, 163, 164, 165, 181, 183, 184, 185, 187, 188)
 
 
 def fields(fuel_number, moist, wind_20ft, wind_to, slope_tan, upslope, canopy_cover=None, canopy_height=None,
-           cbh=None, cbd=None, crown_ratio=0.4, fmc=100.0, z_max=8.0, crown=True, crown_rate="r91"):
+           cbh=None, cbd=None, crown_ratio=0.4, fmc=100.0, z_max=8.0, crown=True, crown_rate="r91", green=None,
+           green_moist=(1.20, 1.20)):
     """All inputs (ny, nx) arrays or scalars; wind_20ft in m/s. moist: (1h, 10h, 100h, herb, woody) fractions.
     Returns dict of (ny, nx) arrays: rate (head, m/min), heading (rad), lb, flame (m), fli (kW/m), kind (0 none,
     1 surface, 2 passive crown, 3 active crown), plus r0 and midflame wind.
     crown_rate "r91": Rothermel 1991 with Scott and Reinhardt's crown fraction (RP-29); "cruz05": protocol A25 setting
     C1, the Cruz, Alexander and Wakimoto 2005 rate (Can. J. For. Res. 35: 1626-1639, eqs. 1-4) once a cell torches;
     "cruz05c": protocol A26 setting C2, the same rate in conifer timber cells only (CONIFER_TIMBER), its wind, moisture
-    and CBD held at the edges of the range it was fitted on (U10 5-32 km/h, EFFM 7-12 %, CBD 0.12-0.48)."""
+    and CBD held at the edges of the range it was fitted on (U10 5-32 km/h, EFFM 7-12 %, CBD 0.12-0.48).
+    green: protocol A47 setting LF1, a boolean (ny, nx) mask of cells whose live herb and woody moisture are green_moist
+    instead of moist[3:5] (Scott and Burgan dynamic curing then cures less herb load). None or all-false: as before."""
     fn = np.asarray(fuel_number)
     shp = fn.shape
     bc = lambda v: np.broadcast_to(np.asarray(v, float), shp)
@@ -52,16 +55,21 @@ def fields(fuel_number, moist, wind_20ft, wind_to, slope_tan, upslope, canopy_co
     cc = bc(0.0 if canopy_cover is None else canopy_cover); ch = bc(0.0 if canopy_height is None else canopy_height)
     r0 = np.zeros(shp); C = np.ones(shp); B = np.ones(shp); E = np.ones(shp); ratio = np.ones(shp); beta = np.ones(shp)
     hpa = np.zeros(shp); depth = np.ones(shp); sig = np.ones(shp)
+    gm = None if green is None else np.broadcast_to(np.asarray(green, bool), shp)
+    if gm is not None and not gm.any():
+        gm = None
     for num in np.unique(fn):
         f = BY_NUMBER.get(int(num))
         if f is None:
             continue                       # non-burnable or unknown code: stays at rate 0
-        s = spread(f, moist, 0.0, 0.0)
-        if s["ros"] <= 0 and "r0_ft_min" not in s:
-            continue
-        m = fn == num
-        r0[m] = s["r0_ft_min"]; C[m] = s["C"]; B[m] = s["B"]; E[m] = s["E"]; ratio[m] = s["beta_ratio"]
-        beta[m] = s["beta"]; hpa[m] = s["hpa_btu"]; depth[m] = f.depth; sig[m] = s["sigma"]
+        for is_green in ((False,) if gm is None else (False, True)):
+            mo = moist if not is_green else tuple(moist[:3]) + tuple(green_moist)
+            s = spread(f, mo, 0.0, 0.0)
+            if s["ros"] <= 0 and "r0_ft_min" not in s:
+                continue
+            m = (fn == num) if gm is None else ((fn == num) & (gm == is_green))
+            r0[m] = s["r0_ft_min"]; C[m] = s["C"]; B[m] = s["B"]; E[m] = s["E"]; ratio[m] = s["beta_ratio"]
+            beta[m] = s["beta"]; hpa[m] = s["hpa_btu"]; depth[m] = f.depth; sig[m] = s["sigma"]
     # midflame wind
     f_fill = crown_ratio * cc / 3.0
     hft = np.maximum(ch / FT, 1e-6)
