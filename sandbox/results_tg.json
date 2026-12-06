@@ -1,0 +1,1286 @@
+{
+ "runs": {
+  "tg_4": [
+   {
+    "houses": 9324,
+    "lost": 9319,
+    "lost_beyond_first_share": 0.9995670995670995,
+    "pace_m_min": 15.145457011616525,
+    "pace_is_bound": false,
+    "t_a": 38.57922227417305,
+    "cause": {
+     "flame": 1094,
+     "ember": 492,
+     "neighbour": 7733
+    },
+    "burned_town_cells": 4674,
+    "spots": 3966
+   },
+   {
+    "houses": 9324,
+    "lost": 9321,
+    "lost_beyond_first_share": 0.9996753246753247,
+    "pace_m_min": 14.624640766217333,
+    "pace_is_bound": false,
+    "t_a": 35.30854621691765,
+    "cause": {
+     "flame": 1090,
+     "ember": 516,
+     "neighbour": 7715
+    },
+    "burned_town_cells": 4681,
+    "spots": 3986
+   },
+   {
+    "houses": 9324,
+    "lost": 9322,
+    "lost_beyond_first_share": 0.9997835497835498,
+    "pace_m_min": 14.991490322300672,
+    "pace_is_bound": false,
+    "t_a": 40.07489572785357,
+    "cause": {
+     "flame": 1100,
+     "ember": 512,
+     "neighbour": 7710
+    },
+    "burned_town_cells": 4673,
+    "spots": 3979
+   },
+   {
+    "houses": 9324,
+    "lost": 9320,
+    "lost_beyond_first_share": 0.9995670995670995,
+    "pace_m_min": 15.239410525481015,
+    "pace_is_bound": false,
+    "t_a": 40.5655531501759,
+    "cause": {
+     "flame": 1074,
+     "ember": 476,
+     "neighbour": 7770
+    },
+    "burned_town_cells": 4682,
+    "spots": 4009
+   },
+   {
+    "houses": 9324,
+    "lost": 9320,
+    "lost_beyond_first_share": 0.9996753246753247,
+    "pace_m_min": 14.551457463456217,
+    "pace_is_bound": false,
+    "t_a": 39.53036472923739,
+    "cause": {
+     "flame": 1161,
+     "ember": 470,
+     "neighbour": 7689
+    },
+    "burned_town_cells": 4669,
+    "spots": 3960
+   },
+   {
+    "houses": 9324,
+    "lost": 9322,
+    "lost_beyond_first_share": 0.9998917748917749,
+    "pace_m_min": 13.81981533928293,
+    "pace_is_bound": false,
+    "t_a": 40.77525111572511,
+    "cause": {
+     "flame": 1033,
+     "ember": 517,
+     "neighbour": 7772
+    },
+    "burned_town_cells": 4680,
+    "spots": 3977
+   },
+   {
+    "houses": 9324,
+    "lost": 9320,
+    "lost_beyond_first_share": 0.9995670995670995,
+    "pace_m_min": 14.534567623639814,
+    "pace_is_bound": false,
+    "t_a": 39.5863067606474,
+    "cause": {
+     "flame": 1099,
+     "ember": 505,
+     "neighbour": 7716
+    },
+    "burned_town_cells": 4692,
+    "spots": 3979
+   },
+   {
+    "houses": 9324,
+    "lost": 9320,
+    "lost_beyond_first_share": 0.9995670995670995,
+    "pace_m_min": 14.560019223592823,
+    "pace_is_bound": false,
+    "t_a": 37.726755638676885,
+    "cause": {
+     "flame": 1128,
+     "ember": 493,
+     "neighbour": 7699
+    },
+    "burned_town_cells": 4683,
+    "spots": 3989
+   }
+  ],
+  "m5_4": [
+   {
+    "houses": 9324,
+    "lost": 9322,
+    "lost_beyond_first_share": 0.9997835497835498,
+    "pace_m_min": 14.81237709806532,
+    "pace_is_bound": false,
+    "t_a": 39.30137199916415,
+    "cause": {
+     "flame": 653,
+     "ember": 533,
+     "neighbour": 8136
+    },
+    "burned_town_cells": 3581,
+    "spots": 2611
+   },
+   {
+    "houses": 9324,
+    "lost": 9323,
+    "lost_beyond_first_share": 1.0,
+    "pace_m_min": 15.663314131097419,
+    "pace_is_bound": false,
+    "t_a": 38.813217505756484,
+    "cause": {
+     "flame": 593,
+     "ember": 476,
+     "neighbour": 8254
+    },
+    "burned_town_cells": 3563,
+    "spots": 2570
+   },
+   {
+    "houses": 9324,
+    "lost": 9321,
+    "lost_beyond_first_share": 0.9996753246753247,
+    "pace_m_min": 13.158306380265843,
+    "pace_is_bound": false,
+    "t_a": 41.72518703251228,
+    "cause": {
+     "flame": 608,
+     "ember": 510,
+     "neighbour": 8203
+    },
+    "burned_town_cells": 3512,
+    "spots": 2514
+   },
+   {
+    "houses": 9324,
+    "lost": 9322,
+    "lost_beyond_first_share": 0.9997835497835498,
+    "pace_m_min": 15.633310665902512,
+    "pace_is_bound": false,
+    "t_a": 40.41093529919772,
+    "cause": {
+     "flame": 619,
+     "ember": 506,
+     "neighbour": 8197
+    },
+    "burned_town_cells": 3572,
+    "spots": 2585
+   },
+   {
+    "houses": 9324,
+    "lost": 9320,
+    "lost_beyond_first_share": 0.9995670995670995,
+    "pace_m_min": 12.974487533719737,
+    "pace_is_bound": false,
+    "t_a": 42.00865309263895,
+    "cause": {
+     "flame": 668,
+     "ember": 542,
+     "neighbour": 8110
+    },
+    "burned_town_cells": 3535,
+    "spots": 2540
+   },
+   {
+    "houses": 9324,
+    "lost": 9322,
+    "lost_beyond_first_share": 0.9997835497835498,
+    "pace_m_min": 12.523656357713259,
+    "pace_is_bound": false,
+    "t_a": 40.10169959724135,
+    "cause": {
+     "flame": 635,
+     "ember": 558,
+     "neighbour": 8129
+    },
+    "burned_town_cells": 3585,
+    "spots": 2587
+   },
+   {
+    "houses": 9324,
+    "lost": 9320,
+    "lost_beyond_first_share": 0.9995670995670995,
+    "pace_m_min": 12.942738973713594,
+    "pace_is_bound": false,
+    "t_a": 40.926328135791664,
+    "cause": {
+     "flame": 574,
+     "ember": 548,
+     "neighbour": 8198
+    },
+    "burned_town_cells": 3560,
+    "spots": 2577
+   },
+   {
+    "houses": 9324,
+    "lost": 9320,
+    "lost_beyond_first_share": 0.9996753246753247,
+    "pace_m_min": 16.014340840702115,
+    "pace_is_bound": false,
+    "t_a": 40.431216976203544,
+    "cause": {
+     "flame": 572,
+     "ember": 458,
+     "neighbour": 8290
+    },
+    "burned_town_cells": 3557,
+    "spots": 2574
+   }
+  ],
+  "tg_10": [
+   {
+    "houses": 5229,
+    "lost": 5112,
+    "lost_beyond_first_share": 0.978513356562137,
+    "pace_m_min": 11.537765453460922,
+    "pace_is_bound": false,
+    "t_a": 42.18904058544683,
+    "cause": {
+     "flame": 875,
+     "ember": 265,
+     "neighbour": 3972
+    },
+    "burned_town_cells": 6271,
+    "spots": 4791
+   },
+   {
+    "houses": 5229,
+    "lost": 5088,
+    "lost_beyond_first_share": 0.9730933023615951,
+    "pace_m_min": 8.99009867858577,
+    "pace_is_bound": false,
+    "t_a": 42.42096736191411,
+    "cause": {
+     "flame": 834,
+     "ember": 262,
+     "neighbour": 3992
+    },
+    "burned_town_cells": 6252,
+    "spots": 4784
+   },
+   {
+    "houses": 5229,
+    "lost": 5076,
+    "lost_beyond_first_share": 0.9705768486256291,
+    "pace_m_min": 12.215916857608171,
+    "pace_is_bound": false,
+    "t_a": 42.4725066455735,
+    "cause": {
+     "flame": 855,
+     "ember": 291,
+     "neighbour": 3930
+    },
+    "burned_town_cells": 6238,
+    "spots": 4778
+   },
+   {
+    "houses": 5229,
+    "lost": 5061,
+    "lost_beyond_first_share": 0.9678668215253581,
+    "pace_m_min": 10.786323257688718,
+    "pace_is_bound": false,
+    "t_a": 42.266349510935925,
+    "cause": {
+     "flame": 831,
+     "ember": 273,
+     "neighbour": 3957
+    },
+    "burned_town_cells": 6230,
+    "spots": 4791
+   },
+   {
+    "houses": 5229,
+    "lost": 5055,
+    "lost_beyond_first_share": 0.9667053813395277,
+    "pace_m_min": 9.185906372337248,
+    "pace_is_bound": false,
+    "t_a": 42.369428078254714,
+    "cause": {
+     "flame": 841,
+     "ember": 264,
+     "neighbour": 3950
+    },
+    "burned_town_cells": 6262,
+    "spots": 4778
+   },
+   {
+    "houses": 5229,
+    "lost": 5109,
+    "lost_beyond_first_share": 0.9773519163763066,
+    "pace_m_min": 12.458883465083758,
+    "pace_is_bound": false,
+    "t_a": 41.003637061280756,
+    "cause": {
+     "flame": 852,
+     "ember": 254,
+     "neighbour": 4003
+    },
+    "burned_town_cells": 6238,
+    "spots": 4751
+   },
+   {
+    "houses": 5229,
+    "lost": 5104,
+    "lost_beyond_first_share": 0.9763840495547813,
+    "pace_m_min": 11.542037573338272,
+    "pace_is_bound": false,
+    "t_a": 41.08094598676985,
+    "cause": {
+     "flame": 909,
+     "ember": 260,
+     "neighbour": 3935
+    },
+    "burned_town_cells": 6261,
+    "spots": 4777
+   },
+   {
+    "houses": 5229,
+    "lost": 5095,
+    "lost_beyond_first_share": 0.9746418892760356,
+    "pace_m_min": 10.108538327021646,
+    "pace_is_bound": false,
+    "t_a": 38.86475678941588,
+    "cause": {
+     "flame": 807,
+     "ember": 245,
+     "neighbour": 4043
+    },
+    "burned_town_cells": 6246,
+    "spots": 4744
+   }
+  ],
+  "m5_10": [
+   {
+    "houses": 5229,
+    "lost": 5055,
+    "lost_beyond_first_share": 0.9672861014324429,
+    "pace_m_min": 12.157061871866444,
+    "pace_is_bound": false,
+    "t_a": 56.18402455408864,
+    "cause": {
+     "flame": 499,
+     "ember": 306,
+     "neighbour": 4250
+    },
+    "burned_town_cells": 4406,
+    "spots": 2717
+   },
+   {
+    "houses": 5229,
+    "lost": 5041,
+    "lost_beyond_first_share": 0.9638017808749516,
+    "pace_m_min": 10.236118889648939,
+    "pace_is_bound": false,
+    "t_a": 42.4725066455735,
+    "cause": {
+     "flame": 552,
+     "ember": 282,
+     "neighbour": 4207
+    },
+    "burned_town_cells": 4494,
+    "spots": 2738
+   },
+   {
+    "houses": 5229,
+    "lost": 5060,
+    "lost_beyond_first_share": 0.967673248161053,
+    "pace_m_min": 10.15279969874712,
+    "pace_is_bound": false,
+    "t_a": 42.4725066455735,
+    "cause": {
+     "flame": 543,
+     "ember": 258,
+     "neighbour": 4259
+    },
+    "burned_town_cells": 4490,
+    "spots": 2751
+   },
+   {
+    "houses": 5229,
+    "lost": 5072,
+    "lost_beyond_first_share": 0.9698025551684089,
+    "pace_m_min": 11.262872009298215,
+    "pace_is_bound": false,
+    "t_a": 40.79747992664318,
+    "cause": {
+     "flame": 532,
+     "ember": 266,
+     "neighbour": 4274
+    },
+    "burned_town_cells": 4582,
+    "spots": 2814
+   },
+   {
+    "houses": 5229,
+    "lost": 5050,
+    "lost_beyond_first_share": 0.9663182346109176,
+    "pace_m_min": 10.943963445475967,
+    "pace_is_bound": false,
+    "t_a": 49.1169373274031,
+    "cause": {
+     "flame": 531,
+     "ember": 259,
+     "neighbour": 4260
+    },
+    "burned_town_cells": 4470,
+    "spots": 2763
+   },
+   {
+    "houses": 5229,
+    "lost": 5020,
+    "lost_beyond_first_share": 0.9599303135888502,
+    "pace_m_min": 9.259242158702675,
+    "pace_is_bound": false,
+    "t_a": 47.975471211230285,
+    "cause": {
+     "flame": 549,
+     "ember": 291,
+     "neighbour": 4180
+    },
+    "burned_town_cells": 4336,
+    "spots": 2679
+   },
+   {
+    "houses": 5229,
+    "lost": 4829,
+    "lost_beyond_first_share": 0.9231513743708866,
+    "pace_m_min": 8.18647487529009,
+    "pace_is_bound": false,
+    "t_a": 42.4725066455735,
+    "cause": {
+     "flame": 458,
+     "ember": 279,
+     "neighbour": 4092
+    },
+    "burned_town_cells": 4192,
+    "spots": 2608
+   },
+   {
+    "houses": 5229,
+    "lost": 5092,
+    "lost_beyond_first_share": 0.9748354626403407,
+    "pace_m_min": 12.253128965045494,
+    "pace_is_bound": false,
+    "t_a": 42.266349510935925,
+    "cause": {
+     "flame": 537,
+     "ember": 290,
+     "neighbour": 4265
+    },
+    "burned_town_cells": 4529,
+    "spots": 2775
+   }
+  ],
+  "tg_20": [
+   {
+    "houses": 2596,
+    "lost": 189,
+    "lost_beyond_first_share": 0.06191222570532915,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 86,
+     "ember": 14,
+     "neighbour": 89
+    },
+    "burned_town_cells": 884,
+    "spots": 474
+   },
+   {
+    "houses": 2596,
+    "lost": 366,
+    "lost_beyond_first_share": 0.1328369905956113,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 144,
+     "ember": 28,
+     "neighbour": 194
+    },
+    "burned_town_cells": 1514,
+    "spots": 861
+   },
+   {
+    "houses": 2596,
+    "lost": 309,
+    "lost_beyond_first_share": 0.10932601880877743,
+    "pace_m_min": 14.297966737886336,
+    "pace_is_bound": true,
+    "t_a": 177.05398701094987,
+    "cause": {
+     "flame": 108,
+     "ember": 25,
+     "neighbour": 176
+    },
+    "burned_town_cells": 1294,
+    "spots": 734
+   },
+   {
+    "houses": 2596,
+    "lost": 498,
+    "lost_beyond_first_share": 0.18142633228840124,
+    "pace_m_min": 6.997610398923141,
+    "pace_is_bound": true,
+    "t_a": 111.38466580841646,
+    "cause": {
+     "flame": 168,
+     "ember": 44,
+     "neighbour": 286
+    },
+    "burned_town_cells": 2004,
+    "spots": 1091
+   },
+   {
+    "houses": 2596,
+    "lost": 505,
+    "lost_beyond_first_share": 0.18612852664576804,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 205,
+     "ember": 45,
+     "neighbour": 255
+    },
+    "burned_town_cells": 2067,
+    "spots": 1131
+   },
+   {
+    "houses": 2596,
+    "lost": 273,
+    "lost_beyond_first_share": 0.09365203761755486,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 117,
+     "ember": 23,
+     "neighbour": 133
+    },
+    "burned_town_cells": 1292,
+    "spots": 672
+   },
+   {
+    "houses": 2596,
+    "lost": 611,
+    "lost_beyond_first_share": 0.22727272727272727,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 221,
+     "ember": 44,
+     "neighbour": 346
+    },
+    "burned_town_cells": 2423,
+    "spots": 1373
+   },
+   {
+    "houses": 2596,
+    "lost": 464,
+    "lost_beyond_first_share": 0.16927899686520376,
+    "pace_m_min": 5.345937965499118,
+    "pace_is_bound": true,
+    "t_a": 71.64787810702319,
+    "cause": {
+     "flame": 164,
+     "ember": 30,
+     "neighbour": 270
+    },
+    "burned_town_cells": 1944,
+    "spots": 1093
+   }
+  ],
+  "m5_20": [
+   {
+    "houses": 2596,
+    "lost": 422,
+    "lost_beyond_first_share": 0.1524294670846395,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 126,
+     "ember": 35,
+     "neighbour": 261
+    },
+    "burned_town_cells": 1121,
+    "spots": 482
+   },
+   {
+    "houses": 2596,
+    "lost": 350,
+    "lost_beyond_first_share": 0.12460815047021943,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 112,
+     "ember": 30,
+     "neighbour": 208
+    },
+    "burned_town_cells": 874,
+    "spots": 366
+   },
+   {
+    "houses": 2596,
+    "lost": 142,
+    "lost_beyond_first_share": 0.04467084639498432,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 60,
+     "ember": 9,
+     "neighbour": 73
+    },
+    "burned_town_cells": 443,
+    "spots": 189
+   },
+   {
+    "houses": 2596,
+    "lost": 275,
+    "lost_beyond_first_share": 0.09443573667711598,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 94,
+     "ember": 23,
+     "neighbour": 158
+    },
+    "burned_town_cells": 701,
+    "spots": 294
+   },
+   {
+    "houses": 2596,
+    "lost": 277,
+    "lost_beyond_first_share": 0.09443573667711598,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 98,
+     "ember": 27,
+     "neighbour": 152
+    },
+    "burned_town_cells": 760,
+    "spots": 323
+   },
+   {
+    "houses": 2596,
+    "lost": 427,
+    "lost_beyond_first_share": 0.15478056426332287,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 137,
+     "ember": 38,
+     "neighbour": 252
+    },
+    "burned_town_cells": 1110,
+    "spots": 456
+   },
+   {
+    "houses": 2596,
+    "lost": 301,
+    "lost_beyond_first_share": 0.1042319749216301,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 111,
+     "ember": 29,
+     "neighbour": 161
+    },
+    "burned_town_cells": 784,
+    "spots": 338
+   },
+   {
+    "houses": 2596,
+    "lost": 254,
+    "lost_beyond_first_share": 0.0877742946708464,
+    "pace_m_min": 109.52237270223942,
+    "pace_is_bound": true,
+    "t_a": 231.78250089187853,
+    "cause": {
+     "flame": 91,
+     "ember": 23,
+     "neighbour": 140
+    },
+    "burned_town_cells": 689,
+    "spots": 278
+   }
+  ],
+  "tg_40": [
+   {
+    "houses": 1036,
+    "lost": 19,
+    "lost_beyond_first_share": 0.00496031746031746,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 18,
+     "ember": 0,
+     "neighbour": 1
+    },
+    "burned_town_cells": 235,
+    "spots": 91
+   },
+   {
+    "houses": 1036,
+    "lost": 18,
+    "lost_beyond_first_share": 0.003968253968253968,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 17,
+     "ember": 1,
+     "neighbour": 0
+    },
+    "burned_town_cells": 252,
+    "spots": 86
+   },
+   {
+    "houses": 1036,
+    "lost": 32,
+    "lost_beyond_first_share": 0.010912698412698412,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 28,
+     "ember": 2,
+     "neighbour": 2
+    },
+    "burned_town_cells": 297,
+    "spots": 122
+   },
+   {
+    "houses": 1036,
+    "lost": 19,
+    "lost_beyond_first_share": 0.002976190476190476,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 17,
+     "ember": 1,
+     "neighbour": 1
+    },
+    "burned_town_cells": 219,
+    "spots": 83
+   },
+   {
+    "houses": 1036,
+    "lost": 29,
+    "lost_beyond_first_share": 0.008928571428571428,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 26,
+     "ember": 0,
+     "neighbour": 3
+    },
+    "burned_town_cells": 346,
+    "spots": 121
+   },
+   {
+    "houses": 1036,
+    "lost": 22,
+    "lost_beyond_first_share": 0.002976190476190476,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 22,
+     "ember": 0,
+     "neighbour": 0
+    },
+    "burned_town_cells": 226,
+    "spots": 84
+   },
+   {
+    "houses": 1036,
+    "lost": 25,
+    "lost_beyond_first_share": 0.006944444444444444,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 22,
+     "ember": 1,
+     "neighbour": 2
+    },
+    "burned_town_cells": 244,
+    "spots": 97
+   },
+   {
+    "houses": 1036,
+    "lost": 30,
+    "lost_beyond_first_share": 0.00992063492063492,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 25,
+     "ember": 3,
+     "neighbour": 2
+    },
+    "burned_town_cells": 219,
+    "spots": 105
+   }
+  ],
+  "m5_40": [
+   {
+    "houses": 1036,
+    "lost": 21,
+    "lost_beyond_first_share": 0.005952380952380952,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 20,
+     "ember": 0,
+     "neighbour": 1
+    },
+    "burned_town_cells": 157,
+    "spots": 53
+   },
+   {
+    "houses": 1036,
+    "lost": 36,
+    "lost_beyond_first_share": 0.013888888888888888,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 31,
+     "ember": 4,
+     "neighbour": 1
+    },
+    "burned_town_cells": 195,
+    "spots": 65
+   },
+   {
+    "houses": 1036,
+    "lost": 26,
+    "lost_beyond_first_share": 0.007936507936507936,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 21,
+     "ember": 2,
+     "neighbour": 3
+    },
+    "burned_town_cells": 181,
+    "spots": 64
+   },
+   {
+    "houses": 1036,
+    "lost": 31,
+    "lost_beyond_first_share": 0.00992063492063492,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 27,
+     "ember": 3,
+     "neighbour": 1
+    },
+    "burned_town_cells": 210,
+    "spots": 56
+   },
+   {
+    "houses": 1036,
+    "lost": 25,
+    "lost_beyond_first_share": 0.00496031746031746,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 23,
+     "ember": 2,
+     "neighbour": 0
+    },
+    "burned_town_cells": 196,
+    "spots": 57
+   },
+   {
+    "houses": 1036,
+    "lost": 25,
+    "lost_beyond_first_share": 0.00496031746031746,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 25,
+     "ember": 0,
+     "neighbour": 0
+    },
+    "burned_town_cells": 161,
+    "spots": 53
+   },
+   {
+    "houses": 1036,
+    "lost": 20,
+    "lost_beyond_first_share": 0.001984126984126984,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 19,
+     "ember": 1,
+     "neighbour": 0
+    },
+    "burned_town_cells": 161,
+    "spots": 47
+   },
+   {
+    "houses": 1036,
+    "lost": 28,
+    "lost_beyond_first_share": 0.007936507936507936,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 25,
+     "ember": 1,
+     "neighbour": 2
+    },
+    "burned_town_cells": 198,
+    "spots": 64
+   }
+  ],
+  "tg_40_noembers": [
+   {
+    "houses": 1036,
+    "lost": 25,
+    "lost_beyond_first_share": 0.0,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 24,
+     "ember": 0,
+     "neighbour": 1
+    },
+    "burned_town_cells": 133,
+    "spots": 49
+   },
+   {
+    "houses": 1036,
+    "lost": 18,
+    "lost_beyond_first_share": 0.0,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 18,
+     "ember": 0,
+     "neighbour": 0
+    },
+    "burned_town_cells": 103,
+    "spots": 30
+   },
+   {
+    "houses": 1036,
+    "lost": 19,
+    "lost_beyond_first_share": 0.000992063492063492,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 17,
+     "ember": 0,
+     "neighbour": 2
+    },
+    "burned_town_cells": 133,
+    "spots": 43
+   },
+   {
+    "houses": 1036,
+    "lost": 17,
+    "lost_beyond_first_share": 0.0,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 17,
+     "ember": 0,
+     "neighbour": 0
+    },
+    "burned_town_cells": 124,
+    "spots": 37
+   },
+   {
+    "houses": 1036,
+    "lost": 15,
+    "lost_beyond_first_share": 0.0,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 15,
+     "ember": 0,
+     "neighbour": 0
+    },
+    "burned_town_cells": 110,
+    "spots": 26
+   },
+   {
+    "houses": 1036,
+    "lost": 16,
+    "lost_beyond_first_share": 0.0,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 15,
+     "ember": 0,
+     "neighbour": 1
+    },
+    "burned_town_cells": 117,
+    "spots": 33
+   },
+   {
+    "houses": 1036,
+    "lost": 19,
+    "lost_beyond_first_share": 0.000992063492063492,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 18,
+     "ember": 0,
+     "neighbour": 1
+    },
+    "burned_town_cells": 117,
+    "spots": 31
+   },
+   {
+    "houses": 1036,
+    "lost": 15,
+    "lost_beyond_first_share": 0.000992063492063492,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 15,
+     "ember": 0,
+     "neighbour": 0
+    },
+    "burned_town_cells": 110,
+    "spots": 28
+   }
+  ],
+  "tg_10_resistant": [
+   {
+    "houses": 5229,
+    "lost": 16,
+    "lost_beyond_first_share": 0.001548586914440573,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 12,
+     "ember": 1,
+     "neighbour": 3
+    },
+    "burned_town_cells": 103,
+    "spots": 38
+   },
+   {
+    "houses": 5229,
+    "lost": 4,
+    "lost_beyond_first_share": 0.0,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 4,
+     "ember": 0,
+     "neighbour": 0
+    },
+    "burned_town_cells": 72,
+    "spots": 22
+   },
+   {
+    "houses": 5229,
+    "lost": 12,
+    "lost_beyond_first_share": 0.0005807200929152149,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 9,
+     "ember": 0,
+     "neighbour": 3
+    },
+    "burned_town_cells": 89,
+    "spots": 36
+   },
+   {
+    "houses": 5229,
+    "lost": 16,
+    "lost_beyond_first_share": 0.0009678668215253581,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 10,
+     "ember": 0,
+     "neighbour": 6
+    },
+    "burned_town_cells": 129,
+    "spots": 43
+   },
+   {
+    "houses": 5229,
+    "lost": 8,
+    "lost_beyond_first_share": 0.00019357336430507162,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 8,
+     "ember": 0,
+     "neighbour": 0
+    },
+    "burned_town_cells": 88,
+    "spots": 23
+   },
+   {
+    "houses": 5229,
+    "lost": 2,
+    "lost_beyond_first_share": 0.00019357336430507162,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 1,
+     "ember": 0,
+     "neighbour": 1
+    },
+    "burned_town_cells": 64,
+    "spots": 19
+   },
+   {
+    "houses": 5229,
+    "lost": 13,
+    "lost_beyond_first_share": 0.0011614401858304297,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 7,
+     "ember": 1,
+     "neighbour": 5
+    },
+    "burned_town_cells": 105,
+    "spots": 33
+   },
+   {
+    "houses": 5229,
+    "lost": 15,
+    "lost_beyond_first_share": 0.0009678668215253581,
+    "pace_m_min": 0.0,
+    "pace_is_bound": true,
+    "t_a": Infinity,
+    "cause": {
+     "flame": 9,
+     "ember": 1,
+     "neighbour": 5
+    },
+    "burned_town_cells": 91,
+    "spots": 25
+   }
+  ]
+ },
+ "pace_med": {
+  "tg_4": 14.592329994905079,
+  "m5_4": 13.985341739165582,
+  "tg_10": 11.162044355574821,
+  "m5_10": 10.590041167562454,
+  "tg_20": 0.0,
+  "m5_20": 0.0,
+  "tg_40": 0.0,
+  "m5_40": 0.0,
+  "tg_40_noembers": 0.0,
+  "tg_10_resistant": 0.0
+ },
+ "lost_med": {
+  "tg_4": 9320.0,
+  "m5_4": 9321.5,
+  "tg_10": 5091.5,
+  "m5_10": 5052.5,
+  "tg_20": 415.0,
+  "m5_20": 289.0,
+  "tg_40": 23.5,
+  "m5_40": 25.5,
+  "tg_40_noembers": 17.5,
+  "tg_10_resistant": 12.5
+ },
+ "beyond_first_med": {
+  "tg_4": 0.9996212121212121,
+  "m5_4": 0.9997294372294372,
+  "tg_10": 0.9738675958188153,
+  "m5_10": 0.9668021680216803,
+  "tg_20": 0.1510579937304075,
+  "m5_20": 0.09933385579937304,
+  "tg_40": 0.005952380952380952,
+  "m5_40": 0.006944444444444444,
+  "tg_40_noembers": 0.0,
+  "tg_10_resistant": 0.0007742934572202865
+ },
+ "rule1": true,
+ "rule2": true,
+ "rule3": true,
+ "rule4": true,
+ "rule4_same": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "rule4_u5": [
+  9582,
+  9479,
+  9064,
+  9310,
+  9803,
+  9380,
+  9274,
+  9060
+ ],
+ "pass_": true,
+ "seconds": 310
+}

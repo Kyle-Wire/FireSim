@@ -95,6 +95,17 @@ class Spot:
         self.Ly = np.concatenate([self.Ly, r * self.cell + d * np.sin(th)])
         self.n_thrown += len(rep)
 
+    def _veg(self, veg, arr):
+        out = [(r, c, t, 0.0) for r, c, t in veg if not np.isfinite(arr[r, c])]
+        if not out:
+            return None
+        best = {}
+        for r, c, t, z in out:
+            if (r, c) not in best or t < best[(r, c)][2]:
+                best[(r, c)] = (r, c, t, z)
+        self.n_spots += len(best)
+        return sorted(best.values(), key=lambda v: v[2])
+
     def __call__(self, t0, t1, arr, phi, rows, cols):
         p = self.p
         i_mw = self._s(t0, self.fli)[rows, cols] / 1000.0
@@ -106,9 +117,10 @@ class Spot:
             self.emit(rows, cols, arr[rows, cols], i_mw, self.rng.poisson(lam))
         if self.st is not None:
             self.st.step(t0, t1, rows, cols, i_mw)
+        veg = self.st.take_veg(t1) if self.st is not None else []
         due = self.Lt <= t1
         if not due.any():
-            return None
+            return self._veg(veg, arr)
         lt, lx, ly = self.Lt[due], self.Lx[due], self.Ly[due]
         self.Lt, self.Lx, self.Ly = self.Lt[~due], self.Lx[~due], self.Ly[~due]
         if self.st is not None and self.st.n:
@@ -122,6 +134,10 @@ class Spot:
         if self.fixed is None:
             ok &= self.rng.random(len(r)) < p["p_ign"]
         r, c, lt = r[ok], c[ok], lt[ok]
+        if veg:                                                # TG1 (A49): house-lit vegetation joins the spot list
+            v = np.array(veg); vr, vc = v[:, 0].astype(int), v[:, 1].astype(int)
+            k = ~np.isfinite(arr[vr, vc])
+            r, c, lt = np.r_[r, vr[k]], np.r_[c, vc[k]], np.r_[lt, v[k, 2]]
         if not len(r):
             return None
         o = np.argsort(lt, kind="stable")

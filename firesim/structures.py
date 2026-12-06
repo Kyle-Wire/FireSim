@@ -31,6 +31,8 @@ PRIORS = dict(
     p0=0.95, d_r=9.6, n_exp=4.0, u0=4.0,            # N1: p0 exp(-(d/d_r)^n_exp); d_r from NIST IR 8436 (9.6 m wall reach at 4 m/s);
                                                     # downwind d_r x (1 + max(U - u0, 0) / u0); p0, n_exp, growth are stated choices
     u_nb=0.0, to_nb=0.0,                            # N1 wind when no ember object carries wind (sandbox): 20-ft m/s, rad (0 = +x)
+    veg_r=0.0, tau_v=10.0, p_v=0.5,                 # TG1 (protocol A49): a lit house lights burnable cells within veg_r m of its
+                                                    # edge at t + tau_v min with chance p_v x s_flame; veg_r 0 = off (M5). Stated choices
 )
 FLAME, EMBER, NEIGHBOUR, GIVEN = 1, 2, 3, 4
 
@@ -63,6 +65,7 @@ class Structures:
         self.t_sched = np.full(self.n, np.inf); self.c_sched = np.zeros(self.n, np.int8)
         self.E = np.zeros(self.n)
         self.embers = None
+        self.veg = []                                   # TG1: pending vegetation ignitions (row, col, time)
         for i, t in lit:
             self.t_sched[i] = t; self.c_sched[i] = GIVEN
         if self.n:
@@ -96,6 +99,24 @@ class Structures:
         pr = p["p0"] * np.exp(-(d / dr) ** p["n_exp"]) * self.s_f[nb]
         got = nb[self.rng.random(len(nb)) < pr]
         self._sched(got, ti + p["tau_s"], NEIGHBOUR)
+
+    def _tg1(self, i, ti):
+        """Protocol A49 setting TG1: house i, lit at ti, lights burnable cells within veg_r of its edge."""
+        p = self.p; e = self.embers; ny, nx = e.burnable.shape; R = p["veg_r"] + self.rad[i]
+        r0, r1 = max(int((self.y[i] - R) // self.cell), 0), min(int((self.y[i] + R) // self.cell) + 2, ny)
+        c0, c1 = max(int((self.x[i] - R) // self.cell), 0), min(int((self.x[i] + R) // self.cell) + 2, nx)
+        rr, cc = np.mgrid[r0:r1, c0:c1]
+        ok = (np.hypot(cc * self.cell - self.x[i], rr * self.cell - self.y[i]) <= R) & e.burnable[r0:r1, c0:c1]
+        rr, cc = rr[ok], cc[ok]
+        go = self.rng.random(len(rr)) < p["p_v"] * self.s_f[i]
+        self.veg.extend((int(a), int(b), float(ti + p["tau_v"])) for a, b in zip(rr[go], cc[go]))
+
+    def take_veg(self, t1):
+        """TG1 ignitions due by t1 (removed from the pending list)."""
+        if not self.veg:
+            return []
+        due = [v for v in self.veg if v[2] <= t1]; self.veg = [v for v in self.veg if v[2] > t1]
+        return due
 
     def ember_hits(self, lx, ly, lt):
         """Embers landing at (lx, ly) at times lt. Returns the mask of embers that fell on a footprint."""
@@ -137,6 +158,8 @@ class Structures:
                 ri = min(max(int(round(self.y[i] / self.cell)), 0), ny - 1); ci = min(max(int(round(self.x[i] / self.cell)), 0), nx - 1)
                 u = float(np.asarray(e._s(ti, e.wind)[np.array([ri]), np.array([ci])])[0])
                 wf = min(1.0, max(u, 0.0) / p["u_ref"]) ** p["p_u"]
+            if p["veg_r"] > 0 and self.embers is not None:
+                self._tg1(i, ti)
             if p["kernel"] == "nist":
                 self._n1(i, ti)
             elif p["k_s"] > 0:

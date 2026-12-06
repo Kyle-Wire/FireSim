@@ -166,3 +166,16 @@ Cases fixed in `CASES.md` (44e2f7c) before `sandbox/houses_n1.py` ran. Results: 
 - **H8 N1 town: prediction failed (metric).** Timed own-neighbour correlation -0.30 (M5 -0.26); share of lit houses
   lit by a neighbour 0.88 under both; mean lost 0.90 (M5 0.88). Untimed correlation (post hoc, 30 seeds): N1 0.43, M5
   0.62. So the sandbox does not show N1 tracking neighbours better; its case rests on H7's reach, and the fires decide.
+
+## TG-S1 "garden town" (gridzip-lab PROTOCOL-FIRE A49, 6 Dec 2026): PASS
+
+TG1 = a lit house lights burnable cells within 15 m of its edge (p 0.5 x s_flame, 10 min delay). `sandbox/tg.py`,
+results `results_tg.json`, chart `a49_garden_town.png`. 8 seeds, 4 h, wind 15 m/s, gardens 30 % (GR1/TL1).
+
+- Rule 1 PASS: pace 14.6 m/min (4 m gaps), 11.2 (10 m); M5 14.0 and 10.6.
+- Rule 2 PASS: embers off, 40 m block: 0.0 % lost beyond the first row.
+- Rule 3 PASS: fire-resistant houses (s 0.1), 10 m block: 12 vs 5,092 houses lost.
+- Rule 4 PASS: no gardens, TG1 on = off bit-identical on 8 seeds; TG1 off reproduces A44 U5 house counts exactly.
+- Beside it: TG1 changes little where houses already carry the fire (4 and 10 m: 100 % and 97 % lost either way). The
+  difference is at 20 m: 415 vs 289 houses lost (+44 %). 40 m: 24 vs 26. The rules show TG1 is safe, not that it is
+  right; whether it helps is for the seven fires under a keep rule written first.
