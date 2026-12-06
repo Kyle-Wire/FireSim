@@ -1,1 +1,142 @@
-{}
+{
+ "almeda_2020": {
+  "source_share": {
+   "share_all_outlines": {
+    "lidar": 0.0,
+    "usa_structures": 0.0,
+    "fill": 1.0
+   },
+   "house_rows": {
+    "lidar": 0.0,
+    "usa_structures": 0.0,
+    "fill": 1.0
+   },
+   "house_rows_real_height": {
+    "median": null,
+    "under_2m": null,
+    "over_30m": null
+   }
+  },
+  "house_outline_filled": 1.0
+ },
+ "camp_2018": {
+  "source_share": {
+   "share_all_outlines": {
+    "lidar": 0.0,
+    "usa_structures": 0.0,
+    "fill": 1.0
+   },
+   "house_rows": {
+    "lidar": 0.0,
+    "usa_structures": 0.0,
+    "fill": 1.0
+   },
+   "house_rows_real_height": {
+    "median": null,
+    "under_2m": null,
+    "over_30m": null
+   }
+  },
+  "house_outline_filled": 1.0
+ },
+ "east_troublesome_2020": {
+  "source_share": {
+   "share_all_outlines": {
+    "lidar": 0.2857796067672611,
+    "usa_structures": 0.0,
+    "fill": 0.7142203932327389
+   },
+   "house_rows": {
+    "lidar": 0.8734065155807366,
+    "usa_structures": 0.0,
+    "fill": 0.12659348441926346
+   },
+   "house_rows_real_height": {
+    "median": 6.76,
+    "under_2m": 0.0,
+    "over_30m": 0.0
+   }
+  },
+  "house_outline_filled": 0.12659348441926346
+ },
+ "eaton_2025": {
+  "source_share": {
+   "share_all_outlines": {
+    "lidar": 0.1467379832846063,
+    "usa_structures": 0.2811257965859639,
+    "fill": 0.5721362201294298
+   },
+   "house_rows": {
+    "lidar": 0.9695948533353757,
+    "usa_structures": 0.002266983227387608,
+    "fill": 0.02813816343723673
+   },
+   "house_rows_real_height": {
+    "median": 5.63,
+    "under_2m": 0.0,
+    "over_30m": 0.000977178161644181
+   }
+  },
+  "house_outline_filled": 0.02813816343723673
+ },
+ "marshall_2021": {
+  "source_share": {
+   "share_all_outlines": {
+    "lidar": 0.10997173876113849,
+    "usa_structures": 0.18352817630071194,
+    "fill": 0.7065000849381495
+   },
+   "house_rows": {
+    "lidar": 0.961814851345639,
+    "usa_structures": 0.0,
+    "fill": 0.038185148654361
+   },
+   "house_rows_real_height": {
+    "median": 7.91,
+    "under_2m": 0.0,
+    "over_30m": 7.32493407559332e-05
+   }
+  },
+  "house_outline_filled": 0.038185148654361
+ },
+ "palisades_2025": {
+  "source_share": {
+   "share_all_outlines": {
+    "lidar": 0.07021296157400911,
+    "usa_structures": 0.2322495729638967,
+    "fill": 0.6975374654620942
+   },
+   "house_rows": {
+    "lidar": 0.9319512195121952,
+    "usa_structures": 0.0034494773519163765,
+    "fill": 0.0645993031358885
+   },
+   "house_rows_real_height": {
+    "median": 7.28,
+    "under_2m": 0.0,
+    "over_30m": 0.00756164791775311
+   }
+  },
+  "house_outline_filled": 0.0645993031358885
+ },
+ "tubbs_2017": {
+  "source_share": {
+   "share_all_outlines": {
+    "lidar": 0.25693773572421097,
+    "usa_structures": 0.0,
+    "fill": 0.743062264275789
+   },
+   "house_rows": {
+    "lidar": 0.89260477582846,
+    "usa_structures": 0.0,
+    "fill": 0.10739522417153996
+   },
+   "house_rows_real_height": {
+    "median": 6.34,
+    "under_2m": 0.0,
+    "over_30m": 0.0011942946836825223
+   }
+  },
+  "house_outline_filled": 0.10739522417153996
+ }
+}
