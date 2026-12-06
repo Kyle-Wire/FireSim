@@ -23,7 +23,7 @@ before (same rule). Then
   ndvi_anom = NDVI - median_prior;  ndmi_anom = NDMI - median_prior
   curing    = 1 - (NDVI - 0.2)/(peak - 0.2), clipped 0..1 (CWFIS form). peak = the cell's 95th percentile clear NDVI
               over the 5 years before ignition, all months (peak_ndvi); NaN where peak <= 0.3: never green, bare or paved.
-label: 0 ok, 1 cloud gap (no clear look this year), 2 water (FBFM 98, or water in half the looks), 3 snow (snow in
+label: 0 ok, 1 cloud gap (no clear look this year), 2 water (FBFM 98, outside LANDFIRE = open ocean, or water in half the looks), 3 snow (snow in
 half the looks), 4 town (FBFM 91). Values are kept under every label; the label says how to read them.
 """
 import datetime as dt, json, os, sys
@@ -163,7 +163,7 @@ def peak_ndvi(cat, g, ign, years=5, per_month=2):
 def run_fire(fz, data, runs):
     import pystac_client
     cat = pystac_client.Client.open(STAC)
-    g = grid(fz, data); fuel = g["fuel"]; land = fuel != 98; ign = g["ign"]
+    g = grid(fz, data); fuel = g["fuel"]; land = (fuel != 98) & (fuel > 0); ign = g["ign"]   # fuel < 0: outside LANDFIRE (open ocean off Palisades)
     t = dt.datetime.now()
     (ndvi, ndmi, cc, looks, snow, water, dates), days, share = year_composite(cat, g, ign, land)
     print(fz, ign.date(), "window", days, "d, clear share", round(share, 3), len(dates), "scene days", flush=True)
@@ -184,7 +184,7 @@ def run_fire(fz, data, runs):
         curing = np.where(pk > 0.3, np.clip(1 - (ndvi - 0.2) / (pk - 0.2), 0, 1), np.nan)
     label = np.zeros(fuel.shape, np.uint8)
     label[cc == 0] = 1
-    label[(fuel == 98) | ((looks > 0) & (water * 2 >= looks))] = 2
+    label[(fuel == 98) | (fuel < 0) | ((looks > 0) & (water * 2 >= looks))] = 2
     label[(looks > 0) & (snow * 2 >= looks) & (label != 2)] = 3
     label[fuel == 91] = 4
     out = os.path.join(runs, "a47_green"); os.makedirs(out, exist_ok=True)
