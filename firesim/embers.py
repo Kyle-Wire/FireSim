@@ -42,7 +42,7 @@ class Spot:
     downwind that always ignites (sandbox case S7). structures: optional `Structures`.
     """
 
-    def __init__(self, cell, fli, wind, wind_to, burnable, seed=0, step_min=60.0, fixed=None, structures=None, aloft=None, i_loft=None, fli_n=None, gate_fli=False, **kw):
+    def __init__(self, cell, fli, wind, wind_to, burnable, seed=0, step_min=60.0, fixed=None, structures=None, aloft=None, i_loft=None, fli_n=None, gate_fli=False, green=None, p_ign_green=0.0, **kw):
         bad = set(kw) - set(PRIORS)
         if bad:
             raise TypeError(f"unknown ember parameters {bad}")
@@ -59,6 +59,8 @@ class Spot:
         # rides it fully; below that the ember's wind is a vector blend with weight (I / i_loft)^(2/3)
         self.aloft = None if aloft is None else (f3(aloft[0]), f3(aloft[1])); self.i_loft = i_loft
         self.rng = np.random.default_rng(seed)
+        # protocol A51 setting LF1b: embers landing on green cells light them with chance p_ign_green (None mask = M5)
+        self.green = None if green is None else np.broadcast_to(np.asarray(green, bool), sh); self.p_ign_green = float(p_ign_green)
         self.Lt = np.empty(0); self.Lx = np.empty(0); self.Ly = np.empty(0)
         self.n_thrown = 0; self.n_spots = 0
         if structures is not None:
@@ -132,7 +134,8 @@ class Spot:
         r, c, lt = r[ok], c[ok], lt[ok]
         ok = self.burnable[r, c] & ~np.isfinite(arr[r, c])
         if self.fixed is None:
-            ok &= self.rng.random(len(r)) < p["p_ign"]
+            thr = p["p_ign"] if self.green is None else np.where(self.green[r, c], self.p_ign_green, p["p_ign"])
+            ok &= self.rng.random(len(r)) < thr
         r, c, lt = r[ok], c[ok], lt[ok]
         if veg:                                                # TG1 (A49): house-lit vegetation joins the spot list
             v = np.array(veg); vr, vc = v[:, 0].astype(int), v[:, 1].astype(int)

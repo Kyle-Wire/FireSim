@@ -107,3 +107,24 @@ house still lights its cell. This is FlamMap's convention as Moran et al. 2025 d
 |---|---|---|---|
 | U5 grass to town, U1b | U3's scene and seeds with U1b | the front crosses the town near the research pace: 1 km at 0.81 km/h is 74 min | **pass** if the median time to cross 1 km of town is 37 to 111 min (74 min +- 50 %) and houses lost under U1b >= under M5 in every seed. Predicted: pass, near 70 min (FM9 alone gives 0.86 km/h at 64 km/h; U5's wind is 54 km/h, so a little slower) |
 | U6 field in town, U1b | U2's scene and seeds with U1b | the fire does not die at the field's edge | **pass** if burned area at 3 h > 0.1 km2 (over 10 times the field) in >= 7 of 8 seeds. Predicted: pass |
+
+## Fire cycle 1 cases (answers and rules fixed 6 Dec 2026 under gridzip-lab PROTOCOL-FIRE A52, before any of F2-F4 or D1 is coded)
+
+Written in the thread "Run fire cycle 1 triage"; built and run by the FireSim thread. Each fix's switch off must give a
+result bit-identical to M5 on its scene. TG-S1 (F1, A49) already passed and is rerun unchanged at integration. Every
+case here and above is the regression suite: at integration it runs with all switches on and all off.
+
+| case | fix | scene | expected answer | pass rule |
+|---|---|---|---|---|
+| LF-S2 cured corridor, green fields, curing gate | F2 (C1 + LF1b) | LF-S1 exactly (A47), with the green tag replaced by a curing map: strip 90 % curing, fields 10 % (green) | fire runs the strip, does not creep into the green fields: φC(10 %) = 0, so green GR cells carry no herbaceous spread and embers cannot light them | **pass** if (1) outside/strip burned area <= 0.25 in >= 7 of 8 seeds; (2) head arrival 5 km down the strip within 10 % of C1-off (strip curing 90 % gives φC 1.03, so near-equal); (3) curing map all 100 % gives a bit-identical arrival grid to M5. Report beside it fields at 30 % curing (φC 0.026: predicted ratio under 0.25) and at 60 % (φC 0.56: predicted above 0.25). Predicted: pass |
+| CR-S1 tree ring around a block | F3 (CR1) | TG-S1's 20 m block, g 0.30, embers on; two runs per seed: (a) a 70 m wide ring of TU5 timber understory (CBH 2 m, CBD 0.15) from 30 to 100 m upwind of the first house column, (b) the same ring as GR1 | houses behind torching canopy get more embers and are lost more often | **pass** if (1) houses lost (a) / (b) is between 1.2 and 4 (median over 8 seeds; Knapp et al. 2021's canopy-ring direction, size my choice); (2) CR1 off: (a)/(b) equals M5's on the same seeds bit for bit; (3) with the ring 150 to 220 m away (outside 100 m), CR1 on equals CR1 off on houses lost within 2 %. Predicted: pass, ratio near 1.5 |
+| CAL-S1 house calibration recovers a planted map | F4 (S2) | 6 synthetic fires from `firesim.synth` (seeds 40-45, never used) with 2,000 houses each; truth: a house lost with p = σ(a + b·logit(lit share) + c·ln(1 + d_wild/100 m)), a −0.4, b 0.8, c −0.6; M5's lit share per house from 8 seeds | S2 fitted leave-one-fire-out recovers the map and beats one share s | **pass** if (1) refit a, b, c each within 0.15 of truth; (2) held-out bits per house lower than S1's (one share) on >= 5 of 6 fires; (3) S2 off = S1 exactly. Predicted: pass |
+| REF-S1 mis-timed outlines (D1 regression) | D1 (R-QA) | the stored A38 outline tables of Eaton and Palisades and A34's of Camp | the rule flags shapes whose stamp is shared with a different-sized outline or that shrink | **pass** if usable outlines are exactly: Eaton the 4.3 h ODA outline only; Palisades the 11.5 h ODA outline only; Camp GeoMAC 3.35 h, 9.45 h and FEDS 20.08 h (FEDS 6.95 h flagged). Matches gridzip-lab `physics/fire/a52_outline_qa.json` |
+
+Fix S2, fixed now (F4): a house's loss probability is p = σ(a + b·logit(clip(lit share, 0.01, 0.99)) + c·ln(1 + d/100 m)),
+d = distance from the house to the nearest burnable non-urban fuel cell (B2's reading), fitted by maximum likelihood on
+the DEV fires leave-one-fire-out, then on all DEV fires for the frozen candidate. Lit share = share of seeds in which the
+model lights the house (S1 uses lit/unlit per seed times s). Off: S1 with s = 0.7121.
+Fix CR1, fixed now (F3): when a cell with canopy (CBD > 0) within 100 m of a house torches or crowns, the house's ember
+count gains that cell's E3 ember output × exp(−d/50 m) for d in 30-100 m (the ring; under 30 m TG1 and M5 cover it).
+The 50 m decay is my choice, stated beside every result.

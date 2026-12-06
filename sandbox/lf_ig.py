@@ -20,11 +20,11 @@ def lf_scene():
     return fuel, strip
 
 
-def lf_run(seed, green_on, all_off=False, U=12.0, hours=6):
+def lf_run(seed, green_on, all_off=False, U=12.0, hours=6, lf1b=None):
     fuel, strip = lf_scene(); wto = np.radians(20.0)
     green = None if not green_on else (np.zeros_like(strip) if all_off else ~strip)
     F = fields(fuel, D1L1, U, wto, 0.0, 0.0, green=green)
-    sp = Spot(cell, F["fli"], U, wto, F["rate"] > 0, seed=seed)
+    sp = Spot(cell, F["fli"], U, wto, F["rate"] > 0, seed=seed, **({} if lf1b is None else dict(green=green, p_ign_green=lf1b)))
     arr, _ = arrival(F["rate"], F["heading"], F["lb"], cell, [(200, 100, 0.0, 15.0)], hours * 60.0, spot=sp)
     b = np.isfinite(arr)
     return arr, dict(strip_km2=float(b[strip].sum() * cell * cell / 1e6), outside_km2=float(b[~strip].sum() * cell * cell / 1e6),
@@ -42,6 +42,21 @@ def lf():
     h_off = np.median([r["head_5km_min"] if r["head_5km_min"] is not None else np.inf for r in off])
     p1 = sum(x <= 0.25 for x in ratio_on) >= 7; p2 = bool(np.isfinite(h_on) and np.isfinite(h_off) and abs(h_on / h_off - 1) <= 0.10); p3 = all(same)
     return dict(on=on, off=off, ratio_on=ratio_on, ratio_off=ratio_off, head_on_med_min=h_on, head_off_med_min=h_off,
+                rule1=p1, rule2=p2, rule3=p3, pass_=p1 and p2 and p3)
+
+
+def lf1b(p_green):
+    """A51: LF-S1 with LF1 + LF1b (embers light green cells with chance p_green)."""
+    on, off, same = [], [], []
+    for s in range(8):
+        a_off, r_off = lf_run(s, False); _, r_on = lf_run(s, True, lf1b=p_green); a_zero, _ = lf_run(s, True, all_off=True, lf1b=p_green)
+        on.append(r_on); off.append(r_off); same.append(bool(np.array_equal(np.nan_to_num(a_off, posinf=-1), np.nan_to_num(a_zero, posinf=-1))))
+        print("LF1b", p_green, "seed", s, r_on, same[-1], flush=True)
+    ratio_on = [r["outside_km2"] / max(r["strip_km2"], 1e-9) for r in on]
+    h_on = np.median([r["head_5km_min"] if r["head_5km_min"] is not None else np.inf for r in on])
+    h_off = np.median([r["head_5km_min"] if r["head_5km_min"] is not None else np.inf for r in off])
+    p1 = sum(x <= 0.25 for x in ratio_on) >= 7; p2 = bool(np.isfinite(h_on) and np.isfinite(h_off) and abs(h_on / h_off - 1) <= 0.10); p3 = all(same)
+    return dict(p_ign_green=p_green, on=on, ratio_on=ratio_on, head_on_med_min=h_on, head_off_med_min=h_off,
                 rule1=p1, rule2=p2, rule3=p3, pass_=p1 and p2 and p3)
 
 
@@ -77,7 +92,8 @@ def ig():
 if __name__ == "__main__":
     which = sys.argv[1:] or ["ig", "lf"]; out = json.load(open(OUT)) if os.path.exists(OUT) else {}
     for w in which:
-        out["IG-S1" if w == "ig" else "LF-S1"] = r = (ig() if w == "ig" else lf())
+        key = {"ig": "IG-S1", "lf": "LF-S1", "lf1b": "LF-S1 A51 LF1b p0", "lf1b01": "LF-S1 A51 LF1b p0.1 (not gating)"}[w]
+        out[key] = r = {"ig": ig, "lf": lf, "lf1b": lambda: lf1b(0.0), "lf1b01": lambda: lf1b(0.1)}[w]()
         if w == "ig": r["pass_"] = r["rule1"] and r["rule2"] and r["rule3"]
         json.dump(out, open(OUT, "w"), indent=1, default=float)
         print(w, json.dumps({k: v for k, v in r.items() if k not in ("on", "off", "area_ha")}, default=float), flush=True)
