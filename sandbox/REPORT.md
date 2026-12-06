@@ -204,3 +204,16 @@ already lights it through M5's flame exposure (r_f 40 m), so nearly every patche
 CC15 changes nothing measurable (median 1,158 vs 1,157). In this scene CC15 duplicates M5's flame path. On real fires,
 the A50 lead (canopy within 15 m) is mostly yard trees that LANDFIRE maps as town (FBFM 91, no CBD), so neither CC15 nor
 M5 sees them; the lever is a map of yard trees as fuel, not a new ignition rule.
+
+## LF-S2 and CAL-S1 (A52, 6 Dec 2026)
+
+LF-S2 (F2 = C1 curing coefficient + LF1b on curing < 20 %, `sandbox/lf_ig.py lf2`): **PASS** 3/3. Fields at 10 % curing:
+0.0 km2 burned outside the strip in 8 of 8 seeds (rule <= 0.25); head 97.3 vs 93.9 min median (3.6 %, rule 10 %); no
+curing map = M5 (seed 0 equal to A47's stored off run). Beside it (not gating): fields at 30 % curing 0.79-1.02 of the
+strip (predicted under 0.25: wrong); at 60 % 4.5 (predicted above 0.25: right); M5 6.3-6.7. A 100 % map (phi_C 0.99998)
+changes 226,033 cells on seed 0 and the head 111 vs 94 min: the tiny rate change moves the spot-fire draws, so seed-level
+results are not comparable across switches; only seed medians are.
+
+CAL-S1 (F4 = S2, `sandbox/cal.py`, `firesim/house_cal.py`): **PASS** 3/3. Full fit (-0.446, 0.812, -0.456) vs truth
+(-0.4, 0.8, -0.6): all within 0.15 (c by 0.144, narrowly). Held-out bits per house S2 below S1 on 6 of 6 fires
+(0.147-0.446 vs 0.196-0.506). S2 off = S1. Wind 10 m/s, D1L1, 4 h, synth seeds 40-45 are stated choices.
