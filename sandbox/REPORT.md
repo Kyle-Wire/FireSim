@@ -217,3 +217,21 @@ results are not comparable across switches; only seed medians are.
 CAL-S1 (F4 = S2, `sandbox/cal.py`, `firesim/house_cal.py`): **PASS** 3/3. Full fit (-0.446, 0.812, -0.456) vs truth
 (-0.4, 0.8, -0.6): all within 0.15 (c by 0.144, narrowly). Held-out bits per house S2 below S1 on 6 of 6 fires
 (0.147-0.446 vs 0.196-0.506). S2 off = S1. Wind 10 m/s, D1L1, 4 h, synth seeds 40-45 are stated choices.
+
+## M6 regression (A52 section 3 stage 2, 6 Dec 2026): all off = M5; all on recorded
+
+`sandbox/regress_m6.py` (results_regress_m6.json) plus reruns of the older runners in a scratch copy (stored JSON
+compared field by field).
+- **All off = M5, exactly:** A44 U5 house counts (8 seeds); TG-S1 M5 10 m runs (8 seeds); LF-S1 off seed 0;
+  results_wui.json (S6-S13b), results_houses.json (H1-H6), results_synth.json (Y1-Y5): 0 differing fields. S1-S5
+  (run.py, no stored JSON) print as in the REPORT's history: S1, S5 pass; S2-S4 fail at 10 m as recorded on 23 Nov
+  (they pass at 5 m); S13 fails as recorded (F5, a test of the wrong thing).
+- **All on (TG1 + CR1; F2 needs a curing map and F4 acts at scoring, so neither enters these scenes):**
+  TG-S1 10 and 20 m with CR1 added equals TG1 alone (no canopy: CR1 inert, checked). CR-S1 with TG1 + CR1, 4 seeds:
+  (a)/(b) median 1.32 (CR1 alone 1.70; still inside 1.2-4). U5/U6 with TG1: unchanged (town is FM9 there and fully
+  burnt either way). H5 (houses with embers): mean lost 0.876 -> 0.872, median r -0.264 -> -0.258, p10 r -0.408 ->
+  -0.422; H1-H4, H6 unchanged (no burnable cells near the houses).
+- Not run, with reasons: LF-S2 with TG1 + CR1 (no houses in that scene; both act only through a Structures object, so
+  it equals curing alone by construction); CC-S1 (F5 dropped from cycle 1); closed cases with curing on (no map in them).
+- Note for the real-fire curing map (triage thread): LF-S2's 30 % fields still carried fire (0.79-1.02 of the strip),
+  so the Landsat curing estimate between 20 and 40 % matters most; error there moves fire most.
