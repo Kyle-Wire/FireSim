@@ -111,6 +111,53 @@ class Structures:
         go = self.rng.random(len(rr)) < p["p_v"] * self.s_f[i]
         self.veg.extend((int(a), int(b), float(ti + p["tau_v"])) for a, b in zip(rr[go], cc[go]))
 
+    def ring_embers(self, rows, cols, lam, times, d_in=30.0, d_out=100.0, d_e=50.0):
+        """Protocol A52 fix F3 (CR1): torching canopy cells (rows, cols) with E3 ember output lam add embers to houses
+        30-100 m away (edge distance), expected lam x exp(-d / 50 m) each; each lights with chance p_e x s_ember."""
+        pts = np.c_[cols * self.cell, rows * self.cell]
+        near = self.tree.query_ball_point(pts, d_out + self.rmax)
+        k = np.repeat(np.arange(len(pts)), [len(v) for v in near])
+        if not len(k):
+            return
+        j = np.concatenate([np.asarray(v, int) for v in near if len(v)])
+        d = np.hypot(pts[k, 0] - self.x[j], pts[k, 1] - self.y[j]) - self.rad[j]
+        mu = np.where((d >= d_in) & (d <= d_out), lam[k] * np.exp(-d / d_e), 0.0)
+        n = self.rng.poisson(mu)
+        hit = n > 0
+        if not hit.any():
+            return
+        jj, nn, tt = j[hit], n[hit], times[k][hit]
+        p = 1.0 - (1.0 - np.clip(self.p["p_e"] * self.s_e[jj], 0, 1)) ** nn
+        ok = (self.rng.random(len(jj)) < p) & ~np.isfinite(self.t_ign[jj])
+        for a, b in zip(jj[ok], tt[ok]):
+            self._sched(a, b + self.p["tau_e"], EMBER)
+
+    def close_canopy(self, rows, cols, lam, flame, times, reach=15.0):
+        """Protocol A52c fix F5 (CC15): a torching canopy cell whose edge is within 15 m of a house's edge lights it if
+        that distance is at most the cell's flame length; otherwise it adds its E3 embers (lam) to the house."""
+        pts = np.c_[cols * self.cell, rows * self.cell]
+        near = self.tree.query_ball_point(pts, reach + self.rmax + self.cell)
+        k = np.repeat(np.arange(len(pts)), [len(v) for v in near])
+        if not len(k):
+            return
+        j = np.concatenate([np.asarray(v, int) for v in near if len(v)])
+        dx = np.maximum(np.abs(pts[k, 0] - self.x[j]) - self.cell / 2, 0.0); dy = np.maximum(np.abs(pts[k, 1] - self.y[j]) - self.cell / 2, 0.0)
+        d = np.maximum(np.hypot(dx, dy) - self.rad[j], 0.0)           # cell edge to house edge
+        inr = d <= reach
+        k, j, d = k[inr], j[inr], d[inr]
+        unlit = ~np.isfinite(self.t_ign[j])
+        touch = (d <= flame[k]) & unlit
+        for a, b in zip(j[touch], times[k][touch]):
+            self._sched(a, b, FLAME)
+        e = ~touch & unlit
+        if e.any():
+            n = self.rng.poisson(lam[k][e]); jj = j[e]; tt = times[k][e]
+            h = n > 0
+            p = 1.0 - (1.0 - np.clip(self.p["p_e"] * self.s_e[jj[h]], 0, 1)) ** n[h]
+            ok = self.rng.random(int(h.sum())) < p
+            for a, b in zip(jj[h][ok], tt[h][ok]):
+                self._sched(a, b + self.p["tau_e"], EMBER)
+
     def take_veg(self, t1):
         """TG1 ignitions due by t1 (removed from the pending list)."""
         if not self.veg:

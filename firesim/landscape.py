@@ -38,7 +38,7 @@ CONIFER_TIMBER = (161, 162, 163, 164, 165, 181, 183, 184, 185, 187, 188)
 
 def fields(fuel_number, moist, wind_20ft, wind_to, slope_tan, upslope, canopy_cover=None, canopy_height=None,
            cbh=None, cbd=None, crown_ratio=0.4, fmc=100.0, z_max=8.0, crown=True, crown_rate="r91", green=None,
-           green_moist=(1.20, 1.20)):
+           green_moist=(1.20, 1.20), curing=None):
     """All inputs (ny, nx) arrays or scalars; wind_20ft in m/s. moist: (1h, 10h, 100h, herb, woody) fractions.
     Returns dict of (ny, nx) arrays: rate (head, m/min), heading (rad), lb, flame (m), fli (kW/m), kind (0 none,
     1 surface, 2 passive crown, 3 active crown), plus r0 and midflame wind.
@@ -47,7 +47,9 @@ def fields(fuel_number, moist, wind_20ft, wind_to, slope_tan, upslope, canopy_co
     "cruz05c": protocol A26 setting C2, the same rate in conifer timber cells only (CONIFER_TIMBER), its wind, moisture
     and CBD held at the edges of the range it was fitted on (U10 5-32 km/h, EFFM 7-12 %, CBD 0.12-0.48).
     green: protocol A47 setting LF1, a boolean (ny, nx) mask of cells whose live herb and woody moisture are green_moist
-    instead of moist[3:5] (Scott and Burgan dynamic curing then cures less herb load). None or all-false: as before."""
+    instead of moist[3:5] (Scott and Burgan dynamic curing then cures less herb load). None or all-false: as before.
+    curing: protocol A52 fix F2 (C1), grass curing in % per cell; the no-wind rate of GR and GS cells is multiplied by
+    `curing.phi_c` (0 below 20 %). None: as before (bit-identical)."""
     fn = np.asarray(fuel_number)
     shp = fn.shape
     bc = lambda v: np.broadcast_to(np.asarray(v, float), shp)
@@ -70,6 +72,10 @@ def fields(fuel_number, moist, wind_20ft, wind_to, slope_tan, upslope, canopy_co
             m = (fn == num) if gm is None else ((fn == num) & (gm == is_green))
             r0[m] = s["r0_ft_min"]; C[m] = s["C"]; B[m] = s["B"]; E[m] = s["E"]; ratio[m] = s["beta_ratio"]
             beta[m] = s["beta"]; hpa[m] = s["hpa_btu"]; depth[m] = f.depth; sig[m] = s["sigma"]
+    if curing is not None:
+        from .curing import phi_c, GRASS_MODELS
+        g = np.isin(fn, GRASS_MODELS)
+        r0 = np.where(g, r0 * phi_c(bc(curing)), r0)
     # midflame wind
     f_fill = crown_ratio * cc / 3.0
     hft = np.maximum(ch / FT, 1e-6)

@@ -60,6 +60,42 @@ def lf1b(p_green):
                 rule1=p1, rule2=p2, rule3=p3, pass_=p1 and p2 and p3)
 
 
+def lf2_run(seed, field_curing, strip_curing=90.0, U=12.0, hours=6):
+    """A52 F2: C1 curing map + LF1b (embers do not light cells with curing < 20 %)."""
+    fuel, strip = lf_scene(); wto = np.radians(20.0)
+    cur = np.where(strip, strip_curing, field_curing).astype(float)
+    F = fields(fuel, D1L1, U, wto, 0.0, 0.0, curing=cur)
+    sp = Spot(cell, F["fli"], U, wto, F["rate"] > 0, seed=seed, green=cur < 20.0, p_ign_green=0.0)
+    arr, _ = arrival(F["rate"], F["heading"], F["lb"], cell, [(200, 100, 0.0, 15.0)], hours * 60.0, spot=sp)
+    b = np.isfinite(arr)
+    return arr, dict(strip_km2=float(b[strip].sum() * cell * cell / 1e6), outside_km2=float(b[~strip].sum() * cell * cell / 1e6),
+                     head_5km_min=float(np.nanmin(np.where(np.isfinite(arr[180:220, 600]), arr[180:220, 600], np.nan))) if b[180:220, 600].any() else None)
+
+
+def lf2():
+    """Sandbox LF-S2 (FireSim sandbox/CASES.md cycle 1, A52 F2, amended f7bcff8). C1-off runs are A47's LF-S1 'off' runs
+    (same seeds, same M5 code path; seed 0 re-run here and checked equal). Side readings (not gating): fields 30 % and
+    60 % at seeds 0-3, the 100 % map at seed 0."""
+    prev = json.load(open(OUT))["LF-S1"]["off"]
+    res = {"fields_10": [], "fields_30": [], "fields_60": []}
+    _, r0 = lf_run(0, False); same = r0 == prev[0]
+    a100, r100 = lf2_run(0, 100.0, strip_curing=100.0); a_m5, _ = lf_run(0, False)
+    d100 = dict(r100, cells_differ=int((np.nan_to_num(a100, posinf=-1) != np.nan_to_num(a_m5, posinf=-1)).sum()))
+    for s in range(8):
+        res["fields_10"].append(lf2_run(s, 10.0)[1])
+        if s < 4:
+            res["fields_30"].append(lf2_run(s, 30.0)[1]); res["fields_60"].append(lf2_run(s, 60.0)[1])
+        print("LF-S2 seed", s, {k: v[-1] for k, v in res.items() if v}, flush=True)
+    ratio = lambda rows: [r["outside_km2"] / max(r["strip_km2"], 1e-9) for r in rows]
+    hmed = lambda rows: float(np.median([r["head_5km_min"] if r["head_5km_min"] is not None else np.inf for r in rows]))
+    r10 = ratio(res["fields_10"])
+    p1 = sum(x <= 0.25 for x in r10) >= 7; h_on, h_off = hmed(res["fields_10"]), hmed(prev)
+    p2 = bool(np.isfinite(h_on) and np.isfinite(h_off) and abs(h_on / h_off - 1) <= 0.10); p3 = bool(same)
+    return dict(runs=res, ratio_fields10=r10, ratio_fields30=ratio(res["fields_30"]), ratio_fields60=ratio(res["fields_60"]),
+                ratio_off=ratio(prev), head_on_med_min=h_on, head_off_med_min=h_off, map100_vs_m5_seed0=d100,
+                rule1=p1, rule2=p2, rule3=p3, pass_=p1 and p2 and p3)
+
+
 def ig_scene(continuous=False):
     n = 200; fuel = np.full((n, n), GR2 if continuous else TOWN)
     if not continuous:
@@ -92,8 +128,8 @@ def ig():
 if __name__ == "__main__":
     which = sys.argv[1:] or ["ig", "lf"]; out = json.load(open(OUT)) if os.path.exists(OUT) else {}
     for w in which:
-        key = {"ig": "IG-S1", "lf": "LF-S1", "lf1b": "LF-S1 A51 LF1b p0", "lf1b01": "LF-S1 A51 LF1b p0.1 (not gating)"}[w]
-        out[key] = r = {"ig": ig, "lf": lf, "lf1b": lambda: lf1b(0.0), "lf1b01": lambda: lf1b(0.1)}[w]()
+        key = {"ig": "IG-S1", "lf": "LF-S1", "lf1b": "LF-S1 A51 LF1b p0", "lf1b01": "LF-S1 A51 LF1b p0.1 (not gating)", "lf2": "LF-S2 A52 F2"}[w]
+        out[key] = r = {"ig": ig, "lf": lf, "lf1b": lambda: lf1b(0.0), "lf1b01": lambda: lf1b(0.1), "lf2": lf2}[w]()
         if w == "ig": r["pass_"] = r["rule1"] and r["rule2"] and r["rule3"]
         json.dump(out, open(OUT, "w"), indent=1, default=float)
         print(w, json.dumps({k: v for k, v in r.items() if k not in ("on", "off", "area_ha")}, default=float), flush=True)

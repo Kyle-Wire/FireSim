@@ -42,7 +42,7 @@ class Spot:
     downwind that always ignites (sandbox case S7). structures: optional `Structures`.
     """
 
-    def __init__(self, cell, fli, wind, wind_to, burnable, seed=0, step_min=60.0, fixed=None, structures=None, aloft=None, i_loft=None, fli_n=None, gate_fli=False, green=None, p_ign_green=0.0, **kw):
+    def __init__(self, cell, fli, wind, wind_to, burnable, seed=0, step_min=60.0, fixed=None, structures=None, aloft=None, i_loft=None, fli_n=None, gate_fli=False, green=None, p_ign_green=0.0, cr1=None, cc15=None, **kw):
         bad = set(kw) - set(PRIORS)
         if bad:
             raise TypeError(f"unknown ember parameters {bad}")
@@ -63,6 +63,10 @@ class Spot:
         self.green = None if green is None else np.broadcast_to(np.asarray(green, bool), sh); self.p_ign_green = float(p_ign_green)
         self.Lt = np.empty(0); self.Lx = np.empty(0); self.Ly = np.empty(0)
         self.n_thrown = 0; self.n_spots = 0
+        # protocol A52 fix F3 (CR1): dict(kind=(ny, nx) or (T, ny, nx) or function, cbd=(ny, nx)); None = M5
+        # protocol A52c fix F5 (CC15): dict(kind=..., cbd=(ny, nx), flame=... m); None = M5
+        self.cc15 = None if cc15 is None else dict(kind=f3(cc15["kind"]), flame=f3(cc15["flame"]), cbd=np.broadcast_to(np.asarray(cc15["cbd"], np.float64), sh))
+        self.cr1 = None if cr1 is None else dict(kind=f3(cr1["kind"]), cbd=np.broadcast_to(np.asarray(cr1["cbd"], np.float64), sh))
         if structures is not None:
             structures.embers = self
 
@@ -117,6 +121,14 @@ class Spot:
             i_n = i_mw if self.fli_n is None else self._s(t0, self.fli_n)[rows, cols] / 1000.0
             lam = np.where((i_mw if self.gate_fli else i_n) * 1000.0 >= p["fli_min"], p["gen"] * i_n * self.cell ** 2, 0.0)
             self.emit(rows, cols, arr[rows, cols], i_mw, self.rng.poisson(lam))
+            if self.cr1 is not None and self.st is not None and self.st.n:
+                k = (self._s(t0, self.cr1["kind"])[rows, cols] >= 2) & (self.cr1["cbd"][rows, cols] > 0) & (lam > 0)
+                if k.any():
+                    self.st.ring_embers(rows[k], cols[k], lam[k], arr[rows[k], cols[k]])
+            if self.cc15 is not None and self.st is not None and self.st.n:
+                k = (self._s(t0, self.cc15["kind"])[rows, cols] >= 2) & (self.cc15["cbd"][rows, cols] > 0)
+                if k.any():
+                    self.st.close_canopy(rows[k], cols[k], lam[k], self._s(t0, self.cc15["flame"])[rows[k], cols[k]], arr[rows[k], cols[k]])
         if self.st is not None:
             self.st.step(t0, t1, rows, cols, i_mw)
         veg = self.st.take_veg(t1) if self.st is not None else []

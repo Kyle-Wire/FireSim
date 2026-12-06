@@ -190,3 +190,17 @@ LF1b = embers that land on green cells light them with chance p_ign_green (defau
   beyond 300 m. Distant spot fires are gone; what is left is the fire creeping sideways into green grass, pushed by the
   wind's 20-degree cross component. Green GR2 (herb 120 %) still carries fire slowly in 12 m/s wind. Whether that is
   wrong is a question for real fires, not a reason to move the rule.
+
+## Fire cycle 1 sandboxes (A52), CR-S1 and CC-S1 (6 Dec 2026)
+
+CR-S1 (F3 CR1, `sandbox/cr.py`, `results_cr.json`): **PASS** 3/3 as written. (a)/(b) houses lost median 1.70 (rule
+1.2-4); CR1 off is the M5 path; ring at 150-220 m: on = off exactly. Beside it: with CR1 off the ratio is already 1.47
+(the torching TU5 ring alone, via M5's flame and ember steps). CR1 itself adds about 8 % (median 472 vs 438 houses lost
+in (a)). Canopy CC 50 % and height 10 m are stated choices.
+
+CC-S1 (F5 CC15, `sandbox/cc.py`, `results_cc.json`): **FAIL** rule 1. (a)/(b) median 5.04, above the 1.2-4 band; rule 2
+and 3 pass (CBH 20 m: on = off exactly). With CC15 off the ratio is 5.17: the burning TU5 patch 3-13 m from the house
+already lights it through M5's flame exposure (r_f 40 m), so nearly every patched-column house is lost either way and
+CC15 changes nothing measurable (median 1,158 vs 1,157). In this scene CC15 duplicates M5's flame path. On real fires,
+the A50 lead (canopy within 15 m) is mostly yard trees that LANDFIRE maps as town (FBFM 91, no CBD), so neither CC15 nor
+M5 sees them; the lever is a map of yard trees as fuel, not a new ignition rule.
