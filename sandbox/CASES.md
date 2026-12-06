@@ -128,3 +128,12 @@ model lights the house (S1 uses lit/unlit per seed times s). Off: S1 with s = 0.
 Fix CR1, fixed now (F3): when a cell with canopy (CBD > 0) within 100 m of a house torches or crowns, the house's ember
 count gains that cell's E3 ember output × exp(−d/50 m) for d in 30-100 m (the ring; under 30 m TG1 and M5 cover it).
 The 50 m decay is my choice, stated beside every result.
+
+### LF-S2 amendment (6 Dec 2026, 9:45 AM ET, before LF-S2 runs; FireSim thread's check of the numbers)
+- The φC values written above were wrong. With φC = 1.036 / (1 + 103.989 e^(−0.0996 (C − 20))): φC(90) = 0.944 (not
+  1.03), φC(60) = 0.353 (not 0.56), φC(30) = 0.026 (right). Rule 2 (head within 10 % of C1-off) stands as written. The
+  60 % report line's prediction becomes "uncertain" (was "above 0.25").
+- Rule 3 becomes: **no curing map** gives a bit-identical arrival grid to M5. φC(100) = 0.99999, so a 100 % map cannot
+  be bit-identical; its difference from M5 is reported beside the result, not scored.
+- Recorded choice (FireSim thread): φC multiplies the rate on GR (101-109) and GS (121-124) cells only; LF1b uses
+  C < 20 % on any burnable cell.
