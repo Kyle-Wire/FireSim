@@ -179,3 +179,14 @@ results `results_tg.json`, chart `a49_garden_town.png`. 8 seeds, 4 h, wind 15 m/
 - Beside it: TG1 changes little where houses already carry the fire (4 and 10 m: 100 % and 97 % lost either way). The
   difference is at 20 m: 415 vs 289 houses lost (+44 %). 40 m: 24 vs 26. The rules show TG1 is safe, not that it is
   right; whether it helps is for the seven fires under a keep rule written first.
+
+## LF-S1 re-test with LF1b (gridzip-lab PROTOCOL-FIRE A51, 6 Dec 2026): FAIL on rule 1
+
+LF1b = embers that land on green cells light them with chance p_ign_green (default off, bit-identical). `sandbox/lf_ig.py lf1b lf1b01`.
+- p = 0: outside/strip 0.31-0.35 (A47 LF1 alone 0.52-0.63; LF1 off 6.3-6.7), rule 1 (<= 0.25 in 7 of 8) FAIL; head 95 vs
+  94 min PASS; all-false mask bit-identical PASS.
+- p = 0.1 (not gating): 0.39-0.51.
+- Where the rest burns (seed 0, p = 0): 0.42 km2 within 50 m of the strip, 0.36 at 50-100 m, 0.18 at 100-300 m, none
+  beyond 300 m. Distant spot fires are gone; what is left is the fire creeping sideways into green grass, pushed by the
+  wind's 20-degree cross component. Green GR2 (herb 120 %) still carries fire slowly in 12 m/s wind. Whether that is
+  wrong is a question for real fires, not a reason to move the rule.
