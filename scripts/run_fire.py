@@ -34,6 +34,9 @@ ap.add_argument("--fuel-disturbance", choices=("ads",), help="protocol A32 setti
 ap.add_argument("--urban-fuel", choices=("fm9", "fm9n"), help="protocol A43 setting U1: fm9 = FBFM 91 cells on LANDFIRE Developed-Low/-Medium/-Open Space burn as Anderson FM9; A44 setting U1b: fm9n = the same, but embers cannot light those cells (FlamMap's convention, Moran et al. 2025); omitted = towns non-burnable (M5)")
 ap.add_argument("--neighbour-kernel", choices=["exp", "nist"], default="exp", help="protocol A41: house-to-house step; exp = M5, nist = setting N1")
 ap.add_argument("--house-survival", type=float, help="protocol A35 setting S1: P(loss | lit) = s for every house (M5: 0.7121, fitted on the four calibration fires); omitted = every lit house lost")
+ap.add_argument("--tg1", action="store_true", help="protocol A52 fix F1 (A49 TG1): a lit house lights burnable cells within 15 m")
+ap.add_argument("--curing", help="protocol A52 fix F2 (C1 + LF1b): npz with key curing (%%) on the fire's 30 m grid; grass rate x phi_C, embers do not light cells under 20 %%")
+ap.add_argument("--cr1", action="store_true", help="protocol A52 fix F3 (CR1): torching canopy 30-100 m from a house adds embers to it")
 ap.add_argument("--road-cross", type=float, help="protocol A8 road rule R1: flame length (m) at which thin road lines burn; omitted = rule off")
 a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
@@ -63,6 +66,9 @@ if a.ember_wind != "surface":
 if a.road_cross is not None:
     fire.use_roads(a.road_cross)
     print(f"road rule R1 on: {int(fire.thin.sum())} thin cells, L_cross {a.road_cross} m", flush=True)
+if a.curing:
+    fire.use_curing(a.curing)
+    print(f"curing C1 on: {a.curing}, cells under 20 %: {int((fire.curing < 20).sum())}", flush=True)
 params = json.load(open(a.params)) if a.params else {}
 print(f"grid {fire.ny} x {fire.nx} at {fire.cell} m, grid north is {fire.convergence:.1f} deg clockwise of true north", flush=True)
 for h in range(0, fire.hours, 3):
@@ -125,10 +131,17 @@ for seed in range(a.seed_start, a.seed_start + a.seeds):
         sp = Spot(fire.cell, fire.lookup("fli", **kw), *ewind,
                   burnable, seed=seed, structures=st, gen=0.0, **ekw)
     else:
-        st = Structures(bx, by, barea, fire.cell, seed=seed, **{**params.get("houses", {}), "kernel": a.neighbour_kernel})
+        st = Structures(bx, by, barea, fire.cell, seed=seed, **{**params.get("houses", {}), "kernel": a.neighbour_kernel,
+                                                              **({"veg_r": 15.0} if a.tg1 else {})})
+        up = lambda a_: np.repeat(np.repeat(a_, fire.k, 0), fire.k, 1)
+        fx = {}
+        if a.curing:
+            fx.update(green=up(fire.curing < 20.0), p_ign_green=0.0)
+        if a.cr1:
+            fx.update(cr1=dict(kind=fire.lookup("kind", **kw), cbd=up((fire.cbd > 0).astype(np.float32))))
         sp = Spot(fire.cell, fire.lookup("fli", **kw), *ewind,
                   burnable, seed=seed, structures=st, **ekw, **params.get("embers", {}),
-                  fli_n=ember_n(), gate_fli=a.ember_source == "mass")
+                  fli_n=ember_n(), gate_fli=a.ember_source == "mass", **fx)
     live = {}                                              # the arrival so far, kept for a partial result if the cap stops seed 0
     def watched(t0_, t1_, arr_, phi_, r_, c_, sp=sp, state={"h": -1}):
         live.update(arr=arr_, t=t1_, embers=int(sp.n_thrown), spots=int(sp.n_spots))

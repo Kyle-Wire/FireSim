@@ -99,6 +99,13 @@ class Fire:
         self.fuel_road = self.fuel; self.urban_fuel = kind; self._cache = {}; self._coarse = {}
         return st
 
+    def use_curing(self, path):
+        """Protocol A52 fix F2 (C1): grass curing in % on this fire's 30 m grid (npz key "curing", row 0 = south, same
+        shape as the fuel grid; NaN = no reading, treated as fully cured, M5)."""
+        c = np.load(path)["curing"].astype(np.float64)
+        assert c.shape == self.fuel.shape, f"curing grid {c.shape} != fuel grid {self.fuel.shape}"
+        self.curing = np.where(np.isfinite(c), c, 100.0); self._cache = {}; self._coarse = {}
+
     def use_crown_rate(self, name):
         """Protocol A25 setting C1: "cruz05" uses the Cruz et al. 2005 crown fire rate once a cell torches."""
         self.crown_rate = str(name); self._cache = {}; self._coarse = {}
@@ -234,7 +241,8 @@ class Fire:
         if key not in self._coarse:
             sp, to = self.wind(h, wind_scale, wind_turn)
             m = self.moist[h]; m = (m[0] + moist_add, m[1] + moist_add, m[2] + moist_add, m[3], m[4])
-            F = fields(self.fuel_road, m, sp, to, self.tan, self.upslope, self.cc, self.ch, self.cbh, self.cbd, crown=crown, crown_rate=self.crown_rate)
+            F = fields(self.fuel_road, m, sp, to, self.tan, self.upslope, self.cc, self.ch, self.cbh, self.cbd, crown=crown, crown_rate=self.crown_rate,
+                       **({} if getattr(self, "curing", None) is None else dict(curing=self.curing)))
             if self.l_cross is not None:
                 from .landscape import road_gate
                 F = road_gate(F, self.thin, self.l_cross)
