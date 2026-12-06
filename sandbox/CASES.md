@@ -137,3 +137,14 @@ The 50 m decay is my choice, stated beside every result.
   be bit-identical; its difference from M5 is reported beside the result, not scored.
 - Recorded choice (FireSim thread): φC multiplies the rate on GR (101-109) and GS (121-124) cells only; LF1b uses
   C < 20 % on any burnable cell.
+
+### F5 CC15 (answers and rules fixed 6 Dec 2026, 10:35 AM ET, under PROTOCOL-FIRE A52c, before CC15 is coded)
+Lead: A50 house search, canopy cover within 15 m of the footprint (held out 7/7, sign 5/7, on M5 and U1b offsets).
+Kept separate from CR1 because CR-S1's rule was fixed and is running; CR1 stays 30-100 m.
+Fix CC15: when a canopy cell (CBD > 0) whose edge lies within 15 m of a house torches or crowns, the house lights if
+the edge-to-edge distance is at most that cell's flame length as FireSim already computes it for crown fire; otherwise
+the cell adds its E3 ember output to the house unchanged by distance. Off: bit-identical to M5.
+
+| case | scene | expected answer | pass rule |
+|---|---|---|---|
+| CC-S1 trees at the house | TG-S1's 20 m block, g 0.30, embers on, TG1 off; per seed two runs: (a) every second house column has a 10 m wide TU5 canopy patch (CBH 2 m, CBD 0.15) 3 to 13 m upwind of each house, (b) the same patches as GR1 | houses with a torching tree beside them are lost more | **pass** if (1) houses lost in patched columns (a)/(b) between 1.2 and 4 (median over 8 seeds); (2) CC15 off equals M5 bit for bit on (a); (3) with CBH raised to 20 m (no torching), CC15 on equals off on houses lost within 2 %. Predicted: pass, ratio near 1.6 |
