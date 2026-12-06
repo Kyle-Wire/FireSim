@@ -1,0 +1,26 @@
+{
+ "fire": "east_troublesome_2020",
+ "targets": 5011,
+ "with_height": 5000,
+ "share": 0.9978048293753742,
+ "projects": [
+  {
+   "project": "CO_NWCO_2_2020",
+   "tiles": 261,
+   "seconds": 658,
+   "heights_so_far": 4933
+  },
+  {
+   "project": "ARRA-CO_GrandCo_2010",
+   "tiles": 36,
+   "seconds": 62,
+   "heights_so_far": 5000
+  },
+  {
+   "project": "CO_DRCOG_3_2020",
+   "tiles": 11,
+   "seconds": 13,
+   "heights_so_far": 5000
+  }
+ ]
+}

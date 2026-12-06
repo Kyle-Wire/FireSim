@@ -1,0 +1,20 @@
+{
+ "fire": "eaton_2025",
+ "targets": 66495,
+ "with_height": 65348,
+ "share": 0.9827505827505828,
+ "projects": [
+  {
+   "project": "USGS_LPC_CA_LosAngeles_2016_LAS_2018",
+   "tiles": 152,
+   "seconds": 436,
+   "heights_so_far": 65348
+  },
+  {
+   "project": "USGS_LPC_CA_SoCal_Wildfires_B1_2018_LAS_2019",
+   "tiles": 61,
+   "seconds": 49,
+   "heights_so_far": 65348
+  }
+ ]
+}

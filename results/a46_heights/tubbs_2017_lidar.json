@@ -1,0 +1,36 @@
+{
+ "fire": "tubbs_2017",
+ "targets": 42033,
+ "with_height": 38831,
+ "share": 0.9238217590940452,
+ "projects": [
+  {
+   "project": "USGS_LPC_CA_Sonoma_A2_2013_LAS_2017",
+   "tiles": 316,
+   "tiles_lost": 0,
+   "seconds": 1479,
+   "heights_so_far": 6722
+  },
+  {
+   "project": "USGS_LPC_CA_Sonoma_A4_2013_LAS_2017",
+   "tiles": 157,
+   "tiles_lost": 0,
+   "seconds": 665,
+   "heights_so_far": 38831
+  },
+  {
+   "project": "USGS_LPC_CA_Sonoma_A3_2013_LAS_2017",
+   "tiles": 0,
+   "tiles_lost": 0,
+   "seconds": 0,
+   "heights_so_far": 38831
+  },
+  {
+   "project": "USGS_LPC_CA_LakeCounty_2015_LAS_2017",
+   "tiles": 4,
+   "tiles_lost": 0,
+   "seconds": 12,
+   "heights_so_far": 38831
+  }
+ ]
+}

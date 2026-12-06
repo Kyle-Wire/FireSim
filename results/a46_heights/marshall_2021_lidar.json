@@ -1,0 +1,26 @@
+{
+ "fire": "marshall_2021",
+ "targets": 14245,
+ "with_height": 14242,
+ "share": 0.9997893997893997,
+ "projects": [
+  {
+   "project": "CO_DRCOG_1_2020",
+   "tiles": 161,
+   "seconds": 393,
+   "heights_so_far": 7829
+  },
+  {
+   "project": "CO_DRCOG_2_2020",
+   "tiles": 76,
+   "seconds": 171,
+   "heights_so_far": 14222
+  },
+  {
+   "project": "USGS_LPC_CO_SoPlatteRiver_Lot5_2013_LAS_2015",
+   "tiles": 18,
+   "seconds": 41,
+   "heights_so_far": 14242
+  }
+ ]
+}

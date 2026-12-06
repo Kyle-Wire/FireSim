@@ -1,0 +1,20 @@
+{
+ "fire": "palisades_2025",
+ "targets": 30599,
+ "with_height": 29020,
+ "share": 0.9483970064381189,
+ "projects": [
+  {
+   "project": "USGS_LPC_CA_LosAngeles_2016_LAS_2018",
+   "tiles": 229,
+   "seconds": 602,
+   "heights_so_far": 29020
+  },
+  {
+   "project": "USGS_LPC_CA_SoCal_Wildfires_B3_2018_LAS_2019",
+   "tiles": 35,
+   "seconds": 29,
+   "heights_so_far": 29020
+  }
+ ]
+}
