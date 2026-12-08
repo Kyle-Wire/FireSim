@@ -1,0 +1,15 @@
+marshall_2021 houses 14194
+east_troublesome_2020 houses 5648
+tubbs_2017 houses 32832
+camp_2018 houses 29948
+almeda_2020 houses 14976
+eaton_2025 houses 65285
+palisades_2025 houses 28700
+marshall_2021 {"n": 14194, "destroyed": 1196, "a": -0.8454, "b": 0.1589, "c": -0.8095, "s": 0.452, "S2_bits": 0.3795, "S1_bits": 0.2831, "own_rate_bits": 0.417, "S2_auc": 0.8882, "S1_auc": 0.8789, "S2_sum_p": 2276.058, "S1_sum_p": 786.141}
+east_troublesome_2020 {"n": 5648, "destroyed": 618, "a": -0.8001, "b": 0.1748, "c": -0.9731, "s": 0.459, "S2_bits": 0.509, "S1_bits": 0.8038, "own_rate_bits": 0.4982, "S2_auc": 0.5886, "S1_auc": 0.5303, "S2_sum_p": 946.8817, "S1_sum_p": 47.277}
+tubbs_2017 {"n": 32832, "destroyed": 5185, "a": -0.8217, "b": 0.1764, "c": -0.9266, "s": 0.459, "S2_bits": 0.544, "S1_bits": 0.5219, "own_rate_bits": 0.6293, "S2_auc": 0.7829, "S1_auc": 0.811, "S2_sum_p": 6856.2735, "S1_sum_p": 4774.6901}
+camp_2018 {"n": 29948, "destroyed": 16493, "a": -1.5621, "b": 0.1365, "c": -0.1, "s": 0.33, "S2_bits": 1.4018, "S1_bits": 1.5639, "own_rate_bits": 0.9926, "S2_auc": 0.7679, "S1_auc": 0.7655, "S2_sum_p": 5284.0062, "S1_sum_p": 4694.2087}
+almeda_2020 {"n": 14976, "destroyed": 2402, "a": -0.7581, "b": 0.1999, "c": -1.1958, "s": 0.45, "S2_bits": 0.71, "S1_bits": 0.8142, "own_rate_bits": 0.6352, "S2_auc": 0.3543, "S1_auc": 0.4279, "S2_sum_p": 2670.3771, "S1_sum_p": 1343.25}
+eaton_2025 {"n": 65285, "destroyed": 9419, "a": -0.7388, "b": 0.3001, "c": -0.3504, "s": 0.644, "S2_bits": 1.0933, "S1_bits": 1.2684, "own_rate_bits": 0.5953, "S2_auc": 0.4878, "S1_auc": 0.4128, "S2_sum_p": 32374.277, "S1_sum_p": 35422.0125}
+palisades_2025 {"n": 28700, "destroyed": 6845, "a": -0.7213, "b": 0.2099, "c": -1.6517, "s": 0.461, "S2_bits": 0.9352, "S1_bits": 1.069, "own_rate_bits": 0.7925, "S2_auc": 0.5149, "S1_auc": 0.621, "S2_sum_p": 4426.6528, "S1_sum_p": 4754.4659}
+READ2 {"S2_beats_S1_on": 5, "of": 7, "need": 5, "auc_rg_cal1": false, "c_one_sign": true, "c_sign": -1, "lead": false} {"3": {"subsets": 35, "c_median": -0.5515106515594792, "c_min": -3.3135148130782985, "c_max": 0.7796912704087213}, "5": {"subsets": 21, "c_median": -0.793334956028286, "c_min": -2.4317594532311952, "c_max": 0.38062130425546087}, "7": {"subsets": 1, "c_median": -0.8917650817816468, "c_min": -0.8917650817816468, "c_max": -0.8917650817816468}}

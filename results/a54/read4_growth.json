@@ -1,0 +1,846 @@
+{
+ "per_fire": {
+  "marshall_2021": {
+   "outlines": 2,
+   "inside": 1,
+   "usable_inside": 1,
+   "slope": null,
+   "rows": [
+    {
+     "source": "NASA FEDS",
+     "hours": 2.95,
+     "mapped_km2": 19.85,
+     "model_km2": 14.13,
+     "ratio": 0.711,
+     "usable": true,
+     "dup_stamp": false,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "NASA FEDS",
+     "hours": 15.27,
+     "mapped_km2": 25.26,
+     "model_km2": 24.58,
+     "ratio": 0.973,
+     "usable": true,
+     "dup_stamp": false,
+     "non_mono": false,
+     "inside": false
+    }
+   ]
+  },
+  "east_troublesome_2020": {
+   "outlines": 3,
+   "inside": 3,
+   "usable_inside": 3,
+   "slope": 0.26851798207608774,
+   "rows": [
+    {
+     "source": "NASA FEDS",
+     "hours": 12.32,
+     "mapped_km2": 577.72,
+     "model_km2": 216.46,
+     "ratio": 0.375,
+     "usable": true,
+     "dup_stamp": false,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "NASA FEDS",
+     "hours": 23.68,
+     "mapped_km2": 724.1,
+     "model_km2": 321.49,
+     "ratio": 0.444,
+     "usable": true,
+     "dup_stamp": false,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "NASA FEDS",
+     "hours": 36.83,
+     "mapped_km2": 741.14,
+     "model_km2": 372.96,
+     "ratio": 0.503,
+     "usable": true,
+     "dup_stamp": false,
+     "non_mono": false,
+     "inside": true
+    }
+   ]
+  },
+  "tubbs_2017": {
+   "outlines": 3,
+   "inside": 3,
+   "usable_inside": 3,
+   "slope": -0.7688056048205812,
+   "rows": [
+    {
+     "source": "GeoMAC",
+     "hours": 35.25,
+     "mapped_km2": 107.85,
+     "model_km2": 173.31,
+     "ratio": 1.607,
+     "usable": true,
+     "dup_stamp": false,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "GeoMAC",
+     "hours": 40.9,
+     "mapped_km2": 122.36,
+     "model_km2": 173.38,
+     "ratio": 1.417,
+     "usable": true,
+     "dup_stamp": false,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "GeoMAC",
+     "hours": 42.98,
+     "mapped_km2": 125.32,
+     "model_km2": 173.71,
+     "ratio": 1.386,
+     "usable": true,
+     "dup_stamp": false,
+     "non_mono": false,
+     "inside": true
+    }
+   ]
+  },
+  "camp_2018": {
+   "outlines": 4,
+   "inside": 4,
+   "usable_inside": 3,
+   "slope": 0.7235825625358724,
+   "rows": [
+    {
+     "source": "GeoMAC",
+     "hours": 3.35,
+     "mapped_km2": 221.68,
+     "model_km2": 81.24,
+     "ratio": 0.366,
+     "usable": true,
+     "dup_stamp": false,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "NASA FEDS",
+     "hours": 6.95,
+     "mapped_km2": 165.76,
+     "model_km2": 177.44,
+     "ratio": 1.07,
+     "usable": false,
+     "dup_stamp": false,
+     "non_mono": true,
+     "inside": true
+    },
+    {
+     "source": "GeoMAC",
+     "hours": 9.45,
+     "mapped_km2": 285.13,
+     "model_km2": 210.83,
+     "ratio": 0.739,
+     "usable": true,
+     "dup_stamp": false,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "NASA FEDS",
+     "hours": 20.08,
+     "mapped_km2": 331.07,
+     "model_km2": 445.75,
+     "ratio": 1.346,
+     "usable": true,
+     "dup_stamp": false,
+     "non_mono": false,
+     "inside": true
+    }
+   ]
+  },
+  "almeda_2020": {
+   "outlines": 3,
+   "inside": 3,
+   "usable_inside": 2,
+   "slope": -0.2775240722029894,
+   "rows": [
+    {
+     "source": "NASA_FEDS_archive",
+     "hours": 4.15,
+     "mapped_km2": 15.53,
+     "model_km2": 0.0,
+     "ratio": 0.0,
+     "usable": true,
+     "dup_stamp": false,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "NASA_FEDS_archive",
+     "hours": 17.25,
+     "mapped_km2": 23.06,
+     "model_km2": 0.0,
+     "ratio": 0.0,
+     "usable": true,
+     "dup_stamp": false,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "WFIGS_Daily_Perimeters_Public",
+     "hours": 25.89,
+     "mapped_km2": 11.11,
+     "model_km2": 0.0,
+     "ratio": 0.0,
+     "usable": false,
+     "dup_stamp": false,
+     "non_mono": true,
+     "inside": true
+    }
+   ]
+  },
+  "eaton_2025": {
+   "outlines": 6,
+   "inside": 5,
+   "usable_inside": 1,
+   "slope": null,
+   "rows": [
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 4.3,
+     "mapped_km2": 8.41,
+     "model_km2": 15.55,
+     "ratio": 1.849,
+     "usable": true,
+     "dup_stamp": false,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 4.8,
+     "mapped_km2": 5.16,
+     "model_km2": 16.68,
+     "ratio": 3.231,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": true,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 4.8,
+     "mapped_km2": 8.73,
+     "model_km2": 16.68,
+     "ratio": 1.911,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 4.8,
+     "mapped_km2": 5.26,
+     "model_km2": 16.68,
+     "ratio": 3.17,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": true,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 4.8,
+     "mapped_km2": 5.26,
+     "model_km2": 16.68,
+     "ratio": 3.17,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": true,
+     "inside": true
+    },
+    {
+     "source": "WFIGS_Daily_Perimeters_Public",
+     "hours": 11750.6,
+     "mapped_km2": 56.75,
+     "model_km2": 437.75,
+     "ratio": 7.713,
+     "usable": true,
+     "dup_stamp": false,
+     "non_mono": false,
+     "inside": false
+    }
+   ]
+  },
+  "palisades_2025": {
+   "outlines": 34,
+   "inside": 34,
+   "usable_inside": 1,
+   "slope": null,
+   "rows": [
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 11.51,
+     "mapped_km2": 11.82,
+     "model_km2": 16.41,
+     "ratio": 1.389,
+     "usable": true,
+     "dup_stamp": false,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 11.82,
+     "model_km2": 31.65,
+     "ratio": 2.678,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 47.75,
+     "model_km2": 31.65,
+     "ratio": 0.663,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 64.03,
+     "model_km2": 31.65,
+     "ratio": 0.494,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 64.03,
+     "model_km2": 31.65,
+     "ratio": 0.494,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 64.83,
+     "model_km2": 31.65,
+     "ratio": 0.488,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 79.42,
+     "model_km2": 31.65,
+     "ratio": 0.398,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 78.37,
+     "model_km2": 31.65,
+     "ratio": 0.404,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 78.37,
+     "model_km2": 31.65,
+     "ratio": 0.404,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 82.29,
+     "model_km2": 31.65,
+     "ratio": 0.385,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 82.29,
+     "model_km2": 31.65,
+     "ratio": 0.385,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 83.99,
+     "model_km2": 31.65,
+     "ratio": 0.377,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 84.01,
+     "model_km2": 31.65,
+     "ratio": 0.377,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 83.94,
+     "model_km2": 31.65,
+     "ratio": 0.377,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 83.94,
+     "model_km2": 31.65,
+     "ratio": 0.377,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 87.34,
+     "model_km2": 31.65,
+     "ratio": 0.362,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 91.64,
+     "model_km2": 31.65,
+     "ratio": 0.345,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 95.69,
+     "model_km2": 31.65,
+     "ratio": 0.331,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 96.08,
+     "model_km2": 31.65,
+     "ratio": 0.329,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 96.08,
+     "model_km2": 31.65,
+     "ratio": 0.329,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 96.35,
+     "model_km2": 31.65,
+     "ratio": 0.328,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 96.35,
+     "model_km2": 31.65,
+     "ratio": 0.328,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 96.18,
+     "model_km2": 31.65,
+     "ratio": 0.329,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 96.16,
+     "model_km2": 31.65,
+     "ratio": 0.329,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 96.14,
+     "model_km2": 31.65,
+     "ratio": 0.329,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 96.14,
+     "model_km2": 31.65,
+     "ratio": 0.329,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 96.14,
+     "model_km2": 31.65,
+     "ratio": 0.329,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 96.14,
+     "model_km2": 31.65,
+     "ratio": 0.329,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 96.14,
+     "model_km2": 31.65,
+     "ratio": 0.329,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 96.12,
+     "model_km2": 31.65,
+     "ratio": 0.329,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 96.12,
+     "model_km2": 31.65,
+     "ratio": 0.329,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 96.11,
+     "model_km2": 31.65,
+     "ratio": 0.329,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2025",
+     "hours": 20.03,
+     "mapped_km2": 96.11,
+     "model_km2": 31.65,
+     "ratio": 0.329,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "WFIGS_Daily_Perimeters_Public",
+     "hours": 20.03,
+     "mapped_km2": 96.11,
+     "model_km2": 31.65,
+     "ratio": 0.329,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    }
+   ]
+  },
+  "lahaina_2023": {
+   "outlines": 9,
+   "inside": 9,
+   "usable_inside": 0,
+   "slope": null,
+   "rows": [
+    {
+     "source": "Operational_Data_Archive_2023",
+     "hours": 9.92,
+     "mapped_km2": 10.56,
+     "model_km2": 3.09,
+     "ratio": 0.293,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2023",
+     "hours": 9.92,
+     "mapped_km2": 9.26,
+     "model_km2": 3.09,
+     "ratio": 0.334,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2023",
+     "hours": 9.92,
+     "mapped_km2": 8.59,
+     "model_km2": 3.09,
+     "ratio": 0.36,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "WFIGS_Daily_Perimeters_Public",
+     "hours": 9.92,
+     "mapped_km2": 9.26,
+     "model_km2": 3.09,
+     "ratio": 0.334,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "WFIGS_Daily_Perimeters_Public",
+     "hours": 9.92,
+     "mapped_km2": 8.59,
+     "model_km2": 3.09,
+     "ratio": 0.36,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2023",
+     "hours": 13.42,
+     "mapped_km2": 8.74,
+     "model_km2": 4.38,
+     "ratio": 0.501,
+     "usable": false,
+     "dup_stamp": false,
+     "non_mono": true,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2023",
+     "hours": 13.42,
+     "mapped_km2": 8.73,
+     "model_km2": 4.38,
+     "ratio": 0.501,
+     "usable": false,
+     "dup_stamp": false,
+     "non_mono": true,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2023",
+     "hours": 13.42,
+     "mapped_km2": 8.59,
+     "model_km2": 4.38,
+     "ratio": 0.509,
+     "usable": false,
+     "dup_stamp": false,
+     "non_mono": true,
+     "inside": true
+    },
+    {
+     "source": "WFIGS_Daily_Perimeters_Public",
+     "hours": 13.42,
+     "mapped_km2": 8.59,
+     "model_km2": 4.38,
+     "ratio": 0.509,
+     "usable": false,
+     "dup_stamp": false,
+     "non_mono": true,
+     "inside": true
+    }
+   ]
+  },
+  "smokehouse_creek_2024": {
+   "outlines": 5,
+   "inside": 5,
+   "usable_inside": 0,
+   "slope": null,
+   "rows": [
+    {
+     "source": "Operational_Data_Archive_2024",
+     "hours": 6.0,
+     "mapped_km2": 161.54,
+     "model_km2": 31.08,
+     "ratio": 0.192,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2024",
+     "hours": 6.0,
+     "mapped_km2": 403.85,
+     "model_km2": 31.08,
+     "ratio": 0.077,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2024",
+     "hours": 6.0,
+     "mapped_km2": 297.43,
+     "model_km2": 31.08,
+     "ratio": 0.104,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "Operational_Data_Archive_2024",
+     "hours": 6.0,
+     "mapped_km2": 297.43,
+     "model_km2": 31.08,
+     "ratio": 0.104,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    },
+    {
+     "source": "WFIGS_Daily_Perimeters_Public",
+     "hours": 6.0,
+     "mapped_km2": 297.43,
+     "model_km2": 31.08,
+     "ratio": 0.104,
+     "usable": false,
+     "dup_stamp": true,
+     "non_mono": false,
+     "inside": true
+    }
+   ]
+  }
+ },
+ "rule": {
+  "pooled_slope": 0.3174645635660178,
+  "cluster_boot_se": 0.3191676073507306,
+  "boot_n": 2000,
+  "beyond_2se": false,
+  "fires_with_slope": 4,
+  "same_sign_on": 2,
+  "need": 3,
+  "lead": false
+ },
+ "growth_exponent": 1.3174645635660178
+}

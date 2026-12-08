@@ -1,0 +1,10 @@
+marshall_2021 usable 1 slope None
+east_troublesome_2020 usable 3 slope 0.26851798207608774
+tubbs_2017 usable 3 slope -0.7688056048205812
+camp_2018 usable 3 slope 0.7235825625358724
+almeda_2020 usable 2 slope -0.2775240722029894
+eaton_2025 usable 1 slope None
+palisades_2025 usable 1 slope None
+lahaina_2023 usable 0 slope None
+smokehouse_creek_2024 usable 0 slope None
+READ4 {"pooled_slope": 0.3174645635660178, "cluster_boot_se": 0.3191676073507306, "boot_n": 2000, "beyond_2se": false, "fires_with_slope": 4, "same_sign_on": 2, "need": 3, "lead": false}
