@@ -17,3 +17,7 @@ and no fire's area ratio moves by more than x1.25.
 |---|---|---|---|---|---|
 | FL0 | 8 Dec | diagnostic only: why Almeda ranks backwards (saved runs, no new runs) | - | - | - |
 | FL1 | 8 Dec | --wind-scale 1/0.85 (HRRR runs 0.85x MFR ASOS at Almeda) | | | |
+| FL4 | 8 Dec | scoring only (A56 menu): each house's lit share = mean over scored house rows within 50 m; M5 seeds 0-3 vs raw. Rule: the one-line rule (area cannot move) | | | |
+| FL2 | 8 Dec | --ign-snap 500: when the ignition cell is non-burnable (FBFM40 < 101 or 91-99), start at the nearest burnable 30 m cell within 500 m (ties: first in row order); else unchanged. Perimeter not used. Also logged: seeds leaving the start cell. Rule: the one-line rule | | | |
+| FL3 | 8 Dec | --creek-fuel 30: FBFM 91-99 cells within 30 m of a DEM D8 channel draining >= 30 km2 (threshold fixed in FL0 before any house reading) burn as SH5 (145) where EVT in the cell or its 8 neighbours is riparian or shrub, TU5 (165) where that EVT is tree (EVT_LF Tree), else unchanged; cells changed printed per fire. Rule: the one-line rule | | | |
+| FL2+3 | 8 Dec | both switches, only if FL2 passes or raises Almeda's seeds alive. Rule: the one-line rule | | | |
