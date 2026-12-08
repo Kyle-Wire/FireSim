@@ -99,6 +99,24 @@ class Fire:
         self.fuel_road = self.fuel; self.urban_fuel = kind; self._cache = {}; self._coarse = {}
         return st
 
+    def use_creek_fuel(self, dist_m, data_root):
+        """FAST-LOOP FL3 (firesim/corridor.py): FBFM 91 cells within dist_m of a DEM channel (>= 30 km2) burn as SH5/TU5
+        where the EVT in or beside them is riparian or shrub. Call after use_urban_fuel and before use_roads. Returns counts."""
+        from .corridor import creek_fuel
+        self.fuel, st = creek_fuel(self, data_root, dist_m)
+        self.fuel_road = self.fuel; self._cache = {}; self._coarse = {}
+        return st
+
+    def use_ign_snap(self, max_m):
+        """FAST-LOOP FL2 (firesim/corridor.py): start at the nearest cell of a >= 20-cell burnable patch within max_m when the
+        reported ignition cell is not burnable or sits in a smaller patch. Call after every fuel change. Returns what it did."""
+        from .corridor import snap
+        r, c = self.rowcol(self.cfg["ignition"]["lon"], self.cfg["ignition"]["lat"])
+        r2, c2, st = snap(self, int(r) // self.k, int(c) // self.k, max_m)
+        if st["moved"]:
+            self.ign_override = (r2 * self.k + self.k // 2, c2 * self.k + self.k // 2, 0.0, float(self.cfg["ignition"].get("radius_m", 0.0)))
+        return st
+
     def use_curing(self, path):
         """Protocol A52 fix F2 (C1): grass curing in % on this fire's 30 m grid (npz key "curing", row 0 = south, same
         shape as the fuel grid; NaN = no reading, treated as fully cured, M5)."""
@@ -306,6 +324,8 @@ class Fire:
         if self.cfg.get("start"):                                # the middle of the start outline (for charts and tables)
             rr, cc = np.nonzero(self.start_mask())
             return [(int(rr.mean()) * self.k, int(cc.mean()) * self.k, 0.0, 0.0)]
+        if getattr(self, "ign_override", None):                  # FAST-LOOP FL2 --ign-snap
+            return [self.ign_override]
         r, c = self.rowcol(self.cfg["ignition"]["lon"], self.cfg["ignition"]["lat"])
         return [(int(r), int(c), 0.0, float(self.cfg["ignition"].get("radius_m", 0.0)))]
 
