@@ -148,3 +148,10 @@ the cell adds its E3 ember output to the house unchanged by distance. Off: bit-i
 | case | scene | expected answer | pass rule |
 |---|---|---|---|
 | CC-S1 trees at the house | TG-S1's 20 m block, g 0.30, embers on, TG1 off; per seed two runs: (a) every second house column has a 10 m wide TU5 canopy patch (CBH 2 m, CBD 0.15) 3 to 13 m upwind of each house, (b) the same patches as GR1 | houses with a torching tree beside them are lost more | **pass** if (1) houses lost in patched columns (a)/(b) between 1.2 and 4 (median over 8 seeds); (2) CC15 off equals M5 bit for bit on (a); (3) with CBH raised to 20 m (no torching), CC15 on equals off on houses lost within 2 %. Predicted: pass, ratio near 1.6 |
+
+## Fire cycle 2 cases (answers and rules fixed 8 Dec 2026, 7:50 AM ET, under gridzip-lab PROTOCOL-FIRE A55, before F4b or F5b is coded)
+
+| case | fix | scene | expected answer | pass rule |
+|---|---|---|---|---|
+| CAL-S2 single share recovered | F4b (S1 refit on all DEV fires) | CAL-S1's six synthetic fires (seeds 40-45), with truth replaced by "lost with s = 0.55 if the model lights it, else 0" | the fit recovers s | **pass** if fitted s is within 0.02 of 0.55, and F4b off equals S1 with s 0.7121 exactly. Predicted: pass |
+| CC-S2 30 m canopy edge | F5b (CC30) | TG-S1's 20 m block on 30 m fuel cells (each split 3 × 3 on the 10 m solver grid); one 30 m column of TU5 (CBH 2 m, CBD 0.15) 5 m upwind of every second house column, GR1 elsewhere; embers on, TG1 off, 8 seeds | M5 at 30 m underweights a torching edge; CC30 closes the gap | **pass** if (1) CC30 off: houses lost in canopy columns / grass columns < 1.2 (if ≥ 1.2, F5b stays out, no further run); (2) CC30 on: ratio 1.2-4; (3) CBH 20 m: on equals off within 2 %. Predicted: (1) near 1.0, (2) near 1.6 |
