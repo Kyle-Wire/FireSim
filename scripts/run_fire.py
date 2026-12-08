@@ -38,6 +38,7 @@ ap.add_argument("--tg1", action="store_true", help="protocol A52 fix F1 (A49 TG1
 ap.add_argument("--curing", help="protocol A52 fix F2 (C1 + LF1b): npz with key curing (%%) on the fire's 30 m grid; grass rate x phi_C, embers do not light cells under 20 %%")
 ap.add_argument("--cr1", action="store_true", help="protocol A52 fix F3 (CR1): torching canopy 30-100 m from a house adds embers to it")
 ap.add_argument("--creek-fuel", type=float, help="FAST-LOOP FL3: FBFM 91 cells within this many metres of a DEM channel (>= 30 km2) burn as SH5/TU5 where the EVT in or beside them is riparian or shrub; omitted = off")
+ap.add_argument("--creek-lines", default="nhd", choices=("nhd", "dem"), help="FAST-LOOP FL3: stream lines for --creek-fuel: nhd = named NHD streams (default), dem = D8 channels >= 30 km2")
 ap.add_argument("--ign-snap", type=float, help="FAST-LOOP FL2: start at the nearest cell of a >= 20-cell burnable patch within this many metres when the ignition cell is not burnable or in a smaller patch; omitted = off")
 ap.add_argument("--road-cross", type=float, help="protocol A8 road rule R1: flame length (m) at which thin road lines burn; omitted = rule off")
 a = ap.parse_args()
@@ -57,7 +58,7 @@ if a.urban_fuel:                                                # A43: after A32
     print("urban fuel U1:", json.dumps(urban), flush=True)
 creek = None
 if a.creek_fuel:                                                # FAST-LOOP FL3: after A43's fuels, before the road rule
-    creek = fire.use_creek_fuel(a.creek_fuel, a.data)
+    creek = fire.use_creek_fuel(a.creek_fuel, a.data, a.creek_lines)
     print("creek fuel FL3:", json.dumps(creek), flush=True)
 ign_snap = None
 if a.ign_snap:                                                  # FAST-LOOP FL2: after every fuel change

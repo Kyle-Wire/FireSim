@@ -5,8 +5,9 @@ FL2 (--ign-snap M): the ignition's 30 m cell and its 8-connected burnable patch 
 burnable or the patch has fewer than 20 cells (1.8 ha), the fire starts at the nearest 30 m cell within M metres whose patch
 has >= 20 cells (ties: first in row order); with none, unchanged.
 
-FL3 (--creek-fuel D): channels from a D8 flow path on the fire's LANDFIRE elevation after a priority-flood fill, cells draining
->= 30 km2 (threshold fixed in FL0 before any house reading). FBFM 91 (NB1 urban) cells within D metres of a channel cell (centre to
+FL3 (--creek-fuel D, --creek-lines nhd): channels = named NHD stream/river flowlines (USGS NHD Flowline - Large Scale, FType 460
+with a GNIS name; fixed before any run), burned onto the 30 m grid. --creek-lines dem: a D8 flow path on the fire's LANDFIRE
+elevation after a priority-flood fill, cells draining >= 30 km2 (FL0's threshold). FBFM 91 (NB1 urban) cells within D metres of a channel cell (centre to
 centre) become burnable when the LANDFIRE 2016 EVT in the cell or its 8 neighbours is riparian or shrub: Scott and Burgan
 (2005) SH5 (145, high-load dry-climate shrub) where that EVT is riparian or shrub without trees, TU5 (165, very high-load
 dry-climate timber-shrub) where it is riparian tree. EVT classes from data/_national/landfire_frdb/LF16_EVT_200.csv
@@ -89,9 +90,28 @@ def evt_grid(fire):
     return a[::-1].astype(int), p
 
 
-def creek_fuel(fire, data_root, dist_m):
+def nhd_channels(fire):
+    """Named NHD stream/river flowlines (FType 460, GNIS name present) in <folder>/nhd/nhd_flowline.geojson, burned onto the
+    fire's 30 m grid (all touched), row 0 = south."""
+    import geopandas as gpd
+    from rasterio.features import rasterize
+    from rasterio.transform import from_origin
+    p = os.path.join(fire.dir, "nhd", "nhd_flowline.geojson")
+    g = gpd.read_file(p)
+    g = g[(g["ftype"] == 460) & g["gnis_name"].notna() & (g["gnis_name"].astype(str).str.strip() != "")].to_crs(fire.crs)
+    m = rasterize(((geom, 1) for geom in g.geometry), out_shape=fire.fuel.shape, transform=from_origin(fire.left, fire.top, fire.res, fire.res),
+                  all_touched=True, dtype="uint8")
+    return m[::-1].astype(bool), dict(lines="NHD Flowline - Large Scale, FType 460 StreamRiver with a GNIS name", features=int(len(g)),
+                                      names=sorted(set(g["gnis_name"]))[:12])
+
+
+def creek_fuel(fire, data_root, dist_m, lines="nhd"):
     from scipy.ndimage import distance_transform_edt, maximum_filter
-    ch = channels(fire); near = distance_transform_edt(~ch) * fire.res <= dist_m
+    if lines == "nhd":
+        ch, info = nhd_channels(fire)
+    else:
+        ch = channels(fire); info = dict(lines=f"DEM D8 channels draining >= {CHANNEL_KM2} km2")
+    near = distance_transform_edt(~ch) * fire.res <= dist_m
     evt, src = evt_grid(fire)
     rip, shrub, tree = set(), set(), set()
     for row in csv.DictReader(open(os.path.join(data_root, "_national", "landfire_frdb", "LF16_EVT_200.csv"))):
@@ -106,5 +126,5 @@ def creek_fuel(fire, data_root, dist_m):
     to_tu5 = town & ring_tree; to_sh5 = town & ~ring_tree & ring_shrub
     fuel = fire.fuel.copy(); fuel[to_sh5] = 145; fuel[to_tu5] = 165
     st = dict(channel_cells=int(ch.sum()), town_cells_near_channel=int(town.sum()), to_SH5=int(to_sh5.sum()), to_TU5=int(to_tu5.sum()),
-              evt=os.path.relpath(src, data_root), channel_km2=CHANNEL_KM2, dist_m=float(dist_m))
+              evt=os.path.relpath(src, data_root), dist_m=float(dist_m), **info)
     return fuel, st

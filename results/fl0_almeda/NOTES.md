@@ -37,8 +37,19 @@ record joined to model buildings (population B), 14,976 houses, 2,402 burned. Ho
 - Fuel at the house: 74 % of rows are FBFM 91. Burned houses have almost no burnable cell in their 90 m ring (median share
   0); survivors have more (0.11). The model scores burnable rings a little higher (p 0.17 against 0.12), which is backwards
   here. The EVT riparian share in the 90 m ring shows nothing useful at 30 m: most rings have none.
-- Distance to I-5 is not read. No road layer is on this machine, and LANDFIRE's Developed-Roads class did not trace the
-  freeway. It needs TIGER roads, a small public-domain download that needs Kyle's yes.
+- **Added with the downloaded lines (Kyle's yes, 8 Dec 12:45 PM ET): I-5 is the sharpest single reading.**
+  - Data: TIGER/Line 2023 primary roads and named NHD flowlines.
+
+  | Reading | AUC alone | Burned (median) | Survived (median) |
+  |---|---|---|---|
+  | Nearness to I-5 | 0.865 | 428 m | 1,170 m |
+  | Nearness to NHD Bear Creek | 0.83 | 281 m | 883 m |
+  | Nearness to the DEM channel | 0.75 | | |
+
+  - Burn rate by distance to I-5: 49 % within about 520 m, 1 % beyond 1.2 km.
+  - Burn rate by distance to Bear Creek: 44 % within about 310 m, 0 % beyond 1.4 km.
+  - In this valley I-5 and Bear Creek run side by side, so the two are one corridor, not two separate causes. Model p is flat
+    across both (0.13-0.16).
 
 ## What this points to (for the coordinator's next fix)
 

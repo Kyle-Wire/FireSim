@@ -99,11 +99,11 @@ class Fire:
         self.fuel_road = self.fuel; self.urban_fuel = kind; self._cache = {}; self._coarse = {}
         return st
 
-    def use_creek_fuel(self, dist_m, data_root):
+    def use_creek_fuel(self, dist_m, data_root, lines="nhd"):
         """FAST-LOOP FL3 (firesim/corridor.py): FBFM 91 cells within dist_m of a DEM channel (>= 30 km2) burn as SH5/TU5
         where the EVT in or beside them is riparian or shrub. Call after use_urban_fuel and before use_roads. Returns counts."""
         from .corridor import creek_fuel
-        self.fuel, st = creek_fuel(self, data_root, dist_m)
+        self.fuel, st = creek_fuel(self, data_root, dist_m, lines)
         self.fuel_road = self.fuel; self._cache = {}; self._coarse = {}
         return st
 
