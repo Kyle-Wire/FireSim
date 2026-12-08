@@ -1,0 +1,11 @@
+{
+ "s_fit": 0.555,
+ "truth": 0.55,
+ "rule_s": true,
+ "rule_off": true,
+ "pass_": true,
+ "houses_lit_any": 5861,
+ "lost": 2256,
+ "seconds": 1271,
+ "note": "truth drawn with seed 60+fire; fit_s1 grid step 0.001"
+}

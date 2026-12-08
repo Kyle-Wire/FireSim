@@ -235,3 +235,17 @@ compared field by field).
   it equals curing alone by construction); CC-S1 (F5 dropped from cycle 1); closed cases with curing on (no map in them).
 - Note for the real-fire curing map (triage thread): LF-S2's 30 % fields still carried fire (0.79-1.02 of the strip),
   so the Landsat curing estimate between 20 and 40 % matters most; error there moves fire most.
+
+## Fire cycle 2 sandboxes (A55, 8 Dec 2026)
+
+CAL-S2 (F4b, `sandbox/cal.py s2`, `results_cal2.json`): **PASS**. Fitted s 0.555 vs truth 0.55 (rule within 0.02); F4b
+off = S1 at 0.7121 exactly. Lit shares cached in `sandbox/cal_lit_cache.npz` (CAL-S1's six synth fires).
+
+CC-S2 (F5b CC30, `sandbox/cc2.py`, `results_cc2.json`): rule 1 reads 1.00, so it "passes" (< 1.2), but the scene is
+saturated: every house in both canopy and grass columns is lost on all 8 seeds (1,276 of 1,276 each), because the GR1
+column beside each grass-column house carries the fire to it just as the torching TU5 column does. Rule 2 (CC30 on:
+ratio 1.2-4) cannot be met in this scene, and CC30 is not a change from M5 in any scene: the flame step reads
+`fields()` `fli`, which is already the final fireline intensity including the crown fraction (`i_final`), and on real
+fires the 30 m value is used as is (`Fire.lookup("fli")`). So "crown intensity instead of surface intensity" is what M5
+already does. **F5b is out; CC30 not coded.** cc15 stays an unexplained house lead (triage thread: possibly standing in
+for defensible space or suppression at the wildland edge, which M5 does not model).

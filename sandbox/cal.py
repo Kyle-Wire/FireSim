@@ -63,5 +63,26 @@ def main():
     print(json.dumps(out, default=float))
 
 
+def cal2():
+    """CAL-S2 (CASES.md cycle 2, A55 F4b): truth p = 0.55 x lit share (S1 form); refit s by S1's maximum likelihood."""
+    from firesim.house_cal import fit_s1
+    from firesim.structures import loss_given_lit
+    t0 = time.time(); cache = os.path.join(here, "cal_lit_cache.npz")
+    if os.path.exists(cache):
+        z = np.load(cache); D = {s: dict(lit=z[f"lit{s}"], d=z[f"d{s}"]) for s in range(40, 46)}
+    else:
+        D = {s: fire(s) for s in range(40, 46)}
+        np.savez(cache, **{f"lit{s}": D[s]["lit"] for s in D}, **{f"d{s}": D[s]["d"] for s in D})
+    for s in D:
+        D[s]["y"] = (np.random.default_rng(60 + s).random(len(D[s]["lit"])) < 0.55 * D[s]["lit"]).astype(float)
+    lit = np.concatenate([D[s]["lit"] for s in D]); y = np.concatenate([D[s]["y"] for s in D])
+    s_hat = fit_s1(lit, y)
+    off_same = bool(np.array_equal(loss_given_lit(lit, 0.7121), 0.7121 * lit))
+    out = dict(s_fit=s_hat, truth=0.55, rule_s=abs(s_hat - 0.55) <= 0.02, rule_off=off_same, pass_=abs(s_hat - 0.55) <= 0.02 and off_same,
+               houses_lit_any=int((lit > 0).sum()), lost=int(y.sum()), seconds=round(time.time() - t0),
+               note="truth drawn with seed 60+fire; fit_s1 grid step 0.001")
+    json.dump(out, open(os.path.join(here, "results_cal2.json"), "w"), indent=1, default=float); print(out)
+
+
 if __name__ == "__main__":
-    main()
+    cal2() if sys.argv[1:] == ["s2"] else main()
