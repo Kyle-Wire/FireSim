@@ -17,3 +17,6 @@ and no fire's area ratio moves by more than x1.25.
 |---|---|---|---|---|---|
 | FL0 | 8 Dec | diagnostic only: why Almeda ranks backwards (saved runs, no new runs) | - | - | - |
 | FL1 | 8 Dec | --wind-scale 1/0.85 (HRRR runs 0.85x MFR ASOS at Almeda) | | | |
+
+## Queue ideas (not yet run)
+- FL5 fire-induced indraft (idea from Coen's CAWFE work: Clark, Coen and Latham 2004, IJWF 13:49-64; Coen 2013 NCAR/TN-500+STR; Coen, Schroeder and Quayle 2018, Atmosphere, Tubbs). Boost the head-fire wind by an amount that grows with fireline intensity, behind a switch. Ideas only: no code taken, and the licence is unchecked. Run it after FL2/FL3, because it may feed Almeda's runaway seeds.
