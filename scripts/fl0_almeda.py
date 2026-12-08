@@ -8,8 +8,9 @@ Readings per house, all from files already in data/almeda_2020 (no download):
 - d_creek: distance to the main channel, D8 flow accumulation on LANDFIRE's 30 m elevation after a priority-flood fill, cells
   draining >= 30 km2 (in the burned corridor this is Bear Creek; NHD is not on this machine);
 - hand: height above that channel (house elevation minus the elevation of its nearest channel cell);
-- distance to I-5 is not read: no road layer is on this machine (LANDFIRE EVT 7299 Developed-Roads at 30 m gave only a
-  fragment near Ashland, not the freeway line, so it is not used); it needs TIGER roads or NHD-style data (a download);
+- d_i5, d_primary_road: distance to I-5 and to any primary road (US Census TIGER/Line 2023 Primary Roads, downloaded with the
+  owner's yes, 8 Dec 2026, <folder>/roads/tiger_primaryroads.gpkg);
+- d_bear_creek_nhd: distance to the NHD flowlines named Bear Creek (USGS NHD Flowline - Large Scale, <folder>/nhd);
 - fuel: FBFM40 at the house cell; burnable share and EVT riparian share in the 3x3 ring (90 m);
 - dens100: other recorded buildings within 100 m; d_ign: distance to the ignition point;
 - per seed: lit share (house), burned area at 72 h, and the ignition cell's fuel and the 7x7 cells around it.
@@ -135,7 +136,15 @@ def main():
     rip3 = uniform_filter(rip, 3, mode="nearest")[r, c]; burn3 = uniform_filter(burn, 3, mode="nearest")[r, c]; fuel = f.fuel[r, c]
     t = cKDTree(np.c_[gx, gy]); dens = np.array([len(v) - 1 for v in t.query_ball_point(np.c_[gx, gy], 100.0)])
     ix, iy = f.xy(ctx.cfg["ignition"]["lon"], ctx.cfg["ignition"]["lat"]); d_ign = np.hypot(gx - ix, gy - iy)
-    R = dict(d_creek=d_creek, hand=hand, rip3=rip3, burn3=burn3, dens100=dens.astype(float), d_ign=d_ign)
+    import geopandas as gpd, shapely
+    pts = shapely.points(gx + f.left + 0.5 * f.cell, gy + f.bottom + 0.5 * f.cell)
+    rd = gpd.read_file(os.path.join(f.dir, "roads", "tiger_primaryroads.gpkg")).to_crs(f.crs)
+    i5 = rd[rd["FULLNAME"].astype(str).str.replace(" ", "").str.upper().isin(["I-5"])]
+    d_i5 = shapely.distance(pts, shapely.union_all(i5.geometry.values)); d_prim = shapely.distance(pts, shapely.union_all(rd.geometry.values))
+    nh = gpd.read_file(os.path.join(f.dir, "nhd", "nhd_flowline.geojson")).to_crs(f.crs)
+    bear = nh[nh["gnis_name"].astype(str) == "Bear Creek"]
+    d_bear = shapely.distance(pts, shapely.union_all(bear.geometry.values))
+    R = dict(d_i5=d_i5, d_primary_road=d_prim, d_bear_creek_nhd=d_bear, d_creek=d_creek, hand=hand, rip3=rip3, burn3=burn3, dens100=dens.astype(float), d_ign=d_ign)
     res = dict(fire=FZ, n=int(len(y)), destroyed=int(y.sum()), runs=dict(M5=os.path.basename(m5), M6c="a55/almeda_2020/M6c/ens"),
                auc=dict(M5=auc(y, p5), M6c=auc(y, p6)), channel=dict(threshold_km2=30.0, cells=int(chan.sum())),
                ignition=ign_reading(ctx))
