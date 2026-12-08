@@ -33,6 +33,7 @@ sys.path.insert(0, REPO); sys.path.insert(0, os.path.join(REPO, "scripts"))
 from firesim.real import Fire, overlap  # noqa: E402
 from firesim import house_cal as HC  # noqa: E402
 import blind_score as BS  # noqa: E402
+import a41_score as A41  # noqa: E402  (auc, and the stored M5 numbers the self-check must reproduce)
 
 S = 0.7121
 REH = ["marshall_2021", "east_troublesome_2020", "almeda_2020"]
@@ -161,10 +162,16 @@ def house_scores(V, fires, theta_by_fire):
         h = V[f]["_h"]; th = theta_by_fire[f]
         p1 = S * h["lit"]; p2 = p1 if th is None else HC.p_s2(th, h["lit"], h["d"])
         b1, b2 = bits(h["y"], p1), bits(h["y"], p2); n = len(h["y"]); own = float(np.clip(h["y"].mean(), 0.005, 0.995))
-        out[f] = dict(n=n, destroyed=int(h["y"].sum()), S1_bits=b1, S2_bits=b2, own_rate_bits=bits(h["y"], np.full(n, own)), theta=th,
-                      S1_sum_p=float(p1.sum()), S2_sum_p=float(p2.sum()))
-        tot["S1"] += b1 * n; tot["S2"] += b2 * n; tot["n"] += n
-    out["pooled"] = dict(S1_bits=tot["S1"] / tot["n"], S2_bits=tot["S2"] / tot["n"], n=tot["n"])
+        ob = bits(h["y"], np.full(n, own))
+        out[f] = dict(n=n, destroyed=int(h["y"].sum()), S1_bits=b1, S2_bits=b2, own_rate_bits=ob, theta=th,
+                      S1_sum_p=float(p1.sum()), S2_sum_p=float(p2.sum()), S1_house_part=b1 / ob, S2_house_part=b2 / ob,
+                      S1_auc=A41.auc(h["y"], p1), S2_auc=A41.auc(h["y"], p2))
+        tot["S1"] += b1 * n; tot["S2"] += b2 * n; tot["n"] += n; tot["own"] = tot.get("own", 0.0) + ob * n
+        tot["y"] = tot.get("y", []) + [h["y"]]; tot["p1"] = tot.get("p1", []) + [p1]; tot["p2"] = tot.get("p2", []) + [p2]
+    y, p1, p2 = (np.concatenate(tot[k]) for k in ("y", "p1", "p2"))
+    out["pooled"] = dict(S1_bits=tot["S1"] / tot["n"], S2_bits=tot["S2"] / tot["n"], n=tot["n"], destroyed=int(y.sum()),
+                         S1_house_part=tot["S1"] / tot["own"], S2_house_part=tot["S2"] / tot["own"],   # pooled part: bits over each fire's own-rate bits, building-weighted
+                         S1_auc=A41.auc(y, p1), S2_auc=A41.auc(y, p2), S1_sum_p=float(p1.sum()), S2_sum_p=float(p2.sum()))
     return out
 
 
@@ -212,6 +219,19 @@ def main():
                        seeds={f: VV[f]["seeds"] for f in REH}, houses=hs)
         V[name]["median_jaccard"] = float(np.median([VV[f]["spread"]["jaccard"] for f in REH if VV[f]["spread"]["jaccard"] is not None]))
     res["variants"] = V
+    # self-check: M5 here must reproduce A41's stored M5 house numbers exactly (same rows, same p, same clip)
+    chk = {}
+    for f in REH:
+        s = json.load(open(os.path.join(REPO, "results", "a41", "score", f"{f}.json")))["M5"]; h = V["M5"]["houses"][f]
+        pairs = dict(n=(h["n"], s["n"]), destroyed=(h["destroyed"], s["destroyed"]), house_bits=(h["S1_bits"], s["house_bits"]),
+                     own_rate_bits=(h["own_rate_bits"], s["own_rate_bits"]), auc=(h["S1_auc"], s["auc"]), sum_p=(h["S1_sum_p"], s["sum_p"]))
+        chk[f] = {k: dict(here=a_, a41=b_, equal=bool(abs(a_ - b_) <= 1e-9 * max(1.0, abs(b_)))) for k, (a_, b_) in pairs.items()}
+    res["m5_self_check"] = chk
+    bad = [(f, k) for f in chk for k in chk[f] if not chk[f][k]["equal"]]
+    print("M5 self-check:", "all equal" if not bad else f"MISMATCH {bad}", flush=True)
+    if bad:
+        json.dump(res, open(os.path.join(out, "score.json"), "w"), indent=1, default=float)
+        raise SystemExit("M5 not reproduced exactly; stopping before any rule is read")
     if "M6" in V:
         m5, m6 = V["M5"], V["M6"]
         stop = dict(

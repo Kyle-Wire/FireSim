@@ -1,0 +1,9 @@
+marshall_2021 {"outline": "NASA FEDS", "hours": 2.95, "seed_mean_P_ge_half": {"over_km2": 2.6469, "missed_km2": 10.2744, "agreed_km2": 9.5796, "mapped_km2": 19.854, "model_km2": 12.2265}, "per_seed": {"over_share": 0.20861395519985126, "missed_share": 0.529567089755213, "spot_share_of_burned": 0.9307666814868818}, "rows": {"over": 10000, "miss": 10000}}
+marshall_2021 cells
+east_troublesome_2020 {"outline": "NASA FEDS", "hours": 36.83, "seed_mean_P_ge_half": {"over_km2": 18.4959, "missed_km2": 573.6231, "agreed_km2": 167.5125, "mapped_km2": 741.1356, "model_km2": 186.0084}, "per_seed": {"over_share": 0.09914453206293375, "missed_share": 0.7725940941171899, "spot_share_of_burned": 0.15292374815897558}, "rows": {"over": 10000, "miss": 10000}}
+east_troublesome_2020 cells
+almeda_2020 {"outline": "NASA_FEDS_archive", "hours": 17.25, "seed_mean_P_ge_half": {"over_km2": 0.0009, "missed_km2": 23.063399999999998, "agreed_km2": 0.0, "mapped_km2": 23.063399999999998, "model_km2": 0.0009}, "per_seed": {"over_share": 0.9813708333489257, "missed_share": 0.900925817529072, "spot_share_of_burned": 0.2499963310480889}, "rows": {"over": 10000, "miss": 10000}}
+almeda_2020 cells
+marshall_2021 houses {"off_m5_rows_matched": 1.0, "theta": [-2.1100849084876216, 0.0011786614067604735, 0.9284747298672199], "rule": "M6 lit share, S2 rule reading (LOFO)"}
+east_troublesome_2020 houses {"off_m5_rows_matched": 1.0, "theta": [-1.4674218131969354, 0.3726105419464972, 0.8339642543617106], "rule": "M6 lit share, S2 rule reading (LOFO)"}
+almeda_2020 houses {"off_m5_rows_matched": 1.0, "theta": [-0.17793316763815442, 0.4297538151870566, -2.3693189387105367], "rule": "M6 lit share, S2 rule reading (LOFO)"}

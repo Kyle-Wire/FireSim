@@ -1,0 +1,83 @@
+marshall_2021 read
+east_troublesome_2020 read
+almeda_2020 read
+tubbs_2017 M5 houses read
+camp_2018 M5 houses read
+eaton_2025 M5 houses read
+palisades_2025 M5 houses read
+M5 self-check: all equal
+{
+ "stop_rule": {
+  "house": {
+   "M5": 0.5926675838977941,
+   "M6": 0.6327196718473954,
+   "holds": true
+  },
+  "jaccard": {
+   "M5": 0.3763493610617932,
+   "M6": 0.23104330245983606,
+   "holds": true
+  },
+  "area": {
+   "marshall_2021": {
+    "M5": 0.18327453578053607,
+    "M6": 0.35287801731816737,
+    "holds": false
+   },
+   "east_troublesome_2020": {
+    "M5": 0.8193885936567242,
+    "M6": 1.3816021860970054,
+    "holds": true
+   },
+   "almeda_2020": {
+    "M5": 0.6148469867688511,
+    "M6": 0.8717125352937473,
+    "holds": true
+   }
+  },
+  "any_holds": true
+ },
+ "drop_rule": {
+  "F1 TG1": {
+   "variant": "M6noTG1",
+   "house_bits_improve_when_removed": -0.029528889741358144,
+   "median_jaccard_improve_when_removed": -2.2960131290383767e-06,
+   "drop": false
+  },
+  "F2 curing": {
+   "variant": "M6noF2",
+   "house_bits_improve_when_removed": -0.01206355880482124,
+   "median_jaccard_improve_when_removed": 0.15129699648336853,
+   "drop": true
+  },
+  "F3 CR1": {
+   "variant": "M6noCR1",
+   "house_bits_improve_when_removed": -0.02471097015718482,
+   "median_jaccard_improve_when_removed": 9.974989249805777e-05,
+   "drop": false
+  },
+  "F4 S2": {
+   "variant": "M6 with S1",
+   "house_bits_improve_when_removed": 0.006036338244597372,
+   "median_jaccard_improve_when_removed": 0.0,
+   "drop": true
+  }
+ },
+ "frozen_s2": {
+  "second_beats_rule_on": 3,
+  "chosen": "second reading pooled (all seven DEV fires, M5 lit shares)",
+  "theta": [
+   -0.8771144574118547,
+   0.1900036664164416,
+   -0.8917650817816469
+  ],
+  "form": "p = sigmoid(a + b logit(clip(lit share, 0.01, 0.99)) + c ln(1 + d / 100 m))"
+ }
+}
+M5 houses 0.5927 median J 0.376 {'marshall_2021': (0.46, 0.83, 2), 'east_troublesome_2020': (0.376, 0.44, 3), 'almeda_2020': (0.022, 1.85, 2)}
+M6 houses 0.6327 median J 0.231 {'marshall_2021': (0.439, 0.7, 2), 'east_troublesome_2020': (0.231, 0.25, 3), 'almeda_2020': (0.02, 0.56, 2)}
+M6_s0to3 houses 0.6202 median J 0.231 {'marshall_2021': (0.433, 0.7, 2), 'east_troublesome_2020': (0.231, 0.25, 3), 'almeda_2020': (0.019, 0.57, 2)}
+M6noTG1 houses 0.6497 median J 0.231 {'marshall_2021': (0.425, 0.71, 2), 'east_troublesome_2020': (0.231, 0.25, 3), 'almeda_2020': (0.022, 0.35, 2)}
+M6noF2 houses 0.6323 median J 0.382 {'marshall_2021': (0.451, 0.86, 2), 'east_troublesome_2020': (0.382, 0.45, 3), 'almeda_2020': (0.019, 2.11, 2)}
+M6noCR1 houses 0.6449 median J 0.231 {'marshall_2021': (0.443, 0.72, 2), 'east_troublesome_2020': (0.231, 0.25, 3), 'almeda_2020': (0.019, 0.31, 2)}
+rc=0

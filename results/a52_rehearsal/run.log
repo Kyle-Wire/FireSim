@@ -1,0 +1,482 @@
+[start] 2026-12-06T21:51:17Z A52 rehearsal at e52c4416c73a005f287516806e15543620aa78f8
+21:51:19 marshall_2021 M6 seed 0 (try 1)
+21:52:19 marshall_2021 M6 seed 0 done rc=0 "seconds": 15.1
+"seconds": 26.2
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+21:52:21 marshall_2021 M6 seed 1 (try 1)
+21:53:01 marshall_2021 M6 seed 1 done rc=0 "seconds": 17.1
+"seconds": 25.7
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+21:53:03 marshall_2021 M6 seed 2 (try 1)
+21:53:43 marshall_2021 M6 seed 2 done rc=0 "seconds": 16.8
+"seconds": 25.2
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+21:53:46 marshall_2021 M6 seed 3 (try 1)
+21:54:26 marshall_2021 M6 seed 3 done rc=0 "seconds": 16.1
+"seconds": 24.5
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+21:54:28 marshall_2021 M6 seed 4 (try 1)
+21:55:08 marshall_2021 M6 seed 4 done rc=0 "seconds": 15.4
+"seconds": 23.9
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+21:55:10 marshall_2021 M6 seed 5 (try 1)
+21:55:50 marshall_2021 M6 seed 5 done rc=0 "seconds": 18.6
+"seconds": 27.2
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+21:55:52 marshall_2021 M6 seed 6 (try 1)
+21:56:32 marshall_2021 M6 seed 6 done rc=0 "seconds": 15.8
+"seconds": 24.6
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+21:56:34 marshall_2021 M6 seed 7 (try 1)
+21:57:14 marshall_2021 M6 seed 7 done rc=0 "seconds": 15.0
+"seconds": 23.4
+21:57:22 marshall_2021 M6 ensemble of 8
+21:57:24 marshall_2021 M6noTG1 seed 0 (try 1)
+21:58:04 marshall_2021 M6noTG1 seed 0 done rc=0 "seconds": 15.4
+"seconds": 23.9
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+21:58:06 marshall_2021 M6noTG1 seed 1 (try 1)
+21:58:46 marshall_2021 M6noTG1 seed 1 done rc=0 "seconds": 15.6
+"seconds": 24.1
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+21:58:48 marshall_2021 M6noTG1 seed 2 (try 1)
+21:59:28 marshall_2021 M6noTG1 seed 2 done rc=0 "seconds": 14.5
+"seconds": 23.0
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+22:04:31 marshall_2021 M6noTG1 seed 3 (try 1)
+22:05:11 marshall_2021 M6noTG1 seed 3 done rc=0 "seconds": 15.9
+"seconds": 24.1
+22:05:15 marshall_2021 M6noTG1 ensemble of 4
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+22:05:17 marshall_2021 M6noF2 seed 0 (try 1)
+22:05:57 marshall_2021 M6noF2 seed 0 done rc=0 "seconds": 16.4
+"seconds": 24.6
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+22:05:59 marshall_2021 M6noF2 seed 1 (try 1)
+22:06:39 marshall_2021 M6noF2 seed 1 done rc=0 "seconds": 17.7
+"seconds": 26.0
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+22:06:41 marshall_2021 M6noF2 seed 2 (try 1)
+22:07:21 marshall_2021 M6noF2 seed 2 done rc=0 "seconds": 17.8
+"seconds": 26.2
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+22:07:23 marshall_2021 M6noF2 seed 3 (try 1)
+22:08:03 marshall_2021 M6noF2 seed 3 done rc=0 "seconds": 17.9
+"seconds": 26.1
+22:08:07 marshall_2021 M6noF2 ensemble of 4
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+22:08:09 marshall_2021 M6noCR1 seed 0 (try 1)
+22:08:49 marshall_2021 M6noCR1 seed 0 done rc=0 "seconds": 16.0
+"seconds": 24.3
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+22:08:51 marshall_2021 M6noCR1 seed 1 (try 1)
+22:09:31 marshall_2021 M6noCR1 seed 1 done rc=0 "seconds": 15.2
+"seconds": 23.5
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+22:09:33 marshall_2021 M6noCR1 seed 2 (try 1)
+22:10:13 marshall_2021 M6noCR1 seed 2 done rc=0 "seconds": 15.0
+"seconds": 23.4
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+22:10:15 marshall_2021 M6noCR1 seed 3 (try 1)
+22:10:55 marshall_2021 M6noCR1 seed 3 done rc=0 "seconds": 16.0
+"seconds": 24.3
+22:10:58 marshall_2021 M6noCR1 ensemble of 4
+22:10:58 marshall_2021 FIRE_DONE
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+22:11:01 east_troublesome_2020 M6 seed 0 (try 1)
+22:15:21 east_troublesome_2020 M6 seed 0 done rc=0 "seconds": 217.7
+"seconds": 238.4
+22:15:22 east_troublesome_2020 M6 seed 1 (try 1)
+22:19:22 east_troublesome_2020 M6 seed 1 done rc=0 "seconds": 208.1
+"seconds": 228.4
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+22:19:24 east_troublesome_2020 M6 seed 2 (try 1)
+22:23:44 east_troublesome_2020 M6 seed 2 done rc=0 "seconds": 218.4
+"seconds": 238.4
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+22:23:47 east_troublesome_2020 M6 seed 3 (try 1)
+22:28:07 east_troublesome_2020 M6 seed 3 done rc=0 "seconds": 214.3
+"seconds": 234.6
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+22:28:09 east_troublesome_2020 M6 seed 4 (try 1)
+22:32:09 east_troublesome_2020 M6 seed 4 done rc=0 "seconds": 209.3
+"seconds": 229.5
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+22:32:12 east_troublesome_2020 M6 seed 5 (try 1)
+22:36:32 east_troublesome_2020 M6 seed 5 done rc=0 "seconds": 218.1
+"seconds": 239.8
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+22:36:34 east_troublesome_2020 M6 seed 6 (try 1)
+22:40:34 east_troublesome_2020 M6 seed 6 done rc=0 "seconds": 208.0
+"seconds": 228.2
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+22:40:36 east_troublesome_2020 M6 seed 7 (try 1)
+22:44:36 east_troublesome_2020 M6 seed 7 done rc=0 "seconds": 208.0
+"seconds": 228.5
+22:44:48 east_troublesome_2020 M6 ensemble of 8
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+22:44:50 east_troublesome_2020 M6noTG1 seed 0 (try 1)
+22:48:50 east_troublesome_2020 M6noTG1 seed 0 done rc=0 "seconds": 200.5
+"seconds": 220.5
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+22:48:52 east_troublesome_2020 M6noTG1 seed 1 (try 1)
+22:52:52 east_troublesome_2020 M6noTG1 seed 1 done rc=0 "seconds": 200.6
+"seconds": 220.7
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+22:52:54 east_troublesome_2020 M6noTG1 seed 2 (try 1)
+22:56:54 east_troublesome_2020 M6noTG1 seed 2 done rc=0 "seconds": 209.8
+"seconds": 229.7
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+22:56:57 east_troublesome_2020 M6noTG1 seed 3 (try 1)
+23:00:57 east_troublesome_2020 M6noTG1 seed 3 done rc=0 "seconds": 205.6
+"seconds": 225.8
+23:01:01 east_troublesome_2020 M6noTG1 ensemble of 4
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+23:01:03 east_troublesome_2020 M6noF2 seed 0 (try 1)
+23:05:23 east_troublesome_2020 M6noF2 seed 0 done rc=0 "seconds": 226.5
+"seconds": 246.5
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+23:05:25 east_troublesome_2020 M6noF2 seed 1 (try 1)
+23:10:06 east_troublesome_2020 M6noF2 seed 1 done rc=0 "seconds": 234.2
+"seconds": 254.4
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+23:10:08 east_troublesome_2020 M6noF2 seed 2 (try 1)
+23:14:28 east_troublesome_2020 M6noF2 seed 2 done rc=0 "seconds": 222.4
+"seconds": 242.1
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+23:14:30 east_troublesome_2020 M6noF2 seed 3 (try 1)
+23:18:50 east_troublesome_2020 M6noF2 seed 3 done rc=0 "seconds": 214.0
+"seconds": 234.0
+23:18:55 east_troublesome_2020 M6noF2 ensemble of 4
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+23:18:57 east_troublesome_2020 M6noCR1 seed 0 (try 1)
+23:22:57 east_troublesome_2020 M6noCR1 seed 0 done rc=0 "seconds": 201.0
+"seconds": 220.8
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+23:22:59 east_troublesome_2020 M6noCR1 seed 1 (try 1)
+23:26:59 east_troublesome_2020 M6noCR1 seed 1 done rc=0 "seconds": 201.3
+"seconds": 221.5
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+23:27:01 east_troublesome_2020 M6noCR1 seed 2 (try 1)
+23:31:22 east_troublesome_2020 M6noCR1 seed 2 done rc=0 "seconds": 211.3
+"seconds": 231.4
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+23:31:24 east_troublesome_2020 M6noCR1 seed 3 (try 1)
+23:35:24 east_troublesome_2020 M6noCR1 seed 3 done rc=0 "seconds": 205.4
+"seconds": 225.3
+23:35:28 east_troublesome_2020 M6noCR1 ensemble of 4
+23:35:28 east_troublesome_2020 FIRE_DONE
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+23:35:30 almeda_2020 M6 seed 0 (try 1)
+23:41:10 almeda_2020 M6 seed 0 done rc=0 "seconds": 287.2
+"seconds": 311.1
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+23:41:13 almeda_2020 M6 seed 1 (try 1)
+00:03:53 almeda_2020 M6 seed 1 done rc=0 "seconds": 1326.5
+"seconds": 1349.0
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+00:03:55 almeda_2020 M6 seed 2 (try 1)
+00:09:15 almeda_2020 M6 seed 2 done rc=0 "seconds": 279.8
+"seconds": 302.2
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+00:09:18 almeda_2020 M6 seed 3 (try 1)
+00:14:38 almeda_2020 M6 seed 3 done rc=0 "seconds": 276.4
+"seconds": 298.4
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+00:14:40 almeda_2020 M6 seed 4 (try 1)
+00:36:40 almeda_2020 M6 seed 4 done rc=0 "seconds": 1277.2
+"seconds": 1299.6
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+00:36:42 almeda_2020 M6 seed 5 (try 1)
+00:42:23 almeda_2020 M6 seed 5 done rc=0 "seconds": 299.5
+"seconds": 322.1
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+00:42:25 almeda_2020 M6 seed 6 (try 1)
+00:48:05 almeda_2020 M6 seed 6 done rc=0 "seconds": 285.5
+"seconds": 309.9
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+00:48:08 almeda_2020 M6 seed 7 (try 1)
+00:53:48 almeda_2020 M6 seed 7 done rc=0 "seconds": 291.0
+"seconds": 313.5
+00:53:54 almeda_2020 M6 ensemble of 8
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+00:53:56 almeda_2020 M6noTG1 seed 0 (try 1)
+00:59:36 almeda_2020 M6noTG1 seed 0 done rc=0 "seconds": 293.3
+"seconds": 315.5
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+00:59:39 almeda_2020 M6noTG1 seed 1 (try 1)
+01:20:19 almeda_2020 M6noTG1 seed 1 done rc=0 "seconds": 1204.0
+"seconds": 1228.7
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+01:20:22 almeda_2020 M6noTG1 seed 2 (try 1)
+01:25:42 almeda_2020 M6noTG1 seed 2 done rc=0 "seconds": 272.1
+"seconds": 296.7
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+01:25:45 almeda_2020 M6noTG1 seed 3 (try 1)
+01:30:45 almeda_2020 M6noTG1 seed 3 done rc=0 "seconds": 266.7
+"seconds": 289.4
+01:30:47 almeda_2020 M6noTG1 ensemble of 4
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+01:30:49 almeda_2020 M6noF2 seed 0 (try 1)
+01:36:10 almeda_2020 M6noF2 seed 0 done rc=0 "seconds": 268.3
+"seconds": 290.3
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+01:36:12 almeda_2020 M6noF2 seed 1 (try 1)
+02:00:12 almeda_2020 M6noF2 seed 1 done rc=0 "seconds": 1402.7
+"seconds": 1424.8
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+02:00:15 almeda_2020 M6noF2 seed 2 (try 1)
+02:05:35 almeda_2020 M6noF2 seed 2 done rc=0 "seconds": 279.7
+"seconds": 303.1
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+02:05:38 almeda_2020 M6noF2 seed 3 (try 1)
+02:10:58 almeda_2020 M6noF2 seed 3 done rc=0 "seconds": 277.4
+"seconds": 299.7
+02:11:00 almeda_2020 M6noF2 ensemble of 4
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+02:11:03 almeda_2020 M6noCR1 seed 0 (try 1)
+02:16:23 almeda_2020 M6noCR1 seed 0 done rc=0 "seconds": 277.4
+"seconds": 301.6
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+02:16:26 almeda_2020 M6noCR1 seed 1 (try 1)
+02:36:06 almeda_2020 M6noCR1 seed 1 done rc=0 "seconds": 1144.2
+"seconds": 1166.6
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+02:36:09 almeda_2020 M6noCR1 seed 2 (try 1)
+02:41:29 almeda_2020 M6noCR1 seed 2 done rc=0 "seconds": 268.8
+"seconds": 292.1
+warning: in the working copy of 'firesim/ads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/fuel_disturbance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/weather.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firesim/windsim.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/wind_event.py', LF will be replaced by CRLF the next time Git touches it
+02:41:31 almeda_2020 M6noCR1 seed 3 (try 1)
+02:46:51 almeda_2020 M6noCR1 seed 3 done rc=0 "seconds": 273.9
+"seconds": 296.2
+02:46:54 almeda_2020 M6noCR1 ensemble of 4
+02:46:54 almeda_2020 FIRE_DONE
+2026-12-07T02:46:54Z RUNS_DONE
