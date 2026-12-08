@@ -1,0 +1,2 @@
+results/fastloop/run.sh: line 18: syntax error near unexpected token `$'{\r''
+results/fastloop/run.sh: line 18: `gate() {'

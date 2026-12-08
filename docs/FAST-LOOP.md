@@ -16,8 +16,11 @@ and no fire's area ratio moves by more than x1.25.
 | id | date | fix (switch) | Almeda AUC (M5 -> fix) | controls | verdict |
 |---|---|---|---|---|---|
 | FL0 | 8 Dec | diagnostic only: why Almeda ranks backwards (saved runs, no new runs) | - | - | - |
-| FL1 | 8 Dec | --wind-scale 1/0.85 (HRRR runs 0.85x MFR ASOS at Almeda) | | | |
-| FL4 | 8 Dec | scoring only (A56 menu): each house's lit share = mean over scored house rows within 50 m; M5 seeds 0-3 vs raw. Rule: the one-line rule (area cannot move) | | | |
+| FL1 | 8 Dec | --wind-scale 1/0.85 (HRRR runs 0.85x MFR ASOS at Almeda) | 0.437 -> 0.417 (seeds alive 1 -> 1; area x2.16) | Marshall bits +0.045 (worse, area x1.29); ET bits -0.258, AUC 0.52 -> 0.71 (better, area x1.31) | **FAIL** (but ET's under-spread improves a lot) |
+| FL4 | 8 Dec | scoring only (A56 menu): each house's lit share = mean over scored house rows within 50 m; M5 seeds 0-3 vs raw. Rule: the one-line rule (area cannot move) | 0.437 -> 0.356 | Marshall bits -0.022 (better), ET -0.0001 | **FAIL** (house bits better: Almeda -0.098) |
 | FL2 | 8 Dec | --ign-snap 500: when the ignition cell is non-burnable (FBFM40 < 101) or its 8-connected burnable patch has < 20 cells (1.8 ha; Almeda: an FBFM 183 cell in a 2-cell patch inside town), start at the nearest 30 m cell within 500 m whose patch has >= 20 cells (ties: first in row order); else unchanged. Perimeter not used. Also logged: seeds leaving the start cell. Rule: the one-line rule | | | |
-| FL3 | 8 Dec | --creek-fuel 30: FBFM 91 (NB1 urban; not 98 water or 99 barren) cells within 30 m of a DEM D8 channel draining >= 30 km2 (threshold fixed in FL0 before any house reading) burn as SH5 (145) where EVT in the cell or its 8 neighbours is riparian or shrub, TU5 (165) where that EVT is tree (EVT_LF Tree), else unchanged; cells changed printed per fire. Rule: the one-line rule | | | |
+| FL3 | 8 Dec | --creek-fuel 30: FBFM 91 (NB1 urban; not 98 water or 99 barren) cells within 30 m of a named NHD stream/river flowline (FType 460 with a GNIS name; switched from FL0's DEM channels when the NHD download landed, before any FL3 run; --creek-lines dem keeps the DEM rule) burn as SH5 (145) where EVT in the cell or its 8 neighbours is riparian or shrub, TU5 (165) where that EVT is tree (EVT_LF Tree), else unchanged; cells changed printed per fire. Rule: the one-line rule | | | |
 | FL2+3 | 8 Dec | both switches, only if FL2 passes or raises Almeda's seeds alive. Rule: the one-line rule | | | |
+
+## Queue ideas (not yet run)
+- FL5 fire-induced indraft (idea from Coen's CAWFE work: Clark, Coen and Latham 2004, IJWF 13:49-64; Coen 2013 NCAR/TN-500+STR; Coen, Schroeder and Quayle 2018, Atmosphere, Tubbs). Boost the head-fire wind by an amount that grows with fireline intensity, behind a switch. Ideas only: no code taken, and the licence is unchecked. Run it after FL2/FL3, because it may feed Almeda's runaway seeds.
