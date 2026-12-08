@@ -1,0 +1,133 @@
+M6c read
+M6c_s0to3 read
+noTG1 read
+noCR1 read
+F4b s 0.459 LOFO {'marshall_2021': 0.452, 'east_troublesome_2020': 0.459, 'almeda_2020': 0.45}
+{
+ "f4b": {
+  "s": 0.459,
+  "fit": "fit_s1 on the saved M5 lit shares of all seven DEV fires, each fire weighted equally",
+  "s_lofo": {
+   "marshall_2021": 0.452,
+   "east_troublesome_2020": 0.459,
+   "almeda_2020": 0.45
+  },
+  "fires": {
+   "marshall_2021": {
+    "n": 14194,
+    "destroyed": 1196
+   },
+   "east_troublesome_2020": {
+    "n": 5648,
+    "destroyed": 618
+   },
+   "tubbs_2017": {
+    "n": 32832,
+    "destroyed": 5185
+   },
+   "camp_2018": {
+    "n": 29948,
+    "destroyed": 16493
+   },
+   "almeda_2020": {
+    "n": 14976,
+    "destroyed": 2402
+   },
+   "eaton_2025": {
+    "n": 65285,
+    "destroyed": 9419
+   },
+   "palisades_2025": {
+    "n": 28700,
+    "destroyed": 6845
+   }
+  }
+ },
+ "stop_rule": {
+  "house": {
+   "M5_S1": 0.5926675838977941,
+   "M6c_F4b": 0.6018165183269429,
+   "holds": true
+  },
+  "jaccard": {
+   "M5": 0.3763493610617932,
+   "M6c": 0.38215638265257496,
+   "holds": false
+  },
+  "area": {
+   "marshall_2021": {
+    "M5": 0.18327453578053607,
+    "M6c": 0.14771753480289807,
+    "holds": false
+   },
+   "east_troublesome_2020": {
+    "M5": 0.8193885936567242,
+    "M6c": 0.8057426062340992,
+    "holds": false
+   },
+   "almeda_2020": {
+    "M5": 0.6148469867688511,
+    "M6c": 0.6867517813128137,
+    "holds": false
+   }
+  },
+  "any_holds": true
+ },
+ "drop_rule": {
+  "F1 TG1": {
+   "variant": "noTG1",
+   "house_bits_improve_when_removed": 0.01303357321734877,
+   "median_jaccard_improve_when_removed": 0.0014535881584835098,
+   "drop": true
+  },
+  "F3 CR1": {
+   "variant": "noCR1",
+   "house_bits_improve_when_removed": 0.025932953325270458,
+   "median_jaccard_improve_when_removed": -0.001420836463180919,
+   "drop": true
+  },
+  "F4b": {
+   "variant": "M6c with S1 (s 0.7121)",
+   "house_bits_improve_when_removed": 0.004044863690296774,
+   "median_jaccard_improve_when_removed": 0.0,
+   "drop": false
+  }
+ },
+ "regression": {
+  "RG-ET1": {
+   "M5": 0.44070101955070107,
+   "M6c": 0.44675603952384574,
+   "factor": 1.0137395188677298,
+   "passes": true
+  },
+  "RG-ALM1": {
+   "M5": 1.8493735992774587,
+   "M6c": 1.9872500155834754,
+   "factor": 1.0745530358819246,
+   "passes": true
+  },
+  "RG-CAL1": {
+   "per_fire": {
+    "marshall_2021": {
+     "M5_S1": 0.8788869177712445,
+     "M6c_F4b": 0.8746772078647551
+    },
+    "east_troublesome_2020": {
+     "M5_S1": 0.5302630817039511,
+     "M6c_F4b": 0.54565728605712
+    },
+    "almeda_2020": {
+     "M5_S1": 0.42786149790078704,
+     "M6c_F4b": 0.4107742944449955
+    }
+   },
+   "passes": true
+  }
+ },
+ "verdict": "STOP: no A42 look"
+}
+M5 house rule 0.5927 S1 0.5927 median J 0.376 {'marshall_2021': (0.46, 0.83), 'east_troublesome_2020': (0.376, 0.44), 'almeda_2020': (0.022, 1.85)}
+M6c house rule 0.6018 S1 0.5978 median J 0.382 {'marshall_2021': (0.451, 0.86), 'east_troublesome_2020': (0.382, 0.45), 'almeda_2020': (0.019, 1.99)}
+M6c_s0to3 house rule 0.6309 S1 0.6344 median J 0.382 {'marshall_2021': (0.451, 0.86), 'east_troublesome_2020': (0.382, 0.45), 'almeda_2020': (0.019, 2.11)}
+noTG1 house rule 0.6178 S1 0.62 median J 0.384 {'marshall_2021': (0.458, 0.83), 'east_troublesome_2020': (0.384, 0.45), 'almeda_2020': (0.023, 1.68)}
+noCR1 house rule 0.6049 S1 0.6036 median J 0.381 {'marshall_2021': (0.461, 0.85), 'east_troublesome_2020': (0.381, 0.44), 'almeda_2020': (0.023, 1.99)}

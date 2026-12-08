@@ -1,0 +1,1276 @@
+{
+ "protocol": "gridzip-lab PROTOCOL-FIRE A55 + addendum (M6c), A52 section 3 rules",
+ "fires": [
+  "marshall_2021",
+  "east_troublesome_2020",
+  "almeda_2020"
+ ],
+ "f4b": {
+  "s": 0.459,
+  "fit": "fit_s1 on the saved M5 lit shares of all seven DEV fires, each fire weighted equally",
+  "s_lofo": {
+   "marshall_2021": 0.452,
+   "east_troublesome_2020": 0.459,
+   "almeda_2020": 0.45
+  },
+  "fires": {
+   "marshall_2021": {
+    "n": 14194,
+    "destroyed": 1196
+   },
+   "east_troublesome_2020": {
+    "n": 5648,
+    "destroyed": 618
+   },
+   "tubbs_2017": {
+    "n": 32832,
+    "destroyed": 5185
+   },
+   "camp_2018": {
+    "n": 29948,
+    "destroyed": 16493
+   },
+   "almeda_2020": {
+    "n": 14976,
+    "destroyed": 2402
+   },
+   "eaton_2025": {
+    "n": 65285,
+    "destroyed": 9419
+   },
+   "palisades_2025": {
+    "n": 28700,
+    "destroyed": 6845
+   }
+  }
+ },
+ "outlines": {
+  "marshall_2021": [
+   {
+    "mins": 177.0,
+    "source": "NASA FEDS",
+    "hours": 2.95,
+    "observed_km2": 19.854,
+    "dup_stamp": false,
+    "non_mono": false,
+    "usable": true
+   },
+   {
+    "mins": 916.0,
+    "source": "NASA FEDS",
+    "hours": 15.27,
+    "observed_km2": 25.262999999999998,
+    "dup_stamp": false,
+    "non_mono": false,
+    "usable": true
+   }
+  ],
+  "east_troublesome_2020": [
+   {
+    "mins": 739.0,
+    "source": "NASA FEDS",
+    "hours": 12.32,
+    "observed_km2": 577.7153999999999,
+    "dup_stamp": false,
+    "non_mono": false,
+    "usable": true
+   },
+   {
+    "mins": 1421.0,
+    "source": "NASA FEDS",
+    "hours": 23.68,
+    "observed_km2": 724.095,
+    "dup_stamp": false,
+    "non_mono": false,
+    "usable": true
+   },
+   {
+    "mins": 2210.0,
+    "source": "NASA FEDS",
+    "hours": 36.83,
+    "observed_km2": 741.1356,
+    "dup_stamp": false,
+    "non_mono": false,
+    "usable": true
+   }
+  ],
+  "almeda_2020": [
+   {
+    "mins": 249.0,
+    "source": "NASA_FEDS_archive",
+    "hours": 4.15,
+    "observed_km2": 15.5313,
+    "dup_stamp": false,
+    "non_mono": false,
+    "usable": true
+   },
+   {
+    "mins": 1035.0,
+    "source": "NASA_FEDS_archive",
+    "hours": 17.25,
+    "observed_km2": 23.063399999999998,
+    "dup_stamp": false,
+    "non_mono": false,
+    "usable": true
+   }
+  ]
+ },
+ "variants": {
+  "M5": {
+   "runs": {
+    "marshall_2021": "marshall_M3_14h_hrrr_g0_road0_E0_H3E3F1_ens8",
+    "east_troublesome_2020": "et_M3_43h_hrrr_g0_road0_E0_H3E3F1_ens8",
+    "almeda_2020": "almeda_2020_M5_72h_ens"
+   },
+   "seeds": {
+    "marshall_2021": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "east_troublesome_2020": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "almeda_2020": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "spread": {
+    "marshall_2021": {
+     "outlines": [
+      {
+       "source": "NASA FEDS",
+       "hours": 2.95,
+       "observed_km2": 19.854,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.44536033244290235,
+       "model_km2": 14.0729625,
+       "area_ratio": 0.7088225294650952
+      },
+      {
+       "source": "NASA FEDS",
+       "hours": 15.27,
+       "observed_km2": 25.262999999999998,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.47475713575806333,
+       "model_km2": 24.703425,
+       "area_ratio": 0.9778500178126114
+      }
+     ],
+     "usable": 2,
+     "jaccard": 0.4600587341004828,
+     "abs_ln_area": 0.18327453578053607,
+     "area_ratio": 0.8325395624614025
+    },
+    "east_troublesome_2020": {
+     "outlines": [
+      {
+       "source": "NASA FEDS",
+       "hours": 12.32,
+       "observed_km2": 577.7153999999999,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.34218778676191913,
+       "model_km2": 219.122775,
+       "area_ratio": 0.37929190566843124
+      },
+      {
+       "source": "NASA FEDS",
+       "hours": 23.68,
+       "observed_km2": 724.095,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.38022687016997914,
+       "model_km2": 323.5636125,
+       "area_ratio": 0.4468524330371014
+      },
+      {
+       "source": "NASA FEDS",
+       "hours": 36.83,
+       "observed_km2": 741.1356,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.40663342625348126,
+       "model_km2": 374.2761375,
+       "area_ratio": 0.5050035884121611
+      }
+     ],
+     "usable": 3,
+     "jaccard": 0.3763493610617932,
+     "abs_ln_area": 0.8193885936567242,
+     "area_ratio": 0.44070101955070107
+    },
+    "almeda_2020": {
+     "outlines": [
+      {
+       "source": "NASA_FEDS_archive",
+       "hours": 4.15,
+       "observed_km2": 15.5313,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.029630024743275585,
+       "model_km2": 17.1626625,
+       "area_ratio": 1.1050370863997219
+      },
+      {
+       "source": "NASA_FEDS_archive",
+       "hours": 17.25,
+       "observed_km2": 23.063399999999998,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.013479668325408131,
+       "model_km2": 71.3831625,
+       "area_ratio": 3.095084094279248
+      }
+     ],
+     "usable": 2,
+     "jaccard": 0.021554846534341858,
+     "abs_ln_area": 0.6148469867688511,
+     "area_ratio": 1.8493735992774587
+    }
+   },
+   "median_jaccard": 0.3763493610617932,
+   "houses": {
+    "per_fire": {
+     "marshall_2021": {
+      "S1": {
+       "n": 14194,
+       "destroyed": 1196,
+       "bits": 0.27984254798360103,
+       "auc": 0.8788869177712445,
+       "sum_p": 1238.519925
+      },
+      "F4b": {
+       "n": 14194,
+       "destroyed": 1196,
+       "bits": 0.2825242952955597,
+       "auc": 0.8788869177712445,
+       "sum_p": 798.31575
+      },
+      "F4b_lofo": {
+       "n": 14194,
+       "destroyed": 1196,
+       "bits": 0.28312204938357016,
+       "auc": 0.8788869177712445,
+       "sum_p": 786.1410000000001
+      }
+     },
+     "east_troublesome_2020": {
+      "S1": {
+       "n": 5648,
+       "destroyed": 618,
+       "bits": 0.8080648255603088,
+       "auc": 0.5302630817039511,
+       "sum_p": 73.3463
+      },
+      "F4b": {
+       "n": 5648,
+       "destroyed": 618,
+       "bits": 0.8037576885454122,
+       "auc": 0.5302630817039511,
+       "sum_p": 47.277
+      },
+      "F4b_lofo": {
+       "n": 5648,
+       "destroyed": 618,
+       "bits": 0.8037576885454122,
+       "auc": 0.5302630817039511,
+       "sum_p": 47.277
+      }
+     },
+     "almeda_2020": {
+      "S1": {
+       "n": 14976,
+       "destroyed": 2402,
+       "bits": 0.8079236562038952,
+       "auc": 0.42786149790078704,
+       "sum_p": 2125.6184999999996
+      },
+      "F4b": {
+       "n": 14976,
+       "destroyed": 2402,
+       "bits": 0.8131893650921357,
+       "auc": 0.42786149790078704,
+       "sum_p": 1370.1149999999998
+      },
+      "F4b_lofo": {
+       "n": 14976,
+       "destroyed": 2402,
+       "bits": 0.81421502323107,
+       "auc": 0.42786149790078704,
+       "sum_p": 1343.25
+      }
+     }
+    },
+    "pooled": {
+     "S1": 0.5926675838977941,
+     "F4b": 0.5953270493408435,
+     "F4b_lofo": 0.5960118898777468
+    },
+    "rule": 0.5926675838977941
+   }
+  },
+  "M6c": {
+   "runs": {
+    "marshall_2021": "ens",
+    "east_troublesome_2020": "ens",
+    "almeda_2020": "ens"
+   },
+   "seeds": {
+    "marshall_2021": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "east_troublesome_2020": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "almeda_2020": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "spread": {
+    "marshall_2021": {
+     "outlines": [
+      {
+       "source": "NASA FEDS",
+       "hours": 2.95,
+       "observed_km2": 19.854,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.42881754634661357,
+       "model_km2": 14.9058,
+       "area_ratio": 0.7507706255666364
+      },
+      {
+       "source": "NASA FEDS",
+       "hours": 15.27,
+       "observed_km2": 25.262999999999998,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.473611642118241,
+       "model_km2": 25.0421625,
+       "area_ratio": 0.9912584609903813
+      }
+     ],
+     "usable": 2,
+     "jaccard": 0.45121459423242727,
+     "abs_ln_area": 0.14771753480289807,
+     "area_ratio": 0.8626747561253719
+    },
+    "east_troublesome_2020": {
+     "outlines": [
+      {
+       "source": "NASA FEDS",
+       "hours": 12.32,
+       "observed_km2": 577.7153999999999,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.34807003087684124,
+       "model_km2": 222.26456249999998,
+       "area_ratio": 0.3847302019298776
+      },
+      {
+       "source": "NASA FEDS",
+       "hours": 23.68,
+       "observed_km2": 724.095,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.3861464750635859,
+       "model_km2": 327.9412125,
+       "area_ratio": 0.4528980485985955
+      },
+      {
+       "source": "NASA FEDS",
+       "hours": 36.83,
+       "observed_km2": 741.1356,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.41225264201729783,
+       "model_km2": 379.273275,
+       "area_ratio": 0.5117461298580179
+      }
+     ],
+     "usable": 3,
+     "jaccard": 0.38215638265257496,
+     "abs_ln_area": 0.8057426062340992,
+     "area_ratio": 0.44675603952384574
+    },
+    "almeda_2020": {
+     "outlines": [
+      {
+       "source": "NASA_FEDS_archive",
+       "hours": 4.15,
+       "observed_km2": 15.5313,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.026225682101679595,
+       "model_km2": 18.7052625,
+       "area_ratio": 1.2043591006548067
+      },
+      {
+       "source": "NASA_FEDS_archive",
+       "hours": 17.25,
+       "observed_km2": 23.063399999999998,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.012615490175048722,
+       "model_km2": 75.6262125,
+       "area_ratio": 3.279057402637946
+      }
+     ],
+     "usable": 2,
+     "jaccard": 0.019420586138364157,
+     "abs_ln_area": 0.6867517813128137,
+     "area_ratio": 1.9872500155834754
+    }
+   },
+   "median_jaccard": 0.38215638265257496,
+   "houses": {
+    "per_fire": {
+     "marshall_2021": {
+      "S1": {
+       "n": 14194,
+       "destroyed": 1196,
+       "bits": 0.2780070411511255,
+       "auc": 0.8746772078647551,
+       "sum_p": 1130.0136874999998
+      },
+      "F4b": {
+       "n": 14194,
+       "destroyed": 1196,
+       "bits": 0.2856140412760393,
+       "auc": 0.8746772078647551,
+       "sum_p": 728.375625
+      },
+      "F4b_lofo": {
+       "n": 14194,
+       "destroyed": 1196,
+       "bits": 0.2863162574927654,
+       "auc": 0.8746772078647551,
+       "sum_p": 717.2675000000002
+      }
+     },
+     "east_troublesome_2020": {
+      "S1": {
+       "n": 5648,
+       "destroyed": 618,
+       "bits": 0.7967690909891031,
+       "auc": 0.54565728605712,
+       "sum_p": 73.07926249999998
+      },
+      "F4b": {
+       "n": 5648,
+       "destroyed": 618,
+       "bits": 0.7948131147992624,
+       "auc": 0.54565728605712,
+       "sum_p": 47.104875
+      },
+      "F4b_lofo": {
+       "n": 5648,
+       "destroyed": 618,
+       "bits": 0.7948131147992624,
+       "auc": 0.54565728605712,
+       "sum_p": 47.104875
+      }
+     },
+     "almeda_2020": {
+      "S1": {
+       "n": 14976,
+       "destroyed": 2402,
+       "bits": 0.8257899107327202,
+       "auc": 0.4107742944449955,
+       "sum_p": 2130.0691249999995
+      },
+      "F4b": {
+       "n": 14976,
+       "destroyed": 2402,
+       "bits": 0.8287217789028554,
+       "auc": 0.4107742944449955,
+       "sum_p": 1372.9837499999999
+      },
+      "F4b_lofo": {
+       "n": 14976,
+       "destroyed": 2402,
+       "bits": 0.8296472645409108,
+       "auc": 0.4107742944449955,
+       "sum_p": 1346.0625000000002
+      }
+     }
+    },
+    "pooled": {
+     "S1": 0.5977716546366462,
+     "F4b": 0.6018165183269429,
+     "F4b_lofo": 0.6025008577460861
+    },
+    "rule": 0.6018165183269429
+   }
+  },
+  "M6c_s0to3": {
+   "runs": {
+    "marshall_2021": "ens",
+    "east_troublesome_2020": "ens",
+    "almeda_2020": "ens"
+   },
+   "seeds": {
+    "marshall_2021": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "east_troublesome_2020": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "almeda_2020": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "spread": {
+    "marshall_2021": {
+     "outlines": [
+      {
+       "source": "NASA FEDS",
+       "hours": 2.95,
+       "observed_km2": 19.854,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.4299922396504518,
+       "model_km2": 14.994225,
+       "area_ratio": 0.7552243880326382
+      },
+      {
+       "source": "NASA FEDS",
+       "hours": 15.27,
+       "observed_km2": 25.262999999999998,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.47219545045686795,
+       "model_km2": 25.023374999999998,
+       "area_ratio": 0.9905147844674029
+      }
+     ],
+     "usable": 2,
+     "jaccard": 0.4510938450536599,
+     "abs_ln_area": 0.14513542894241796,
+     "area_ratio": 0.8649051519887455
+    },
+    "east_troublesome_2020": {
+     "outlines": [
+      {
+       "source": "NASA FEDS",
+       "hours": 12.32,
+       "observed_km2": 577.7153999999999,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.35059241492403387,
+       "model_km2": 223.9974,
+       "area_ratio": 0.38772966758372723
+      },
+      {
+       "source": "NASA FEDS",
+       "hours": 23.68,
+       "observed_km2": 724.095,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.3856053306612475,
+       "model_km2": 327.9276,
+       "area_ratio": 0.4528792492697781
+      },
+      {
+       "source": "NASA FEDS",
+       "hours": 36.83,
+       "observed_km2": 741.1356,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.4111049272130133,
+       "model_km2": 380.070225,
+       "area_ratio": 0.5128214391536448
+      }
+     ],
+     "usable": 3,
+     "jaccard": 0.38243422426609824,
+     "abs_ln_area": 0.8024680761282555,
+     "area_ratio": 0.4482213534231484
+    },
+    "almeda_2020": {
+     "outlines": [
+      {
+       "source": "NASA_FEDS_archive",
+       "hours": 4.15,
+       "observed_km2": 15.5313,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.02579245382865005,
+       "model_km2": 19.570275,
+       "area_ratio": 1.2600538911745958
+      },
+      {
+       "source": "NASA_FEDS_archive",
+       "hours": 17.25,
+       "observed_km2": 23.063399999999998,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.011691063330367695,
+       "model_km2": 81.32872499999999,
+       "area_ratio": 3.52631116834465
+      }
+     ],
+     "usable": 2,
+     "jaccard": 0.018741758579508872,
+     "abs_ln_area": 0.7457034102882356,
+     "area_ratio": 2.107923648798768
+    }
+   },
+   "median_jaccard": 0.38243422426609824,
+   "houses": {
+    "per_fire": {
+     "marshall_2021": {
+      "S1": {
+       "n": 14194,
+       "destroyed": 1196,
+       "bits": 0.3051738682307639,
+       "auc": 0.8474332428812048,
+       "sum_p": 1137.5797499999999
+      },
+      "F4b": {
+       "n": 14194,
+       "destroyed": 1196,
+       "bits": 0.3063908339085032,
+       "auc": 0.8474332428812048,
+       "sum_p": 733.2525
+      },
+      "F4b_lofo": {
+       "n": 14194,
+       "destroyed": 1196,
+       "bits": 0.30692397582674574,
+       "auc": 0.8474332428812048,
+       "sum_p": 722.07
+      }
+     },
+     "east_troublesome_2020": {
+      "S1": {
+       "n": 5648,
+       "destroyed": 618,
+       "bits": 0.7900162320898617,
+       "auc": 0.545060864585947,
+       "sum_p": 85.630025
+      },
+      "F4b": {
+       "n": 5648,
+       "destroyed": 618,
+       "bits": 0.7871764360875595,
+       "auc": 0.545060864585947,
+       "sum_p": 55.19475
+      },
+      "F4b_lofo": {
+       "n": 5648,
+       "destroyed": 618,
+       "bits": 0.7871764360875595,
+       "auc": 0.545060864585947,
+       "sum_p": 55.19475
+      }
+     },
+     "almeda_2020": {
+      "S1": {
+       "n": 14976,
+       "destroyed": 2402,
+       "bits": 0.8876366694928258,
+       "auc": 0.41211571211997,
+       "sum_p": 2118.3194749999993
+      },
+      "F4b": {
+       "n": 14976,
+       "destroyed": 2402,
+       "bits": 0.8794753614496609,
+       "auc": 0.41211571211997,
+       "sum_p": 1365.41025
+      },
+      "F4b_lofo": {
+       "n": 14976,
+       "destroyed": 2402,
+       "bits": 0.879910137172307,
+       "auc": 0.41211571211997,
+       "sum_p": 1338.6375000000003
+      }
+     }
+    },
+    "pooled": {
+     "S1": 0.634352815406846,
+     "F4b": 0.6308779085699912,
+     "F4b_lofo": 0.6312822574013395
+    },
+    "rule": 0.6308779085699912
+   }
+  },
+  "noTG1": {
+   "runs": {
+    "marshall_2021": "ens",
+    "east_troublesome_2020": "ens",
+    "almeda_2020": "ens"
+   },
+   "seeds": {
+    "marshall_2021": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "east_troublesome_2020": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "almeda_2020": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "spread": {
+    "marshall_2021": {
+     "outlines": [
+      {
+       "source": "NASA FEDS",
+       "hours": 2.95,
+       "observed_km2": 19.854,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.4381409521141427,
+       "model_km2": 14.215275,
+       "area_ratio": 0.7159904805077063
+      },
+      {
+       "source": "NASA FEDS",
+       "hours": 15.27,
+       "observed_km2": 25.262999999999998,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.4770767533203254,
+       "model_km2": 24.581025,
+       "area_ratio": 0.9730049875311721
+      }
+     ],
+     "usable": 2,
+     "jaccard": 0.45760885271723406,
+     "abs_ln_area": 0.18072723918406303,
+     "area_ratio": 0.8346629910082504
+    },
+    "east_troublesome_2020": {
+     "outlines": [
+      {
+       "source": "NASA FEDS",
+       "hours": 12.32,
+       "observed_km2": 577.7153999999999,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.35195171134441205,
+       "model_km2": 225.101475,
+       "area_ratio": 0.3896407729480641
+      },
+      {
+       "source": "NASA FEDS",
+       "hours": 23.68,
+       "observed_km2": 724.095,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.3870651641542686,
+       "model_km2": 329.445225,
+       "area_ratio": 0.45497514138338196
+      },
+      {
+       "source": "NASA FEDS",
+       "hours": 36.83,
+       "observed_km2": 741.1356,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.4126465617750646,
+       "model_km2": 380.765925,
+       "area_ratio": 0.5137601337730909
+      }
+     ],
+     "usable": 3,
+     "jaccard": 0.38388781242458175,
+     "abs_ln_area": 0.7986804478128245,
+     "area_ratio": 0.4499222684965401
+    },
+    "almeda_2020": {
+     "outlines": [
+      {
+       "source": "NASA_FEDS_archive",
+       "hours": 4.15,
+       "observed_km2": 15.5313,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.031291108875648066,
+       "model_km2": 15.747525,
+       "area_ratio": 1.013921886770586
+      },
+      {
+       "source": "NASA_FEDS_archive",
+       "hours": 17.25,
+       "observed_km2": 23.063399999999998,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.014783078849931217,
+       "model_km2": 63.873675,
+       "area_ratio": 2.769482166549598
+      }
+     ],
+     "usable": 2,
+     "jaccard": 0.02303709386278964,
+     "abs_ln_area": 0.5162431133489439,
+     "area_ratio": 1.6757203178589972
+    }
+   },
+   "median_jaccard": 0.38388781242458175,
+   "houses": {
+    "per_fire": {
+     "marshall_2021": {
+      "S1": {
+       "n": 14194,
+       "destroyed": 1196,
+       "bits": 0.29214791240947013,
+       "auc": 0.8638163589355913,
+       "sum_p": 1226.59225
+      },
+      "F4b": {
+       "n": 14194,
+       "destroyed": 1196,
+       "bits": 0.2932222838262577,
+       "auc": 0.8638163589355913,
+       "sum_p": 790.6274999999999
+      },
+      "F4b_lofo": {
+       "n": 14194,
+       "destroyed": 1196,
+       "bits": 0.2937556668127374,
+       "auc": 0.8638163589355913,
+       "sum_p": 778.5700000000002
+      }
+     },
+     "east_troublesome_2020": {
+      "S1": {
+       "n": 5648,
+       "destroyed": 618,
+       "bits": 0.8353538025192314,
+       "auc": 0.5103323425144923,
+       "sum_p": 59.81639999999999
+      },
+      "F4b": {
+       "n": 5648,
+       "destroyed": 618,
+       "bits": 0.8282607156190842,
+       "auc": 0.5103323425144923,
+       "sum_p": 38.556
+      },
+      "F4b_lofo": {
+       "n": 5648,
+       "destroyed": 618,
+       "bits": 0.8282607156190842,
+       "auc": 0.5103323425144923,
+       "sum_p": 38.556
+      }
+     },
+     "almeda_2020": {
+      "S1": {
+       "n": 14976,
+       "destroyed": 2402,
+       "bits": 0.8495960114845776,
+       "auc": 0.43541094340157394,
+       "sum_p": 2136.121974999999
+      },
+      "F4b": {
+       "n": 14976,
+       "destroyed": 2402,
+       "bits": 0.8461598858080803,
+       "auc": 0.43541094340157394,
+       "sum_p": 1376.8852499999998
+      },
+      "F4b_lofo": {
+       "n": 14976,
+       "destroyed": 2402,
+       "bits": 0.8468069497619318,
+       "auc": 0.43541094340157394,
+       "sum_p": 1349.8875000000003
+      }
+     }
+    },
+    "pooled": {
+     "S1": 0.6200349133598045,
+     "F4b": 0.6178443353526424,
+     "F4b_lofo": 0.6183400923715111
+    },
+    "rule": 0.6178443353526424
+   }
+  },
+  "noCR1": {
+   "runs": {
+    "marshall_2021": "ens",
+    "east_troublesome_2020": "ens",
+    "almeda_2020": "ens"
+   },
+   "seeds": {
+    "marshall_2021": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "east_troublesome_2020": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "almeda_2020": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "spread": {
+    "marshall_2021": {
+     "outlines": [
+      {
+       "source": "NASA FEDS",
+       "hours": 2.95,
+       "observed_km2": 19.854,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.4352986126511698,
+       "model_km2": 14.623875,
+       "area_ratio": 0.7365707162284678
+      },
+      {
+       "source": "NASA FEDS",
+       "hours": 15.27,
+       "observed_km2": 25.262999999999998,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.4862967841165565,
+       "model_km2": 24.5529,
+       "area_ratio": 0.9718916993231209
+      }
+     ],
+     "usable": 2,
+     "jaccard": 0.4607976983838632,
+     "abs_ln_area": 0.16713046613207302,
+     "area_ratio": 0.8460892181483781
+    },
+    "east_troublesome_2020": {
+     "outlines": [
+      {
+       "source": "NASA FEDS",
+       "hours": 12.32,
+       "observed_km2": 577.7153999999999,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.34891646792068376,
+       "model_km2": 223.377525,
+       "area_ratio": 0.38665669116661944
+      },
+      {
+       "source": "NASA FEDS",
+       "hours": 23.68,
+       "observed_km2": 724.095,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.3833515047137384,
+       "model_km2": 325.319175,
+       "area_ratio": 0.4492769249891243
+      },
+      {
+       "source": "NASA FEDS",
+       "hours": 36.83,
+       "observed_km2": 741.1356,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.4107721907743299,
+       "model_km2": 374.3136,
+       "area_ratio": 0.5050541358423479
+      }
+     ],
+     "usable": 3,
+     "jaccard": 0.3810133878029173,
+     "abs_ln_area": 0.811141186756882,
+     "area_ratio": 0.4443506896498517
+    },
+    "almeda_2020": {
+     "outlines": [
+      {
+       "source": "NASA_FEDS_archive",
+       "hours": 4.15,
+       "observed_km2": 15.5313,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.0332337523251226,
+       "model_km2": 18.729675,
+       "area_ratio": 1.205930926580518
+      },
+      {
+       "source": "NASA_FEDS_archive",
+       "hours": 17.25,
+       "observed_km2": 23.063399999999998,
+       "usable": true,
+       "dup_stamp": false,
+       "non_mono": false,
+       "jaccard": 0.012530233905424,
+       "model_km2": 75.803625,
+       "area_ratio": 3.2867497853742296
+      }
+     ],
+     "usable": 2,
+     "jaccard": 0.0228819931152733,
+     "abs_ln_area": 0.6885754955750717,
+     "area_ratio": 1.9908774985203543
+    }
+   },
+   "median_jaccard": 0.3810133878029173,
+   "houses": {
+    "per_fire": {
+     "marshall_2021": {
+      "S1": {
+       "n": 14194,
+       "destroyed": 1196,
+       "bits": 0.28170328122780197,
+       "auc": 0.8675121616343343,
+       "sum_p": 1079.18755
+      },
+      "F4b": {
+       "n": 14194,
+       "destroyed": 1196,
+       "bits": 0.2879613228929701,
+       "auc": 0.8675121616343343,
+       "sum_p": 695.6145000000001
+      },
+      "F4b_lofo": {
+       "n": 14194,
+       "destroyed": 1196,
+       "bits": 0.28863574421689236,
+       "auc": 0.8675121616343343,
+       "sum_p": 685.0060000000001
+      }
+     },
+     "east_troublesome_2020": {
+      "S1": {
+       "n": 5648,
+       "destroyed": 618,
+       "bits": 0.8205387489098547,
+       "auc": 0.5208847240183494,
+       "sum_p": 62.842825000000005
+      },
+      "F4b": {
+       "n": 5648,
+       "destroyed": 618,
+       "bits": 0.8151919677982025,
+       "auc": 0.5208847240183494,
+       "sum_p": 40.506750000000004
+      },
+      "F4b_lofo": {
+       "n": 5648,
+       "destroyed": 618,
+       "bits": 0.8151919677982025,
+       "auc": 0.5208847240183494,
+       "sum_p": 40.506750000000004
+      }
+     },
+     "almeda_2020": {
+      "S1": {
+       "n": 14976,
+       "destroyed": 2402,
+       "bits": 0.8269298482878702,
+       "auc": 0.44797523059822236,
+       "sum_p": 2155.3486749999993
+      },
+      "F4b": {
+       "n": 14976,
+       "destroyed": 2402,
+       "bits": 0.8260848157347501,
+       "auc": 0.44797523059822236,
+       "sum_p": 1389.2782499999996
+      },
+      "F4b_lofo": {
+       "n": 14976,
+       "destroyed": 2402,
+       "bits": 0.8268518192661816,
+       "auc": 0.44797523059822236,
+       "sum_p": 1362.0375000000004
+      }
+     }
+    },
+    "pooled": {
+     "S1": 0.6036245802616298,
+     "F4b": 0.6049449552447207,
+     "F4b_lofo": 0.6055497970265137
+    },
+    "rule": 0.6049449552447207
+   }
+  }
+ },
+ "stop_rule": {
+  "house": {
+   "M5_S1": 0.5926675838977941,
+   "M6c_F4b": 0.6018165183269429,
+   "holds": true
+  },
+  "jaccard": {
+   "M5": 0.3763493610617932,
+   "M6c": 0.38215638265257496,
+   "holds": false
+  },
+  "area": {
+   "marshall_2021": {
+    "M5": 0.18327453578053607,
+    "M6c": 0.14771753480289807,
+    "holds": false
+   },
+   "east_troublesome_2020": {
+    "M5": 0.8193885936567242,
+    "M6c": 0.8057426062340992,
+    "holds": false
+   },
+   "almeda_2020": {
+    "M5": 0.6148469867688511,
+    "M6c": 0.6867517813128137,
+    "holds": false
+   }
+  },
+  "any_holds": true
+ },
+ "drop_rule": {
+  "F1 TG1": {
+   "variant": "noTG1",
+   "house_bits_improve_when_removed": 0.01303357321734877,
+   "median_jaccard_improve_when_removed": 0.0014535881584835098,
+   "drop": true
+  },
+  "F3 CR1": {
+   "variant": "noCR1",
+   "house_bits_improve_when_removed": 0.025932953325270458,
+   "median_jaccard_improve_when_removed": -0.001420836463180919,
+   "drop": true
+  },
+  "F4b": {
+   "variant": "M6c with S1 (s 0.7121)",
+   "house_bits_improve_when_removed": 0.004044863690296774,
+   "median_jaccard_improve_when_removed": 0.0,
+   "drop": false
+  }
+ },
+ "regression": {
+  "RG-ET1": {
+   "M5": 0.44070101955070107,
+   "M6c": 0.44675603952384574,
+   "factor": 1.0137395188677298,
+   "passes": true
+  },
+  "RG-ALM1": {
+   "M5": 1.8493735992774587,
+   "M6c": 1.9872500155834754,
+   "factor": 1.0745530358819246,
+   "passes": true
+  },
+  "RG-CAL1": {
+   "per_fire": {
+    "marshall_2021": {
+     "M5_S1": 0.8788869177712445,
+     "M6c_F4b": 0.8746772078647551
+    },
+    "east_troublesome_2020": {
+     "M5_S1": 0.5302630817039511,
+     "M6c_F4b": 0.54565728605712
+    },
+    "almeda_2020": {
+     "M5_S1": 0.42786149790078704,
+     "M6c_F4b": 0.4107742944449955
+    }
+   },
+   "passes": true
+  }
+ },
+ "verdict": "STOP: no A42 look"
+}
