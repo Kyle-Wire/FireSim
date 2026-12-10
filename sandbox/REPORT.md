@@ -261,3 +261,10 @@ Ran sandbox/corridor.py with 8 seeds in the cloud in 36 s. **PASS, 4 of 4.**
 Reading:
 - The corridor physics works once two things hold together: the strip is fuel, and the fire can reach it. Either fix alone does nothing. That matches FL2 (snap only: the fire escapes but runs off-axis on real terrain) and FL3 (strip only: the fire stays stuck at the start).
 - House-to-house spread carries the loss out to about 500 m from the strip. Almeda burned 35 % within about 200 m and 1 % beyond 1 km, so the sandbox town is more flammable than Talent and Phoenix. That is reported only, not a rule.
+
+## COR-S2 irrigated valley fields (10 Dec 2026; rules in CASES.md, fixed before coding)
+Ran sandbox/corridor2.py with 8 seeds in the cloud in 75 s. **PASS, 3 of 3.**
+- (a) Dry fields (M5): the fire spreads sideways out of the corridor, burning 6.3 km2 more than 500 m from the strip (8.5 km2 in total).
+- (b) Green fields under AG1: 0.0 km2 burns beyond 500 m, and only the strip itself burns (0.25 km2).
+- In (b) the strip still burns 4 km in 29 min, and 97 % of the houses within 200 m are lost.
+- Reading: green irrigated fields alone are enough to hold a corridor fire on the strip in this scene. The real-fire test is AG1 on Almeda, limited to LANDFIRE agricultural EVT cells that the A47 Landsat map shows green.

@@ -1,0 +1,155 @@
+{
+ "runs": {
+  "a": [
+   {
+    "burn_far_km2": 6.4209,
+    "burn_km2": 8.5646,
+    "strip_4km_min": 35.93746299954742,
+    "lost_near": 0.9708333333333333,
+    "houses": 5040,
+    "spots": 87
+   },
+   {
+    "burn_far_km2": 6.192,
+    "burn_km2": 8.3347,
+    "strip_4km_min": 30.668988155350842,
+    "lost_near": 0.9636904761904762,
+    "houses": 5040,
+    "spots": 102
+   },
+   {
+    "burn_far_km2": 6.4998,
+    "burn_km2": 8.6898,
+    "strip_4km_min": 37.028000833979654,
+    "lost_near": 0.9702380952380952,
+    "houses": 5040,
+    "spots": 108
+   },
+   {
+    "burn_far_km2": 6.2704,
+    "burn_km2": 8.4777,
+    "strip_4km_min": 33.87575587030835,
+    "lost_near": 0.9761904761904762,
+    "houses": 5040,
+    "spots": 107
+   },
+   {
+    "burn_far_km2": 6.2862,
+    "burn_km2": 8.4591,
+    "strip_4km_min": 28.33689811171499,
+    "lost_near": 0.9708333333333333,
+    "houses": 5040,
+    "spots": 97
+   },
+   {
+    "burn_far_km2": 6.2381,
+    "burn_km2": 8.4131,
+    "strip_4km_min": 23.26222313835766,
+    "lost_near": 0.9699404761904762,
+    "houses": 5040,
+    "spots": 87
+   },
+   {
+    "burn_far_km2": 6.3983,
+    "burn_km2": 8.587,
+    "strip_4km_min": 33.83754639518483,
+    "lost_near": 0.9693452380952381,
+    "houses": 5040,
+    "spots": 102
+   },
+   {
+    "burn_far_km2": 6.458,
+    "burn_km2": 8.6413,
+    "strip_4km_min": 23.84554188101381,
+    "lost_near": 0.969047619047619,
+    "houses": 5040,
+    "spots": 82
+   }
+  ],
+  "b": [
+   {
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.25,
+    "strip_4km_min": 31.419614322898187,
+    "lost_near": 0.9678571428571429,
+    "houses": 5040,
+    "spots": 16
+   },
+   {
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.25,
+    "strip_4km_min": 23.27825746315375,
+    "lost_near": 0.9699404761904762,
+    "houses": 5040,
+    "spots": 20
+   },
+   {
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.25,
+    "strip_4km_min": 28.608274628612666,
+    "lost_near": 0.9693452380952381,
+    "houses": 5040,
+    "spots": 17
+   },
+   {
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.25,
+    "strip_4km_min": 31.872576954929816,
+    "lost_near": 0.9744047619047619,
+    "houses": 5040,
+    "spots": 22
+   },
+   {
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.25,
+    "strip_4km_min": 28.40928405761489,
+    "lost_near": 0.9723214285714286,
+    "houses": 5040,
+    "spots": 17
+   },
+   {
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.25,
+    "strip_4km_min": 22.451476328060732,
+    "lost_near": 0.969047619047619,
+    "houses": 5040,
+    "spots": 18
+   },
+   {
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.25,
+    "strip_4km_min": 37.15641141417981,
+    "lost_near": 0.9735119047619047,
+    "houses": 5040,
+    "spots": 18
+   },
+   {
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.25,
+    "strip_4km_min": 23.45069762404642,
+    "lost_near": 0.9702380952380952,
+    "houses": 5040,
+    "spots": 22
+   }
+  ]
+ },
+ "rule1": true,
+ "rule2": true,
+ "rule3": true,
+ "pass_": true,
+ "med": {
+  "a": {
+   "burn_far_km2": 6.34225,
+   "burn_km2": 8.52115,
+   "strip_4km_min": 32.25326727526784,
+   "lost_near": 0.9700892857142858
+  },
+  "b": {
+   "burn_far_km2": 0.0,
+   "burn_km2": 0.25,
+   "strip_4km_min": 28.50877934311378,
+   "lost_near": 0.9700892857142858
+  }
+ },
+ "seconds": 75
+}
