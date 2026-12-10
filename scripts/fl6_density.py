@@ -199,7 +199,7 @@ def load_fire(fz, data, runs, seeds=None):
             gx = np.r_[gx, b["x"][ex]]; gy = np.r_[gy, b["y"][ex]]
         rx, ry = gx, gy; tol = 15.0
     assert len(rx) == len(h["y"]), (fz, len(rx), len(h["y"]))
-    return dict(x=rx, y=h["y"], lit=h["lit"], lit_b=lit_b, g=geometry(rx, ry, b["x"], b["y"], tol), seeds=ks)
+    return dict(x=rx, y=h["y"], lit=h["lit"], lit_b=lit_b, g=geometry(rx, ry, b["x"], b["y"], tol), seeds=ks, ctx=ctx)
 
 
 def main():
