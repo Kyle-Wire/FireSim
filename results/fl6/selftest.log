@@ -1,0 +1,15 @@
+{
+ "kappa": 0.7503088657240519,
+ "lam": 17.82119755306671,
+ "planted_named": [
+  "dens100"
+ ],
+ "null_named": [],
+ "checks": {
+  "1 off bit-identical": true,
+  "2 kappa within x2 of 1.0 and beats off": true,
+  "3 compressor names a density term at off": true,
+  "4 null gain < 0.005 bits": true
+ }
+}
+SELFTEST PASS

@@ -1,0 +1,7 @@
+tuning fires read
+fast set read
+DENS2 best [0.062421505338751015] tune 1.0740636371054646 -> 1.072316779675084 {"almeda_auc_up": 0.06653748857554287, "control_bits_worse_by": {"marshall_2021": -0.0011238622479858296, "east_troublesome_2020": -0.0020695966076658134}, "PASS": true}
+DENS1 best [0.05002203652381825, 28.922522973789057] tune 1.0740636371054646 -> 1.1084929302241608 {"almeda_auc_up": 0.08172623895017761, "control_bits_worse_by": {"marshall_2021": -0.0029272052137482296, "east_troublesome_2020": 0.0002198914630349158}, "PASS": true}
+compressor off (M5) ['contrast', 'dens100', 'cell_n'] NAMED but did not transfer across folds: contrast, dens100, cell_n (treat as a lead, not a switch)
+compressor DENS2 ['dens100', 'cell_n', 'exposure'] NAMED but did not transfer across folds: dens100, cell_n, exposure (treat as a lead, not a switch)
+compressor DENS1 ['contrast', 'dens100', 'cell_n'] NAMED but did not transfer across folds: contrast, dens100, cell_n (treat as a lead, not a switch)

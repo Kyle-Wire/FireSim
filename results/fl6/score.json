@@ -1,0 +1,612 @@
+{
+ "lead": "Protocol 37: house model too flat; dense blocks lose more",
+ "tune_fires": [
+  "camp_2018",
+  "tubbs_2017",
+  "eaton_2025",
+  "palisades_2025"
+ ],
+ "fast_fires": [
+  "almeda_2020",
+  "marshall_2021",
+  "east_troublesome_2020"
+ ],
+ "s": 0.7121,
+ "rule": "Almeda house AUC up >= 0.05; Marshall and East Troublesome house bits not worse by > 0.005 (seeds 0-3, paired)",
+ "loop": {
+  "DENS2": {
+   "bounds": [
+    [
+     -0.5,
+     2.0
+    ]
+   ],
+   "best_x": [
+    0.062421505338751015
+   ],
+   "on_bound": [
+    false
+   ],
+   "tune_off": 1.0740636371054646,
+   "tune_best": 1.072316779675084,
+   "history": [
+    {
+     "x": [
+      0.75
+     ],
+     "score": 1.4638386876536928
+    },
+    {
+     "x": [
+      0.0
+     ],
+     "score": 1.0740636371054646
+    },
+    {
+     "x": [
+      1.5
+     ],
+     "score": 1.9183499863588684
+    },
+    {
+     "x": [
+      -0.49952499598164124
+     ],
+     "score": 1.3639344428343794
+    },
+    {
+     "x": [
+      0.19843393811014676
+     ],
+     "score": 1.087289030985429
+    },
+    {
+     "x": [
+      0.07459029061056177
+     ],
+     "score": 1.0726823388665228
+    },
+    {
+     "x": [
+      0.06549420071101975
+     ],
+     "score": 1.0723896007434213
+    },
+    {
+     "x": [
+      0.062421505338751015
+     ],
+     "score": 1.072316779675084
+    }
+   ],
+   "fast": {
+    "almeda_2020": {
+     "n": 14976,
+     "destroyed": 2402,
+     "off": {
+      "bits": 0.8572485106843878,
+      "auc": 0.43708171852442035,
+      "sum_p": 2090.9036249999995
+     },
+     "on": {
+      "bits": 0.8528525972670093,
+      "auc": 0.5036192070999632,
+      "sum_p": 2065.046152778924
+     }
+    },
+    "marshall_2021": {
+     "n": 14194,
+     "destroyed": 1196,
+     "off": {
+      "bits": 0.30938865003433624,
+      "auc": 0.8552192683618421,
+      "sum_p": 1328.600575
+     },
+     "on": {
+      "bits": 0.3082647877863504,
+      "auc": 0.8526054754500435,
+      "sum_p": 1316.6716177711385
+     }
+    },
+    "east_troublesome_2020": {
+     "n": 5648,
+     "destroyed": 618,
+     "off": {
+      "bits": 0.8244559583083572,
+      "auc": 0.5164582086767421,
+      "sum_p": 72.456175
+     },
+     "on": {
+      "bits": 0.8223863617006913,
+      "auc": 0.5163969258880374,
+      "sum_p": 66.32106728009056
+     }
+    }
+   },
+   "rule": {
+    "almeda_auc_up": 0.06653748857554287,
+    "control_bits_worse_by": {
+     "marshall_2021": -0.0011238622479858296,
+     "east_troublesome_2020": -0.0020695966076658134
+    },
+    "PASS": true
+   }
+  },
+  "DENS1": {
+   "bounds": [
+    [
+     0.05,
+     5.0
+    ],
+    [
+     5.0,
+     50.0
+    ]
+   ],
+   "best_x": [
+    0.05002203652381825,
+    28.922522973789057
+   ],
+   "on_bound": [
+    true,
+    false
+   ],
+   "tune_off": 1.0740636371054646,
+   "tune_best": 1.1084929302241608,
+   "history": [
+    {
+     "x": [
+      0.49999999999999994,
+      15.811388300841893
+     ],
+     "score": 1.2984450348206578
+    },
+    {
+     "x": [
+      0.12559432157547903,
+      31.54786722400968
+     ],
+     "score": 1.2306234972429402
+    },
+    {
+     "x": [
+      1.9905358527674861,
+      7.924465962305567
+     ],
+     "score": 1.2957333973295142
+    },
+    {
+     "x": [
+      0.10225712449085199,
+      34.236583054993005
+     ],
+     "score": 1.2110946713963315
+    },
+    {
+     "x": [
+      0.053103364170354196,
+      45.03549954562264
+     ],
+     "score": 1.158875632601649
+    },
+    {
+     "x": [
+      0.05310404636692918,
+      49.74615748650032
+     ],
+     "score": 1.1728222250823928
+    },
+    {
+     "x": [
+      0.05073182231954084,
+      35.67614591870618
+     ],
+     "score": 1.1269995929450272
+    },
+    {
+     "x": [
+      0.05002203652381825,
+      28.922522973789057
+     ],
+     "score": 1.1084929302241608
+    }
+   ],
+   "fast": {
+    "almeda_2020": {
+     "n": 14976,
+     "destroyed": 2402,
+     "off": {
+      "bits": 0.8572485106843878,
+      "auc": 0.43708171852442035,
+      "sum_p": 2090.9036249999995
+     },
+     "on": {
+      "bits": 0.7883400423668797,
+      "auc": 0.518807957474598,
+      "sum_p": 2593.1085739646974
+     }
+    },
+    "marshall_2021": {
+     "n": 14194,
+     "destroyed": 1196,
+     "off": {
+      "bits": 0.30938865003433624,
+      "auc": 0.8552192683618421,
+      "sum_p": 1328.600575
+     },
+     "on": {
+      "bits": 0.306461444820588,
+      "auc": 0.8825624253486901,
+      "sum_p": 1455.8827504703233
+     }
+    },
+    "east_troublesome_2020": {
+     "n": 5648,
+     "destroyed": 618,
+     "off": {
+      "bits": 0.8244559583083572,
+      "auc": 0.5164582086767421,
+      "sum_p": 72.456175
+     },
+     "on": {
+      "bits": 0.8246758497713921,
+      "auc": 0.5140601375565378,
+      "sum_p": 72.98460791578151
+     }
+    }
+   },
+   "rule": {
+    "almeda_auc_up": 0.08172623895017761,
+    "control_bits_worse_by": {
+     "marshall_2021": -0.0029272052137482296,
+     "east_troublesome_2020": 0.0002198914630349158
+    },
+    "PASS": true
+   }
+  }
+ },
+ "compress": {
+  "off (M5)": {
+   "n_cells": 468,
+   "named": [
+    "contrast",
+    "dens100",
+    "cell_n"
+   ],
+   "verdict": "NAMED but did not transfer across folds: contrast, dens100, cell_n (treat as a lead, not a switch)",
+   "transfers": false,
+   "bits_saved_per_cell": 0.24126096966450472,
+   "sd_before": 0.28125,
+   "sd_after": 0.21875,
+   "coef": {
+    "terms": [
+     "contrast",
+     "dens100",
+     "cell_n"
+    ],
+    "coef": {
+     "level": -0.0424871929295572,
+     "contrast": -0.7505732471069653,
+     "dens100": -0.20697723587897857,
+     "cell_n": 0.10092181091028235
+    }
+   },
+   "ladder": [
+    {
+     "terms": [],
+     "structure_bits": 7.0,
+     "param_bits": 18.0,
+     "residual_bits": 3681.7150876443,
+     "total_bits": 3706.7150876443,
+     "bits_per_reading": 7.920331383855342,
+     "n": 468,
+     "sd": 0.28125,
+     "rho": null,
+     "code": "gauss",
+     "coef": {
+      "level": -0.0424871929295572
+     },
+     "alpha": {},
+     "added": "one correction"
+    },
+    {
+     "terms": [
+      "contrast"
+     ],
+     "structure_bits": 14.0,
+     "param_bits": 36.0,
+     "residual_bits": 3563.6516744771325,
+     "total_bits": 3613.6516744771325,
+     "bits_per_reading": 7.7214779369169495,
+     "n": 468,
+     "sd": 0.234375,
+     "rho": null,
+     "code": "gauss",
+     "coef": {
+      "level": -0.0424871929295572,
+      "contrast": -0.6901250232919748
+     },
+     "alpha": {},
+     "added": "contrast"
+    },
+    {
+     "terms": [
+      "contrast",
+      "dens100"
+     ],
+     "structure_bits": 20.0,
+     "param_bits": 46.0,
+     "residual_bits": 3542.3984011128314,
+     "total_bits": 3608.3984011128314,
+     "bits_per_reading": 7.710252993830836,
+     "n": 468,
+     "sd": 0.234375,
+     "rho": null,
+     "code": "gauss",
+     "coef": {
+      "level": -0.0424871929295572,
+      "contrast": -0.6583580290440663,
+      "dens100": -0.06617395803268315
+     },
+     "alpha": {},
+     "added": "dens100"
+    },
+    {
+     "terms": [
+      "contrast",
+      "dens100",
+      "cell_n"
+     ],
+     "structure_bits": 29.0,
+     "param_bits": 60.0,
+     "residual_bits": 3504.804953841312,
+     "total_bits": 3593.804953841312,
+     "bits_per_reading": 7.6790704141908375,
+     "n": 468,
+     "sd": 0.21875,
+     "rho": null,
+     "code": "gauss",
+     "coef": {
+      "level": -0.0424871929295572,
+      "contrast": -0.7505732471069653,
+      "dens100": -0.20697723587897857,
+      "cell_n": 0.10092181091028235
+     },
+     "alpha": {},
+     "added": "cell_n"
+    }
+   ]
+  },
+  "DENS2": {
+   "n_cells": 468,
+   "named": [
+    "dens100",
+    "cell_n",
+    "exposure"
+   ],
+   "verdict": "NAMED but did not transfer across folds: dens100, cell_n, exposure (treat as a lead, not a switch)",
+   "transfers": false,
+   "bits_saved_per_cell": 0.22904506419376158,
+   "sd_before": 0.28125,
+   "sd_after": 0.21875,
+   "coef": {
+    "terms": [
+     "dens100",
+     "cell_n",
+     "exposure"
+    ],
+    "coef": {
+     "level": -0.028778476585194945,
+     "dens100": -0.20195765381545988,
+     "cell_n": 0.09918766451155361,
+     "exposure": -0.5121301114965056
+    }
+   },
+   "ladder": [
+    {
+     "terms": [],
+     "structure_bits": 7.0,
+     "param_bits": 18.0,
+     "residual_bits": 3666.414828914226,
+     "total_bits": 3691.414828914226,
+     "bits_per_reading": 7.887638523320995,
+     "n": 468,
+     "sd": 0.28125,
+     "rho": null,
+     "code": "gauss",
+     "coef": {
+      "level": -0.028778476585194945
+     },
+     "alpha": {},
+     "added": "one correction"
+    },
+    {
+     "terms": [
+      "exposure"
+     ],
+     "structure_bits": 14.0,
+     "param_bits": 24.0,
+     "residual_bits": 3562.8920517746374,
+     "total_bits": 3600.8920517746374,
+     "bits_per_reading": 7.6942137858432424,
+     "n": 468,
+     "sd": 0.234375,
+     "rho": null,
+     "code": "gauss",
+     "coef": {
+      "level": -0.028778476585194945,
+      "exposure": -0.48903032541314606
+     },
+     "alpha": {},
+     "added": "exposure"
+    },
+    {
+     "terms": [
+      "exposure",
+      "dens100"
+     ],
+     "structure_bits": 20.0,
+     "param_bits": 34.0,
+     "residual_bits": 3542.760762172639,
+     "total_bits": 3596.760762172639,
+     "bits_per_reading": 7.68538624395863,
+     "n": 468,
+     "sd": 0.234375,
+     "rho": null,
+     "code": "gauss",
+     "coef": {
+      "level": -0.028778476585194945,
+      "exposure": -0.4423930987768318,
+      "dens100": -0.06606303622922717
+     },
+     "alpha": {},
+     "added": "dens100"
+    },
+    {
+     "terms": [
+      "exposure",
+      "dens100",
+      "cell_n"
+     ],
+     "structure_bits": 29.0,
+     "param_bits": 48.0,
+     "residual_bits": 3507.2217388715453,
+     "total_bits": 3584.2217388715453,
+     "bits_per_reading": 7.658593459127234,
+     "n": 468,
+     "sd": 0.21875,
+     "rho": null,
+     "code": "gauss",
+     "coef": {
+      "level": -0.028778476585194952,
+      "exposure": -0.5121301114965057,
+      "dens100": -0.20195765381545985,
+      "cell_n": 0.0991876645115536
+     },
+     "alpha": {},
+     "added": "cell_n"
+    }
+   ]
+  },
+  "DENS1": {
+   "n_cells": 469,
+   "named": [
+    "contrast",
+    "dens100",
+    "cell_n"
+   ],
+   "verdict": "NAMED but did not transfer across folds: contrast, dens100, cell_n (treat as a lead, not a switch)",
+   "transfers": false,
+   "bits_saved_per_cell": 0.29212330194545455,
+   "sd_before": 0.28125,
+   "sd_after": 0.21875,
+   "coef": {
+    "terms": [
+     "contrast",
+     "dens100",
+     "cell_n"
+    ],
+    "coef": {
+     "level": -0.05853332492725904,
+     "contrast": -0.7600899550541973,
+     "dens100": -0.2118193882576047,
+     "cell_n": 0.10156038770750586
+    }
+   },
+   "ladder": [
+    {
+     "terms": [],
+     "structure_bits": 7.0,
+     "param_bits": 26.0,
+     "residual_bits": 3704.215105287935,
+     "total_bits": 3737.215105287935,
+     "bits_per_reading": 7.968475704238667,
+     "n": 469,
+     "sd": 0.28125,
+     "rho": null,
+     "code": "gauss",
+     "coef": {
+      "level": -0.058533324927259045
+     },
+     "alpha": {},
+     "added": "one correction"
+    },
+    {
+     "terms": [
+      "contrast"
+     ],
+     "structure_bits": 14.0,
+     "param_bits": 36.0,
+     "residual_bits": 3572.701843877136,
+     "total_bits": 3622.701843877136,
+     "bits_per_reading": 7.724310967755088,
+     "n": 469,
+     "sd": 0.234375,
+     "rho": null,
+     "code": "gauss",
+     "coef": {
+      "level": -0.058533324927259045,
+      "contrast": -0.7237700750799423
+     },
+     "alpha": {},
+     "added": "contrast"
+    },
+    {
+     "terms": [
+      "contrast",
+      "dens100"
+     ],
+     "structure_bits": 20.0,
+     "param_bits": 46.0,
+     "residual_bits": 3548.4900488890653,
+     "total_bits": 3614.4900488890653,
+     "bits_per_reading": 7.706801809998007,
+     "n": 469,
+     "sd": 0.234375,
+     "rho": null,
+     "code": "gauss",
+     "coef": {
+      "level": -0.058533324927259045,
+      "contrast": -0.6735352863371113,
+      "dens100": -0.07140315530375534
+     },
+     "alpha": {},
+     "added": "dens100"
+    },
+    {
+     "terms": [
+      "contrast",
+      "dens100",
+      "cell_n"
+     ],
+     "structure_bits": 29.0,
+     "param_bits": 60.0,
+     "residual_bits": 3511.209276675517,
+     "total_bits": 3600.209276675517,
+     "bits_per_reading": 7.676352402293213,
+     "n": 469,
+     "sd": 0.21875,
+     "rho": null,
+     "code": "gauss",
+     "coef": {
+      "level": -0.05853332492725904,
+      "contrast": -0.7600899550541973,
+      "dens100": -0.2118193882576047,
+      "cell_n": 0.10156038770750586
+     },
+     "alpha": {},
+     "added": "cell_n"
+    }
+   ]
+  }
+ },
+ "n100_median": {
+  "camp_2018": 13.0,
+  "tubbs_2017": 23.0,
+  "eaton_2025": 46.0,
+  "palisades_2025": 20.0,
+  "almeda_2020": 32.0,
+  "marshall_2021": 23.0,
+  "east_troublesome_2020": 8.0
+ }
+}
