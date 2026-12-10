@@ -1,0 +1,601 @@
+{
+ "runs": {
+  "a": [
+   {
+    "reach_m": 4790.0,
+    "strip_4km_min": 36.86967620372775,
+    "pace_m_min": 25.8521238107166,
+    "houses": 22260,
+    "lost": 7141,
+    "lost_all": 0.3207996406109614,
+    "lost_near": 0.9770833333333333,
+    "lost_far": 0.0,
+    "lost_200_500": 0.7064761904761905,
+    "lost_500_1000": 0.01689342403628118,
+    "escaped": true,
+    "cause": {
+     "flame": 412,
+     "ember": 311,
+     "neighbour": 6418
+    },
+    "spots": 12,
+    "ign": [
+     128,
+     20
+    ]
+   },
+   {
+    "reach_m": 4790.0,
+    "strip_4km_min": 25.69922512576916,
+    "pace_m_min": 25.8521238107166,
+    "houses": 22260,
+    "lost": 7514,
+    "lost_all": 0.3375561545372866,
+    "lost_near": 0.975,
+    "lost_far": 0.002898550724637681,
+    "lost_200_500": 0.7363809523809524,
+    "lost_500_1000": 0.040589569160997735,
+    "escaped": true,
+    "cause": {
+     "flame": 414,
+     "ember": 342,
+     "neighbour": 6758
+    },
+    "spots": 16,
+    "ign": [
+     128,
+     20
+    ]
+   },
+   {
+    "reach_m": 4790.0,
+    "strip_4km_min": 33.04275155311107,
+    "pace_m_min": 25.8521238107166,
+    "houses": 22260,
+    "lost": 6775,
+    "lost_all": 0.30435759209344115,
+    "lost_near": 0.9693452380952381,
+    "lost_far": 0.0,
+    "lost_200_500": 0.6558095238095238,
+    "lost_500_1000": 0.008503401360544218,
+    "escaped": true,
+    "cause": {
+     "flame": 413,
+     "ember": 308,
+     "neighbour": 6054
+    },
+    "spots": 15,
+    "ign": [
+     128,
+     20
+    ]
+   },
+   {
+    "reach_m": 4790.0,
+    "strip_4km_min": 27.717601236579263,
+    "pace_m_min": 25.8521238107166,
+    "houses": 22260,
+    "lost": 7605,
+    "lost_all": 0.341644204851752,
+    "lost_near": 0.9717261904761905,
+    "lost_far": 0.0008281573498964803,
+    "lost_200_500": 0.7659047619047619,
+    "lost_500_1000": 0.03571428571428571,
+    "escaped": true,
+    "cause": {
+     "flame": 415,
+     "ember": 345,
+     "neighbour": 6845
+    },
+    "spots": 17,
+    "ign": [
+     128,
+     20
+    ]
+   },
+   {
+    "reach_m": 4790.0,
+    "strip_4km_min": 31.109090602349543,
+    "pace_m_min": 25.8521238107166,
+    "houses": 22260,
+    "lost": 7755,
+    "lost_all": 0.34838274932614555,
+    "lost_near": 0.969047619047619,
+    "lost_far": 0.0,
+    "lost_200_500": 0.7659047619047619,
+    "lost_500_1000": 0.05419501133786848,
+    "escaped": true,
+    "cause": {
+     "flame": 413,
+     "ember": 364,
+     "neighbour": 6978
+    },
+    "spots": 19,
+    "ign": [
+     128,
+     20
+    ]
+   },
+   {
+    "reach_m": 4790.0,
+    "strip_4km_min": 25.784506043512195,
+    "pace_m_min": 25.8521238107166,
+    "houses": 22260,
+    "lost": 7831,
+    "lost_all": 0.3517969451931716,
+    "lost_near": 0.9764880952380952,
+    "lost_far": 0.0008281573498964803,
+    "lost_200_500": 0.7685714285714286,
+    "lost_500_1000": 0.05793650793650794,
+    "escaped": true,
+    "cause": {
+     "flame": 414,
+     "ember": 326,
+     "neighbour": 7091
+    },
+    "spots": 17,
+    "ign": [
+     128,
+     20
+    ]
+   },
+   {
+    "reach_m": 4790.0,
+    "strip_4km_min": 24.185181885948232,
+    "pace_m_min": 25.8521238107166,
+    "houses": 22260,
+    "lost": 9045,
+    "lost_all": 0.4063342318059299,
+    "lost_near": 0.9779761904761904,
+    "lost_far": 0.10662525879917184,
+    "lost_200_500": 0.7868571428571428,
+    "lost_500_1000": 0.1261904761904762,
+    "escaped": true,
+    "cause": {
+     "flame": 412,
+     "ember": 466,
+     "neighbour": 8167
+    },
+    "spots": 12,
+    "ign": [
+     128,
+     20
+    ]
+   },
+   {
+    "reach_m": 4790.0,
+    "strip_4km_min": 30.660681520184745,
+    "pace_m_min": 25.8521238107166,
+    "houses": 22260,
+    "lost": 8123,
+    "lost_all": 0.36491464510332433,
+    "lost_near": 0.9758928571428571,
+    "lost_far": 0.00020703933747412008,
+    "lost_200_500": 0.7845714285714286,
+    "lost_500_1000": 0.08208616780045351,
+    "escaped": true,
+    "cause": {
+     "flame": 411,
+     "ember": 406,
+     "neighbour": 7306
+    },
+    "spots": 13,
+    "ign": [
+     128,
+     20
+    ]
+   }
+  ],
+  "b": [
+   {
+    "reach_m": 0.0,
+    "strip_4km_min": null,
+    "pace_m_min": 0.0,
+    "houses": 22260,
+    "lost": 0,
+    "lost_all": 0.0,
+    "lost_near": 0.0,
+    "lost_far": 0.0,
+    "lost_200_500": 0.0,
+    "lost_500_1000": 0.0,
+    "escaped": false,
+    "cause": {
+     "flame": 0,
+     "ember": 0,
+     "neighbour": 0
+    },
+    "spots": 0,
+    "ign": [
+     113,
+     20
+    ]
+   },
+   {
+    "reach_m": 0.0,
+    "strip_4km_min": null,
+    "pace_m_min": 0.0,
+    "houses": 22260,
+    "lost": 0,
+    "lost_all": 0.0,
+    "lost_near": 0.0,
+    "lost_far": 0.0,
+    "lost_200_500": 0.0,
+    "lost_500_1000": 0.0,
+    "escaped": false,
+    "cause": {
+     "flame": 0,
+     "ember": 0,
+     "neighbour": 0
+    },
+    "spots": 0,
+    "ign": [
+     113,
+     20
+    ]
+   },
+   {
+    "reach_m": 0.0,
+    "strip_4km_min": null,
+    "pace_m_min": 0.0,
+    "houses": 22260,
+    "lost": 0,
+    "lost_all": 0.0,
+    "lost_near": 0.0,
+    "lost_far": 0.0,
+    "lost_200_500": 0.0,
+    "lost_500_1000": 0.0,
+    "escaped": false,
+    "cause": {
+     "flame": 0,
+     "ember": 0,
+     "neighbour": 0
+    },
+    "spots": 0,
+    "ign": [
+     113,
+     20
+    ]
+   },
+   {
+    "reach_m": 0.0,
+    "strip_4km_min": null,
+    "pace_m_min": 0.0,
+    "houses": 22260,
+    "lost": 0,
+    "lost_all": 0.0,
+    "lost_near": 0.0,
+    "lost_far": 0.0,
+    "lost_200_500": 0.0,
+    "lost_500_1000": 0.0,
+    "escaped": false,
+    "cause": {
+     "flame": 0,
+     "ember": 0,
+     "neighbour": 0
+    },
+    "spots": 0,
+    "ign": [
+     113,
+     20
+    ]
+   },
+   {
+    "reach_m": 0.0,
+    "strip_4km_min": null,
+    "pace_m_min": 0.0,
+    "houses": 22260,
+    "lost": 0,
+    "lost_all": 0.0,
+    "lost_near": 0.0,
+    "lost_far": 0.0,
+    "lost_200_500": 0.0,
+    "lost_500_1000": 0.0,
+    "escaped": false,
+    "cause": {
+     "flame": 0,
+     "ember": 0,
+     "neighbour": 0
+    },
+    "spots": 0,
+    "ign": [
+     113,
+     20
+    ]
+   },
+   {
+    "reach_m": 0.0,
+    "strip_4km_min": null,
+    "pace_m_min": 0.0,
+    "houses": 22260,
+    "lost": 0,
+    "lost_all": 0.0,
+    "lost_near": 0.0,
+    "lost_far": 0.0,
+    "lost_200_500": 0.0,
+    "lost_500_1000": 0.0,
+    "escaped": false,
+    "cause": {
+     "flame": 0,
+     "ember": 0,
+     "neighbour": 0
+    },
+    "spots": 0,
+    "ign": [
+     113,
+     20
+    ]
+   },
+   {
+    "reach_m": 0.0,
+    "strip_4km_min": null,
+    "pace_m_min": 0.0,
+    "houses": 22260,
+    "lost": 0,
+    "lost_all": 0.0,
+    "lost_near": 0.0,
+    "lost_far": 0.0,
+    "lost_200_500": 0.0,
+    "lost_500_1000": 0.0,
+    "escaped": false,
+    "cause": {
+     "flame": 0,
+     "ember": 0,
+     "neighbour": 0
+    },
+    "spots": 0,
+    "ign": [
+     113,
+     20
+    ]
+   },
+   {
+    "reach_m": 0.0,
+    "strip_4km_min": null,
+    "pace_m_min": 0.0,
+    "houses": 22260,
+    "lost": 0,
+    "lost_all": 0.0,
+    "lost_near": 0.0,
+    "lost_far": 0.0,
+    "lost_200_500": 0.0,
+    "lost_500_1000": 0.0,
+    "escaped": false,
+    "cause": {
+     "flame": 0,
+     "ember": 0,
+     "neighbour": 0
+    },
+    "spots": 0,
+    "ign": [
+     113,
+     20
+    ]
+   }
+  ],
+  "c": [
+   {
+    "reach_m": 0.0,
+    "strip_4km_min": null,
+    "pace_m_min": 0.0,
+    "houses": 22260,
+    "lost": 0,
+    "lost_all": 0.0,
+    "lost_near": 0.0,
+    "lost_far": 0.0,
+    "lost_200_500": 0.0,
+    "lost_500_1000": 0.0,
+    "escaped": false,
+    "cause": {
+     "flame": 0,
+     "ember": 0,
+     "neighbour": 0
+    },
+    "spots": 0,
+    "ign": [
+     113,
+     20
+    ]
+   },
+   {
+    "reach_m": 0.0,
+    "strip_4km_min": null,
+    "pace_m_min": 0.0,
+    "houses": 22260,
+    "lost": 0,
+    "lost_all": 0.0,
+    "lost_near": 0.0,
+    "lost_far": 0.0,
+    "lost_200_500": 0.0,
+    "lost_500_1000": 0.0,
+    "escaped": false,
+    "cause": {
+     "flame": 0,
+     "ember": 0,
+     "neighbour": 0
+    },
+    "spots": 0,
+    "ign": [
+     113,
+     20
+    ]
+   },
+   {
+    "reach_m": 0.0,
+    "strip_4km_min": null,
+    "pace_m_min": 0.0,
+    "houses": 22260,
+    "lost": 0,
+    "lost_all": 0.0,
+    "lost_near": 0.0,
+    "lost_far": 0.0,
+    "lost_200_500": 0.0,
+    "lost_500_1000": 0.0,
+    "escaped": false,
+    "cause": {
+     "flame": 0,
+     "ember": 0,
+     "neighbour": 0
+    },
+    "spots": 0,
+    "ign": [
+     113,
+     20
+    ]
+   },
+   {
+    "reach_m": 0.0,
+    "strip_4km_min": null,
+    "pace_m_min": 0.0,
+    "houses": 22260,
+    "lost": 0,
+    "lost_all": 0.0,
+    "lost_near": 0.0,
+    "lost_far": 0.0,
+    "lost_200_500": 0.0,
+    "lost_500_1000": 0.0,
+    "escaped": false,
+    "cause": {
+     "flame": 0,
+     "ember": 0,
+     "neighbour": 0
+    },
+    "spots": 0,
+    "ign": [
+     113,
+     20
+    ]
+   },
+   {
+    "reach_m": 0.0,
+    "strip_4km_min": null,
+    "pace_m_min": 0.0,
+    "houses": 22260,
+    "lost": 0,
+    "lost_all": 0.0,
+    "lost_near": 0.0,
+    "lost_far": 0.0,
+    "lost_200_500": 0.0,
+    "lost_500_1000": 0.0,
+    "escaped": false,
+    "cause": {
+     "flame": 0,
+     "ember": 0,
+     "neighbour": 0
+    },
+    "spots": 0,
+    "ign": [
+     113,
+     20
+    ]
+   },
+   {
+    "reach_m": 0.0,
+    "strip_4km_min": null,
+    "pace_m_min": 0.0,
+    "houses": 22260,
+    "lost": 0,
+    "lost_all": 0.0,
+    "lost_near": 0.0,
+    "lost_far": 0.0,
+    "lost_200_500": 0.0,
+    "lost_500_1000": 0.0,
+    "escaped": false,
+    "cause": {
+     "flame": 0,
+     "ember": 0,
+     "neighbour": 0
+    },
+    "spots": 0,
+    "ign": [
+     113,
+     20
+    ]
+   },
+   {
+    "reach_m": 0.0,
+    "strip_4km_min": null,
+    "pace_m_min": 0.0,
+    "houses": 22260,
+    "lost": 0,
+    "lost_all": 0.0,
+    "lost_near": 0.0,
+    "lost_far": 0.0,
+    "lost_200_500": 0.0,
+    "lost_500_1000": 0.0,
+    "escaped": false,
+    "cause": {
+     "flame": 0,
+     "ember": 0,
+     "neighbour": 0
+    },
+    "spots": 0,
+    "ign": [
+     113,
+     20
+    ]
+   },
+   {
+    "reach_m": 0.0,
+    "strip_4km_min": null,
+    "pace_m_min": 0.0,
+    "houses": 22260,
+    "lost": 0,
+    "lost_all": 0.0,
+    "lost_near": 0.0,
+    "lost_far": 0.0,
+    "lost_200_500": 0.0,
+    "lost_500_1000": 0.0,
+    "escaped": false,
+    "cause": {
+     "flame": 0,
+     "ember": 0,
+     "neighbour": 0
+    },
+    "spots": 0,
+    "ign": [
+     113,
+     20
+    ]
+   }
+  ]
+ },
+ "rule1": true,
+ "rule2": true,
+ "rule3": true,
+ "rule4": true,
+ "pass_": true,
+ "med": {
+  "a": {
+   "reach_m": 4790.0,
+   "strip_4km_min": 29.189141378382004,
+   "pace_m_min": 25.8521238107166,
+   "lost_near": 0.9754464285714286,
+   "lost_200_500": 0.7659047619047619,
+   "lost_500_1000": 0.0473922902494331,
+   "lost_far": 0.0005175983436853002,
+   "lost_all": 0.3450134770889488
+  },
+  "b": {
+   "reach_m": 0.0,
+   "strip_4km_min": Infinity,
+   "pace_m_min": 0.0,
+   "lost_near": 0.0,
+   "lost_200_500": 0.0,
+   "lost_500_1000": 0.0,
+   "lost_far": 0.0,
+   "lost_all": 0.0
+  },
+  "c": {
+   "reach_m": 0.0,
+   "strip_4km_min": Infinity,
+   "pace_m_min": 0.0,
+   "lost_near": 0.0,
+   "lost_200_500": 0.0,
+   "lost_500_1000": 0.0,
+   "lost_far": 0.0,
+   "lost_all": 0.0
+  }
+ },
+ "c_escaped": 0,
+ "seconds": 36
+}

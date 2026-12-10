@@ -249,3 +249,15 @@ ratio 1.2-4) cannot be met in this scene, and CC30 is not a change from M5 in an
 fires the 30 m value is used as is (`Fire.lookup("fli")`). So "crown intensity instead of surface intensity" is what M5
 already does. **F5b is out; CC30 not coded.** cc15 stays an unexplained house lead (triage thread: possibly standing in
 for defensible space or suppression at the wildland edge, which M5 does not model).
+
+## COR-S1 valley corridor (10 Dec 2026; rules in CASES.md, fixed before coding)
+Ran sandbox/corridor.py with 8 seeds in the cloud in 36 s. **PASS, 4 of 4.**
+(a) Strip as SH7 with the FL2 snap:
+- The strip burns 4 km downwind in a median 29 min.
+- Houses lost by distance from the strip: within 200 m 97.5 %, 200-500 m 77 %, 500-1000 m 4.7 %, beyond 1 km 0.05 %.
+(b) Strip coded as town (the LANDFIRE case): nothing burns.
+(c) Strip as SH7 with no snap: 0 of 8 seeds escape the in-town start, because embers never reach the strip.
+
+Reading:
+- The corridor physics works once two things hold together: the strip is fuel, and the fire can reach it. Either fix alone does nothing. That matches FL2 (snap only: the fire escapes but runs off-axis on real terrain) and FL3 (strip only: the fire stays stuck at the start).
+- House-to-house spread carries the loss out to about 500 m from the strip. Almeda burned 35 % within about 200 m and 1 % beyond 1 km, so the sandbox town is more flammable than Talent and Phoenix. That is reported only, not a rule.
