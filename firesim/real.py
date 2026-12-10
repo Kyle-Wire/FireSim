@@ -117,6 +117,27 @@ class Fire:
             self.ign_override = (r2 * self.k + self.k // 2, c2 * self.k + self.k // 2, 0.0, float(self.cfg["ignition"].get("radius_m", 0.0)))
         return st
 
+    def use_ag_green(self, path, data_root):
+        """FAST-LOOP FL9 switch AG1 (sandbox COR-S2): cells whose LANDFIRE 2016 EVT is agricultural (EVT_PHYS "Agricultural" in
+        LF16_EVT_200.csv) and that A47's pre-fire Landsat map calls green (curing < 20 %, A52 F2's cutoff, fixed before any
+        house or perimeter read) carry A47's live-green moisture (green_moist 1.2/1.2) and take no ember ignitions (LF1b,
+        p_ign_green 0; run_fire.py). path: runs/a47_green/<fire>.npz (read as A52 F2 reads it). Returns counts."""
+        from .corridor import evt_grid
+        import csv
+        z = np.load(path)                                       # as scripts/a52_curing.py: A47 rows run north-first, curing is a
+        c = z["curing"][::-1].astype(np.float64); lab = z["label"][::-1]   # 0-1 fraction, label 0 = a clear land reading
+        c = np.where(np.isfinite(c) & (lab == 0), 100.0 * c, np.nan)
+        assert c.shape == self.fuel.shape, f"A47 grid {c.shape} != fuel grid {self.fuel.shape}"
+        codes = sorted(int(r["VALUE"]) for r in csv.DictReader(open(os.path.join(data_root, "_national", "landfire_frdb", "LF16_EVT_200.csv")))
+                       if r["EVT_PHYS"] == "Agricultural")
+        evt, src = evt_grid(self)
+        ag = np.isin(evt, codes); green = np.isfinite(c) & (c < 20.0)
+        self.ag_green = ag & green; self._cache = {}; self._coarse = {}
+        present = {int(v): int(n) for v, n in zip(*np.unique(evt[ag], return_counts=True))}
+        km2 = self.res ** 2 / 1e6
+        return dict(ag_km2=float(ag.sum() * km2), green_ag_km2=float(self.ag_green.sum() * km2), ag_codes_present=present,
+                    green_cutoff="A47 curing < 20 %", evt=os.path.relpath(src, data_root))
+
     def use_curing(self, path):
         """Protocol A52 fix F2 (C1): grass curing in % on this fire's 30 m grid (npz key "curing", row 0 = south, same
         shape as the fuel grid; NaN = no reading, treated as fully cured, M5)."""
@@ -260,7 +281,8 @@ class Fire:
             sp, to = self.wind(h, wind_scale, wind_turn)
             m = self.moist[h]; m = (m[0] + moist_add, m[1] + moist_add, m[2] + moist_add, m[3], m[4])
             F = fields(self.fuel_road, m, sp, to, self.tan, self.upslope, self.cc, self.ch, self.cbh, self.cbd, crown=crown, crown_rate=self.crown_rate,
-                       **({} if getattr(self, "curing", None) is None else dict(curing=self.curing)))
+                       **({} if getattr(self, "curing", None) is None else dict(curing=self.curing)),
+                       **({} if getattr(self, "ag_green", None) is None else dict(green=self.ag_green)))   # FAST-LOOP FL9 AG1
             if self.l_cross is not None:
                 from .landscape import road_gate
                 F = road_gate(F, self.thin, self.l_cross)
