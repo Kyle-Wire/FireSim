@@ -13,7 +13,7 @@ sign in >= 5 of 7 single-fire fits. Planted check (A57a: stream_near scaled to h
 valley_x_stream) and noise twin (corridor inputs shuffled inside each fire: no corridor term named) run first on the
 real cell table.
 """
-import argparse, json, os, sys
+import argparse, dataclasses, json, os, sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, ".."))
@@ -22,6 +22,13 @@ import fl6_density as D  # noqa: E402
 FIRES = ["camp_2018", "tubbs_2017", "eaton_2025", "palisades_2025", "almeda_2020", "marshall_2021", "east_troublesome_2020"]
 CORR = ["road_near", "stream_near", "valley_floor", "ln_road", "ln_stream", "road_downwind", "stream_downwind", "valley_x_stream"]
 KEYS = ["road_d", "stream_d", "hand", "align_road", "align_stream"]
+WITHIN = True   # A57b (10 Dec, after the A57 read failed its noise twin): search within fire
+
+
+def _dm(v, f):
+    v = np.asarray(v, float).copy()
+    for i in np.unique(f): m = f == i; v[m] -= v[m].mean()
+    return v
 
 
 # --------------------------------------------------------------------------------------------- readings per row
@@ -65,7 +72,7 @@ def corridor_rows(F):
     out["hand"] = f.elev[r, c] - f.elev[ir[r, c], ic[r, c]]
     try:
         f.use_hrrr(); ix, iy = f.xy(ctx.cfg["ignition"]["lon"], ctx.cfg["ignition"]["lat"])
-        UV = [f._hrrr_at(h, np.array([ix + f.left + 0.5 * f.cell]), np.array([iy + f.bottom + 0.5 * f.cell])) for h in range(12)]
+        UV = [f._hrrr_at(h, np.array([ix]), np.array([iy])) for h in range(12)]   # A57b: grid-local metres, as f.xy returns
         ue = float(np.mean([u[0] for u in UV])); vn = float(np.mean([u[1] for u in UV])); wb = np.arctan2(vn, ue)
         for key in ("road", "stream"): out["align_" + key] = np.abs(np.cos(out["_brg_" + key] - wb))
         out["_wind"] = dict(ue=ue, vn=vn)
@@ -95,7 +102,11 @@ def search(t, B, E, T, name, fires=None):
     if fires is not None:
         m = np.isin(f, fires); t = {k: v[m] for k, v in t.items()}; r = r[m]; f = f[m]
     folds = [(str(i), np.where(f != i)[0], np.where(f == i)[0]) for i in np.unique(f)] if len(np.unique(f)) > 1 else []
-    c = B.compress_at_best(r, t, T.FIRE_HOUSE_DENS + T.FIRE_CORRIDOR, E.Grid(0.005, -1.5, 1.5), folds=folds, name=name)
+    terms = T.FIRE_HOUSE_DENS + T.FIRE_CORRIDOR
+    if WITHIN:   # A57b: every term and the residual taken within fire (fire means removed), so a term cannot act as a per-fire offset
+        t["_fire"] = f; r = _dm(r, f)
+        terms = [dataclasses.replace(x, needs=tuple(x.needs) + ("_fire",), build=(lambda c, x=x: _dm(np.asarray(x.build(c), float), c["_fire"]))) for x in terms]
+    c = B.compress_at_best(r, t, terms, E.Grid(0.005, -1.5, 1.5), folds=folds, name=name)
     return dict(n_cells=int(len(r)), named=c["named"], transfers=c["transfers"], verdict=c["verdict"],
                 bits_saved_per_cell=c["bits_saved_per_reading"], coef=c["case"]["winner"].get("coef"))
 
@@ -144,12 +155,12 @@ def checks(t, B, E, T, seed=0):
 
 
 # ------------------------------------------------------------------------------------------------- self-test
-def _fake(rng, nf=7, per=120, effect=0.0):
+def _fake(rng, nf=7, per=120, effect=0.0, offsets=False):
     t = {k: [] for k in ("r", "pmod", "ln_n100", "ln_ncell", "ln_nn", "nbr_lit", "fire", *KEYS)}
     for i in range(nf):
-        n = per; sd = rng.uniform(50, 4000, n); rdd = rng.uniform(50, 4000, n); hand = rng.gamma(2, 10, n)
+        n = per; sd = rng.uniform(50, 4000, n); rdd = rng.uniform(50, 4000, n); hand = rng.gamma(2, 4 + 8 * i if offsets else 10, n)
         pm = rng.uniform(0, 0.6, n)
-        r = rng.normal(0, 0.12, n) + effect * np.exp(-hand / 10) * np.exp(-sd / 500)
+        r = rng.normal(0, 0.12, n) + effect * np.exp(-hand / 10) * np.exp(-sd / 500) + (0.6 * np.exp(-hand / 10).mean() if offsets else 0.0)
         for k, v in (("r", r), ("pmod", pm), ("ln_n100", rng.normal(3, 0.6, n)), ("ln_ncell", rng.normal(3, 0.5, n)), ("ln_nn", rng.normal(3, 0.3, n)),
                      ("nbr_lit", rng.uniform(0, 0.5, n)), ("fire", np.full(n, i)), ("road_d", rdd), ("stream_d", sd), ("hand", hand),
                      ("align_road", rng.uniform(0, 1, n)), ("align_stream", rng.uniform(0, 1, n))):
@@ -160,11 +171,13 @@ def _fake(rng, nf=7, per=120, effect=0.0):
 def selftest(gz):
     sys.path.insert(0, gz); from physlib import bo_loop as B, engine as E, terms as T
     rng = np.random.default_rng(11); names = FIRES
-    null = _fake(rng); real = _fake(rng, effect=0.35)
+    null = _fake(rng); real = _fake(rng, effect=0.35); off = _fake(rng, offsets=True)
     c0 = checks(null, B, E, T); l0 = lead_read(null, B, E, T, names); l1 = lead_read(real, B, E, T, names)
+    c2 = checks(off, B, E, T); l2 = lead_read(off, B, E, T, names)
     ok = {"planted named on null cells": c0["planted"]["PASS"], "noise twin silent": c0["noise"]["PASS"],
           "no lead on null cells": l0["leads"] == [], "valley_x_stream (or stream/valley) is a lead when planted in every fire":
-          bool(set(l1["leads"]) & {"valley_x_stream", "stream_near", "valley_floor"})}
+          bool(set(l1["leads"]) & {"valley_x_stream", "stream_near", "valley_floor"}),
+          "A57b: per-fire offsets tied to valley floor: noise twin silent and no corridor term named": bool(c2["noise"]["PASS"] and not (set(CORR) & set(l2["pooled"]["named"])))}
     print(json.dumps(dict(checks=ok, null_named=l0["pooled"]["named"], planted_leads=l1["leads"], planted_named=l1["pooled"]["named"]), indent=1, default=float))
     return all(ok.values())
 
