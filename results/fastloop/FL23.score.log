@@ -1,0 +1,24 @@
+marshall_2021 {"M5": {"run": "marshall_M3_14h_hrrr_g0_road0_E0_H3E3F1_ens8", "seeds": [0, 1, 2, 3], "n": 14194, "destroyed": 1196, "bits": 0.30938865003433624, "auc": 0.8552192683618421, "sum_p": 1328.600575, "cells_burned_72h": [26424, 27958, 26186, 27665], "seeds_alive": 4, "area_km2_72h": [23.7816, 25.1622, 23.5674, 24.8985], "jaccard": 0.47341487975512136, "area_ratio": 0.8092577515798322, "abs_ln_area": 0.21163780750082833}, "fix": {"run": "fastloop/FL23/marshall_2021/fix/ens", "seeds": [0, 1, 2, 3], "n": 14194, "destroyed": 1196, "bits": 0.29158339249480353, "auc": 0.8651889009423112, "sum_p": 1236.0275749999998, "cells_burned_72h": [26035, 27613, 27392, 26999], "seeds_alive": 4, "area_km2_72h": [23.4315, 24.8517, 24.6528, 24.2991], "jaccard": 0.4644450533012785, "area_ratio": 0.8090579796536211, "abs_ln_area": 0.21188469619302874}, "switches": {"wind_scale": 1.0, "creek_fuel": {"channel_cells": 5124, "town_cells_near_channel": 2266, "to_SH5": 222, "to_TU5": 429, "evt": "marshall_2021/landfire/LF2016_EVT.tif", "dist_m": 30.0, "lines": "NHD Flowline - Large Scale, FType 460 StreamRiver with a GNIS name", "features": 104, "names": ["Bear Canyon Creek", "Boulder Creek", "Coal Creek", "Dry Creek", "Goose Creek", "Gregory Creek", "Rock Creek", "Skunk Creek", "South Boulder Canyon Ditch", "South Boulder Creek", "Spring Brook", "Walnut Creek"]}, "ign_snap": {"cell_fuel": 102, "patch_cells": 138653, "moved": false}}}
+east_troublesome_2020 {"M5": {"run": "et_M3_43h_hrrr_g0_road0_E0_H3E3F1_ens8", "seeds": [0, 1, 2, 3], "n": 5648, "destroyed": 618, "bits": 0.8244559583083572, "auc": 0.5164582086767421, "sum_p": 72.456175, "cells_burned_72h": [422387, 441184, 414326, 400851], "seeds_alive": 4, "area_km2_72h": [380.1483, 397.06559999999996, 372.8934, 360.7659], "jaccard": 0.3822755708043521, "area_ratio": 0.4466202376284968, "abs_ln_area": 0.8060466257158517}, "fix": {"run": "fastloop/FL23/east_troublesome_2020/fix/ens", "seeds": [0, 1, 2, 3], "n": 5648, "destroyed": 618, "bits": 0.8099291591814546, "auc": 0.5314276155365542, "sum_p": 74.94852499999999, "cells_burned_72h": [412155, 394338, 414284, 424788], "seeds_alive": 4, "area_km2_72h": [370.9395, 354.9042, 372.8556, 382.3092], "jaccard": 0.37057183542706446, "area_ratio": 0.43544922591622515, "abs_ln_area": 0.8313770775089364}, "switches": {"wind_scale": 1.0, "creek_fuel": {"channel_cells": 53707, "town_cells_near_channel": 1665, "to_SH5": 345, "to_TU5": 416, "evt": "east_troublesome_2020/landfire/LF2016_EVT.tif", "dist_m": 30.0, "lines": "NHD Flowline - Large Scale, FType 460 StreamRiver with a GNIS name", "features": 2777, "names": ["Adams Creek", "Alpine Brook", "Andrews Creek", "Arapaho Creek", "Aspen Brook", "Badgero Creek", "Beaver Brook", "Beaver Creek", "Behler Creek", "Big Thompson River", "Bighorn Creek", "Birdseye Creek"]}, "ign_snap": {"cell_fuel": 122, "patch_cells": 3194365, "moved": false}}}
+almeda_2020 {"M5": {"run": "almeda_2020_M5_72h_ens", "seeds": [0, 1, 2, 3], "n": 14976, "destroyed": 2402, "bits": 0.8572485106843878, "auc": 0.43708171852442035, "sum_p": 2090.9036249999995, "cells_burned_72h": [1, 611080, 1, 1], "seeds_alive": 1, "area_km2_72h": [0.0009, 549.972, 0.0009, 0.0009], "jaccard": 0.022677528910428457, "area_ratio": 1.6530408718972025, "abs_ln_area": 0.502616544423832}, "fix": {"run": "fastloop/FL23/almeda_2020/fix/ens", "seeds": [0, 1, 2, 3], "n": 14976, "destroyed": 2402, "bits": 1.4910403945707154, "auc": 0.4635010529505461, "sum_p": 8430.373875, "cells_burned_72h": [719812, 629331, 695246, 778263], "seeds_alive": 4, "area_km2_72h": [647.8308, 566.3978999999999, 625.7214, 700.4367], "jaccard": 0.07779987037070808, "area_ratio": 7.400590253017526, "abs_ln_area": 2.001559760950439}, "switches": {"wind_scale": 1.0, "creek_fuel": {"channel_cells": 70629, "town_cells_near_channel": 9151, "to_SH5": 2196, "to_TU5": 1840, "evt": "almeda_2020/a37/landfire/LF2016_EVT.tif", "dist_m": 30.0, "lines": "NHD Flowline - Large Scale, FType 460 StreamRiver with a GNIS name", "features": 5577, "names": ["Albright Creek", "Anderson Creek", "Antelope Creek", "Applegate River", "Arrastra Creek", "Ash Creek", "Ashland Creek", "Babe Creek", "Baldy Creek", "Balls Branch", "Barron Creek", "Basin Creek"]}, "ign_snap": {"cell_fuel": 183, "patch_cells": 2, "moved": true, "to_fuel": 121, "dist_m": 134.1640786499874, "to_patch_cells": 94}}}
+{
+ "almeda_auc": {
+  "M5": 0.43708171852442035,
+  "fix": 0.4635010529505461,
+  "up": 0.026419334426125762
+ },
+ "control_bits_worse_by": {
+  "marshall_2021": -0.017805257539532715,
+  "east_troublesome_2020": -0.014526799126902579
+ },
+ "area_factor": {
+  "marshall_2021": 0.9997531417823048,
+  "east_troublesome_2020": 0.9749876723643593,
+  "almeda_2020": 4.476955397070029
+ },
+ "almeda_seeds_alive": {
+  "M5": 1,
+  "fix": 4
+ },
+ "PASS": false
+}
