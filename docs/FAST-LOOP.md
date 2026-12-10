@@ -26,3 +26,17 @@ and no fire's area ratio moves by more than x1.25.
 
 ## Queue ideas (not yet run)
 - FL5 fire-induced indraft (idea from Coen's CAWFE work: Clark, Coen and Latham 2004, IJWF 13:49-64; Coen 2013 NCAR/TN-500+STR; Coen, Schroeder and Quayle 2018, Atmosphere, Tubbs). Boost the head-fire wind by an amount that grows with fireline intensity, behind a switch. Ideas only: no code taken, and the licence is unchecked. Run it after FL2/FL3, because it may feed Almeda's runaway seeds.
+
+## Order for every new fix (Kyle, 10 Dec 2026)
+Research -> compressor terms (gridzip-lab physlib) -> sandbox case with the answer fixed first -> only then real-fire runs.
+Test places are picked for the problem being fixed, not the same three fires every time.
+
+Next lead: keeping the fire in the valley/road corridor. Burned Almeda houses sit along I-5 and Bear Creek, and
+I-5 distance alone ranks them at AUC 0.865.
+1. Research: how the Almeda, Tubbs (Coffey Park across US-101) and Camp fires ran along road and creek corridors (official
+   reports, NIST/IBHS case studies), and how other models treat linear corridor fuels and down-valley wind.
+2. Compressor: corridor terms (distance to primary road, to a named stream, valley-floor height, down-valley wind alignment)
+   searched against Almeda's house misses and the cell misses, held out across fires.
+3. Sandbox: a valley-corridor scene (town on a valley floor with a brushy creek strip and a highway verge, wind down-valley),
+   with the expected answer written first.
+4. Real fires: corridor fires only. Almeda plus Tubbs (Coffey Park), 4 seeds paired, with the one-line rule.
