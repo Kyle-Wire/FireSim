@@ -1,0 +1,52 @@
+camp_2018 rows 29948 wind {'ue': nan, 'vn': nan}
+tubbs_2017 rows 32832 wind {'ue': nan, 'vn': nan}
+eaton_2025 rows 65285 wind {'ue': nan, 'vn': nan}
+palisades_2025 rows 28700 wind {'ue': nan, 'vn': nan}
+almeda_2020 rows 14976 wind {'ue': nan, 'vn': nan}
+marshall_2021 rows 14194 wind {'ue': nan, 'vn': nan}
+east_troublesome_2020 rows 5648 wind {'ue': nan, 'vn': nan}
+{
+ "valid": false,
+ "checks": {
+  "planted": {
+   "named": [
+    "contrast",
+    "stream_near",
+    "valley_floor"
+   ],
+   "PASS": true
+  },
+  "noise": {
+   "named": [
+    "contrast",
+    "valley_floor"
+   ],
+   "PASS": false
+  }
+ },
+ "pooled": [
+  "contrast",
+  "valley_floor"
+ ],
+ "transfers": false,
+ "corridor_named": [
+  "valley_floor"
+ ],
+ "leads": [],
+ "signs": {
+  "valley_floor": {
+   "0": -0.13718402831482834,
+   "1": -0.029390732176360807,
+   "2": -0.0038325765954313872,
+   "3": -0.15097951516176258,
+   "4": -1.766801829508572,
+   "5": -1.7624521661825951,
+   "6": -0.990353949924889
+  }
+ },
+ "almeda_only": [],
+ "almeda_left_out": [
+  "contrast",
+  "valley_floor"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "checks": {
+  "planted named on null cells": true,
+  "noise twin silent": true,
+  "no lead on null cells": true,
+  "valley_x_stream (or stream/valley) is a lead when planted in every fire": true
+ },
+ "null_named": [],
+ "planted_leads": [
+  "valley_x_stream"
+ ],
+ "planted_named": [
+  "valley_x_stream"
+ ]
+}
+SELFTEST PASS
