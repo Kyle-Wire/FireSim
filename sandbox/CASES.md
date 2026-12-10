@@ -155,3 +155,12 @@ the cell adds its E3 ember output to the house unchanged by distance. Off: bit-i
 |---|---|---|---|---|
 | CAL-S2 single share recovered | F4b (S1 refit on all DEV fires) | CAL-S1's six synthetic fires (seeds 40-45), with truth replaced by "lost with s = 0.55 if the model lights it, else 0" | the fit recovers s | **pass** if fitted s is within 0.02 of 0.55, and F4b off equals S1 with s 0.7121 exactly. Predicted: pass |
 | CC-S2 30 m canopy edge | F5b (CC30) | TG-S1's 20 m block on 30 m fuel cells (each split 3 × 3 on the 10 m solver grid); one 30 m column of TU5 (CBH 2 m, CBD 0.15) 5 m upwind of every second house column, GR1 elsewhere; embers on, TG1 off, 8 seeds | M5 at 30 m underweights a torching edge; CC30 closes the gap | **pass** if (1) CC30 off: houses lost in canopy columns / grass columns < 1.2 (if ≥ 1.2, F5b stays out, no further run); (2) CC30 on: ratio 1.2-4; (3) CBH 20 m: on equals off within 2 %. Predicted: (1) near 1.0, (2) near 1.6 |
+
+## Fast-loop corridor case (answers and rules fixed 10 Dec 2026, 9:40 AM ET, before the scene is coded or run)
+Lead: FL0 + docs/research/FL_corridor.md. Almeda's burned houses hug the Bear Creek greenway (a blackberry strip coded as
+town by LANDFIRE) and I-5. FL3 (town cells next to named streams as shrub) did nothing on Almeda alone, because the fire
+never leaves its in-town start.
+
+| case | scene | expected answer | pass rule |
+|---|---|---|---|
+| COR-S1 valley corridor | 2.6 km × 5 km valley town (FBFM 91) on 10 m cells, houses on a 10 m-spacing grid (the TG-S1 layout), one 50 m wide strip along the valley axis through the middle, wind 15 m/s along the strip, live L1, embers on, M5 house rules (S1 not applied: lit = lost). Ignition in town 150 m beside the strip near the upwind end. (a) strip = SH7 (147), ignition snapped to the nearest burnable cell (FL2 rule); (b) strip = FBFM 91 (as LANDFIRE codes the greenway), no snap; (c) strip SH7, no snap. 8 seeds | (a) the fire runs the strip and burns the houses next to it, and town far from the strip mostly survives; (b) the fire dies in town; (c) whether it escapes depends on embers | **pass** if, for (a), median over seeds: (1) the strip burns to 4 km downwind within 4 h; (2) houses within 200 m of the strip lost ≥ 25 %; (3) houses beyond 1 km lost ≤ 5 %; and (4) for (b), houses lost ≤ 1 %. Reported, not scored: (c) seeds that escape, and the strip pace. Predicted: (1)(2)(4) pass, (3) uncertain (house-to-house spread may carry it sideways) |
