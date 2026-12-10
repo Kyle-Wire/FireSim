@@ -1,0 +1,45 @@
+17:07:45 marshall_2021 cfg=/mnt/c/Users/kylew/Desktop/FireSim/repo/scripts/../fires/marshall_2021.json run=../runs/marshall_M3_14h_hrrr_g0_road0_E0_H3E3F1_ens8
+{"fire": "Marshall 2021", "run": "marshall_M3_14h_hrrr_g0_road0_E0_H3E3F1_ens8", "firesim_commit": "bad0184591828f3250cbada787b06af69244376a", "hours": 14.0, "t_end_min": 177.0, "step_m": 300.0, "points": 230, "blocks": 446, "ember_L": [100.0, 300.0, 1000.0, 3000.0], "ember_far_L": [1000.0, 3000.0, 6000.0, 10000.0], "gap_d": [3.0, 5.0, 7.5, 10.0, 15.0, 20.0, 30.0], "outlines": [177.0], "passes": [], "has_850": true, "has_700": true, "has_model_terrain": true, "wind_event_cut_hour": 6, "box_u10": [13.9, 14.43, 14.93, 13.73, 11.78, 4.76, 3.16, 5.22, 5.14, 4.27, 4.34, 5.25, 5.51, 4.38]}
+points 230: both 116, model only 14, record only 100; blocks 446
+ALL_DONE rc=0
+Marshall 2021 points 230; mapped 0.000; tpa median where mapped 0.0; up(L=1000) mean 0.00; polygons 62
+-rwxrwxrwx 1 kylew kylew 142181 Dec 10 12:08 results/error_tables/marshall_2021_M5.npz
+17:08:01 east_troublesome_2020 cfg=/mnt/c/Users/kylew/Desktop/FireSim/repo/scripts/../fires/east_troublesome_2020.json run=../runs/et_M3_43h_hrrr_g0_road0_E0_H3E3F1_ens8
+{"fire": "East Troublesome 2020 (run of 21-23 Oct)", "run": "et_M3_43h_hrrr_g0_road0_E0_H3E3F1_ens8", "firesim_commit": "ae47b04b13dcb42f1891360229f922ab59d81f33", "hours": 43.0, "t_end_min": 2210.0, "step_m": 300.0, "points": 7416, "blocks": 302, "ember_L": [100.0, 300.0, 1000.0, 3000.0], "ember_far_L": [1000.0, 3000.0, 6000.0, 10000.0], "gap_d": [3.0, 5.0, 7.5, 10.0, 15.0, 20.0, 30.0], "outlines": [739.0, 1421.0, 2210.0], "passes": [], "has_850": true, "has_700": true, "has_model_terrain": true, "wind_event_cut_hour": 27, "box_u10": [9.78, 9.2, 7.71, 6.06, 4.84, 4.63, 4.84, 4.75, 5.0, 5.46, 5.69, 5.84, 6.06, 5.69, 5.5, 5.88, 5.58, 5.34, 6.33, 7.15, 8.36, 8.71, 8.63, 8.12, 7.13, 6.05, 4.91, 3.22, 2.36, 2.07, 2.16, 2.28, 2.42, 2.63, 2.69, 2.89, 3.06, 3.07, 3.04, 2.97, 2.94, 2.81, 3.06]}
+points 7416: both 2269, model only 564, record only 4583; blocks 302
+ALL_DONE rc=0
+East Troublesome 2020 (run of 21-23 Oct) points 7416; mapped 0.713; tpa median where mapped 10.0; up(L=1000) mean 8.86; polygons 8146
+-rwxrwxrwx 1 kylew kylew 1820320 Dec 10 12:10 results/error_tables/east_troublesome_2020_M5.npz
+17:10:12 tubbs_2017 cfg=/mnt/c/Users/kylew/Desktop/FireSim/repo/scripts/../fires/tubbs_2017.json run=../runs/tubbs_M3_44h_hrrr_g0_road0_E0_H3E3F1_ens8
+{"fire": "Tubbs 2017", "run": "tubbs_M3_44h_hrrr_g0_road0_E0_H3E3F1_ens8", "firesim_commit": "00b10233c2cba5adfde0df9860a62eff33ec7944", "hours": 44.0, "t_end_min": 2579.0, "step_m": 300.0, "points": 2219, "blocks": 962, "ember_L": [100.0, 300.0, 1000.0, 3000.0], "ember_far_L": [1000.0, 3000.0, 6000.0, 10000.0], "gap_d": [3.0, 5.0, 7.5, 10.0, 15.0, 20.0, 30.0], "outlines": [2115.0, 2454.0, 2579.0], "passes": [330.0, 910.0, 1010.0, 1750.0, 2430.0], "has_850": true, "has_700": true, "has_model_terrain": false, "wind_event_cut_hour": 17, "box_u10": [6.95, 7.66, 7.89, 8.72, 8.68, 7.89, 7.43, 6.41, 4.43, 3.75, 3.12, 3.6, 4.2, 4.68, 5.18, 4.37, 3.19, 2.91, 2.5, 2.65, 2.19, 1.59, 1.44, 1.73, 1.79, 1.7, 1.63, 1.77, 1.84, 2.05, 2.13, 2.11, 2.13, 2.08, 1.89, 1.23, 1.05, 1.14, 1.22, 1.91, 2.97, 3.7, 4.19, 3.85]}
+points 2219: both 1320, model only 657, record only 242; blocks 962
+ALL_DONE rc=0
+Tubbs 2017 points 2219; mapped 0.000; tpa median where mapped 0.0; up(L=1000) mean 0.00; polygons 17
+-rwxrwxrwx 1 kylew kylew 732026 Dec 10 12:11 results/error_tables/tubbs_2017_M5.npz
+17:11:51 camp_2018 cfg=/mnt/c/Users/kylew/Desktop/FireSim/repo/scripts/../fires/camp_2018.json run=../runs/camp_M3_24h_hrrr_g0_road0_E0_F1_ens8
+{"fire": "Camp 2018", "run": "camp_M3_24h_hrrr_g0_road0_E0_F1_ens8", "firesim_commit": "42ae6dec88f9e7100ff91feca31ac0efd117aee6", "hours": 24.0, "t_end_min": 1205.0, "step_m": 300.0, "points": 6359, "blocks": 1202, "ember_L": [100.0, 300.0, 1000.0, 3000.0], "ember_far_L": [1000.0, 3000.0, 6000.0, 10000.0], "gap_d": [3.0, 5.0, 7.5, 10.0, 15.0, 20.0, 30.0], "outlines": [201.0, 417.0, 567.0, 1205.0], "passes": [], "has_850": true, "has_700": true, "has_model_terrain": false, "wind_event_cut_hour": 24, "box_u10": [6.2, 6.91, 7.95, 7.87, 7.06, 6.61, 6.61, 5.7, 5.84, 5.8, 5.31, 5.61, 5.62, 5.76, 5.46, 5.33, 5.14, 5.29, 5.08, 5.04, 4.62, 4.34, 4.2, 3.97]}
+points 6359: both 2778, model only 2128, record only 1453; blocks 1202
+ALL_DONE rc=0
+Camp 2018 points 6359; mapped 0.008; tpa median where mapped 5.0; up(L=1000) mean 0.03; polygons 471
+-rwxrwxrwx 1 kylew kylew 1674316 Dec 10 12:13 results/error_tables/camp_2018_M5.npz
+17:13:13 almeda_2020 cfg=/mnt/c/Users/kylew/Desktop/FireSim/repo/scripts/../fires/blind/almeda_2020.json run=../runs/almeda_2020_M5_72h_ens
+{"fire": "Almeda Drive 2020", "run": "almeda_2020_M5_72h_ens", "firesim_commit": "56691820416a1a389764d39e1bb2ea53f8756f82", "hours": 72.0, "t_end_min": 4320.0, "step_m": 300.0, "points": 0, "blocks": 0, "ember_L": [100.0, 300.0, 1000.0, 3000.0], "ember_far_L": [1000.0, 3000.0, 6000.0, 10000.0], "gap_d": [3.0, 5.0, 7.5, 10.0, 15.0, 20.0, 30.0], "outlines": [], "passes": [], "has_850": true, "has_700": false, "has_model_terrain": true, "wind_event_cut_hour": 29, "box_u10": [9.07, 9.4, 9.44, 9.19, 8.84, 8.1, 7.28, 6.15, 4.98, 5.0, 5.46, 5.93, 6.09, 6.01, 5.87, 5.69, 5.55, 5.3, 4.95, 4.65, 4.6, 4.83, 5.43, 5.75, 5.94, 6.05, 5.67, 5.05, 4.41, 3.9, 3.66, 2.73, 2.46, 2.87, 2.58, 2.31, 1.97, 2.07, 2.27, 2.53, 2.79, 2.68, 2.58, 2.62, 2.5, 2.06, 2.04, 2.34, 2.45, 2.29, 2.09, 2.34, 2.88, 3.69, 4.17, 4.37, 3.84, 3.47, 3.21, 2.43, 1.92, 1.81, 1.76, 1.78, 1.93, 1.99, 1.87, 1.89, 1.86, 1.41, 1.39, 1.85]}
+points 0: both 0, model only 0, record only 0; blocks 0
+ALL_DONE rc=0
+/mnt/c/Users/kylew/Desktop/FireSim/repo/scripts/add_ads_columns.py:45: RuntimeWarning: Mean of empty slice
+  f"up(L=1000) mean {out['t12_mpb_up'][:, 1].mean():.2f}; polygons {M['polygons']}")
+Almeda Drive 2020 points 0; mapped nan; tpa median where mapped 0.0; up(L=1000) mean nan; polygons 1037
+-rwxrwxrwx 1 kylew kylew 19414 Dec 10 12:15 results/error_tables/almeda_2020_M5.npz
+17:15:57 eaton_2025 cfg=/mnt/c/Users/kylew/Desktop/FireSim/repo/scripts/../fires/blind/eaton_2025.json run=../runs/eaton_2025_M5_72h_ens
+{"fire": "Eaton 2025", "run": "eaton_2025_M5_72h_ens", "firesim_commit": "a64566133da1f5bf78ac0f8f4547652c64d74a11", "hours": 72.0, "t_end_min": 4320.0, "step_m": 300.0, "points": 4745, "blocks": 0, "ember_L": [100.0, 300.0, 1000.0, 3000.0], "ember_far_L": [1000.0, 3000.0, 6000.0, 10000.0], "gap_d": [3.0, 5.0, 7.5, 10.0, 15.0, 20.0, 30.0], "outlines": [], "passes": [], "has_850": true, "has_700": false, "has_model_terrain": true, "wind_event_cut_hour": 56, "box_u10": [6.31, 8.81, 8.61, 8.99, 9.7, 9.11, 8.89, 7.99, 7.82, 8.56, 7.84, 8.14, 6.76, 6.93, 6.59, 6.48, 6.37, 6.3, 5.54, 5.56, 4.78, 4.8, 3.84, 3.72, 3.73, 3.84, 3.7, 3.48, 3.24, 3.41, 3.16, 2.88, 2.96, 2.9, 2.97, 3.32, 3.65, 3.85, 4.22, 4.21, 4.42, 4.62, 4.74, 4.7, 4.69, 4.65, 4.03, 3.96, 4.13, 4.04, 4.76, 4.49, 4.56, 5.02, 4.97, 4.48, 4.31, 4.5, 4.61, 4.0, 3.61, 2.83, 2.49, 2.43, 2.43, 2.6, 2.79, 2.91, 3.13, 3.11, 2.34, 1.95]}
+points 4745: both 0, model only 4745, record only 0; blocks 0
+ALL_DONE rc=0
+Eaton 2025 points 4745; mapped 0.000; tpa median where mapped 0.0; up(L=1000) mean 0.00; polygons 50
+-rwxrwxrwx 1 kylew kylew 1156626 Dec 10 12:25 results/error_tables/eaton_2025_M5.npz
+17:25:02 palisades_2025 cfg=/mnt/c/Users/kylew/Desktop/FireSim/repo/scripts/../fires/blind/palisades_2025.json run=../runs/palisades_2025_M5_72h_ens
+{"fire": "Palisades 2025", "run": "palisades_2025_M5_72h_ens", "firesim_commit": "01cebf1b9ba6dd2343c5e7adb92712915ebcb606", "hours": 72.0, "t_end_min": 4320.0, "step_m": 300.0, "points": 1419, "blocks": 0, "ember_L": [100.0, 300.0, 1000.0, 3000.0], "ember_far_L": [1000.0, 3000.0, 6000.0, 10000.0], "gap_d": [3.0, 5.0, 7.5, 10.0, 15.0, 20.0, 30.0], "outlines": [], "passes": [], "has_850": true, "has_700": false, "has_model_terrain": true, "wind_event_cut_hour": 35, "box_u10": [8.04, 7.02, 7.22, 7.55, 7.67, 8.74, 7.95, 7.22, 6.56, 11.22, 9.77, 10.47, 11.17, 9.98, 9.9, 9.01, 8.68, 9.26, 8.95, 8.32, 7.84, 8.12, 8.84, 10.37, 8.18, 7.44, 6.2, 6.33, 4.93, 5.15, 4.83, 4.99, 5.7, 5.52, 5.06, 4.74, 3.58, 3.29, 3.5, 3.38, 3.33, 3.48, 4.24, 3.72, 3.8, 3.65, 3.67, 4.2, 4.64, 4.56, 3.94, 3.65, 3.77, 3.1, 2.83, 2.65, 3.18, 3.33, 4.13, 4.01, 3.37, 3.88, 3.79, 3.55, 4.03, 4.0, 3.74, 3.32, 3.05, 2.88, 3.12, 3.0]}
+points 1419: both 0, model only 1419, record only 0; blocks 0
+ALL_DONE rc=0
+Palisades 2025 points 1419; mapped 0.000; tpa median where mapped 0.0; up(L=1000) mean 0.00; polygons 0
+-rwxrwxrwx 1 kylew kylew 364829 Dec 10 12:33 results/error_tables/palisades_2025_M5.npz
+ALL_DONE
