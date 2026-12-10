@@ -164,3 +164,15 @@ never leaves its in-town start.
 | case | scene | expected answer | pass rule |
 |---|---|---|---|
 | COR-S1 valley corridor | 2.6 km × 5 km valley town (FBFM 91) on 10 m cells, houses on a 10 m-spacing grid (the TG-S1 layout), one 50 m wide strip along the valley axis through the middle, wind 15 m/s along the strip, live L1, embers on, M5 house rules (S1 not applied: lit = lost). Ignition in town 150 m beside the strip near the upwind end. (a) strip = SH7 (147), ignition snapped to the nearest burnable cell (FL2 rule); (b) strip = FBFM 91 (as LANDFIRE codes the greenway), no snap; (c) strip SH7, no snap. 8 seeds | (a) the fire runs the strip and burns the houses next to it, and town far from the strip mostly survives; (b) the fire dies in town; (c) whether it escapes depends on embers | **pass** if, for (a), median over seeds: (1) the strip burns to 4 km downwind within 4 h; (2) houses within 200 m of the strip lost ≥ 25 %; (3) houses beyond 1 km lost ≤ 5 %; and (4) for (b), houses lost ≤ 1 %. Reported, not scored: (c) seeds that escape, and the strip pace. Predicted: (1)(2)(4) pass, (3) uncertain (house-to-house spread may carry it sideways) |
+
+### COR-S2 irrigated valley fields (answers and rules fixed 10 Dec 2026, 12:35 PM ET, before coding)
+Lead: FL8. Almeda's runaway burned 24 km2 of agriculture in its first 6 h. The real fire was about 4 km2 at 5.5 h and
+13 km2 final, and stayed a narrow valley strip (Wikipedia Almeda Drive Fire; IJPR, 8 Sep 2020 live updates). Rogue
+Valley pasture and orchards are irrigated, so they are green in September. M5 burns them as cured grass.
+Fix candidate AG1: on cells whose LANDFIRE EVT is agricultural (cropland, pasture, orchard), use the A47 live-green
+moisture (fields green=, green_moist 1.2/1.2) and the LF1b ember rule (embers do not light them), only where the
+pre-fire Landsat greenness map (A47) says green. Off = bit-identical.
+
+| case | scene | expected answer | pass rule |
+|---|---|---|---|
+| COR-S2 irrigated fields | COR-S1 (a) (SH7 strip + snap, 15 m/s along the strip), but the land more than 300 m from the strip on both sides is GR2 fields instead of town (houses kept only within 300 m). (a) fields dry (M5); (b) fields green under AG1. 8 seeds, 4 h | dry fields carry the fire sideways out of the corridor; green fields hold it to the strip and the town next to it | **pass** if (1) the burned area more than 500 m from the strip in (b) is at most 10 % of (a)'s; (2) the strip still burns 4 km within 4 h in (b); (3) houses within 200 m of the strip lost in (b) are ≥ 25 %. Predicted: pass |
