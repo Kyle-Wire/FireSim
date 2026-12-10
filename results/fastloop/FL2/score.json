@@ -1,0 +1,249 @@
+{
+ "id": "FL2",
+ "seeds": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "fires": {
+  "marshall_2021": {
+   "M5": {
+    "run": "marshall_M3_14h_hrrr_g0_road0_E0_H3E3F1_ens8",
+    "seeds": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "n": 14194,
+    "destroyed": 1196,
+    "bits": 0.30938865003433624,
+    "auc": 0.8552192683618421,
+    "sum_p": 1328.600575,
+    "cells_burned_72h": [
+     26424,
+     27958,
+     26186,
+     27665
+    ],
+    "seeds_alive": 4,
+    "area_km2_72h": [
+     23.7816,
+     25.1622,
+     23.5674,
+     24.8985
+    ],
+    "jaccard": 0.47341487975512136,
+    "area_ratio": 0.8092577515798322,
+    "abs_ln_area": 0.21163780750082833
+   },
+   "fix": {
+    "run": "fastloop/FL2/marshall_2021/fix/ens",
+    "seeds": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "n": 14194,
+    "destroyed": 1196,
+    "bits": 0.30938865003433624,
+    "auc": 0.8552192683618421,
+    "sum_p": 1328.600575,
+    "cells_burned_72h": [
+     26424,
+     27958,
+     26186,
+     27665
+    ],
+    "seeds_alive": 4,
+    "area_km2_72h": [
+     23.7816,
+     25.1622,
+     23.5674,
+     24.8985
+    ],
+    "jaccard": 0.47341487975512136,
+    "area_ratio": 0.8092577515798322,
+    "abs_ln_area": 0.21163780750082833
+   },
+   "switches": {
+    "wind_scale": 1.0,
+    "creek_fuel": null,
+    "ign_snap": {
+     "cell_fuel": 102,
+     "patch_cells": 19714,
+     "moved": false
+    }
+   }
+  },
+  "east_troublesome_2020": {
+   "M5": {
+    "run": "et_M3_43h_hrrr_g0_road0_E0_H3E3F1_ens8",
+    "seeds": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "n": 5648,
+    "destroyed": 618,
+    "bits": 0.8244559583083572,
+    "auc": 0.5164582086767421,
+    "sum_p": 72.456175,
+    "cells_burned_72h": [
+     422387,
+     441184,
+     414326,
+     400851
+    ],
+    "seeds_alive": 4,
+    "area_km2_72h": [
+     380.1483,
+     397.06559999999996,
+     372.8934,
+     360.7659
+    ],
+    "jaccard": 0.3822755708043521,
+    "area_ratio": 0.4466202376284968,
+    "abs_ln_area": 0.8060466257158517
+   },
+   "fix": {
+    "run": "fastloop/FL2/east_troublesome_2020/fix/ens",
+    "seeds": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "n": 5648,
+    "destroyed": 618,
+    "bits": 0.8244559583083572,
+    "auc": 0.5164582086767421,
+    "sum_p": 72.456175,
+    "cells_burned_72h": [
+     422387,
+     441184,
+     414326,
+     400851
+    ],
+    "seeds_alive": 4,
+    "area_km2_72h": [
+     380.1483,
+     397.06559999999996,
+     372.8934,
+     360.7659
+    ],
+    "jaccard": 0.3822755708043521,
+    "area_ratio": 0.4466202376284968,
+    "abs_ln_area": 0.8060466257158517
+   },
+   "switches": {
+    "wind_scale": 1.0,
+    "creek_fuel": null,
+    "ign_snap": {
+     "cell_fuel": 122,
+     "patch_cells": 2911108,
+     "moved": false
+    }
+   }
+  },
+  "almeda_2020": {
+   "M5": {
+    "run": "almeda_2020_M5_72h_ens",
+    "seeds": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "n": 14976,
+    "destroyed": 2402,
+    "bits": 0.8572485106843878,
+    "auc": 0.43708171852442035,
+    "sum_p": 2090.9036249999995,
+    "cells_burned_72h": [
+     1,
+     611080,
+     1,
+     1
+    ],
+    "seeds_alive": 1,
+    "area_km2_72h": [
+     0.0009,
+     549.972,
+     0.0009,
+     0.0009
+    ],
+    "jaccard": 0.022677528910428457,
+    "area_ratio": 1.6530408718972025,
+    "abs_ln_area": 0.502616544423832
+   },
+   "fix": {
+    "run": "fastloop/FL2/almeda_2020/fix/ens",
+    "seeds": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "n": 14976,
+    "destroyed": 2402,
+    "bits": 1.503566869122353,
+    "auc": 0.4390025702297023,
+    "sum_p": 8357.205599999998,
+    "cells_burned_72h": [
+     643663,
+     623840,
+     619237,
+     656693
+    ],
+    "seeds_alive": 4,
+    "area_km2_72h": [
+     579.2967,
+     561.456,
+     557.3133,
+     591.0237
+    ],
+    "jaccard": 0.07609783330704842,
+    "area_ratio": 6.901881296038699,
+    "abs_ln_area": 1.9317940260403326
+   },
+   "switches": {
+    "wind_scale": 1.0,
+    "creek_fuel": null,
+    "ign_snap": {
+     "cell_fuel": 183,
+     "patch_cells": 2,
+     "moved": true,
+     "to_fuel": 121,
+     "dist_m": 134.1640786499874,
+     "to_patch_cells": 94
+    }
+   }
+  }
+ },
+ "off_switch_bit_identical": true,
+ "rule": {
+  "almeda_auc": {
+   "M5": 0.43708171852442035,
+   "fix": 0.4390025702297023,
+   "up": 0.0019208517052819452
+  },
+  "control_bits_worse_by": {
+   "marshall_2021": 0.0,
+   "east_troublesome_2020": 0.0
+  },
+  "area_factor": {
+   "marshall_2021": 1.0,
+   "east_troublesome_2020": 1.0,
+   "almeda_2020": 4.17526354815255
+  },
+  "almeda_seeds_alive": {
+   "M5": 1,
+   "fix": 4
+  },
+  "PASS": false
+ }
+}
