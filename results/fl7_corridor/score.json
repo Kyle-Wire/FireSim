@@ -1,0 +1,127 @@
+{
+ "protocol": "gridzip-lab PROTOCOL-FIRE A57",
+ "fires": [
+  "camp_2018",
+  "tubbs_2017",
+  "eaton_2025",
+  "palisades_2025",
+  "almeda_2020",
+  "marshall_2021",
+  "east_troublesome_2020"
+ ],
+ "wind": {
+  "camp_2018": {
+   "ue": NaN,
+   "vn": NaN
+  },
+  "tubbs_2017": {
+   "ue": NaN,
+   "vn": NaN
+  },
+  "eaton_2025": {
+   "ue": NaN,
+   "vn": NaN
+  },
+  "palisades_2025": {
+   "ue": NaN,
+   "vn": NaN
+  },
+  "almeda_2020": {
+   "ue": NaN,
+   "vn": NaN
+  },
+  "marshall_2021": {
+   "ue": NaN,
+   "vn": NaN
+  },
+  "east_troublesome_2020": {
+   "ue": NaN,
+   "vn": NaN
+  }
+ },
+ "alignment_terms": false,
+ "n_cells": {
+  "camp_2018": 98,
+  "tubbs_2017": 79,
+  "eaton_2025": 62,
+  "palisades_2025": 75,
+  "almeda_2020": 51,
+  "marshall_2021": 40,
+  "east_troublesome_2020": 63
+ },
+ "checks": {
+  "planted": {
+   "named": [
+    "contrast",
+    "stream_near",
+    "valley_floor"
+   ],
+   "PASS": true
+  },
+  "noise": {
+   "named": [
+    "contrast",
+    "valley_floor"
+   ],
+   "PASS": false
+  }
+ },
+ "read": {
+  "pooled": {
+   "n_cells": 468,
+   "named": [
+    "contrast",
+    "valley_floor"
+   ],
+   "transfers": false,
+   "verdict": "NAMED but did not transfer across folds: contrast, valley_floor (treat as a lead, not a switch)",
+   "bits_saved_per_cell": 0.2867000265693749,
+   "coef": {
+    "level": -0.0424871929295572,
+    "contrast": -0.5675679592796978,
+    "valley_floor": -0.30877499982831
+   }
+  },
+  "corridor_named": [
+   "valley_floor"
+  ],
+  "signs": {
+   "valley_floor": {
+    "0": -0.13718402831482834,
+    "1": -0.029390732176360807,
+    "2": -0.0038325765954313872,
+    "3": -0.15097951516176258,
+    "4": -1.766801829508572,
+    "5": -1.7624521661825951,
+    "6": -0.990353949924889
+   }
+  },
+  "leads": [],
+  "almeda_only": {
+   "n_cells": 51,
+   "named": [],
+   "transfers": null,
+   "verdict": "NOTHING NAMED: the knobs explain what these data can show",
+   "bits_saved_per_cell": 0.0,
+   "coef": {
+    "level": -0.053224586445262775
+   }
+  },
+  "almeda_left_out": {
+   "n_cells": 417,
+   "named": [
+    "contrast",
+    "valley_floor"
+   ],
+   "transfers": false,
+   "verdict": "NAMED but did not transfer across folds: contrast, valley_floor (treat as a lead, not a switch)",
+   "bits_saved_per_cell": 0.3294298982054089,
+   "coef": {
+    "level": -0.04117398652835582,
+    "contrast": -0.6039513524873609,
+    "valley_floor": -0.33219793405741027
+   }
+  }
+ },
+ "valid": false
+}
