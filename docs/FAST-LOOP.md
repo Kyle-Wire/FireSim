@@ -73,3 +73,13 @@ Reading: refusing to stop explains about half of FL2+3's burned area, but almost
 house loss is already there at 17.25 h, and AUC stays a coin flip at every hour read (6, 12, 17.25, 72). M5 has one live seed
 of four, so its means are a quarter of one fire. The scorer's own area ratio (1.65 and 7.40) is the geometric mean over the
 4.15 h and 17.25 h outlines, so it is not the same number as the rows above; FL10's clause uses the 17.25 h row (M5: 2.70).
+
+### Wind frame check (11 Dec, cloud, code read only)
+The THE-COW read said the Almeda model fire sits about 16 degrees right of FEDS and that the LANDFIRE grid is turned
+16 degrees from true north there. Checked whether the 16 degrees is a wind-frame bug. It is not, in the model code:
+scripts/fetch_hrrr.py turns HRRR grid-relative u/v to true east/north with conv = atan2(-dx, dy) from the file's own
+CRS (algebra checked: a grid wind along true north comes out (0, 1), along true east (1, 0)); firesim/real.py turns
+true east/north back to the LANDFIRE grid with weather.to_grid, the exact inverse. Open point: the read scripts
+(fl8_almeda_runaway.py line 75, fl8_reference.py line 39) take compass bearings in LANDFIRE grid coordinates
+("rows run north"), which there differ from true bearings by about 16 degrees. Before treating the lean as real,
+recompute it with every bearing turned to true north (or every bearing left in grid coordinates, FEDS included).
