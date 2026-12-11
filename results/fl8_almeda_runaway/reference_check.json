@@ -1,0 +1,117 @@
+{
+ "scorer_outlines": [
+  {
+   "mins": 249.0,
+   "source": "NASA_FEDS_archive",
+   "hours": 4.15,
+   "observed_km2": 15.5313,
+   "dup_stamp": false,
+   "non_mono": false,
+   "usable": true
+  },
+  {
+   "mins": 1035.0,
+   "source": "NASA_FEDS_archive",
+   "hours": 17.25,
+   "observed_km2": 23.063399999999998,
+   "dup_stamp": false,
+   "non_mono": false,
+   "usable": true
+  }
+ ],
+ "distances": {
+  "WFIGS final (house rows, area, FL0/FL8 'inside')": {
+   "km2": 11.120140008389367,
+   "WFIGS point (runs start here)": {
+    "inside": false,
+    "edge_m": 1682.190011907628
+   },
+   "Almeda Drive (OSM street point)": {
+    "inside": false,
+    "edge_m": 125.70713404773956
+   },
+   "Wikipedia fire location": {
+    "inside": false,
+    "edge_m": 80.84655452418579
+   },
+   "Ashland Dog Park (OSM)": {
+    "inside": false,
+    "edge_m": 213.18887582216547
+   }
+  },
+  "NASA FEDS 4.15 h": {
+   "km2": 15.527942576254304,
+   "WFIGS point (runs start here)": {
+    "inside": false,
+    "edge_m": 1465.625670920438
+   },
+   "Almeda Drive (OSM street point)": {
+    "inside": false,
+    "edge_m": 31.07330419848776
+   },
+   "Wikipedia fire location": {
+    "inside": false,
+    "edge_m": 16.38221745159727
+   },
+   "Ashland Dog Park (OSM)": {
+    "inside": true,
+    "edge_m": 137.4260967491101
+   }
+  },
+  "NASA FEDS 17.25 h": {
+   "km2": 23.059569970669568,
+   "WFIGS point (runs start here)": {
+    "inside": false,
+    "edge_m": 1465.625670920438
+   },
+   "Almeda Drive (OSM street point)": {
+    "inside": false,
+    "edge_m": 31.07330419848776
+   },
+   "Wikipedia fire location": {
+    "inside": false,
+    "edge_m": 16.38221745159727
+   },
+   "Ashland Dog Park (OSM)": {
+    "inside": true,
+    "edge_m": 137.4260967491101
+   }
+  }
+ },
+ "between": {
+  "WFIGS point (runs start here)": {
+   "m_from_wfigs": 0.0,
+   "bearing_deg": 0.0
+  },
+  "Almeda Drive (OSM street point)": {
+   "m_from_wfigs": 1570.228500837737,
+   "bearing_deg": 339.793663583628
+  },
+  "Wikipedia fire location": {
+   "m_from_wfigs": 1607.3332199640897,
+   "bearing_deg": 338.84269845717904
+  },
+  "Ashland Dog Park (OSM)": {
+   "m_from_wfigs": 1661.9251499964316,
+   "bearing_deg": 345.84426909319797
+  }
+ },
+ "cell": {
+  "WFIGS point (runs start here)": {
+   "fbfm40": 183,
+   "burnable_share_500m_box": 0.25951557093425603
+  },
+  "Almeda Drive (OSM street point)": {
+   "fbfm40": 91,
+   "burnable_share_500m_box": 0.38408304498269896
+  },
+  "Wikipedia fire location": {
+   "fbfm40": 91,
+   "burnable_share_500m_box": 0.3460207612456747
+  },
+  "Ashland Dog Park (OSM)": {
+   "fbfm40": 102,
+   "burnable_share_500m_box": 0.5086505190311419
+  }
+ }
+}
