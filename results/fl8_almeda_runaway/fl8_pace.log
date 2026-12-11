@@ -1,0 +1,45 @@
+run start -1.5700099494452993 end 13.808740804819516 {'Talent': {'along_km': np.float64(6.976991999552312), 'cross_km': np.float64(-0.9156607258530207), 'reported_h': 2.0}, 'Phoenix': {'along_km': np.float64(10.811818452317546), 'cross_km': np.float64(0.25967324652842033), 'reported_h': 4.0}, 'Medford south limit': {'along_km': np.float64(13.425739568787316), 'cross_km': np.float64(0.2130581057115296), 'reported_h': 5.5}}
+{
+ "FEDS 4.15 h": {
+  "km2": 15.5313,
+  "reach_km": 10.426494917674693,
+  "reach_in_band_km": 10.442294774955288,
+  "cross_p5_km": -0.6606706319430034,
+  "cross_p95_km": 1.035004686398346,
+  "share_in_band": 0.9393289679550327
+ },
+ "FEDS 17.25 h": {
+  "km2": 23.063399999999998,
+  "reach_km": 13.23168917631752,
+  "reach_in_band_km": 13.247729711177005,
+  "cross_p5_km": -0.9134237980651938,
+  "cross_p95_km": 1.0344734943869414,
+  "share_in_band": 0.9131350971669399
+ },
+ "WFIGS final": {
+  "km2": 11.106,
+  "reach_km": 13.254826873462395,
+  "reach_in_band_km": 13.25517722690002,
+  "cross_p5_km": -0.7161570796382749,
+  "cross_p95_km": 0.758555261769849,
+  "share_in_band": 0.9906807131280388
+ }
+}
+M5 2 {'km2': '0.8', 'reach_km': '1.6', 'reach_in_band_km': '1.6', 'cross_p5_km': '0.1', 'cross_p95_km': '0.9', 'share_in_band': '1.0'} [1.6]
+M5 4 {'km2': '59.4', 'reach_km': '15.2', 'reach_in_band_km': '10.1', 'cross_p5_km': '0.4', 'cross_p95_km': '5.9', 'share_in_band': '0.2'} [10.1]
+M5 4.15 {'km2': '62.8', 'reach_km': '15.4', 'reach_in_band_km': '10.1', 'cross_p5_km': '0.3', 'cross_p95_km': '6.0', 'share_in_band': '0.2'} [10.1]
+M5 6 {'km2': '87.6', 'reach_km': '16.1', 'reach_in_band_km': '14.2', 'cross_p5_km': '0.0', 'cross_p95_km': '7.0', 'share_in_band': '0.2'} [14.2]
+M5 12 {'km2': '143.6', 'reach_km': '16.8', 'reach_in_band_km': '16.3', 'cross_p5_km': '-2.7', 'cross_p95_km': '7.4', 'share_in_band': '0.2'} [16.3]
+M5 17.25 {'km2': '249.5', 'reach_km': '17.7', 'reach_in_band_km': '16.5', 'cross_p5_km': '-8.9', 'cross_p95_km': '7.5', 'share_in_band': '0.1'} [16.5]
+M5 towns [{'Talent': 3.066345469156901, 'Phoenix': 4.111376953125, 'Medford south limit': 4.938447062174479}] 1000 acres [2.4]
+M5 17.25 [{'burned_km2_in_91_99': 7.311599999999999, 'houses_lit': 33683, 'houses_lit_in_91_99': 21194, 'houses_in_91_99': 96977, 'lit_in_91_99_over_60m_from_fire': 0.5217514390865339, 'over_150m': 0.11805227894687176, 'dist_median_m': 63.11188193328364}]
+M5 72 [{'burned_km2_in_91_99': 13.5792, 'houses_lit': 69348, 'houses_lit_in_91_99': 45576, 'houses_in_91_99': 96977, 'lit_in_91_99_over_60m_from_fire': 0.57760663507109, 'over_150m': 0.18518518518518517, 'dist_median_m': 73.06129266574959}]
+FL2+3 2 {'km2': '7.0', 'reach_km': '3.0', 'reach_in_band_km': '2.5', 'cross_p5_km': '-0.0', 'cross_p95_km': '1.5', 'share_in_band': '0.7'} [9.2, -0.4, -1.3, 2.4]
+FL2+3 4 {'km2': '62.1', 'reach_km': '14.5', 'reach_in_band_km': '9.0', 'cross_p5_km': '0.3', 'cross_p95_km': '5.9', 'share_in_band': '0.1'} [10.9, 9.6, 5.3, 10.2]
+FL2+3 4.15 {'km2': '65.8', 'reach_km': '14.7', 'reach_in_band_km': '9.7', 'cross_p5_km': '0.3', 'cross_p95_km': '6.0', 'share_in_band': '0.1'} [11.2, 10.0, 6.5, 11.0]
+FL2+3 6 {'km2': '102.3', 'reach_km': '16.7', 'reach_in_band_km': '15.1', 'cross_p5_km': '-0.9', 'cross_p95_km': '7.2', 'share_in_band': '0.2'} [14.2, 14.6, 15.8, 16.0]
+FL2+3 12 {'km2': '203.6', 'reach_km': '20.4', 'reach_in_band_km': '17.5', 'cross_p5_km': '-6.3', 'cross_p95_km': '7.6', 'share_in_band': '0.1'} [16.5, 16.6, 19.0, 17.8]
+FL2+3 17.25 {'km2': '298.0', 'reach_km': '20.8', 'reach_in_band_km': '18.1', 'cross_p5_km': '-10.3', 'cross_p95_km': '7.6', 'share_in_band': '0.1'} [16.6, 16.8, 19.4, 19.6]
+FL2+3 towns [{'Talent': 2.0119510650634767, 'Phoenix': 3.3949762980143228, 'Medford south limit': 4.184197743733724}, {'Talent': 3.3713951110839844, 'Phoenix': 4.858659871419271, 'Medford south limit': 5.42735595703125}, {'Talent': 4.0907844543457035, 'Phoenix': 4.775203959147135, 'Medford south limit': 5.062577819824218}, {'Talent': 2.8468945821126304, 'Phoenix': 3.9286343892415365, 'Medford south limit': 4.349689737955729}] 1000 acres [1.4, 2.7, 3.0, 2.2]
+FL2+3 17.25 [{'burned_km2_in_91_99': 9.531, 'houses_lit': 48093, 'houses_lit_in_91_99': 30657, 'houses_in_91_99': 96303, 'lit_in_91_99_over_60m_from_fire': 0.5235998303813159, 'over_150m': 0.10852333887855954, 'dist_median_m': 63.38901407915574}, {'burned_km2_in_91_99': 7.2414, 'houses_lit': 38974, 'houses_lit_in_91_99': 25643, 'houses_in_91_99': 96303, 'lit_in_91_99_over_60m_from_fire': 0.527356393557696, 'over_150m': 0.11511913582654136, 'dist_median_m': 63.91335491123371}, {'burned_km2_in_91_99': 8.5806, 'houses_lit': 44471, 'houses_lit_in_91_99': 28748, 'houses_in_91_99': 96303, 'lit_in_91_99_over_60m_from_fire': 0.5441074161680812, 'over_150m': 0.1418881313482677, 'dist_median_m': 66.83225562787482}, {'burned_km2_in_91_99': 9.216899999999999, 'houses_lit': 50150, 'houses_lit_in_91_99': 33264, 'houses_in_91_99': 96303, 'lit_in_91_99_over_60m_from_fire': 0.5387205387205387, 'over_150m': 0.12415824915824916, 'dist_median_m': 65.75188518495628}]
+FL2+3 72 [{'burned_km2_in_91_99': 14.6763, 'houses_lit': 70120, 'houses_lit_in_91_99': 44877, 'houses_in_91_99': 96303, 'lit_in_91_99_over_60m_from_fire': 0.5732112217839873, 'over_150m': 0.2167257169596898, 'dist_median_m': 72.79526615851967}, {'burned_km2_in_91_99': 13.302, 'houses_lit': 67980, 'houses_lit_in_91_99': 43901, 'houses_in_91_99': 96303, 'lit_in_91_99_over_60m_from_fire': 0.5743149358784538, 'over_150m': 0.2278080225962962, 'dist_median_m': 73.31645908157557}, {'burned_km2_in_91_99': 15.7959, 'houses_lit': 77963, 'houses_lit_in_91_99': 51080, 'houses_in_91_99': 96303, 'lit_in_91_99_over_60m_from_fire': 0.5812842599843383, 'over_150m': 0.1984925606891151, 'dist_median_m': 74.17927295027077}, {'burned_km2_in_91_99': 14.8464, 'houses_lit': 66794, 'houses_lit_in_91_99': 41615, 'houses_in_91_99': 96303, 'lit_in_91_99_over_60m_from_fire': 0.5422323681364892, 'over_150m': 0.13999759702030518, 'dist_median_m': 66.5061603503396}]
