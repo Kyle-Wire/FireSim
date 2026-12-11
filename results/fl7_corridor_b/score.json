@@ -1,0 +1,126 @@
+{
+ "protocol": "gridzip-lab PROTOCOL-FIRE A57",
+ "fires": [
+  "camp_2018",
+  "tubbs_2017",
+  "eaton_2025",
+  "palisades_2025",
+  "almeda_2020",
+  "marshall_2021",
+  "east_troublesome_2020"
+ ],
+ "wind": {
+  "camp_2018": {
+   "ue": -4.164929989502157,
+   "vn": -6.561493605030564
+  },
+  "tubbs_2017": {
+   "ue": -5.721514637423456,
+   "vn": -9.450937039512601
+  },
+  "eaton_2025": {
+   "ue": -4.6113857890610745,
+   "vn": -11.675235518219404
+  },
+  "palisades_2025": {
+   "ue": -3.1316665468213096,
+   "vn": -9.204520688714993
+  },
+  "almeda_2020": {
+   "ue": -5.078510301134432,
+   "vn": 8.916828425052062
+  },
+  "marshall_2021": {
+   "ue": 4.92488759656485,
+   "vn": 0.5843139630432049
+  },
+  "east_troublesome_2020": {
+   "ue": 4.735813128929418,
+   "vn": 2.0560485047949086
+  }
+ },
+ "alignment_terms": true,
+ "n_cells": {
+  "camp_2018": 98,
+  "tubbs_2017": 79,
+  "eaton_2025": 62,
+  "palisades_2025": 75,
+  "almeda_2020": 51,
+  "marshall_2021": 40,
+  "east_troublesome_2020": 63
+ },
+ "checks": {
+  "planted": {
+   "named": [
+    "contrast",
+    "stream_near",
+    "valley_floor"
+   ],
+   "PASS": true
+  },
+  "noise": {
+   "named": [
+    "contrast"
+   ],
+   "PASS": true
+  }
+ },
+ "read": {
+  "pooled": {
+   "n_cells": 468,
+   "named": [
+    "contrast",
+    "valley_floor"
+   ],
+   "transfers": false,
+   "verdict": "NAMED but did not transfer across folds: contrast, valley_floor (treat as a lead, not a switch)",
+   "bits_saved_per_cell": 0.12800708114888515,
+   "coef": {
+    "level": 7.224700127238486e-18,
+    "contrast": -0.6604041452067063,
+    "valley_floor": -0.28870959356492737
+   }
+  },
+  "corridor_named": [
+   "valley_floor"
+  ],
+  "signs": {
+   "valley_floor": {
+    "0": -0.13718402831482834,
+    "1": -0.029390732176360807,
+    "2": -0.0038325765954313872,
+    "3": -0.15097951516176258,
+    "4": -1.766801829508572,
+    "5": -1.7624521661825951,
+    "6": -0.990353949924889
+   }
+  },
+  "leads": [],
+  "almeda_only": {
+   "n_cells": 51,
+   "named": [],
+   "transfers": null,
+   "verdict": "NOTHING NAMED: the knobs explain what these data can show",
+   "bits_saved_per_cell": 0.0,
+   "coef": {
+    "level": -8.297325918564368e-19
+   }
+  },
+  "almeda_left_out": {
+   "n_cells": 417,
+   "named": [
+    "contrast",
+    "valley_floor"
+   ],
+   "transfers": true,
+   "verdict": "MISSING PHYSICS: build contrast, valley_floor as a new switch (off = bit-identical), then BO tunes it",
+   "bits_saved_per_cell": 0.13565644946911437,
+   "coef": {
+    "level": 6.581742008532048e-18,
+    "contrast": -0.6565141944196176,
+    "valley_floor": -0.286996131102095
+   }
+  }
+ },
+ "valid": true
+}

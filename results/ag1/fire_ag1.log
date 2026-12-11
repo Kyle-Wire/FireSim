@@ -1,0 +1,4 @@
+over checks {"planted": {"fire": "camp_2018", "term": "ag_green", "true_coef_per_sd": 0.8, "pooled_winner": [], "pooled_coef": {}, "fire_alone_coef_per_sd": 0.23001687570550447, "pass_": false}, "noise_twin": {"pooled_winner": [], "pass_": true}}
+over winner ['ndvi_anom', 'dline_global', 'dline_type', 'ag', 'path_ag'] {'ndvi_anom': -4.001, 'dline_global': -0.928, 'dline_type': 0.862, 'ag': 1.046, 'path_ag': 4.581} leads []
+wrote results/ag1/cells.json
+tiled {'ag': (0.173, 0.602), 'ag_green': (0.63, 0.884), 'ring_ag_green': (0.076, 1.0), 'path_ag_green': (0.512, 1.0), 'path_ag': (0.204, 0.274), 'curing': (-0.321, 1.0), 'dline_global': (-0.092, 1.0)}

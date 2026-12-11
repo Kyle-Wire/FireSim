@@ -1,0 +1,7 @@
+marshall_2021 {"rows": 10000, "ag": 0.1241, "ag_green": 0.0, "ring_ag_green": 0.0, "path_ag_green": 0.0, "path_ag": 0.019147760040178617}
+east_troublesome_2020 {"rows": 10000, "ag": 0.0061, "ag_green": 0.0, "ring_ag_green": 3.3417713041217213e-19, "path_ag_green": 0.0, "path_ag": 0.00038157678718228247}
+almeda_2020 {"rows": 10000, "ag": 0.1716, "ag_green": 0.0229, "ring_ag_green": 0.022499999999999996, "path_ag_green": 0.018149783378906662, "path_ag": 0.16213893515291194}
+tubbs_2017 {"rows": 10000, "ag": 0.0072, "ag_green": 0.0003, "ring_ag_green": 0.0030639999999999786, "path_ag_green": 0.01595901182070107, "path_ag": 0.0657985150490826}
+camp_2018 {"rows": 10000, "ag": 0.0008, "ag_green": 0.0002, "ring_ag_green": 0.00011599999999997048, "path_ag_green": 4.262289985491659e-05, "path_ag": 0.00015252409284196908}
+eaton_2025 {"rows": 10000, "ag": 0.0, "ag_green": 0.0, "ring_ag_green": 0.0, "path_ag_green": 0.0, "path_ag": 0.0}
+palisades_2025 {"rows": 10000, "ag": 0.0, "ag_green": 0.0, "ring_ag_green": 0.0, "path_ag_green": 0.0, "path_ag": 0.0}
