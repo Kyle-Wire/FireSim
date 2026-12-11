@@ -1,0 +1,147 @@
+{
+ "name": "Almeda Drive 2020",
+ "role": "FAST-LOOP FL10 test copy of fires/blind/almeda_2020.json; only the ignition point differs",
+ "folder": "almeda_2020",
+ "ignition_utc": "2020-09-08T18:00:00Z",
+ "ignition_source": "NIFC WFIGS Incident Locations, 2020-OR711S-025921 FireDiscoveryDateTime (docs/sources/ignition/wfigs_incident_locations_blind.json); a reported time, rounded to the hour in the record",
+ "ignition": {
+  "lat": 42.212,
+  "lon": -122.7141,
+  "radius_m": 15.0,
+  "source": "FL10 test start: Almeda Drive, Ashland, at street level. Point = Wikipedia 'Almeda Drive Fire' infobox coordinates, as printed, read 11 Dec 2026; OpenStreetMap puts the whole street within about 200 m of it. Street confirmed by Jackson County's after-action review (1 Jun 2021), Appendix B p. B-1, 9/8/2020 11:04 AM, 'Initial report of a fire at' Almeda Dr: a report location, not a surveyed origin. House number and parcel left out on purpose (no addresses in outputs). Picked without using a perimeter. The default config keeps the WFIGS point 42.200561, -122.702236"
+ },
+ "hours": 72,
+ "hours_note": "PROTOCOL-FIRE A38: every blind fire runs 72 simulated hours from ignition under the frozen --max-minutes 115 cap",
+ "box": [
+  -123.1322,
+  42.00583,
+  -122.40486,
+  42.54599
+ ],
+ "box_note": "PROTOCOL-FIRE A37: 60 km square centred 10 km downwind (326.8 deg) of the ignition point by the first-12-hour mean 10 m wind (12.04 m/s, HRRR f00 at the ignition point); no perimeter used (data/_blind/boxes_a37.json)",
+ "live_moisture": [
+  0.3,
+  0.6
+ ],
+ "live_moisture_note": "Scott and Burgan 2005 live scenario L1 (fully cured herbaceous 30 %, woody 60 %), as every calibration fire: September, end of the dry season after a dry summer (cured grass): assumption, not a measurement. Protocol amendment A5; chosen by the run session before any run of this fire.",
+ "stations": [
+  {
+   "id": "MFR",
+   "kind": "asos",
+   "lat": 42.3811,
+   "lon": -122.8722,
+   "distance_km": 24.46,
+   "file": "a38/almeda_2020/weather/asos_MFR_main.csv"
+  },
+  {
+   "id": "SIY",
+   "kind": "asos",
+   "lat": 41.7737,
+   "lon": -122.4682,
+   "distance_km": 51.25,
+   "file": "a38/almeda_2020/weather/asos_SIY_main.csv"
+  },
+  {
+   "id": "3S8",
+   "kind": "asos",
+   "lat": 42.509,
+   "lon": -123.3886,
+   "distance_km": 66.01,
+   "file": "a38/almeda_2020/weather/asos_3S8_main.csv"
+  },
+  {
+   "id": "BUCO3",
+   "kind": "raws",
+   "lat": 42.1197,
+   "lon": -122.5633,
+   "distance_km": 14.56,
+   "file": "a38/almeda_2020/weather/raws_BUCO3_main.csv"
+  },
+  {
+   "id": "SQFO3",
+   "kind": "raws",
+   "lat": 42.0667,
+   "lon": -123.0167,
+   "distance_km": 29.9,
+   "file": "a38/almeda_2020/weather/raws_SQFO3_main.csv"
+  },
+  {
+   "id": "ARFO3",
+   "kind": "raws",
+   "lat": 42.1058,
+   "lon": -122.2781,
+   "distance_km": 36.52,
+   "file": "a38/almeda_2020/weather/raws_ARFO3_main.csv"
+  }
+ ],
+ "stations_note": "PROTOCOL-FIRE A38: stations re-picked by distance from the ignition point, same rule as the calibration fires (nearest 3 ASOS/AWOS with data within 400 km, nearest 3 RAWS within 150 km; window ignition - 3 h to + 72 h): data/almeda_2020/a38/almeda_2020/weather/stations.json (data/_scripts/fetch_weather_ignition.py). The 23 Nov lists, picked from the perimeter centroid, are not used (stations_a36_unused)",
+ "stations_a36_unused": [
+  {
+   "id": "MFR",
+   "kind": "asos",
+   "lat": 42.3811,
+   "lon": -122.8722,
+   "file": "weather/asos_MFR_main.csv"
+  },
+  {
+   "id": "3S8",
+   "kind": "asos",
+   "lat": 42.509,
+   "lon": -123.3886,
+   "file": "weather/asos_3S8_main.csv"
+  },
+  {
+   "id": "SIY",
+   "kind": "asos",
+   "lat": 41.7737,
+   "lon": -122.4682,
+   "file": "weather/asos_SIY_main.csv"
+  },
+  {
+   "id": "BUCO3",
+   "kind": "raws",
+   "lat": 42.1197,
+   "lon": -122.5633,
+   "file": "weather/raws_BUCO3_main.csv"
+  },
+  {
+   "id": "SQFO3",
+   "kind": "raws",
+   "lat": 42.0667,
+   "lon": -123.0167,
+   "file": "weather/raws_SQFO3_main.csv"
+  },
+  {
+   "id": "PRFO3",
+   "kind": "raws",
+   "lat": 42.2897,
+   "lon": -123.2303,
+   "file": "weather/raws_PRFO3_main.csv"
+  }
+ ],
+ "buildings": {
+  "file": "a37/buildings/overture_points_2026-11-18.0.gpkg",
+  "layer": "buildings",
+  "area_m2": 150.0,
+  "note": "PROTOCOL-FIRE A37: Overture buildings release 2026-11-18.0 (after the fire: buildings destroyed and not rebuilt are missing), one point per footprint; no damage record is a model input, so there is no label field"
+ },
+ "perimeters": [],
+ "perimeters_note": "none in the run config (A36 order of work): the scoring config adds them after the runs are committed",
+ "landfire": {
+  "fbfm40": "a37/landfire/LF2016_FBFM40.tif",
+  "cc": "a37/landfire/LF2016_CC.tif",
+  "ch": "a37/landfire/LF2016_CH.tif",
+  "cbh": "a37/landfire/LF2016_CBH.tif",
+  "cbd": "a37/landfire/LF2016_CBD.tif",
+  "elev": "a37/landfire/LF2020_Elev.tif",
+  "units": {
+   "cc": 0.01,
+   "ch": 0.1,
+   "cbh": 0.1,
+   "cbd": 0.01
+  },
+  "units_source": "data/almeda_2020/landfire/VERSION.md: CC %, CH m x 10, CBH m x 10, CBD kg/m3 x 100"
+ },
+ "runnable": true,
+ "wind": "hrrr (weather/hrrr_f00.npz, scripts/fetch_hrrr.py on this box)"
+}

@@ -10,7 +10,7 @@ PY=/home/kylew/miniforge3/envs/windsim/bin/python; G="/mnt/c/Program Files/Git/c
 LD=/home/kylew/sparc-live-logs; mkdir -p $LD $RUNS/fastloop/$ID; FL=$LD/Fire--fastloop-$ID.log; AL=$RUNS/fastloop/$ID/run.log
 export OMP_NUM_THREADS=8 NUMBA_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 MKL_NUM_THREADS=8
 FROZEN="--candidate M3 --wind hrrr --gust-share 0 --road-cross 0 --ember-wind surface --max-minutes 115 --hold-flame 2.44 --hold-after-event --ember-source fuel-after-event --fuel-disturbance ads --house-survival 0.7121"
-FIRES="${FIRES:-marshall_2021 east_troublesome_2020 almeda_2020}"
+FIRES="${FIRES-marshall_2021 east_troublesome_2020 almeda_2020}"   # FIRES="" = the off-switch check only (":-" used to fall back to all three)
 log() { echo "$(date -u +%T) $*" | tee -a $FL >> $AL; }
 card() { (cd /mnt/c/Users/kylew/Documents/GitHub/climate-home-inspection && cmd.exe /c python tools/live/live.py card "$@" > /dev/null 2>&1); }
 memfree() { awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo; }
@@ -22,7 +22,8 @@ gate() {
     c=$(wincpu); [ -n "$c" ] && [ "$c" -gt 60 ] && { log "waiting: Windows CPU ${c} %"; sleep 300; continue; }
     break
   done; }
-cfg() { case $1 in almeda_2020|eaton_2025|palisades_2025) echo fires/blind/$1.json;; *) echo fires/$1.json;; esac; }
+cfg() { [ "$1" = almeda_2020 ] && [ -n "$ALMEDA_CFG" ] && { echo $ALMEDA_CFG; return; }   # FL10: a test copy with another start
+  case $1 in almeda_2020|eaton_2025|palisades_2025) echo fires/blind/$1.json;; *) echo fires/$1.json;; esac; }
 cd $REPO
 START=$("$G" rev-parse HEAD | tr -d '\r')
 pinned() { "$G" diff --quiet $START -- firesim scripts/wind_event.py scripts/run_fire.py 2>/dev/null; }
