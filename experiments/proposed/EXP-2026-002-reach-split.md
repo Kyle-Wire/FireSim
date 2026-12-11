@@ -1,0 +1,12 @@
+# EXP-2026-002: Reach vs ranking split of M5's house error on the seven DEV fires  (short proposal, T0-T3)
+
+Model / component: FireSim M5, house loss + spread        Owner (thread): Improve the fire model under the new standard        Date: 11 Dec 2026        Status: Proposed
+Champion commit: M5 (default branch 203097c)              Candidate branch/commit: none (diagnostic, saved runs only)
+
+1. **Question.** Is the house error on the over-spread fires (Eaton, Almeda, Palisades) mostly *reach* (houses outside the real final perimeter that the model lights) or *ranking* (which houses burn inside it)? Reach-dominated kills H4 (house model too flat) as the next lever and points to spread inputs (H1 fuel, H2 wind, H3 stop); ranking-dominated kills H1-H3 as the house lever. Per hour, it also says whether Eaton's over-reach comes before or after its wind event (H3).
+2. **Prediction** (written before reading). On Eaton, Almeda and Palisades, at least two thirds of the excess house bits (model bits minus the fire's own-rate bits, summed per house) come from houses outside the final perimeter. Inside the perimeter AUC stays under 0.6 on Eaton and Almeda (Almeda FL0: 0.47). On Marshall the split is mostly inside (it is already good). Eaton's over-burn: more than half arrives before 12 h (during the wind event), so H3 is not Eaton's main cause.
+3. **Test.** T0/T3 read of saved runs, no new fire runs: Eaton and Palisades M5 8-seed A41 runs, Almeda/Marshall/ET A55 M5 runs, Camp/Tubbs M5 runs; A52 scorer population B, S1. Per fire: excess bits inside vs outside the final perimeter; AUC inside; model burned km2 outside the perimeter by hour (3, 6, 12, 17, end); on which side of the run axis the over-burn lies (H2). Script `scripts/exp002_reach_split.py` (new, scoring only). DEV only.
+4. **Pass line.** Diagnostic, so the rule picks the lever: if reach share >= 2/3 on at least 2 of the 3 over-spread fires, the next fix proposals target spread location (fuel map, wind), and house-only ideas (density, corridor terms in the house rule) wait. If reach share < 1/3 on 2 of 3, the reverse. In between: both, and say so. Drop the "reach" framing if outside-perimeter houses hold under 20 % of excess bits on all three.
+5. **Cost.** Minutes of CPU on THE-COW (saved runs live there; the cloud does not have them). No GPU. Cheaper test considered: Almeda alone, already done (FL0); the other fires are the open part.
+
+## Result (append only, never edit the lines above)

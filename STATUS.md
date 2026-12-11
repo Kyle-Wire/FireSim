@@ -4,7 +4,7 @@ Last Updated: 11 Dec 2026 (standard put in place; fire is the one model Kyle lef
 this file current)
 Current Champion Commit: M5 on `claude/project-thread-duioh2` (tip 10c464f; FireSim 0.1.0)
 Current Model Version: 0.1.0
-Active Experiment: EC-R1 ember tuning on real fires (CPU, THE-COW, pinned worktree at 7aec255; started 02:42Z 11 Dec)
+Active Experiment: FireSim/EXP-2026-001 EC-R1 confirmation on seeds 2-3 (CPU, THE-COW, pinned worktree 7aec255; search finished 18/18 at 20:02Z 11 Dec)
 Current Development Priority: Kyle's levers #1-3 (town fuel map, ember tuning, valley wind), then the A42 exam only when a candidate is ready
 
 Rules: `MODEL_SPECIFIC_RULES.md`, `README.md`, `docs/FAST-LOOP.md`, climate-home-inspection `docs/standards/MODEL-DEV-STANDARD.md`.
@@ -38,6 +38,8 @@ level. Research engine: the report's wildfire section does not use a FireSim sco
 
 ## 4. Active Research
 
+Stages 1-4 under the standard (11 Dec): `docs/STANDARD-STAGES-1-4.md`, chart `results/standard/46_m5_scorecard.png`.
+
 WUI fuel map (Bear Creek prototype tile; Almeda map to build on THE-COW: cloud blocks LANDFIRE/MRLC/NAIP); WS-1 station
 check rule fixed, not run; licences: 2009 DOGAMI lidar licence unnamed, ODbL footprints would make a published fuel map share-alike (Kyle to rule).
 
@@ -45,7 +47,8 @@ check rule fixed, not run; licences: 2009 DOGAMI lidar licence unnamed, ODbL foo
 
 | ID | Hypothesis | Stage | Owner | Status |
 |---|---|---|---|---|
-| EC-R1 (pre-standard) | tuning ember generation, distance and fan on 4 tune fires beats M5 by ≥ 0.09 without worse area | T4 (CPU search) | fire thread | running; at 13 of 18 best 1.81 vs M5 1.91, confirmation on seeds 2-3 pending |
+| EXP-2026-001 (EC-R1) | tuning ember generation, distance and fan on 4 tune fires beats M5 by ≥ 0.09 without worse area | T4 (CPU search) | fire standard thread | search done 18/18: pick #17 1.764 vs M5 1.910 (brands, d_med near upper bounds); confirmation on seeds 2-3 running |
+| EXP-2026-002 | house error on over-spread fires is mostly reach (outside the real perimeter), not ranking | T0 (saved runs) | fire standard thread | proposed |
 
 ## 6. Approved Experiment Queue
 
