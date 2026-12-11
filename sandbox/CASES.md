@@ -209,3 +209,22 @@ Scene: COR-S2 (a), dry fields beside the SH7 strip, snap on, 8 seeds; M5 vs sig_
 **Pass (mechanics)** if sig_theta 0.1 gives a far burn (more than 500 m from the strip) ≤ 0.7 × M5's, with the strip's 4 km time within 10 %.
 This only shows that the knob can move the sideways escape. Any real value must be tuned on fires (BO on Camp, Tubbs,
 Eaton and Palisades), and the fast set decides under the amended rule. Predicted: pass.
+
+## Ember-core calibration (lever 2; Kyle, 10 Dec 2026, 9:04 PM ET: "if the embers have never been tuned, that's a good place to start")
+### EC-S1 planted recovery (answers and rules fixed 10 Dec 2026, 9:20 PM ET, before coding)
+Can a small BO budget recover known ember settings from a house-loss and burned-area record? This must hold before we
+spend CPU tuning on real fires.
+- **Scene:** sandbox/town.py's synthetic town, with embers on.
+- **Truth:** gen 6e-5, sig_theta 0.35, p_ign 0.15, house brands 8. The M5 priors are 2e-5 / 0.2 / 0.3 / 20.
+- **Record:** each house's lost share over 8 truth seeds (100-107), plus the burned-cell share.
+- **Score of a setting:** house bits per building of its 4-seed lost share (seeds 0-3, p clipped 0.02-0.98) against the truth shares, plus 1 − Jaccard of the cells burned in ≥ 50 % of seeds.
+- **BO:** gridzip physlib bo_loop GP/EI, 24 evaluations, log-scaled gen and brands. Bounds: gen [5e-6, 2e-4], sig_theta [0.05, 0.6], p_ign [0.05, 0.6], brands [2, 60].
+
+**Pass** if all four hold:
+1. The M5 priors score worse than the truth settings on seeds 0-3 by at least 0.03. Otherwise the test cannot discriminate and is reported as such.
+2. BO's best scores within 0.02 of the truth settings on seeds 0-3.
+3. gen × p_ign at the best is within ×1.6 of the truth's 9e-6. The product is what is identifiable.
+4. sig_theta at the best is within ±0.12 of 0.35.
+
+Report brands alone, but do not score it.
+Predicted: (1)-(3) pass; (4) uncertain.
