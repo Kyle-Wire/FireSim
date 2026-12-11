@@ -44,3 +44,13 @@ I-5 distance alone ranks them at AUC 0.865.
 3. Sandbox: a valley-corridor scene (town on a valley floor with a brushy creek strip and a highway verge, wind down-valley),
    with the expected answer written first.
 4. Real fires: corridor fires only. Almeda plus Tubbs (Coffey Park), 4 seeds paired, with the one-line rule.
+
+### Rule amendment (10 Dec 2026, 9:10 PM ET, before any LB arm, FL10 or FL11 is scored)
+For Almeda, the over-spread target, the area ratio may move toward 1 freely. It fails only if it moves away from 1 by
+more than x1.25, or if it falls below 1/1.25. The controls (Marshall, East Troublesome) keep the x1.25 band either way.
+This applies to FL10's area clause against FEDS 17.25 h as well.
+
+### FL11 (diagnostic only, no pass/fail; written 10 Dec 2026, 9:10 PM ET, before reading)
+On the saved M5 and FL2+3 Almeda seeds 0-3, score AUC, house bits and burned area at FEDS 17.25 h (roughly when the real
+fire stopped running) as well as at the final hour. No new runs. The scoring hour was chosen after FL8 showed 69 % of the
+over-burn arrives after hour 12, so this read only measures how much of the miss comes from the fire refusing to stop.
