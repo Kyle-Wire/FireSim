@@ -228,3 +228,38 @@ spend CPU tuning on real fires.
 
 Report brands alone, but do not score it.
 Predicted: (1)-(3) pass; (4) uncertain.
+
+### WD-S1 wind downscaling over terrain (answers and rules fixed 11 Dec 2026, 02:15Z, before `firesim/winddown.py` was written or run)
+Lead: HRRR 3 km cannot see valley channelling, ridge speed-up or lee shelter (ET wind ×1.175 helped, FL1; Almeda's Bear Creek
+valley axis runs about 309° while HRRR blows toward 320-330°, and the 4 h burn centroid sits about 16° right of the satellite
+outline's on all 4 seeds). Two CPU methods, clean-room (`docs/research/WIND_DOWNSCALE.md`):
+- `masscons`: a Sherman-type mass-consistent adjustment (minimum weighted change to the initial wind so that it conserves mass
+  over the terrain), terrain-following grid, log initial profile (z0 0.1 m), vertical weight `alpha_v` (1 = neutral, as WindNinja;
+  larger = vertical motion costs more = stable, flow goes around rather than over).
+- `micromet`: Liston and Elder 2006 slope and curvature weights (gamma_s = gamma_c = 0.5, eta = 1000 m) plus the Ryan diverting angle.
+Off (`--wind-down off`) never calls the module, so it is bit-identical.
+
+Grid for every scene: 100 m cells, flat base at 0 m, inflow 8 m/s at 10 m, speeds read at 10 m above ground. Guideline source:
+Taylor and Lee 1984 (Climatological Bulletin 18(2)): fractional speed-up at the crest ΔS = B h/L, B = 2 for 2-D ridges (and,
+with h negative, the speed-down across valleys), 1.6 for 3-D hills; L = distance from crest to the upwind half-height point;
+valid for h/L ≤ 0.5, slopes ≤ 0.35, near-neutral wind above about 6 m/s; valley directions can differ by 20-30° from the
+flow above.
+
+| part | scene | expected answer | pass rule (masscons, alpha_v = 1) |
+|---|---|---|---|
+| A ridge | 2-D Gaussian ridge across the flow, h = 150 m, s = 850 m (L = 1000 m, h/L = 0.15), 30 km box | crest ΔS = 2h/L = 0.30 | crest ΔS in [0.15, 0.375] (0.5-1.25 × guideline; mass-consistent models under-read hilltops, Forthofer et al. 2014) |
+| A2 ridge height | A with h = 300 m (h/L = 0.30) | ΔS grows with h/L (linear guideline) | ΔS(300)/ΔS(150) in [1.6, 2.4] |
+| B hill | axisymmetric Gaussian hill, h = 150 m, L = 1000 m | crest ΔS = 1.6 h/L = 0.24 | ΔS in [0.12, 0.30] |
+| C0 valley, along | two parallel Gaussian ridges, axis along y (bearing 0°), crests at x = ±2 km, h = 450 m, s = 700 m, full height for abs(y) ≤ 8 km, Gaussian ends (s = 2 km) beyond; 30 km box. Inflow along the axis. Valley floor zone: abs(x) ≤ 300 m, abs(y) ≤ 4 km | the flow keeps its line | floor mean direction within 3° of the axis; floor speed ratio in [0.90, 1.15] |
+| C90 valley, across | C0 terrain, inflow across the axis | crests speed up, floor sheltered | floor speed ratio ≤ 0.80; windward crest speed ratio ≥ 1.20 (crest = the line of the first ridge's top, abs(y) ≤ 4 km) |
+| C30 valley, 30° off axis | C0 terrain, inflow toward bearing 30° | channelling: the floor wind turns toward the axis | floor mean direction ≤ 20° off the axis (turned by ≥ 10°), and the floor's along-axis component ≥ 0.85 × the inflow's |
+| D mass | every masscons solve above | discrete divergence removed | final divergence norm ≤ 1e-6 × the initial one; flat terrain returns the input exactly |
+| E runtime | 60 km × 60 km at 100 m (600 × 600), random Gaussian hills (seed 0, relief about 800 m), smooth sheared inflow | CPU minutes per fire-hour | one cold solve ≤ 300 s on this 4-core machine; a warm start for the next hour (inflow changed 10 %) ≤ 120 s |
+
+MicroMet arm: the same rules A-C90 and C30 are scored and reported, not used to pick it. Reported only: masscons C30 at
+alpha_v = 3 and 10 (stable), to show how much stability sets the turning.
+
+Predicted: masscons passes D and E; A and B near the lower edge (a mass-consistent field behaves like potential flow, without
+the inner-layer boost); C0, C90 pass; C30 marginal (15-20°). MicroMet passes A and B in magnitude only because its weights are
+scaled to the domain's extremes, fails A2 (ratio about 1, no dependence on hill height) and fails C30 (its diverting angle
+needs a slope, and a valley floor is flat).
