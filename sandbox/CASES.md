@@ -176,3 +176,16 @@ pre-fire Landsat greenness map (A47) says green. Off = bit-identical.
 | case | scene | expected answer | pass rule |
 |---|---|---|---|
 | COR-S2 irrigated fields | COR-S1 (a) (SH7 strip + snap, 15 m/s along the strip), but the land more than 300 m from the strip on both sides is GR2 fields instead of town (houses kept only within 300 m). (a) fields dry (M5); (b) fields green under AG1. 8 seeds, 4 h | dry fields carry the fire sideways out of the corridor; green fields hold it to the strip and the town next to it | **pass** if (1) the burned area more than 500 m from the strip in (b) is at most 10 % of (a)'s; (2) the strip still burns 4 km within 4 h in (b); (3) houses within 200 m of the strip lost in (b) are ≥ 25 %. Predicted: pass |
+
+### LB-S1 fire shape at high wind (answers and rules fixed 10 Dec 2026, 9:00 PM ET, before the switch is coded)
+Lead: FL8 reads (7448443). In Almeda's first 6 h, 90 % of the over-burn is flank, on both sides of the corridor. FireSim's
+length-to-breadth is LB = 1 + 0.25 U (U = effective midflame wind, mph; Rothermel 1991), capped at 8 (landscape.py). FARSITE
+and FlamMap use Anderson 1983: LB = 0.936 e^(0.2566 U) + 0.461 e^(-0.1548 U) - 0.397, capped at 8. That form reaches the
+cap near 8.5 mph, where Rothermel's form gives about 3.
+Switch LB1: `fields(..., lb_form="anderson")`, keeping the cap of 8. Off (default "r91") must be bit-identical. The real
+Almeda shape (L/B about 30, from the triage thread's notes) is beyond either cap, so LB1 can only narrow the fire, not
+match the real shape.
+
+| case | scene | expected answer | pass rule |
+|---|---|---|---|
+| LB-S1 shape and corridor | (1) open GR2, 10 m cells, 15 m/s 20 ft wind, point ignition, 2 h, no embers, M5 vs LB1; (2) COR-S2 (a) (dry fields beside the SH7 strip, snap on), M5 vs LB1, 8 seeds | (1) the burn's L/B follows each formula at the scene's midflame wind; (2) LB1 narrows the sideways escape and leaves the strip pace unchanged | **pass** if (1) the measured L/B at 2 h is within 20 % of each form's value (capped); (2) the burned area more than 500 m from the strip with LB1 is ≤ 0.7 × M5's (median over seeds); (3) the strip's 4 km time with LB1 is within 10 % of M5's; (4) LB1 off is bit-identical to M5 on scene (1). Predicted: pass, (2) about 0.5 |
