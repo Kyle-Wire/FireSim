@@ -189,3 +189,16 @@ match the real shape.
 | case | scene | expected answer | pass rule |
 |---|---|---|---|
 | LB-S1 shape and corridor | (1) open GR2, 10 m cells, 15 m/s 20 ft wind, point ignition, 2 h, no embers, M5 vs LB1; (2) COR-S2 (a) (dry fields beside the SH7 strip, snap on), M5 vs LB1, 8 seeds | (1) the burn's L/B follows each formula at the scene's midflame wind; (2) LB1 narrows the sideways escape and leaves the strip pace unchanged | **pass** if (1) the measured L/B at 2 h is within 20 % of each form's value (capped); (2) the burned area more than 500 m from the strip with LB1 is ≤ 0.7 × M5's (median over seeds); (3) the strip's 4 km time with LB1 is within 10 % of M5's; (4) LB1 off is bit-identical to M5 on scene (1). Predicted: pass, (2) about 0.5 |
+
+#### LB-S1 amendment (10 Dec 2026, 9:05 PM ET, before any LB-S1 output was read; the first run was stopped unread)
+The CASES text above read Anderson's U as mph. Finney 1998 (RMRS-RP-4, eq. 13), as checked by the triage thread, defines U
+as the effective midflame wind in **m/s**. Read in m/s, Anderson gives about 4.1 at scene (1), against M5's 4.4, so it
+cannot narrow the fire. LB-S1 now has three arms, each with its expected L/B at scene (1) fixed now:
+- `anderson` (U in m/s, as printed): about 4.1. This is the published form and the one that would be kept.
+- `anderson_mph` (U in mph, not the printed form): 8, at the cap. It is reported only and cannot be kept.
+- `fbp_grass`, Canadian FBP grass (ST-X-3 1992; Wotton et al. 2009): LB = 1.1 U10^0.464, where U10 is the open 10 m wind in
+  km/h. It is taken here as the 20 ft wind × 1.15 (stated choice, no cap). Expected at scene (1): about 7.9.
+
+Rule (1) applies to each arm against its own formula. Rules (2) and (3) are scored for `anderson` and for `fbp_grass`. Only
+a published form that passes (2)-(4) may go into FL10. The triage thread's caution stands beside the result: no published
+ellipse reaches Almeda's L/B of about 30, so any narrowing is partial.

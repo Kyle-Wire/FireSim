@@ -38,7 +38,7 @@ CONIFER_TIMBER = (161, 162, 163, 164, 165, 181, 183, 184, 185, 187, 188)
 
 def fields(fuel_number, moist, wind_20ft, wind_to, slope_tan, upslope, canopy_cover=None, canopy_height=None,
            cbh=None, cbd=None, crown_ratio=0.4, fmc=100.0, z_max=8.0, crown=True, crown_rate="r91", green=None,
-           green_moist=(1.20, 1.20), curing=None):
+           green_moist=(1.20, 1.20), curing=None, lb_form="r91"):
     """All inputs (ny, nx) arrays or scalars; wind_20ft in m/s. moist: (1h, 10h, 100h, herb, woody) fractions.
     Returns dict of (ny, nx) arrays: rate (head, m/min), heading (rad), lb, flame (m), fli (kW/m), kind (0 none,
     1 surface, 2 passive crown, 3 active crown), plus r0 and midflame wind.
@@ -92,7 +92,15 @@ def fields(fuel_number, moist, wind_20ft, wind_to, slope_tan, upslope, canopy_co
     heading = np.arctan2(vy, vx)
     rate_ft = r0 * (1.0 + phi_e)
     ue_ft = np.power(np.maximum(phi_e, 0.0) * ratio ** E / C, 1.0 / B)       # ft/min
-    lb = np.minimum(1.0 + 0.25 * (ue_ft * FT / 60.0) / MPH, z_max)
+    u_mph = (ue_ft * FT / 60.0) / MPH
+    if lb_form in ("anderson", "anderson_mph"):   # FAST-LOOP LB1 (LB-S1): Anderson 1983, Finney 1998 eq. 13 (U in m/s), cap 8
+        u = u_mph * MPH if lb_form == "anderson" else u_mph   # anderson_mph: diagnostic arm only, not the printed form
+        lb = np.minimum(np.maximum(0.936 * np.exp(0.2566 * u) + 0.461 * np.exp(-0.1548 * u) - 0.397, 1.0), z_max)
+    elif lb_form == "fbp_grass":  # Canadian FBP grass (ST-X-3 1992; Wotton et al. 2009): U10 open wind km/h = 20 ft wind x 1.15, no cap
+        u10 = np.broadcast_to(np.asarray(wind_20ft, np.float64), u_mph.shape) * 1.15 * 3.6
+        lb = np.maximum(1.1 * np.power(np.maximum(u10, 0.0), 0.464), 1.0)
+    else:                       # M5: Rothermel 1991
+        lb = np.minimum(1.0 + 0.25 * (ue_ft * FT / 60.0) / MPH, z_max)
     rate = rate_ft * FT
     hpa_si = hpa * BTU_FT2_TO_KJ_M2
     fli = hpa_si * rate / 60.0                              # kW/m
