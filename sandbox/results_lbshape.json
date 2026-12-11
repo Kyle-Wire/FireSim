@@ -1,0 +1,207 @@
+{
+ "open": {
+  "anderson": {
+   "lb_formula": 3.5738360958291686,
+   "lb_measured": 3.254681647940075,
+   "length_m": 8690.0,
+   "width_m": 2670.0,
+   "edge": true
+  },
+  "anderson_mph": {
+   "lb_formula": 8.0,
+   "lb_measured": 7.176470588235294,
+   "length_m": 8540.0,
+   "width_m": 1190.0,
+   "edge": true
+  },
+  "fbp_grass": {
+   "lb_formula": 7.47114538467307,
+   "lb_measured": 6.732283464566929,
+   "length_m": 8550.0,
+   "width_m": 1270.0,
+   "edge": true
+  },
+  "m5": {
+   "lb_formula": 4.03751563287981,
+   "lb_measured": 3.649789029535865,
+   "length_m": 8650.0,
+   "width_m": 2370.0,
+   "edge": true
+  }
+ },
+ "corridor": {
+  "m5": [
+   {
+    "burn_far_km2": 6.4209000000000005,
+    "strip_4km_min": 35.93746299954742
+   },
+   {
+    "burn_far_km2": 6.192,
+    "strip_4km_min": 30.668988155350842
+   },
+   {
+    "burn_far_km2": 6.4998000000000005,
+    "strip_4km_min": 37.028000833979654
+   },
+   {
+    "burn_far_km2": 6.2704,
+    "strip_4km_min": 33.87575587030835
+   },
+   {
+    "burn_far_km2": 6.2862,
+    "strip_4km_min": 28.33689811171499
+   },
+   {
+    "burn_far_km2": 6.2381,
+    "strip_4km_min": 23.26222313835766
+   },
+   {
+    "burn_far_km2": 6.3983,
+    "strip_4km_min": 33.83754639518483
+   },
+   {
+    "burn_far_km2": 6.458,
+    "strip_4km_min": 23.84554188101381
+   }
+  ],
+  "anderson": [
+   {
+    "burn_far_km2": 6.5867,
+    "strip_4km_min": 27.943381019142326
+   },
+   {
+    "burn_far_km2": 6.3554,
+    "strip_4km_min": 35.22409181188556
+   },
+   {
+    "burn_far_km2": 6.436100000000001,
+    "strip_4km_min": 26.342002387578905
+   },
+   {
+    "burn_far_km2": 6.493600000000001,
+    "strip_4km_min": 34.143699046402574
+   },
+   {
+    "burn_far_km2": 6.555700000000001,
+    "strip_4km_min": 36.402729593376755
+   },
+   {
+    "burn_far_km2": 6.4137,
+    "strip_4km_min": 25.11033676588345
+   },
+   {
+    "burn_far_km2": 6.6955,
+    "strip_4km_min": 37.834839016828475
+   },
+   {
+    "burn_far_km2": 6.6696,
+    "strip_4km_min": 23.548377813506285
+   }
+  ],
+  "anderson_mph": [
+   {
+    "burn_far_km2": 5.5686,
+    "strip_4km_min": 31.51652136897771
+   },
+   {
+    "burn_far_km2": 4.9725,
+    "strip_4km_min": 31.08526284897312
+   },
+   {
+    "burn_far_km2": 5.5128,
+    "strip_4km_min": 28.384870242187354
+   },
+   {
+    "burn_far_km2": 4.7277000000000005,
+    "strip_4km_min": 29.47555365937842
+   },
+   {
+    "burn_far_km2": 5.481800000000001,
+    "strip_4km_min": 34.37339263810742
+   },
+   {
+    "burn_far_km2": 5.0984,
+    "strip_4km_min": 26.950337760530314
+   },
+   {
+    "burn_far_km2": 5.2128000000000005,
+    "strip_4km_min": 32.77839297585886
+   },
+   {
+    "burn_far_km2": 5.0902,
+    "strip_4km_min": 29.34296495467583
+   }
+  ],
+  "fbp_grass": [
+   {
+    "burn_far_km2": 5.3224,
+    "strip_4km_min": 26.149222460591037
+   },
+   {
+    "burn_far_km2": 5.4084,
+    "strip_4km_min": 33.586123252168086
+   },
+   {
+    "burn_far_km2": 5.2077,
+    "strip_4km_min": 30.428690757186516
+   },
+   {
+    "burn_far_km2": 5.4205000000000005,
+    "strip_4km_min": 32.75163708074913
+   },
+   {
+    "burn_far_km2": 5.6747000000000005,
+    "strip_4km_min": 24.257693694008342
+   },
+   {
+    "burn_far_km2": 5.0773,
+    "strip_4km_min": 29.888911862500613
+   },
+   {
+    "burn_far_km2": 4.959700000000001,
+    "strip_4km_min": 24.262662849583776
+   },
+   {
+    "burn_far_km2": 5.4012,
+    "strip_4km_min": 22.46508721668736
+   }
+  ]
+ },
+ "far_m5": 6.34225,
+ "strip_m5": 32.25326727526784,
+ "rule1_m5": true,
+ "rule4": true,
+ "arms": {
+  "anderson": {
+   "far_km2": 6.524650000000001,
+   "far_ratio": 1.028759509637747,
+   "strip_min": 31.043540032772448,
+   "rule1": true,
+   "rule2": false,
+   "rule3": true,
+   "pass_": false,
+   "keepable": true
+  },
+  "anderson_mph": {
+   "far_km2": 5.1556,
+   "far_ratio": 0.8128976309669281,
+   "strip_min": 30.280408254175768,
+   "rule1": true,
+   "rule2": false,
+   "rule3": true,
+   "pass_": false,
+   "keepable": false
+  },
+  "fbp_grass": {
+   "far_km2": 5.361800000000001,
+   "far_ratio": 0.8454097520596005,
+   "strip_min": 28.019067161545827,
+   "rule1": true,
+   "rule2": false,
+   "rule3": false,
+   "pass_": false,
+   "keepable": true
+  }
+ },
+ "seconds": 222
+}

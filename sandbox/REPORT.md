@@ -268,3 +268,17 @@ Ran sandbox/corridor2.py with 8 seeds in the cloud in 75 s. **PASS, 3 of 3.**
 - (b) Green fields under AG1: 0.0 km2 burns beyond 500 m, and only the strip itself burns (0.25 km2).
 - In (b) the strip still burns 4 km in 29 min, and 97 % of the houses within 200 m are lost.
 - Reading: green irrigated fields alone are enough to hold a corridor fire on the strip in this scene. The real-fire test is AG1 on Almeda, limited to LANDFIRE agricultural EVT cells that the A47 Landsat map shows green.
+
+## LB-S1 fire shape at high wind (10 Dec 2026; rules in CASES.md, plus the units amendment made before reading)
+Cloud run, 8 seeds, 222 s. **FAIL for every arm. No shape switch goes into FL10.**
+
+| arm | L/B formula / measured (open field) | far burn vs M5 (rule ≤ 0.7) | strip 4 km time vs M5 (rule within 10 %) |
+|---|---|---|---|
+| M5 (r91) | 4.04 / 3.65 | 1 (6.34 km²) | 32.3 min |
+| anderson (U m/s, published) | 3.57 / 3.25 | 1.03 | 31.0 min |
+| anderson_mph (diagnostic only) | 8.0 / 7.18 | 0.81 | 30.3 min |
+| fbp_grass (published, open wind) | 7.47 / 6.73 | 0.85 | 28.0 min (−13 %, fails) |
+
+- Rule 1 passes for every arm. Caveat: the open-field fire reached the domain edge within 2 h, so the measured length is cut short and the measured L/B reads low. All arms are still within 20 %.
+- Rule 4 passes: off is bit-identical.
+- Reading: even halving the ellipse's width (L/B 4 to 7-8) removes only 15-19 % of the burn far from the strip. Most of the sideways escape in this scene does not come from the ellipse. It comes from embers and house-to-house spread lighting the dry fields beside the corridor. This matches the triage thread's note that the real fire's L/B of about 30 is beyond any published ellipse. The next lever for sideways spread is ember landing and ignition beside a corridor, not the shape.
