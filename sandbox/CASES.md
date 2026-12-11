@@ -202,3 +202,10 @@ cannot narrow the fire. LB-S1 now has three arms, each with its expected L/B at 
 Rule (1) applies to each arm against its own formula. Rules (2) and (3) are scored for `anderson` and for `fbp_grass`. Only
 a published form that passes (2)-(4) may go into FL10. The triage thread's caution stands beside the result: no published
 ellipse reaches Almeda's L/B of about 30, so any narrowing is partial.
+
+### EM-S1 ember fan width (mechanics only; rules fixed 10 Dec 2026, 9:05 PM ET, before coding)
+Lead: LB-S1 reading plus the triage thread's ember notes. sig_theta (0.2 rad) is an unfitted prior with no published anchor.
+Scene: COR-S2 (a), dry fields beside the SH7 strip, snap on, 8 seeds; M5 vs sig_theta 0.1 and 0.05 (Spot kwarg).
+**Pass (mechanics)** if sig_theta 0.1 gives a far burn (more than 500 m from the strip) ≤ 0.7 × M5's, with the strip's 4 km time within 10 %.
+This only shows that the knob can move the sideways escape. Any real value must be tuned on fires (BO on Camp, Tubbs,
+Eaton and Palisades), and the fast set decides under the amended rule. Predicted: pass.
