@@ -13,8 +13,8 @@ incident point that every Almeda run starts from is about 1.6 km further south-e
 | Wikipedia's fire location | 81 m outside | 16 m outside |
 | Ashland Dog Park, OpenStreetMap | 213 m outside | 137 m inside |
 
-- Which outline does what: the WFIGS final gives the house rows and FL0/FL8's "inside". The scorer's area ratio and fit use
-  NASA FEDS at 17.25 h. FEDS is drawn from 375 m satellite pixels and is twice the final's area.
+- Which outline does what: the WFIGS final gives the house rows and FL0/FL8's "inside". The scorer's area ratio
+  is the geometric mean over both NASA FEDS outlines, 4.15 h and 17.25 h (corrected 11 Dec: first written as 17.25 h only). FEDS is drawn from 375 m satellite pixels and is twice the final's area.
 - Limits: no surveyed origin was found. Wikipedia gives no agency for the location; a search summary of Ashland police and
   news reports agrees (a field by Almeda Drive, near the BMX park), but those two pages could not be opened. Jackson
   County's after-action review, read later the same day, logs the first report at 11:04 AM on Almeda Dr (Appendix B, p. B-1):

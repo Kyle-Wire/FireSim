@@ -54,3 +54,21 @@ This applies to FL10's area clause against FEDS 17.25 h as well.
 On the saved M5 and FL2+3 Almeda seeds 0-3, score AUC, house bits and burned area at FEDS 17.25 h (roughly when the real
 fire stopped running) as well as at the final hour. No new runs. The scoring hour was chosen after FL8 showed 69 % of the
 over-burn arrives after hour 12, so this read only measures how much of the miss comes from the fire refusing to stop.
+
+**FL11 result (11 Dec 2026).** `scripts/fl11_hours.py`, `results/fastloop/FL11/score.json`. House times are each seed's own
+ignition times. The 72 h column equals the saved scores exactly. M5's per-seed times come from the FL9 no-switch reruns, which
+equal the saved M5 seeds 0-3 (arrival and lit houses).
+
+| | M5, 17.25 h | M5, 72 h | FL2+3, 17.25 h | FL2+3, 72 h |
+|---|---|---|---|---|
+| House AUC | 0.482 | 0.437 | 0.482 | 0.464 |
+| House bits (mean-rate guess: 0.635) | 0.836 | 0.857 | 1.446 | 1.491 |
+| Expected houses lost (2,402 recorded) | 1,889 | 2,091 | 8,188 | 8,430 |
+| Burned km2, mean of 4 seeds | 62 | 137 | 298 | 635 |
+| Area against FEDS 17.25 h (23.1 km2) | 2.70 | 5.96 | 12.9 | 27.5 |
+| Area against WFIGS final (11.1 km2) | 5.62 | 12.4 | 26.8 | 57.2 |
+
+Reading: refusing to stop explains about half of FL2+3's burned area, but almost none of its house miss: 97 % of the expected
+house loss is already there at 17.25 h, and AUC stays a coin flip at every hour read (6, 12, 17.25, 72). M5 has one live seed
+of four, so its means are a quarter of one fire. The scorer's own area ratio (1.65 and 7.40) is the geometric mean over the
+4.15 h and 17.25 h outlines, so it is not the same number as the rows above; FL10's clause uses the 17.25 h row (M5: 2.70).
