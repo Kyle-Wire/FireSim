@@ -101,3 +101,14 @@ U1b on all four tune fires, and `results/ember_cal/check.json`. FL10 and FL12 st
 Wind direction against stations (saved runs, whole-run means, 11 Dec): no 16 degree rotation bug. With a grid turn of 13 to 16 degrees, the model's direction is within 4
 degrees of BUR, VNY, LAX and STS. On Almeda it is 10 to 15 degrees to the right of four of five stations (MFR 15, 3S8 15, ARFO3 15, BUCO3 10; SQFO3 18 to the left).
 The pace read's lean was taken in one frame throughout (grid: model burn 344-345, FEDS 328), so the frame note above does not explain it.
+
+### WS-1 station check for downscaled wind (lever 3; rule fixed 11 Dec 03:58Z, before any scoring)
+No fire run. Stations already in the configs of Almeda (MFR, 3S8, ARFO3, BUCO3, SQFO3 and other RAWS in the box), Marshall
+and East Troublesome; every hour of each fire window. Arms: HRRR; HRRR x 1.175 (FL1); MicroMet; masscons with stability
+weight alpha_v in {1, 2, 3}. RAWS (6.1 m) and ASOS (10 m) scored apart, never pooled into one number.
+Measures per station, the station as the unit: speed bias, vector RMSE, mean direction error (signed).
+alpha_v is picked on these DEV stations (lowest pooled vector RMSE) and fixed before any fire score.
+Pass (masscons at the picked alpha_v vs HRRR): pooled vector RMSE down >= 10 % in each station type, no station type
+worse, and Almeda's signed direction error (HRRR now 10-15 deg clockwise at 4 of 5 stations) shrinks by >= 5 deg at 3 of
+those 4. Compressor first: terrain-exposure terms (crest 2h/L, Sx, curvature, valley-axis alignment) go to gridzip-lab
+and are run on the HRRR residuals before alpha_v is chosen. Then, on Kyle's word, a fast-loop row with --wind-down masscons.

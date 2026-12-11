@@ -263,3 +263,15 @@ Predicted: masscons passes D and E; A and B near the lower edge (a mass-consiste
 the inner-layer boost); C0, C90 pass; C30 marginal (15-20°). MicroMet passes A and B in magnitude only because its weights are
 scaled to the domain's extremes, fails A2 (ratio about 1, no dependence on hill height) and fails C30 (its diverting angle
 needs a slope, and a valley floor is flat).
+
+## WUI-S1 town fuel map at 10 m (lever 1; rule fixed 11 Dec 03:58Z, before any code)
+Scene: the COR-S1 valley scene (sandbox/corridor.py), with the strip and fields painted by the WUI_FUEL_MAP.md section 4.3
+rules at 10 m. Arms for the 40 m riparian strip: SH5, SH7, SH9; plus a 30 m blocky version (mode of each 3x3 block) of
+the SH7 map. Same wind, moisture and seeds as COR-S1/COR-S2.
+Pass, all of:
+(a) SH7 strip: the head covers 4 km along the strip in 29 min +/- 10 % (COR-S1 (a)).
+(b) green turf and green pasture painted beside the strip: far burn (>500 m from the strip) = 0, as COR-S2 (b).
+(c) the 30 m blocky map breaks the strip's burnable continuity in at least one place where the 10 m map does not, and its
+    4 km strip time is at least 25 % slower or the head stops.
+Choice rule (not pass/fail): Almeda's strip fuel = the arm whose 4 km time is closest to Almeda's reported pace along the
+greenway (~10 km in 4 h, docs/research/FL_corridor.md), ties to SH7. Picked here, before any Almeda run.
