@@ -293,3 +293,42 @@ is ordinary flanking into continuous dry fuel beside the burning town. Once the 
 parameter holds the fire. Only the fuel itself does: green fields (COR-S2, far burn 0) or non-burnable fields (FL12).
 This points at the fuel map near towns as the lever, not the spread constants. FL13 (sig_theta tune) is not supported by
 this sandbox.
+
+## WD-S1 wind downscaling over terrain (11 Dec 2026; rules in CASES.md, fixed 02:15Z before coding)
+`python sandbox/winddown.py` (results_winddown.json), local CPU (4 cores), 63 s for the whole case. 100 m cells, 30 km box,
+inflow 8 m/s, 20 terrain-following levels to 3 km above the top. **masscons (alpha_v = 1): PASS 7 of 8 parts; FAIL C30 by
+0.4°. MicroMet: FAIL 4 of 6.**
+
+| part | rule | masscons | MicroMet |
+|---|---|---|---|
+| A ridge, h/L 0.15 (guideline ΔS 0.30) | ΔS in [0.15, 0.375] | 0.217 PASS | 0.274 PASS |
+| A2 ridge height doubled | ΔS ratio in [1.6, 2.4] | 2.03 PASS | **1.00 FAIL** |
+| B 3-D hill (guideline 0.24) | ΔS in [0.12, 0.30] | 0.171 PASS | 0.250 PASS |
+| C0 valley, inflow along the axis | dir ≤ 3°, speed 0.90-1.15 | 0.0°, 1.00 PASS | 0.0°, **0.88 FAIL** |
+| C90 valley, across | floor ≤ 0.80, windward crest ≥ 1.20 | 0.64, 1.78 PASS | **0.88**, 1.26 **FAIL** |
+| C30 valley, 30° off the axis | floor ≤ 20° off axis, along component ≥ 0.85 | **20.4° FAIL**, 1.00 | **30.0° FAIL**, 0.88 |
+| D mass | divergence ≤ 1e-6 of initial; flat exact | max 6.3e-7, flat exact PASS | n/a |
+| E runtime, 60 km at 100 m (600 × 600 × 20) | cold ≤ 300 s, warm ≤ 120 s | 20.3 s (6 CG its), 14.9 s (5) PASS; peak RSS 2.2 GB | n/a |
+
+Reported only (rule-free): masscons C30 at alpha_v = 3: floor 1.7° off the axis (fully channelled); alpha_v = 10: −40°
+(turned past the axis, speed 1.20 ×: the near-2-D "flow around" limit sends the cross flow round the ridge ends and reverses
+it on the floor, not a physical answer). Off (`method="off"`) returns the same arrays.
+
+Post-hoc sweep, after the verdicts were read (scratch script, not a rule; valley of C, floor direction off the axis for a 30°
+inflow): alpha_v 1: 23.7° / 20.4° / 16.8° for relief 300 / 450 / 600 m; alpha_v 1.5: 20.8 / 15.7 / 10.4; alpha_v 2: 17.8 /
+11.0 / 3.9; alpha_v 3: 11.9 / 1.7 / −8.6; alpha_v 5: 0.6 / −14.9 / −28.3. Narrower valley at alpha_v 1 (crests ±1, ±1.5,
+±2 km, ridge width scaled): 11.7°, 17.4°, 20.4°.
+
+Reading:
+- Speed-up behaves as linear theory says: masscons gives 0.72 × Taylor and Lee on the 2-D ridge and 0.71 × on the 3-D hill,
+  and doubles with hill height. The shortfall is the expected one (a mass-consistent field has no inner-layer boost;
+  Forthofer et al. 2014 report under-read hilltops). Crest and floor contrasts (1.78 vs 0.64 across the valley) are large.
+- Channelling is weak at neutral (alpha_v = 1): a 30° off-axis inflow turns about 10° on a floor 430 m deep and 4 km crest to
+  crest. The turning is set almost entirely by alpha_v (stability), which the method does not know; alpha_v 2-3 aligns the
+  flow, above about 3 it overshoots. So alpha_v must come from stations (or a Froude number from HRRR's profile), not from fires.
+- MicroMet's speed weights are scaled to the domain's extremes, so its crest speed-up does not depend on hill height (A2 ratio
+  1.00), its curvature slows every valley floor by the same 12 % whichever way the wind blows (C0, C90), and its diverting
+  angle needs a slope, so a flat valley floor is never turned (C30: 30.0°). Not a candidate for valley fires; at most a
+  baseline arm.
+- Neither method can make a valley floor faster than the inflow at neutral, so neither can close Almeda's speed gap (MFR gusts
+  34 kt against HRRR about 5 m/s, FAST-LOOP "Wind frame check"). That gap needs stratified or gust physics, not terrain weights.
