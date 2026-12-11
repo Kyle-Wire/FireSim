@@ -1,0 +1,677 @@
+{
+ "experiment": "FireSim/EXP-2026-002",
+ "fires": {
+  "marshall_2021": {
+   "run": "marshall_M3_14h_hrrr_g0_road0_E0_H3E3F1_ens8",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "run_hours": 14.0,
+   "final_km2": 24.6222,
+   "houses": {
+    "n": 14194,
+    "destroyed": 1196,
+    "S1_bits": 0.27984254798360103,
+    "own_rate_bits": 0.4170177968178956,
+    "auc": 0.8788869177712445,
+    "excess_bits_sum": -1947.0654819539761,
+    "excess_per_building": -0.1371752488342945,
+    "inside": {
+     "n": 2172,
+     "destroyed": 1192,
+     "excess_bits_sum": -1504.6090402987084,
+     "excess_pos_sum": 968.2296223972506,
+     "excess_neg_sum": -2472.8386626959586,
+     "bits_mean": 1.3232417365207403,
+     "mean_p": 0.31805965699815836,
+     "auc": 0.7418889535680043
+    },
+    "outside": {
+     "n": 12022,
+     "destroyed": 4,
+     "excess_bits_sum": -442.45644165526755,
+     "excess_pos_sum": 687.3692073555766,
+     "excess_neg_sum": -1129.8256490108442,
+     "bits_mean": 0.09133289588722221,
+     "mean_p": 0.04971921061387456,
+     "auc": 0.8060825428523881
+    },
+    "reach_share": 0.22724271256210693,
+    "reach_share_pos_only": 0.4151786018465581
+   },
+   "burned_by_hour": {
+    "3": {
+     "outside_km2": 3.0111749999999997,
+     "inside_km2": 11.262487499999999
+    },
+    "6": {
+     "outside_km2": 7.9351875,
+     "inside_km2": 16.7315625
+    },
+    "12": {
+     "outside_km2": 7.9666875,
+     "inside_km2": 16.7364
+    },
+    "17": null,
+    "end": {
+     "outside_km2": 7.966912499999999,
+     "inside_km2": 16.7365125
+    }
+   },
+   "side_at_end": {
+    "axis_bearing_deg": 85.25402733519553,
+    "axis_km": 3.730244137995839,
+    "left_km2": 1.5442875,
+    "right_km2": 6.422625
+   },
+   "a41_self_check": {
+    "n": {
+     "here": 14194,
+     "a41": 14194,
+     "equal": true
+    },
+    "house_bits": {
+     "here": 0.27984254798360103,
+     "a41": 0.27984254798360103,
+     "equal": true
+    },
+    "own_rate_bits": {
+     "here": 0.4170177968178956,
+     "a41": 0.4170177968178956,
+     "equal": true
+    },
+    "auc": {
+     "here": 0.8788869177712445,
+     "a41": 0.8788869177712445,
+     "equal": true
+    }
+   }
+  },
+  "east_troublesome_2020": {
+   "run": "et_M3_43h_hrrr_g0_road0_E0_H3E3F1_ens8",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "run_hours": 43.0,
+   "final_km2": 784.3545,
+   "houses": {
+    "n": 5648,
+    "destroyed": 618,
+    "S1_bits": 0.8080648255603088,
+    "own_rate_bits": 0.4981617926674024,
+    "auc": 0.5302630817039511,
+    "excess_bits_sum": 1750.3323297791355,
+    "excess_per_building": 0.30990303289290644,
+    "inside": {
+     "n": 1187,
+     "destroyed": 613,
+     "excess_bits_sum": 2343.531685505675,
+     "excess_pos_sum": 2512.4087950255243,
+     "excess_neg_sum": -168.8771095198496,
+     "bits_mean": 3.7036458125185048,
+     "mean_p": 0.030563868997472616,
+     "auc": 0.5270688508563016
+    },
+    "outside": {
+     "n": 4461,
+     "destroyed": 5,
+     "excess_bits_sum": -593.1993557265394,
+     "excess_pos_sum": 102.61840484518152,
+     "excess_neg_sum": -695.8177605717208,
+     "bits_mean": 0.03759752416614187,
+     "mean_p": 0.01442770399013674,
+     "auc": 0.486983842010772
+    },
+    "reach_share": -0.3389067011070931,
+    "reach_share_pos_only": 0.03924181165314657
+   },
+   "burned_by_hour": {
+    "3": {
+     "outside_km2": 10.38105,
+     "inside_km2": 159.9917625
+    },
+    "6": {
+     "outside_km2": 12.606074999999999,
+     "inside_km2": 179.10405
+    },
+    "12": {
+     "outside_km2": 17.04105,
+     "inside_km2": 200.5934625
+    },
+    "17": {
+     "outside_km2": 21.966862499999998,
+     "inside_km2": 218.78448749999998
+    },
+    "end": {
+     "outside_km2": 55.8586125,
+     "inside_km2": 318.58965
+    }
+   },
+   "side_at_end": {
+    "axis_bearing_deg": 66.45344929401881,
+    "axis_km": 12.60472534207798,
+    "left_km2": 18.2131875,
+    "right_km2": 37.645424999999996
+   },
+   "a41_self_check": {
+    "n": {
+     "here": 5648,
+     "a41": 5648,
+     "equal": true
+    },
+    "house_bits": {
+     "here": 0.8080648255603088,
+     "a41": 0.8080648255603088,
+     "equal": true
+    },
+    "own_rate_bits": {
+     "here": 0.4981617926674024,
+     "a41": 0.4981617926674024,
+     "equal": true
+    },
+    "auc": {
+     "here": 0.5302630817039511,
+     "a41": 0.5302630817039511,
+     "equal": true
+    }
+   }
+  },
+  "tubbs_2017": {
+   "run": "tubbs_M3_44h_hrrr_g0_road0_E0_H3E3F1_ens8",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "run_hours": 44.0,
+   "final_km2": 148.9509,
+   "houses": {
+    "n": 32832,
+    "destroyed": 5185,
+    "S1_bits": 0.5730423790239131,
+    "own_rate_bits": 0.6293227762521323,
+    "auc": 0.8110288933645795,
+    "excess_bits_sum": -1847.7980017968914,
+    "excess_per_building": -0.05628039722821916,
+    "inside": {
+     "n": 7097,
+     "destroyed": 5185,
+     "excess_bits_sum": -3605.0682297347394,
+     "excess_pos_sum": 4241.822536213282,
+     "excess_neg_sum": -7846.890765948021,
+     "bits_mean": 1.50417073471437,
+     "mean_p": 0.4929361402705368,
+     "auc": 0.5129032794954871
+    },
+    "outside": {
+     "n": 25735,
+     "destroyed": 0,
+     "excess_bits_sum": 1757.2702279378473,
+     "excess_pos_sum": 5440.454067633858,
+     "excess_neg_sum": -3683.183839696011,
+     "bits_mean": 0.31626297586342444,
+     "mean_p": 0.15475163979016898,
+     "auc": null
+    },
+    "reach_share": -0.9510077542182581,
+    "reach_share_pos_only": 0.5618982280956689
+   },
+   "burned_by_hour": {
+    "3": {
+     "outside_km2": 4.8839625,
+     "inside_km2": 64.9848375
+    },
+    "6": {
+     "outside_km2": 24.6943125,
+     "inside_km2": 104.2907625
+    },
+    "12": {
+     "outside_km2": 42.2636625,
+     "inside_km2": 115.4714625
+    },
+    "17": {
+     "outside_km2": 55.044,
+     "inside_km2": 120.03491249999999
+    },
+    "end": {
+     "outside_km2": 56.1517875,
+     "inside_km2": 120.6046125
+    }
+   },
+   "side_at_end": {
+    "axis_bearing_deg": 235.7071052408618,
+    "axis_km": 7.360140094620695,
+    "left_km2": 21.31965,
+    "right_km2": 34.8321375
+   },
+   "a41_self_check": {
+    "n": {
+     "here": 32832,
+     "a41": 32832,
+     "equal": true
+    },
+    "house_bits": {
+     "here": 0.5730423790239131,
+     "a41": 0.5730423790239131,
+     "equal": true
+    },
+    "own_rate_bits": {
+     "here": 0.6293227762521323,
+     "a41": 0.6293227762521323,
+     "equal": true
+    },
+    "auc": {
+     "here": 0.8110288933645795,
+     "a41": 0.8110288933645795,
+     "equal": true
+    }
+   }
+  },
+  "camp_2018": {
+   "run": "camp_M3_24h_hrrr_g0_road0_E0_F1_ens8",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "run_hours": 24.0,
+   "final_km2": 620.4725999999999,
+   "houses": {
+    "n": 29948,
+    "destroyed": 16493,
+    "S1_bits": 1.1317452710547125,
+    "own_rate_bits": 0.9925641309974034,
+    "auc": 0.7654588279211637,
+    "excess_bits_sum": 4168.196782436287,
+    "excess_per_building": 0.13918114005730892,
+    "inside": {
+     "n": 20749,
+     "destroyed": 16479,
+     "excess_bits_sum": 13268.393694488714,
+     "excess_pos_sum": 17157.438101986554,
+     "excess_neg_sum": -3889.0444074978413,
+     "bits_mean": 1.5605210707130828,
+     "mean_p": 0.45997608619692515,
+     "auc": 0.49388443854381125
+    },
+    "outside": {
+     "n": 9199,
+     "destroyed": 14,
+     "excess_bits_sum": -9100.196912052428,
+     "excess_pos_sum": 457.65943283790887,
+     "excess_neg_sum": -9557.856344890337,
+     "bits_mean": 0.164610901328489,
+     "mean_p": 0.0691444368953147,
+     "auc": 0.7282875806827903
+    },
+    "reach_share": -2.1832455104802944,
+    "reach_share_pos_only": 0.025981089910693443
+   },
+   "burned_by_hour": {
+    "3": {
+     "outside_km2": 0.11384999999999999,
+     "inside_km2": 55.465537499999996
+    },
+    "6": {
+     "outside_km2": 4.2138,
+     "inside_km2": 155.7424125
+    },
+    "12": {
+     "outside_km2": 13.6809,
+     "inside_km2": 237.7270125
+    },
+    "17": {
+     "outside_km2": 44.9659125,
+     "inside_km2": 338.6298375
+    },
+    "end": {
+     "outside_km2": 91.881225,
+     "inside_km2": 421.3879875
+    }
+   },
+   "side_at_end": {
+    "axis_bearing_deg": 251.78121302654,
+    "axis_km": 12.756847266575429,
+    "left_km2": 85.59168749999999,
+    "right_km2": 6.2895375
+   },
+   "a41_self_check": {
+    "n": {
+     "here": 29948,
+     "a41": 29948,
+     "equal": true
+    },
+    "house_bits": {
+     "here": 1.1317452710547125,
+     "a41": 1.1317452710547125,
+     "equal": true
+    },
+    "own_rate_bits": {
+     "here": 0.9925641309974034,
+     "a41": 0.9925641309974034,
+     "equal": true
+    },
+    "auc": {
+     "here": 0.7654588279211637,
+     "a41": 0.7654588279211637,
+     "equal": true
+    }
+   }
+  },
+  "almeda_2020": {
+   "run": "almeda_2020_M5_72h_ens",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "run_hours": 72.0,
+   "final_km2": 11.106,
+   "houses": {
+    "n": 14976,
+    "destroyed": 2402,
+    "S1_bits": 0.8079236562038952,
+    "own_rate_bits": 0.6352416405682288,
+    "auc": 0.42786149790078704,
+    "excess_bits_sum": 2586.085866159737,
+    "excess_per_building": 0.1726820156356662,
+    "inside": {
+     "n": 2723,
+     "destroyed": 2399,
+     "excess_bits_sum": 2839.800278875411,
+     "excess_pos_sum": 3083.716246359492,
+     "excess_neg_sum": -243.91596748408114,
+     "bits_mean": 3.399082565392209,
+     "mean_p": 0.12574757620271756,
+     "auc": 0.4689447506419856
+    },
+    "outside": {
+     "n": 12253,
+     "destroyed": 3,
+     "excess_bits_sum": -253.7144127156733,
+     "excess_pos_sum": 282.6985204781288,
+     "excess_neg_sum": -536.4129331938022,
+     "bits_mean": 0.23208706845234223,
+     "mean_p": 0.1463639802497347,
+     "auc": 0.6232244897959184
+    },
+    "reach_share": -0.09810749752576152,
+    "reach_share_pos_only": 0.08397614080801255
+   },
+   "burned_by_hour": {
+    "3": {
+     "outside_km2": 8.76825,
+     "inside_km2": 0.344475
+    },
+    "6": {
+     "outside_km2": 23.9376375,
+     "inside_km2": 1.4374125
+    },
+    "12": {
+     "outside_km2": 45.219825,
+     "inside_km2": 1.8190125
+    },
+    "17": {
+     "outside_km2": 68.9428125,
+     "inside_km2": 1.823175
+    },
+    "end": {
+     "outside_km2": 150.13755,
+     "inside_km2": 1.8239625
+    }
+   },
+   "side_at_end": {
+    "axis_bearing_deg": 327.0303633760425,
+    "axis_km": 8.790051336886494,
+    "left_km2": 100.2288375,
+    "right_km2": 49.9087125
+   },
+   "a41_self_check": {
+    "n": {
+     "here": 14976,
+     "a41": 14976,
+     "equal": true
+    },
+    "house_bits": {
+     "here": 0.8079236562038952,
+     "a41": 0.8079236562038952,
+     "equal": true
+    },
+    "own_rate_bits": {
+     "here": 0.6352416405682288,
+     "a41": 0.6352416405682288,
+     "equal": true
+    },
+    "auc": {
+     "here": 0.42786149790078704,
+     "a41": 0.42786149790078704,
+     "equal": true
+    }
+   }
+  },
+  "eaton_2025": {
+   "run": "eaton_2025_M5_72h_ens",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "run_hours": 72.0,
+   "final_km2": 56.754,
+   "houses": {
+    "n": 65285,
+    "destroyed": 9419,
+    "S1_bits": 1.4578271451661375,
+    "own_rate_bits": 0.595326336442292,
+    "auc": 0.4128104478324396,
+    "excess_bits_sum": 56308.36529753628,
+    "excess_per_building": 0.8625008087238459,
+    "inside": {
+     "n": 13148,
+     "destroyed": 9382,
+     "excess_bits_sum": -9264.855645002637,
+     "excess_pos_sum": 8204.678552175603,
+     "excess_neg_sum": -17469.53419717824,
+     "bits_mean": 1.3527979798442487,
+     "mean_p": 0.5643874638728322,
+     "auc": 0.47480777815124453
+    },
+    "outside": {
+     "n": 52137,
+     "destroyed": 37,
+     "excess_bits_sum": 65573.2209425389,
+     "excess_pos_sum": 66328.99940384421,
+     "excess_neg_sum": -755.7784613053138,
+     "bits_mean": 1.484313584080003,
+     "mean_p": 0.609276213389723,
+     "auc": 0.4488268402759766
+    },
+    "reach_share": 1.1645378194882177,
+    "reach_share_pos_only": 0.8899198486217605
+   },
+   "burned_by_hour": {
+    "3": {
+     "outside_km2": 1.7348625,
+     "inside_km2": 10.831275
+    },
+    "6": {
+     "outside_km2": 3.40335,
+     "inside_km2": 16.3949625
+    },
+    "12": {
+     "outside_km2": 7.4764124999999995,
+     "inside_km2": 29.530012499999998
+    },
+    "17": {
+     "outside_km2": 23.9558625,
+     "inside_km2": 47.1317625
+    },
+    "end": {
+     "outside_km2": 386.87152499999996,
+     "inside_km2": 48.6302625
+    }
+   },
+   "side_at_end": {
+    "axis_bearing_deg": 275.1176224244077,
+    "axis_km": 2.190306638284363,
+    "left_km2": 48.539362499999996,
+    "right_km2": 338.3321625
+   },
+   "a41_self_check": {
+    "n": {
+     "here": 65285,
+     "a41": 65285,
+     "equal": true
+    },
+    "house_bits": {
+     "here": 1.4578271451661375,
+     "a41": 1.4578271451661375,
+     "equal": true
+    },
+    "own_rate_bits": {
+     "here": 0.595326336442292,
+     "a41": 0.595326336442292,
+     "equal": true
+    },
+    "auc": {
+     "here": 0.4128104478324396,
+     "a41": 0.4128104478324396,
+     "equal": true
+    }
+   }
+  },
+  "palisades_2025": {
+   "run": "palisades_2025_M5_72h_ens",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "run_hours": 72.0,
+   "final_km2": 96.1137,
+   "houses": {
+    "n": 28700,
+    "destroyed": 6845,
+    "S1_bits": 1.133639753177095,
+    "own_rate_bits": 0.7925398387880984,
+    "auc": 0.6209848495103276,
+    "excess_bits_sum": 9789.567542964203,
+    "excess_per_building": 0.3410999143889966,
+    "inside": {
+     "n": 10484,
+     "destroyed": 6749,
+     "excess_bits_sum": 9457.762706000325,
+     "excess_pos_sum": 14723.942546888735,
+     "excess_neg_sum": -5266.1798408884115,
+     "bits_mean": 2.373368182211303,
+     "mean_p": 0.3587442901087371,
+     "auc": 0.4744200886124634
+    },
+    "outside": {
+     "n": 18216,
+     "destroyed": 96,
+     "excess_bits_sum": 331.80483696387864,
+     "excess_pos_sum": 4435.709839244282,
+     "excess_neg_sum": -4103.905002280404,
+     "bits_mean": 0.420128946743485,
+     "mean_p": 0.20002712999560826,
+     "auc": 0.7644203573399558
+    },
+    "reach_share": 0.03389371752201127,
+    "reach_share_pos_only": 0.23151306453005743
+   },
+   "burned_by_hour": {
+    "3": {
+     "outside_km2": 0.02745,
+     "inside_km2": 4.1918625
+    },
+    "6": {
+     "outside_km2": 0.057374999999999995,
+     "inside_km2": 8.103937499999999
+    },
+    "12": {
+     "outside_km2": 0.072675,
+     "inside_km2": 17.125875
+    },
+    "17": {
+     "outside_km2": 0.1045125,
+     "inside_km2": 25.617825
+    },
+    "end": {
+     "outside_km2": 44.633024999999996,
+     "inside_km2": 80.0530875
+    }
+   },
+   "side_at_end": {
+    "axis_bearing_deg": 289.0063818512582,
+    "axis_km": 2.70200583673342,
+    "left_km2": 10.177425,
+    "right_km2": 34.4556
+   },
+   "a41_self_check": {
+    "n": {
+     "here": 28700,
+     "a41": 28700,
+     "equal": true
+    },
+    "house_bits": {
+     "here": 1.133639753177095,
+     "a41": 1.133639753177095,
+     "equal": true
+    },
+    "own_rate_bits": {
+     "here": 0.7925398387880984,
+     "a41": 0.7925398387880984,
+     "equal": true
+    },
+    "auc": {
+     "here": 0.6209848495103276,
+     "a41": 0.6209848495103276,
+     "equal": true
+    }
+   }
+  }
+ },
+ "missing": [],
+ "self_check_summary": "7 fires checked, all equal",
+ "verdict": "ranking (house rule first): reach share Eaton/Almeda/Palisades = eaton 1.16, almeda -0.10, palisades 0.03"
+}

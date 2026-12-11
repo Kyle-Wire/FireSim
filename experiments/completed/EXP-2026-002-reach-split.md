@@ -10,3 +10,25 @@ Champion commit: M5 (default branch 203097c)              Candidate branch/commi
 5. **Cost.** Minutes of CPU on THE-COW (saved runs live there; the cloud does not have them). No GPU. Cheaper test considered: Almeda alone, already done (FL0); the other fires are the open part.
 
 ## Result (append only, never edit the lines above)
+
+**11 Dec 2026, run on THE-COW** (`scripts/exp002_reach_split.py`, 30 s CPU; `results/exp002/score.json`, `TABLE.md`, `reach_split.png`).
+Self-check: overall S1 bits, own-rate bits and AUC equal A41's stored M5 numbers on all 7 fires.
+
+| fire | excess bits in / out | reach share | AUC inside / all | burned km2 outside final perimeter at 12 h / 17 h / end | outside at end, left / right of axis |
+|---|---|---|---|---|---|
+| Marshall | -1505 / -442 | 0.23 | 0.742 / 0.879 | 8.0 / n/a / 8.0 (14 h run) | 1.5 / 6.4 |
+| East Troublesome | 2344 / -593 | -0.34 | 0.527 / 0.530 | 17.0 / 22.0 / 55.9 | 18.2 / 37.6 |
+| Tubbs | -3605 / 1757 | -0.95 | 0.513 / 0.811 | 42.3 / 55.0 / 56.2 | 21.3 / 34.8 |
+| Camp | 13268 / -9100 | -2.18 | 0.494 / 0.765 | 13.7 / 45.0 / 91.9 | 85.6 / 6.3 |
+| Almeda | 2840 / -254 | -0.10 | 0.469 / 0.428 | 45.2 / 68.9 / 150.1 | 100.2 / 49.9 |
+| Eaton | -9265 / 65573 | 1.16 | 0.475 / 0.413 | 7.5 / 24.0 / 386.9 | 48.5 / 338.3 |
+| Palisades | 9458 / 332 | 0.03 | 0.474 / 0.621 | 0.1 / 0.1 / 44.6 | 10.2 / 34.5 |
+
+Pass line: reach share >= 2/3 on 1 of 3 over-spread fires (Eaton), < 1/3 on 2 of 3 (Almeda, Palisades) -> **ranking first**:
+the next proposals target which houses burn inside the perimeter; Eaton is the exception (reach).
+Prediction check: reach >= 2/3 on all three **wrong** (Almeda and Palisades are ranking). Inside AUC < 0.6 on Eaton and Almeda
+**right** (0.475, 0.469; Palisades also 0.474). Marshall mostly inside: both parts beat the own rate, so it has no excess to split.
+Eaton over-burn before 12 h **wrong**: 7.5 of 386.9 km2 outside by 12 h, 24.0 by 17 h; almost all of it comes after 17 h, on
+the right of the run axis (338 vs 48 km2). That points at H3 (the fire does not stop after the wind event), not against it.
+Limits: "outside" houses on Almeda, Eaton and Palisades are mostly population B's 2 km ring of model buildings with no record
+(scored as survived), so the reach share depends on that ring; a signed share outside 0-1 means the parts have opposite signs.
