@@ -1,0 +1,80 @@
+{
+ "tile_utm10n": [
+  517400.0,
+  4676030.0,
+  518900.0,
+  4677530.0
+ ],
+ "cell_m": 10.0,
+ "lidar_density_pts_m2": {
+  "2009": 7.7,
+  "2023": 17.8
+ },
+ "cells": 22500,
+ "cells_within_50m_of_bear_creek": 1039,
+ "class_share_tile_2009": {
+  "roof": 0.213,
+  "pavement": 0.185,
+  "water": 0.008,
+  "maintained turf / park (irrigation unknown)": 0.025,
+  "dry grass / vacant": 0.292,
+  "tall dry grass": 0.018,
+  "ornamental shrub / hedge": 0.029,
+  "riparian shrub thicket (blackberry-type)": 0.016,
+  "trees over shrub understory": 0.043,
+  "yard trees over lawn": 0.035,
+  "orchard / vineyard": 0.01,
+  "mixed yard (built > 30 %)": 0.125
+ },
+ "class_share_bear50_2009": {
+  "roof": 0.073,
+  "pavement": 0.062,
+  "water": 0.005,
+  "maintained turf / park (irrigation unknown)": 0.023,
+  "dry grass / vacant": 0.208,
+  "tall dry grass": 0.018,
+  "riparian shrub thicket (blackberry-type)": 0.141,
+  "trees over shrub understory": 0.302,
+  "yard trees over lawn": 0.097,
+  "mixed yard (built > 30 %)": 0.071
+ },
+ "class_share_bear50_2023": {
+  "roof": 0.039,
+  "pavement": 0.061,
+  "water": 0.005,
+  "maintained turf / park (irrigation unknown)": 0.021,
+  "dry grass / vacant": 0.311,
+  "tall dry grass": 0.043,
+  "riparian shrub thicket (blackberry-type)": 0.385,
+  "trees over shrub understory": 0.075,
+  "yard trees over lawn": 0.028,
+  "mixed yard (built > 30 %)": 0.032
+ },
+ "bear50_shrub_density_mean": {
+  "2009": 0.276,
+  "2023": 0.269
+ },
+ "bear50_canopy_cover_mean": {
+  "2009": 0.361,
+  "2023": 0.155
+ },
+ "lidar_roof_share_not_in_overture": {
+  "2009": 0.084,
+  "2023": 0.02
+ },
+ "overture_roof_share": 0.137,
+ "mobile_home_footprints": 101,
+ "mobile_home_park_cells": 1151,
+ "meta_vs_lidar2009_in_shrub_cells": {
+  "n": 1004,
+  "lidar_p95_median": 4.4,
+  "meta_p95_median": 1.01,
+  "meta_share_cells_p95_below_0p5m": 0.429
+ },
+ "meta_vs_lidar2009_in_riparian_tree_cells": {
+  "n": 978,
+  "lidar_p95_median": 16.83,
+  "meta_p95_median": 7.61
+ },
+ "meta_vs_lidar2009_canopy_cover_corr_open_cells": 0.671
+}
