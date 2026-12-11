@@ -282,3 +282,14 @@ Cloud run, 8 seeds, 222 s. **FAIL for every arm. No shape switch goes into FL10.
 - Rule 1 passes for every arm. Caveat: the open-field fire reached the domain edge within 2 h, so the measured length is cut short and the measured L/B reads low. All arms are still within 20 %.
 - Rule 4 passes: off is bit-identical.
 - Reading: even halving the ellipse's width (L/B 4 to 7-8) removes only 15-19 % of the burn far from the strip. Most of the sideways escape in this scene does not come from the ellipse. It comes from embers and house-to-house spread lighting the dry fields beside the corridor. This matches the triage thread's note that the real fire's L/B of about 30 is beyond any published ellipse. The next lever for sideways spread is ember landing and ignition beside a corridor, not the shape.
+
+## EM-S1 ember fan width (10 Dec 2026; rule in CASES.md, fixed before coding)
+Cloud run, 8 seeds, 141 s. **FAIL.**
+- Far burn: M5 (sig_theta 0.2) 6.34 km2, sig_theta 0.1 5.72 km2 (0.90x), sig_theta 0.05 4.85 km2 (0.76x).
+- Strip 4 km time: 32.3, 25.3 and 21.6 min. A tighter fan speeds the head (-22 % and -33 %), which breaks the 10 % clause.
+
+Reading: the shape (LB-S1) and the ember fan width each remove only 10-25 % of the sideways escape in this scene. Most of it
+is ordinary flanking into continuous dry fuel beside the burning town. Once the fields are dry and continuous, no spread
+parameter holds the fire. Only the fuel itself does: green fields (COR-S2, far burn 0) or non-burnable fields (FL12).
+This points at the fuel map near towns as the lever, not the spread constants. FL13 (sig_theta tune) is not supported by
+this sandbox.
