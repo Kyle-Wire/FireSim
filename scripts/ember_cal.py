@@ -4,7 +4,7 @@
     python scripts/ember_cal.py next  <data> <runs> <out>                     prints the next setting, starts no fire run
     python scripts/ember_cal.py eval  <data> <runs> <out> [--x g,d,s,p,b]     one setting (default: what `next` prints)
     python scripts/ember_cal.py loop  <data> <runs> <out> --budget N          until N settings are in tried.json
-  --hours tubbs_2017=36     another window for a fire        --gridzip DIR   checkout that holds physlib/bo_loop.py
+  --fix p_ign=0.3           hold a knob (EC-S1)            --hours tubbs_2017=36     another window for a fire        --gridzip DIR   checkout that holds physlib/bo_loop.py
 
 What one evaluation is (stated choices, fixed before any run):
 - Tune fires: Camp, Tubbs, Eaton, Palisades. All four were seen before, so a best score here is exploration and optimistic.
@@ -141,19 +141,26 @@ def check(a, hours):
 def suggest(tried, gridzip):
     if not tried["tried"]: return list(M5)
     sys.path.insert(0, os.path.expanduser(gridzip)); from physlib import bo_loop as B
-    to_unit, from_unit = B._scaler(tried["bounds"], tried["log"]); T = tried["tried"]
-    return from_unit(B.suggest([to_unit(t["x"]) for t in T], [t["score"] for t in T], len(KNOBS), np.random.default_rng(len(T))))
+    fx = tried.get("fixed", {}); free = [i for i, k in enumerate(KNOBS) if k not in fx]      # EC-S1: gen and p_ign trade off, so p_ign can be held
+    to_unit, from_unit = B._scaler([tried["bounds"][i] for i in free], [tried["log"][i] for i in free]); T = tried["tried"]
+    u = from_unit(B.suggest([to_unit([t["x"][i] for i in free]) for t in T], [t["score"] for t in T], len(free), np.random.default_rng(len(T))))
+    x = [fx.get(k) for k in KNOBS]
+    for i, v in zip(free, u): x[i] = float(v)
+    return x
 
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=("check", "next", "eval", "loop")); ap.add_argument("data"); ap.add_argument("runs"); ap.add_argument("out")
     ap.add_argument("--x"); ap.add_argument("--budget", type=int, default=0); ap.add_argument("--hours", nargs="*", default=[]); ap.add_argument("--gridzip", default="~/firesim_ws/gridzip-resid")
+    ap.add_argument("--fix", nargs="*", default=[], help="knob=value held at that value, e.g. p_ign=0.3 (EC-S1: only gen x p_ign is found)")
     a = ap.parse_args(); a.data, a.runs, a.out = map(os.path.abspath, (a.data, a.runs, a.out)); os.makedirs(a.out, exist_ok=True)
     hours = {f: HOURS for f in FIRES}
     for s in a.hours:
         f, v = s.split("="); assert f in hours, f; hours[f] = float(v)
     if a.cmd == "check": return check(a, hours)
-    tf = os.path.join(a.out, "tried.json"); tried = json.load(open(tf)) if os.path.exists(tf) else dict(knobs=KNOBS, bounds=BOUNDS, log=LOG, hours=hours, seeds=SEEDS, tried=[])
+    tf = os.path.join(a.out, "tried.json"); fixed = {k: float(v) for k, v in (f.split("=") for f in a.fix)}; assert all(k in KNOBS for k in fixed), fixed
+    tried = json.load(open(tf)) if os.path.exists(tf) else dict(knobs=KNOBS, bounds=BOUNDS, log=LOG, hours=hours, seeds=SEEDS, fixed=fixed, tried=[])
+    if tried.get("fixed", {}) != fixed: raise SystemExit("tried.json was made with other --fix values: start a new <out>")
     if tried["hours"] != hours: raise SystemExit("tried.json was made with other windows: start a new <out>")
     if a.cmd == "next": return print(json.dumps(dict(zip(KNOBS, suggest(tried, a.gridzip)))))
     if a.cmd == "eval":
