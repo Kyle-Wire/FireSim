@@ -1,0 +1,12 @@
+# EXP-2026-003: What ranks house loss inside the burned area?  (short proposal, T0)
+
+Model / component: FireSim M5 house loss        Owner (thread): Improve the fire model under the new standard        Date: 11 Dec 2026        Status: Proposed
+Champion commit: M5 (default branch)            Candidate branch/commit: none (scoring only, saved runs + open layers already on THE-COW)
+
+1. **Question.** EXP-2026-002 found M5 ranks houses inside the final perimeter at a coin flip on 6 of 7 DEV fires (AUC 0.47-0.53; Marshall 0.74). Is that because the model's per-house signal (lit share, arrival hour, flame intensity at arrival) carries no information, or because the readings that do carry it (house density within 100 m, distance from the perimeter edge, nearness to a main road or creek corridor, canopy within 30 m, burnable share in the 90 m ring) are not in the house rule at all? Kills H4 ("house rule too flat") if no reading clears the gate.
+2. **Prediction** (before reading). At least one reading not in the model ranks inside-perimeter loss at AUC >= 0.65 pooled with the same sign on >= 5 of 7 fires: density within 100 m first (Almeda FL0 0.75), then distance into the perimeter. The model's own lit share stays <= 0.55 pooled. FL6 found density weak on the whole population; inside the perimeter it should be stronger, because reach no longer dilutes it.
+3. **Test.** T0, saved M5 runs (a52_score.m5_run, 8 seeds), population B houses inside each fire's final perimeter only. Per fire and pooled (fires weighted equally): AUC of each reading; then `physlib.residuals.gate` on the inside-perimeter house residual table (group = fire, 500 m map tiles inside a fire; sidecar with uses_obs; bucket DEV), and leave-one-fire-out transfer of the best two readings. Script `scripts/exp003_inside_ranking.py`, fresh code.
+4. **Pass line.** A reading is a lead only if: pooled AUC >= 0.65, same sign on >= 5 of 7 fires, it passes the gate (group-aware p <= 0.05, planted test found), and leave-one-fire-out AUC >= 0.60 on at least 5 fires. No lead -> H4 is dropped as the next lever and the house rule waits for better inputs (town fuel map). A lead -> a short proposal for a house-rule switch with its own sandbox case.
+5. **Cost.** Minutes of CPU on THE-COW. Cheaper test considered: Almeda alone (FL0 already did it); the open part is whether it holds across fires.
+
+## Result (append only, never edit the lines above)
