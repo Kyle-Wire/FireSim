@@ -13,3 +13,161 @@
    palisades_2025 {'score': 1.9176293960845603, 'house_bits': 1.2615890740040905, 'jaccard': 0.3439596779195302, 'capped': False}
 1 [2e-05, 150.0, 0.2, 0.3, 20.0] 1.9097 41.2 min
 22:23:35 14c579eb14 camp_2018 seed 0
+22:32:59 14c579eb14 camp_2018 seed 1
+   camp_2018 {'score': 2.198256194672021, 'house_bits': 1.4499043509482572, 'jaccard': 0.2516481562762364, 'capped': False}
+22:42:05 14c579eb14 tubbs_2017 seed 0
+22:47:02 14c579eb14 tubbs_2017 seed 1
+   tubbs_2017 {'score': 1.013112531345017, 'house_bits': 1.013112531345017, 'jaccard': None, 'capped': False}
+22:52:35 14c579eb14 eaton_2025 seed 0
+23:05:43 14c579eb14 eaton_2025 seed 1
+   eaton_2025 {'score': 2.4580448993920063, 'house_bits': 1.6302249926938717, 'jaccard': 0.1721800933018652, 'capped': False}
+23:19:09 14c579eb14 palisades_2025 seed 0
+23:22:49 14c579eb14 palisades_2025 seed 1
+   palisades_2025 {'score': 1.971221941945351, 'house_bits': 1.2591160283881744, 'jaccard': 0.28789408644282355, 'capped': False}
+2 [1e-05, 315.478672, 0.325, 0.3, 10.954451] 1.9102 63.0 min
+23:26:33 83e13d693f camp_2018 seed 0
+23:32:34 83e13d693f camp_2018 seed 1
+   camp_2018 {'score': 2.906158057800285, 'house_bits': 2.14604992915504, 'jaccard': 0.23989187135475493, 'capped': False}
+23:39:27 83e13d693f tubbs_2017 seed 0
+23:42:53 83e13d693f tubbs_2017 seed 1
+   tubbs_2017 {'score': 0.7846286143932841, 'house_bits': 0.7846286143932841, 'jaccard': None, 'capped': False}
+23:48:02 83e13d693f eaton_2025 seed 0
+23:55:58 83e13d693f eaton_2025 seed 1
+   eaton_2025 {'score': 2.4609301348270844, 'house_bits': 1.6164128071593877, 'jaccard': 0.15548267233230317, 'capped': False}
+00:04:08 83e13d693f palisades_2025 seed 0
+00:07:42 83e13d693f palisades_2025 seed 1
+   palisades_2025 {'score': 2.083138301957043, 'house_bits': 1.3743529604109839, 'jaccard': 0.2912146584539409, 'capped': False}
+3 [9.6e-05, 79.24466, 0.325, 0.3, 10.954451] 2.0587 44.7 min
+00:11:18 1512350080 camp_2018 seed 0
+00:17:27 1512350080 camp_2018 seed 1
+   camp_2018 {'score': 2.4759264023432404, 'house_bits': 1.668998347055897, 'jaccard': 0.1930719447126566, 'capped': False}
+00:23:05 1512350080 tubbs_2017 seed 0
+00:26:27 1512350080 tubbs_2017 seed 1
+   tubbs_2017 {'score': 0.8358693926126961, 'house_bits': 0.8358693926126961, 'jaccard': None, 'capped': False}
+00:30:13 1512350080 eaton_2025 seed 0
+00:38:45 1512350080 eaton_2025 seed 1
+   eaton_2025 {'score': 2.4952147802873115, 'house_bits': 1.6423085847796943, 'jaccard': 0.1470938044923829, 'capped': False}
+00:48:10 waiting: hold [] free 21 GB, other fire runs []
+00:49:10 1512350080 palisades_2025 seed 0
+00:52:32 1512350080 palisades_2025 seed 1
+   palisades_2025 {'score': 2.050243782572165, 'house_bits': 1.3783279051560682, 'jaccard': 0.3280841225839032, 'capped': False}
+4 [1.3e-05, 192.608997, 0.260327, 0.3, 14.98856] 1.9643 44.6 min
+00:55:53 waiting: hold [] free 21 GB, other fire runs []
+00:56:53 1d8b79f264 camp_2018 seed 0
+01:02:46 1d8b79f264 camp_2018 seed 1
+   camp_2018 {'score': 2.5126837884701803, 'house_bits': 1.702595390271915, 'jaccard': 0.1899116018017349, 'capped': False}
+01:08:26 1d8b79f264 tubbs_2017 seed 0
+01:11:04 1d8b79f264 tubbs_2017 seed 1
+   tubbs_2017 {'score': 0.6650496249809477, 'house_bits': 0.6650496249809477, 'jaccard': None, 'capped': False}
+01:13:56 1d8b79f264 eaton_2025 seed 0
+01:22:34 1d8b79f264 eaton_2025 seed 1
+   eaton_2025 {'score': 2.414331790133349, 'house_bits': 1.5626776576149357, 'jaccard': 0.1483458674815866, 'capped': False}
+01:31:06 1d8b79f264 palisades_2025 seed 0
+01:34:18 1d8b79f264 palisades_2025 seed 1
+   palisades_2025 {'score': 2.0041207367921112, 'house_bits': 1.3515339353637168, 'jaccard': 0.34741319857160535, 'capped': False}
+5 [2.5e-05, 158.510859, 0.167438, 0.3, 19.832787] 1.899 41.5 min
+01:37:22 852f2fc3fd camp_2018 seed 0
+01:42:22 852f2fc3fd camp_2018 seed 1
+   camp_2018 {'score': 2.71251739250397, 'house_bits': 1.8869583874484093, 'jaccard': 0.1744409949444395, 'capped': False}
+01:47:22 852f2fc3fd tubbs_2017 seed 0
+01:49:43 852f2fc3fd tubbs_2017 seed 1
+   tubbs_2017 {'score': 0.8100782105911024, 'house_bits': 0.8100782105911024, 'jaccard': None, 'capped': False}
+01:52:10 852f2fc3fd eaton_2025 seed 0
+02:00:18 852f2fc3fd eaton_2025 seed 1
+   eaton_2025 {'score': 2.431058223677248, 'house_bits': 1.5737610718860575, 'jaccard': 0.14270284820880957, 'capped': False}
+02:08:47 852f2fc3fd palisades_2025 seed 0
+02:11:54 852f2fc3fd palisades_2025 seed 1
+   palisades_2025 {'score': 1.8534961646168946, 'house_bits': 1.2093315492268115, 'jaccard': 0.3558353846099168, 'capped': False}
+6 [1.8e-05, 154.191409, 0.084806, 0.3, 26.823579] 1.9518 37.9 min
+02:15:16 3f0f4ceb07 camp_2018 seed 0
+02:21:00 3f0f4ceb07 camp_2018 seed 1
+   camp_2018 {'score': 2.3560388627829334, 'house_bits': 1.5714568467283745, 'jaccard': 0.21541798394544096, 'capped': False}
+02:28:11 3f0f4ceb07 tubbs_2017 seed 0
+02:31:26 3f0f4ceb07 tubbs_2017 seed 1
+   tubbs_2017 {'score': 0.792612552226518, 'house_bits': 0.792612552226518, 'jaccard': None, 'capped': False}
+02:34:55 3f0f4ceb07 eaton_2025 seed 0
+02:44:37 3f0f4ceb07 eaton_2025 seed 1
+   eaton_2025 {'score': 2.408626242669901, 'house_bits': 1.5532741652079978, 'jaccard': 0.14464792253809683, 'capped': False}
+02:54:17 3f0f4ceb07 palisades_2025 seed 0
+02:57:28 3f0f4ceb07 palisades_2025 seed 1
+   palisades_2025 {'score': 1.9644434828547623, 'house_bits': 1.30687262037028, 'jaccard': 0.34242913751551773, 'capped': False}
+7 [3.3e-05, 169.698655, 0.180339, 0.3, 28.382663] 1.8804 45.6 min
+03:00:51 e4f80aff41 camp_2018 seed 0
+03:09:51 e4f80aff41 camp_2018 seed 1
+   camp_2018 {'score': 2.111966984776741, 'house_bits': 1.3938591132321676, 'jaccard': 0.281892128455427, 'capped': False}
+03:18:58 e4f80aff41 tubbs_2017 seed 0
+03:23:18 e4f80aff41 tubbs_2017 seed 1
+   tubbs_2017 {'score': 1.050610623768934, 'house_bits': 1.050610623768934, 'jaccard': None, 'capped': False}
+03:27:44 e4f80aff41 eaton_2025 seed 0
+03:39:44 e4f80aff41 eaton_2025 seed 1
+   eaton_2025 {'score': 2.5326819925262516, 'house_bits': 1.6697740491328439, 'jaccard': 0.13709205660659224, 'capped': False}
+03:52:41 e4f80aff41 palisades_2025 seed 0
+03:56:18 e4f80aff41 palisades_2025 seed 1
+   palisades_2025 {'score': 1.9546555008793314, 'house_bits': 1.2716874018603666, 'jaccard': 0.3170319009810351, 'capped': False}
+8 [3.9e-05, 203.777255, 0.244019, 0.3, 33.81976] 1.9125 58.9 min
+03:59:46 5ac1dcfd19 camp_2018 seed 0
+04:07:07 5ac1dcfd19 camp_2018 seed 1
+   camp_2018 {'score': 2.287634195921151, 'house_bits': 1.5129518158175443, 'jaccard': 0.22531761989639315, 'capped': False}
+04:14:48 5ac1dcfd19 tubbs_2017 seed 0
+04:18:12 5ac1dcfd19 tubbs_2017 seed 1
+   tubbs_2017 {'score': 0.7629165862025958, 'house_bits': 0.7629165862025958, 'jaccard': None, 'capped': False}
+04:21:38 5ac1dcfd19 eaton_2025 seed 0
+04:31:15 5ac1dcfd19 eaton_2025 seed 1
+   eaton_2025 {'score': 2.4909879306100766, 'house_bits': 1.6374355992443905, 'jaccard': 0.14644766863431366, 'capped': False}
+04:41:39 5ac1dcfd19 palisades_2025 seed 0
+04:45:04 5ac1dcfd19 palisades_2025 seed 1
+   palisades_2025 {'score': 1.9966807240939684, 'house_bits': 1.3422673521707487, 'jaccard': 0.3455866280767804, 'capped': False}
+9 [4.4e-05, 183.864103, 0.155077, 0.3, 27.164074] 1.8846 48.6 min
+04:48:22 afc1c4e400 camp_2018 seed 0
+04:54:13 afc1c4e400 camp_2018 seed 1
+   camp_2018 {'score': 2.5449882138698796, 'house_bits': 1.7479266419870374, 'jaccard': 0.2029384281171577, 'capped': False}
+04:59:48 afc1c4e400 tubbs_2017 seed 0
+05:02:57 afc1c4e400 tubbs_2017 seed 1
+   tubbs_2017 {'score': 0.6730293382317982, 'house_bits': 0.6730293382317982, 'jaccard': None, 'capped': False}
+05:06:05 afc1c4e400 eaton_2025 seed 0
+05:14:49 afc1c4e400 eaton_2025 seed 1
+   eaton_2025 {'score': 2.4619267901867863, 'house_bits': 1.6069275695684944, 'jaccard': 0.1450007793817078, 'capped': False}
+05:23:11 afc1c4e400 palisades_2025 seed 0
+05:26:24 afc1c4e400 palisades_2025 seed 1
+   palisades_2025 {'score': 2.020398684177733, 'house_bits': 1.3625971005549897, 'jaccard': 0.3421984163772569, 'capped': False}
+10 [4.3e-05, 133.767984, 0.186315, 0.3, 26.627074] 1.9251 41.5 min
+05:29:51 611d682d24 camp_2018 seed 0
+05:40:03 611d682d24 camp_2018 seed 1
+   camp_2018 {'score': 2.2519259102040206, 'house_bits': 1.4960370028146426, 'jaccard': 0.24411109261062228, 'capped': False}
+05:49:58 611d682d24 tubbs_2017 seed 0
+05:54:01 611d682d24 tubbs_2017 seed 1
+   tubbs_2017 {'score': 0.8096739978016684, 'house_bits': 0.8096739978016684, 'jaccard': None, 'capped': False}
+05:58:02 611d682d24 eaton_2025 seed 0
+06:10:34 611d682d24 eaton_2025 seed 1
+   eaton_2025 {'score': 2.2500899583526914, 'house_bits': 1.3879262576970246, 'jaccard': 0.1378362993443334, 'capped': False}
+06:22:35 611d682d24 palisades_2025 seed 0
+06:25:55 611d682d24 palisades_2025 seed 1
+   palisades_2025 {'score': 1.9274819916562214, 'house_bits': 1.2757158581837047, 'jaccard': 0.3482338665274833, 'capped': False}
+11 [3.9e-05, 289.687494, 0.133952, 0.3, 19.741507] 1.8098 59.5 min
+06:29:22 88bada3ccb camp_2018 seed 0
+06:39:40 88bada3ccb camp_2018 seed 1
+   camp_2018 {'score': 2.343428096935704, 'house_bits': 1.5721546852981791, 'jaccard': 0.22872658836247475, 'capped': False}
+06:49:30 88bada3ccb tubbs_2017 seed 0
+06:53:14 88bada3ccb tubbs_2017 seed 1
+   tubbs_2017 {'score': 0.7273545066592861, 'house_bits': 0.7273545066592861, 'jaccard': None, 'capped': False}
+06:57:16 88bada3ccb eaton_2025 seed 0
+07:09:54 88bada3ccb eaton_2025 seed 1
+   eaton_2025 {'score': 2.4071778431455155, 'house_bits': 1.5452059869443346, 'jaccard': 0.13802814379881917, 'capped': False}
+07:24:10 88bada3ccb palisades_2025 seed 0
+07:27:26 88bada3ccb palisades_2025 seed 1
+   palisades_2025 {'score': 1.9252764207019495, 'house_bits': 1.2791103166786348, 'jaccard': 0.35383389597668535, 'capped': False}
+12 [4.1e-05, 352.345613, 0.080305, 0.3, 18.363341] 1.8508 61.6 min
+07:31:00 6af68d02c1 camp_2018 seed 0
+07:39:55 6af68d02c1 camp_2018 seed 1
+   camp_2018 {'score': 2.4025788568443853, 'house_bits': 1.6219099303425684, 'jaccard': 0.21933107349818293, 'capped': False}
+07:49:29 6af68d02c1 tubbs_2017 seed 0
+07:53:02 6af68d02c1 tubbs_2017 seed 1
+   tubbs_2017 {'score': 0.7517318211536875, 'house_bits': 0.7517318211536875, 'jaccard': None, 'capped': False}
+07:56:48 6af68d02c1 eaton_2025 seed 0
+08:07:47 6af68d02c1 eaton_2025 seed 1
+   eaton_2025 {'score': 2.478495562265571, 'house_bits': 1.620217898677171, 'jaccard': 0.1417223364115998, 'capped': False}
+08:19:23 6af68d02c1 palisades_2025 seed 0
+08:22:48 6af68d02c1 palisades_2025 seed 1
+   palisades_2025 {'score': 1.8555456302588569, 'house_bits': 1.2051718054222573, 'jaccard': 0.34962617516340044, 'capped': False}
+13 [2.8e-05, 281.45668, 0.136828, 0.3, 18.382808] 1.8721 55.3 min
+08:26:17 eeb7f428b1 camp_2018 seed 0
