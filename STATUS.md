@@ -5,7 +5,7 @@ this file current)
 Current Champion Commit: M5 on `claude/project-thread-duioh2` (tip 10c464f; FireSim 0.1.0)
 Current Model Version: 0.1.0
 Active Experiment: FireSim/EXP-2026-001 EC-R1 confirmation on seeds 2-3 (CPU, THE-COW, pinned worktree 7aec255; search finished 18/18 at 20:02Z 11 Dec)
-Current Development Priority: Kyle's levers #1-3 (town fuel map, ember tuning, valley wind), then the A42 exam only when a candidate is ready
+Current Development Priority: (EXP-002/003: ranking inside the burned area, and no house-rule lead on open layers) Kyle's levers #1-3 (town fuel map, ember tuning, valley wind), then the A42 exam only when a candidate is ready
 
 Rules: `MODEL_SPECIFIC_RULES.md`, `README.md`, `docs/FAST-LOOP.md`, climate-home-inspection `docs/standards/MODEL-DEV-STANDARD.md`.
 Evidence: `sandbox/REPORT.md`, `docs/FAST-LOOP.md`, `docs/research/`, gridzip-lab `physics/PROTOCOL-FIRE.md` (A1-A55),
@@ -48,7 +48,8 @@ check rule fixed, not run; licences: 2009 DOGAMI lidar licence unnamed, ODbL foo
 | ID | Hypothesis | Stage | Owner | Status |
 |---|---|---|---|---|
 | EXP-2026-001 (EC-R1) | tuning ember generation, distance and fan on 4 tune fires beats M5 by ≥ 0.09 without worse area | T4 (CPU search) | fire standard thread | search done 18/18: pick #17 1.764 vs M5 1.910 (brands, d_med near upper bounds); confirmation on seeds 2-3 running |
-| EXP-2026-002 | house error on over-spread fires is mostly reach (outside the real perimeter), not ranking | T0 (saved runs) | fire standard thread | proposed |
+| EXP-2026-002 | house error on over-spread fires is mostly reach (outside the real perimeter), not ranking | T0 (saved runs) | fire standard thread | done: ranking first (Almeda, Palisades); Eaton is reach, its over-burn after 17 h (H3) |
+| EXP-2026-003 | a reading not in the house rule ranks inside-perimeter loss at AUC >= 0.65 | T0 (saved runs) | fire standard thread | done: no lead (best density 0.601); H4 dropped, house rule waits for the town fuel map |
 
 ## 6. Approved Experiment Queue
 
