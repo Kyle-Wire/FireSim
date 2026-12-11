@@ -41,4 +41,4 @@ arrivals. FEDS at 4.15 h is 15.5 km2 and the press figure is 4 km2 at 5.5 h: the
   runs. These cells have no spread rate, so what shows there should be the edge of the front drawn at 10 m; that cause was not tested.
 - Houses carry fire through town without burning ground. Flame reaches a house only within 40 m, so a lit house over 60 m from
   any burned cell was lit by an ember or a neighbour. Burning houses also throw embers that can start ground fires further on.
-  How much that matters is read (b), one instrumented seed, run after FL10.
+  How much that matters is read (b), one instrumented seed (`scripts/fl8_cause.py`): written, not run, held by Kyle's pause.
