@@ -342,3 +342,17 @@ Reading: the search finds the ember strength and fan width. It cannot split gen 
 brands per house lands at 10.7 against 8, so the real-fire fit should tune the product and keep p_ign fixed.
 The script's JSON write failed on a numpy bool after the run; results_embercal.json was rebuilt from the run log and
 the write is fixed. Next: real-fire tuning with scripts/ember_cal.py (Camp, Tubbs, Eaton, Palisades), on Kyle's word.
+
+## WUI-S1 town fuel map at 10 m (11 Dec): FAIL on (c); (a) and (b) pass
+sandbox/wui.py, 8 seeds, 95 s. Strip 4 km time (median): SH5 20.6 min, SH7 31.3 (COR-S1 29.2, within 10 %: (a) passes),
+SH9 24.7. Green turf/pasture fields: far burn 0 in every arm ((b) passes). 40 m meandering SH7 strip: 42.6 min at 10 m,
+57.3 min when the same map is made blocky at 30 m (34 % slower), but the blocky strip never breaks (0 pieces lost, edge
+or corner), so (c) fails: a 30 m grid slows a 40 m creek strip, it does not cut it. Strips narrower than a 30 m cell are
+the ones a 30 m map can lose; not tested here.
+Choice rule: Almeda strip fuel = SH7 (all arms are far faster than Almeda's whole-fire average, SH7 is the closest).
+Two scene fixes before the full run, both from a one-seed smoke run, stated here: the ignition snaps to the nearest strip
+cell (with the meander the nearest burnable cell was a green field), and continuity is counted as strip pieces (breaks4,
+breaks8) because column coverage cannot see a corner-only staircase. Neither changed a pass line.
+Reading for lever 1: the map's value is in which fuel sits where (green fields stop the far burn; the strip carries the
+head), not in 10 m vs 30 m continuity for strips this wide. Next: build the Almeda map (needs LANDFIRE, NAIP/Sentinel
+greenness and CDL from THE-COW, since the cloud is blocked), then a fast-loop row FL-WUI.

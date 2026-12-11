@@ -1,78 +1,517 @@
 {
- "S6": {
-  "identical": true,
-  "ok": true
- },
- "S7": {
-  "strip_burned": false,
-  "first_behind": 8.800000000000002,
-  "launch_plus_delay": 8.744019970347576,
-  "err_min": 0.05598002965242621,
-  "step_min": 0.4000000000000057,
-  "ok": true
- },
- "S8": {
-  "identical": true,
-  "ok": true
- },
- "S9": {
-  "times": [
-   0.0,
-   5.0,
-   10.0,
-   15.0,
-   20.0,
-   25.0,
-   30.0,
-   35.0,
-   40.0,
-   45.0,
-   50.0,
-   55.0,
-   60.0,
-   65.0,
-   70.0,
-   75.0,
-   80.0,
-   85.0,
-   90.0,
-   95.0
+ "runs": {
+  "SH5": [
+   {
+    "strip_4km_min": 18.542950390183652,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.249,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9772727272727273,
+    "spots": 11
+   },
+   {
+    "strip_4km_min": 18.72085758549292,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.249,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9796650717703349,
+    "spots": 14
+   },
+   {
+    "strip_4km_min": 20.839945477291767,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.249,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9751794258373205,
+    "spots": 8
+   },
+   {
+    "strip_4km_min": 21.570842891368446,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.249,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9677033492822966,
+    "spots": 14
+   },
+   {
+    "strip_4km_min": 23.214089301451097,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.249,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.965011961722488,
+    "spots": 15
+   },
+   {
+    "strip_4km_min": 20.412430694792125,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.249,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.96561004784689,
+    "spots": 9
+   },
+   {
+    "strip_4km_min": 24.366978059800182,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.249,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9748803827751196,
+    "spots": 8
+   },
+   {
+    "strip_4km_min": 18.965930094238622,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.249,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9715909090909091,
+    "spots": 14
+   }
   ],
-  "second_row_lit": 0,
-  "ok": true
+  "SH7": [
+   {
+    "strip_4km_min": 36.89422257922915,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.249,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9686004784688995,
+    "spots": 16
+   },
+   {
+    "strip_4km_min": 25.41401497096036,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.249,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9662081339712919,
+    "spots": 20
+   },
+   {
+    "strip_4km_min": 37.16068673535194,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.249,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9733851674641149,
+    "spots": 13
+   },
+   {
+    "strip_4km_min": 29.38586923482755,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.249,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.972188995215311,
+    "spots": 13
+   },
+   {
+    "strip_4km_min": 30.11157962500492,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.249,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9680023923444976,
+    "spots": 20
+   },
+   {
+    "strip_4km_min": 30.247929404195244,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.249,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9668062200956937,
+    "spots": 20
+   },
+   {
+    "strip_4km_min": 32.36948492360328,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.249,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.972188995215311,
+    "spots": 19
+   },
+   {
+    "strip_4km_min": 32.38926338929449,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.249,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9665071770334929,
+    "spots": 16
+   }
+  ],
+  "SH9": [
+   {
+    "strip_4km_min": 23.47681521351839,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.249,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9683014354066986,
+    "spots": 20
+   },
+   {
+    "strip_4km_min": 33.749781190649855,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.249,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9703947368421053,
+    "spots": 13
+   },
+   {
+    "strip_4km_min": 23.18387486915325,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.249,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9677033492822966,
+    "spots": 20
+   },
+   {
+    "strip_4km_min": 22.54981933058621,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.249,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9677033492822966,
+    "spots": 22
+   },
+   {
+    "strip_4km_min": 30.89855096711397,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.249,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.965011961722488,
+    "spots": 21
+   },
+   {
+    "strip_4km_min": 24.828595628076872,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.249,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9733851674641149,
+    "spots": 20
+   },
+   {
+    "strip_4km_min": 24.635448424269736,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.249,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9671052631578947,
+    "spots": 21
+   },
+   {
+    "strip_4km_min": 28.532929983589902,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.249,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9683014354066986,
+    "spots": 14
+   }
+  ],
+  "m10": [
+   {
+    "strip_4km_min": 42.16336774311968,
+    "reach_m": 4800.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.1999,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9762463343108504,
+    "spots": 25
+   },
+   {
+    "strip_4km_min": 33.079985503187864,
+    "reach_m": 4800.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.1999,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9741935483870968,
+    "spots": 28
+   },
+   {
+    "strip_4km_min": 31.29339970110524,
+    "reach_m": 4800.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.1999,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9721407624633431,
+    "spots": 25
+   },
+   {
+    "strip_4km_min": 39.390647132148125,
+    "reach_m": 4800.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.1999,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9671554252199414,
+    "spots": 36
+   },
+   {
+    "strip_4km_min": 50.166171196407234,
+    "reach_m": 4800.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.1999,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9721407624633431,
+    "spots": 32
+   },
+   {
+    "strip_4km_min": 43.02003116268392,
+    "reach_m": 4800.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.1999,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.975366568914956,
+    "spots": 28
+   },
+   {
+    "strip_4km_min": 43.84617117808661,
+    "reach_m": 4800.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.1999,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9724340175953079,
+    "spots": 25
+   },
+   {
+    "strip_4km_min": 53.18187028806507,
+    "reach_m": 4800.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.1999,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9736070381231672,
+    "spots": 28
+   }
+  ],
+  "m30": [
+   {
+    "strip_4km_min": 55.283286047917905,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.196,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9656891495601173,
+    "spots": 36
+   },
+   {
+    "strip_4km_min": 65.09874122902343,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.1962,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9718475073313783,
+    "spots": 34
+   },
+   {
+    "strip_4km_min": 45.057074300166796,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.1962,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9756598240469209,
+    "spots": 36
+   },
+   {
+    "strip_4km_min": 43.732314318593325,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.1962,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9771260997067449,
+    "spots": 31
+   },
+   {
+    "strip_4km_min": 43.0954756098198,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.196,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9695014662756598,
+    "spots": 30
+   },
+   {
+    "strip_4km_min": 62.54759277266623,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.1962,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9782991202346041,
+    "spots": 26
+   },
+   {
+    "strip_4km_min": 59.221481987899224,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.1962,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.975366568914956,
+    "spots": 28
+   },
+   {
+    "strip_4km_min": 61.48780817386729,
+    "reach_m": 4770.0,
+    "burn_far_km2": 0.0,
+    "burn_km2": 0.196,
+    "gaps": 0,
+    "breaks4": 0,
+    "breaks8": 0,
+    "lost_near": 0.9733137829912023,
+    "spots": 31
+   }
+  ]
  },
- "S10": {
-  "fraction": 0.34425,
-  "expected": 0.3635130206732471,
-  "tol": 0.02281634140407006,
-  "ok": true
+ "med": {
+  "SH5": {
+   "strip_4km_min": 20.626188086041946,
+   "reach_m": 4770.0,
+   "burn_far_km2": 0.0,
+   "burn_km2": 0.249,
+   "gaps": 0.0,
+   "breaks4": 0.0,
+   "breaks8": 0.0,
+   "lost_near": 0.9732356459330143
+  },
+  "SH7": {
+   "strip_4km_min": 31.308707163899264,
+   "reach_m": 4770.0,
+   "burn_far_km2": 0.0,
+   "burn_km2": 0.249,
+   "gaps": 0.0,
+   "breaks4": 0.0,
+   "breaks8": 0.0,
+   "lost_near": 0.9683014354066986
+  },
+  "SH9": {
+   "strip_4km_min": 24.732022026173304,
+   "reach_m": 4770.0,
+   "burn_far_km2": 0.0,
+   "burn_km2": 0.249,
+   "gaps": 0.0,
+   "breaks4": 0.0,
+   "breaks8": 0.0,
+   "lost_near": 0.9680023923444976
+  },
+  "m10": {
+   "strip_4km_min": 42.5916994529018,
+   "reach_m": 4800.0,
+   "burn_far_km2": 0.0,
+   "burn_km2": 0.1999,
+   "gaps": 0.0,
+   "breaks4": 0.0,
+   "breaks8": 0.0,
+   "lost_near": 0.9730205278592375
+  },
+  "m30": {
+   "strip_4km_min": 57.25238401790857,
+   "reach_m": 4770.0,
+   "burn_far_km2": 0.0,
+   "burn_km2": 0.1962,
+   "gaps": 0.0,
+   "breaks4": 0.0,
+   "breaks8": 0.0,
+   "lost_near": 0.9743401759530792
+  }
  },
- "S11": {
-  "p_code_house0": 0.20695721109775278,
-  "p_code_min": 0.20695721109775278,
-  "p_code_max": 0.2069572110977529,
-  "fraction": 0.21008333333333332,
-  "tol": 0.011094793504355759,
-  "lit_with_kf0": 0,
-  "ok": true
+ "rule_a": true,
+ "rule_b": true,
+ "rule_c": false,
+ "pass_": false,
+ "pace_m_min": {
+  "SH5": 193.9282228647406,
+  "SH7": 127.75998635332441,
+  "SH9": 161.73364214890705
  },
- "S12": {
-  "mean_lost_1": 134.445,
-  "mean_lost_half": 130.395,
-  "lost_factor0": 0,
-  "houses": 144,
-  "ok": true
- },
- "S13": {
-  "area_diff_max": 0.13507779349363502,
-  "arrival_diff_median_max": 0.0024659912951624507,
-  "spots_min": 19,
-  "ok": false
- },
- "S13b": {
-  "area_diff_max": 0.0,
-  "arrival_diff_median_max": 1.7613734456745078e-05,
-  "spots_min": 19,
-  "ok": true
- }
+ "almeda_strip_fuel": "SH7",
+ "seconds": 95
 }
