@@ -1,0 +1,91 @@
+{
+ "schema": "physlib-residual-table/1",
+ "engine": "FireSim",
+ "commit": "237a8086271f977078766868275500d4927b7200",
+ "run": "runs/fastloop/FL23/almeda_2020/fix/seed0-3",
+ "bucket": "DEV",
+ "y": "over_km2",
+ "unit": "km2",
+ "y_def": "area in the tile the model burned within 72 h outside the observed final perimeter (model-only area, never negative)",
+ "groups": "seed",
+ "coords": [
+  "x",
+  "y"
+ ],
+ "coords_crs": "EPSG:5070 family (the fire's LANDFIRE Albers grid)",
+ "inputs": {
+  "arrival_h": {
+   "unit": "h",
+   "meaning": "median model arrival over the tile's burned cells",
+   "uses_obs": false,
+   "cap": null
+  },
+  "arrival_band": {
+   "unit": "code",
+   "meaning": "0: 0-6 h, 1: 6-12, 2: 12-24, 3: 24-72 (band of the median)",
+   "uses_obs": false,
+   "cap": null
+  },
+  "timber_share": {
+   "unit": "share",
+   "meaning": "burned cells in timber fuel (FBFM40 161-189)",
+   "uses_obs": false,
+   "cap": null
+  },
+  "grass_share": {
+   "unit": "share",
+   "meaning": "burned cells in grass fuel (FBFM40 101-109)",
+   "uses_obs": false,
+   "cap": null
+  },
+  "green_flag": {
+   "unit": "0/1",
+   "meaning": "more than half the burned cells read green (A47 curing < 20 %)",
+   "uses_obs": false,
+   "cap": null
+  },
+  "green_share": {
+   "unit": "share",
+   "meaning": "burned cells reading green, any land cover",
+   "uses_obs": false,
+   "cap": null
+  },
+  "green_ag_share": {
+   "unit": "share",
+   "meaning": "burned cells that are green farmland (AG1 mask)",
+   "uses_obs": false,
+   "cap": null
+  },
+  "along_km": {
+   "unit": "km",
+   "meaning": "tile centre along the corridor line from the incident point; the line ends at the observed perimeter's far end",
+   "uses_obs": true,
+   "cap": null
+  },
+  "cross_km": {
+   "unit": "km",
+   "meaning": "tile centre across the line, + = north-east side",
+   "uses_obs": true,
+   "cap": null
+  },
+  "part_code": {
+   "unit": "code",
+   "meaning": "0 back, 1 flank, 2 head of the tile centre, corridor frame",
+   "uses_obs": true,
+   "cap": null
+  },
+  "hrrr_ms": {
+   "unit": "m/s",
+   "meaning": "mean HRRR 10 m wind speed at each burned cell in its arrival hour",
+   "uses_obs": false,
+   "cap": null
+  }
+ },
+ "constant_columns_left_out_of_inputs": [],
+ "categorical": "fbfm40 is a class code, kept as a column but not an input",
+ "tile_km": [
+  7.440418065591868,
+  6.825944652002392
+ ],
+ "limits": "the 4 groups are seeds of one fire with one wind field, not independent fires; rows only where the seed burned the tile; runs start from the WFIGS point, about 1.6 km from the reported origin (REFERENCE_CHECK.md)"
+}
