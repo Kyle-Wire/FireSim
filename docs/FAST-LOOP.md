@@ -83,3 +83,20 @@ true east/north back to the LANDFIRE grid with weather.to_grid, the exact invers
 (fl8_almeda_runaway.py line 75, fl8_reference.py line 39) take compass bearings in LANDFIRE grid coordinates
 ("rows run north"), which there differ from true bearings by about 16 degrees. Before treating the lean as real,
 recompute it with every bearing turned to true north (or every bearing left in grid coordinates, FEDS included).
+
+### EC-R1: ember tuning on real fires (rule fixed 11 Dec 2026, 02:50Z, before any evaluation)
+Kyle, 02:40Z: "Go for it" (to the coordinator's ask to start the tuning, 13 to 20 h). `scripts/ember_cal.py`, p_ign held at 0.3 (EC-S1). Seen before: M5 and
+U1b on all four tune fires, and `results/ember_cal/check.json`. FL10 and FL12 stay paused.
+- **Search:** 18 settings of gen, d_med, sig_theta and brands, M5's first; Camp, Tubbs, Eaton, Palisades, seeds 0-1, first 17 h.
+- **Pick** (`ember_cal.py best`): among settings with no capped fire and a mean |ln area ratio| at most ln 1.25 above M5's, the lowest score by the
+  optimiser's smoothed mean. The area clause is there because burning everything scores well on Camp.
+- **Candidate** only if its own score beats M5's by at least 0.09 (about two standard deviations of seed luck).
+- **Confirmation:** M5 and the pick once more on seeds 2-3 (the last 2 of the 20 evaluations). It must beat M5 there too, by at least 0.045, with the same area
+  clause; otherwise the gain is called seed luck and dropped.
+- A confirmed pick is still only fitted on fires we had seen. It then goes to the fast loop's own fires (Marshall, East Troublesome, Almeda) under the
+  one-line rule, on Kyle's separate yes. M5 does not change before that.
+- A best value on the edge of its range is reported as a sign the number is making up for something else (fuel near towns or wind).
+
+Wind direction against stations (saved runs, whole-run means, 11 Dec): no 16 degree rotation bug. With a grid turn of 13 to 16 degrees, the model's direction is within 4
+degrees of BUR, VNY, LAX and STS. On Almeda it is 10 to 15 degrees to the right of four of five stations (MFR 15, 3S8 15, ARFO3 15, BUCO3 10; SQFO3 18 to the left).
+The pace read's lean was taken in one frame throughout (grid: model burn 344-345, FEDS 328), so the frame note above does not explain it.

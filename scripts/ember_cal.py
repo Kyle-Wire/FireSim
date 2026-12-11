@@ -4,6 +4,8 @@
     python scripts/ember_cal.py next  <data> <runs> <out>                     prints the next setting, starts no fire run
     python scripts/ember_cal.py eval  <data> <runs> <out> [--x g,d,s,p,b]     one setting (default: what `next` prints)
     python scripts/ember_cal.py loop  <data> <runs> <out> --budget N          until N settings are in tried.json
+    python scripts/ember_cal.py best  <data> <runs> <out>                     the pick under rule EC-R1 (docs/FAST-LOOP.md), starts no fire run
+  --seeds 2,3               other seeds (the confirmation; needs its own <out>)
   --fix p_ign=0.3           hold a knob (EC-S1)            --hours tubbs_2017=36     another window for a fire        --gridzip DIR   checkout that holds physlib/bo_loop.py
 
 What one evaluation is (stated choices, fixed before any run):
@@ -33,7 +35,7 @@ KNOBS = ["gen", "d_med", "sig_theta", "p_ign", "brands"]
 BOUNDS = [[5e-6, 2e-4], [50.0, 500.0], [0.05, 0.6], [0.05, 0.6], [2.0, 60.0]]     # EC-S1's bounds; d_med about a third to three times M5's
 LOG = [True, True, False, False, True]
 M5 = [2e-5, 150.0, 0.2, 0.3, 20.0]                                                # firesim.embers.PRIORS and structures.PRIORS
-SEEDS = [0, 1]; HOURS = 17.0; CAP_MIN = 60.0
+HOURS = 17.0; CAP_MIN = 60.0
 FROZEN = ("--candidate M3 --wind hrrr --gust-share 0 --road-cross 0 --ember-wind surface --hold-flame 2.44 --hold-after-event "
           "--ember-source fuel-after-event --fuel-disturbance ads --house-survival 0.7121").split()
 HOLDS = ["/mnt/c/Users/kylew/sparc-live/no-wsl", os.path.expanduser("~/sparc-live/no-wsl"), os.path.expanduser("~/firesim_ws/fastloop_pause")]
@@ -81,6 +83,17 @@ def runaway(c, like, data, m5=None):
     sc = hb + (1.0 if c.outlines else 0.0); return dict(score=sc if m5 is None else max(sc, m5) + 0.5, everything_burns=sc, house_bits=hb, own_rate_bits=r["own_rate_bits"], auc=0.5, jaccard=0.0 if c.outlines else None, n=n, destroyed=d, capped=True)
 
 
+def wait():
+    """Between runs: wait while a hold file exists, WSL has under 21 GB free or another fire run is on (as run.sh's gate)."""
+    told = False
+    while True:
+        mem = int(next(q for q in open("/proc/meminfo") if q.startswith("MemAvailable")).split()[1]) / 1048576
+        other = subprocess.run(["pgrep", "-f", "scripts/run_fire.py"], capture_output=True, text=True).stdout.split()
+        if not held() and mem >= 21 and not other: return
+        if not told: print(time.strftime("%H:%M:%S"), "waiting: hold", held(), f"free {mem:.0f} GB, other fire runs", other, flush=True); told = True
+        time.sleep(60)
+
+
 def held():
     return [h for h in HOLDS if os.path.exists(h)]
 
@@ -99,10 +112,10 @@ def evaluate(x, a, hours, tried):
     M5S = {f: tried["tried"][0]["fires"][f]["score"] for f in FIRES} if tried["tried"] else None; t0 = time.time(); out = {}
     for fz in FIRES:
         ds, capped = [], False
-        for k in SEEDS:
+        for k in tried["seeds"]:
             d = os.path.join(base, fz, f"seed{k}"); ds.append(d)
             if not os.path.exists(os.path.join(d, "result.json")) and not os.path.exists(os.path.join(d, "result_partial.json")):
-                if held(): raise SystemExit(f"hold file present, stopped before {fz} seed {k}; finished seeds are kept")
+                wait()
                 os.makedirs(d, exist_ok=True); print(time.strftime("%H:%M:%S"), key, fz, "seed", k, flush=True)
                 with open(os.path.join(d, "stdout.txt"), "w") as log:
                     subprocess.run(["nice", "-n", "10", sys.executable, "scripts/run_fire.py", os.path.relpath(SC.cfg_path(fz), REPO), a.data, d, *FROZEN, "--hours", str(hours[fz]),
@@ -149,8 +162,21 @@ def suggest(tried, gridzip):
     return x
 
 
+def pick(tried, gridzip):
+    """EC-R1: among tries whose mean |ln area ratio| (fires with an outline) is at most ln 1.25 above M5's and that have no capped fire,
+    the lowest score by the GP mean over all tries; a candidate only if its own score beats M5's by at least 0.09."""
+    sys.path.insert(0, os.path.expanduser(gridzip)); from physlib import bo_loop as B
+    T = tried["tried"]; free = [i for i, n in enumerate(KNOBS) if n not in tried.get("fixed", {})]
+    to_unit, _ = B._scaler([tried["bounds"][i] for i in free], [tried["log"][i] for i in free]); X = [to_unit([t["x"][i] for i in free]) for t in T]
+    ar = lambda t: float(np.mean([abs(np.log(max(q["area_ratio"], 1e-6))) for q in t["fires"].values() if q.get("area_ratio") is not None]))
+    ok = [i for i, t in enumerate(T) if not any(q["capped"] for q in t["fires"].values()) and ar(t) <= ar(T[0]) + np.log(1.25)]
+    m = B.predict(B.fit(X, [t["score"] for t in T]), np.asarray(X))[0] if len(T) >= 3 else np.array([t["score"] for t in T]); i = min(ok, key=lambda k: m[k])
+    return dict(tries=len(T), allowed=len(ok), pick=i, x=dict(zip(KNOBS, T[i]["x"])), on_bound=[KNOBS[f] for f, u in zip(free, X[i]) if min(u, 1 - u) <= .02], score=T[i]["score"], M5=T[0]["score"], better_by=T[0]["score"] - T[i]["score"],
+                abs_ln_area=ar(T[i]), abs_ln_area_M5=ar(T[0]), candidate=bool(T[0]["score"] - T[i]["score"] >= 0.09), lowest_raw=int(np.argmin([t["score"] for t in T])))
+
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=("check", "next", "eval", "loop")); ap.add_argument("data"); ap.add_argument("runs"); ap.add_argument("out")
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=("check", "next", "eval", "loop", "best")); ap.add_argument("--seeds", default="0,1"); ap.add_argument("data"); ap.add_argument("runs"); ap.add_argument("out")
     ap.add_argument("--x"); ap.add_argument("--budget", type=int, default=0); ap.add_argument("--hours", nargs="*", default=[]); ap.add_argument("--gridzip", default="~/firesim_ws/gridzip-resid")
     ap.add_argument("--fix", nargs="*", default=[], help="knob=value held at that value, e.g. p_ign=0.3 (EC-S1: only gen x p_ign is found)")
     a = ap.parse_args(); a.data, a.runs, a.out = map(os.path.abspath, (a.data, a.runs, a.out)); os.makedirs(a.out, exist_ok=True)
@@ -158,10 +184,11 @@ def main():
     for s in a.hours:
         f, v = s.split("="); assert f in hours, f; hours[f] = float(v)
     if a.cmd == "check": return check(a, hours)
-    tf = os.path.join(a.out, "tried.json"); fixed = {k: float(v) for k, v in (f.split("=") for f in a.fix)}; assert all(k in KNOBS for k in fixed), fixed
-    tried = json.load(open(tf)) if os.path.exists(tf) else dict(knobs=KNOBS, bounds=BOUNDS, log=LOG, hours=hours, seeds=SEEDS, fixed=fixed, tried=[])
+    seeds = [int(v) for v in a.seeds.split(",")]; tf = os.path.join(a.out, "tried.json"); fixed = {k: float(v) for k, v in (f.split("=") for f in a.fix)}; assert all(k in KNOBS for k in fixed), fixed
+    tried = json.load(open(tf)) if os.path.exists(tf) else dict(knobs=KNOBS, bounds=BOUNDS, log=LOG, hours=hours, seeds=seeds, fixed=fixed, tried=[])
     if tried.get("fixed", {}) != fixed: raise SystemExit("tried.json was made with other --fix values: start a new <out>")
-    if tried["hours"] != hours: raise SystemExit("tried.json was made with other windows: start a new <out>")
+    if tried["hours"] != hours or tried["seeds"] != seeds: raise SystemExit("tried.json was made with other windows or seeds: start a new <out>")
+    if a.cmd == "best": return print(json.dumps(pick(tried, a.gridzip), indent=1))
     if a.cmd == "next": return print(json.dumps(dict(zip(KNOBS, suggest(tried, a.gridzip)))))
     if a.cmd == "eval":
         x = [float(v) for v in a.x.split(",")] if a.x else suggest(tried, a.gridzip); assert len(x) == len(KNOBS); return print(json.dumps(evaluate(x, a, hours, tried), indent=1))
