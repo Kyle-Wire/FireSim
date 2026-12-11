@@ -57,7 +57,7 @@ for k in range(24):
 best = min(tried, key=lambda r: r["score"]); bx = to_x(best["x"])
 r1 = s_pri - s_truth >= 0.03; r2 = best["score"] <= s_truth + 0.02
 r3 = 1 / 1.6 <= (bx["gen"] * bx["p_ign"]) / (TRUTH["gen"] * TRUTH["p_ign"]) <= 1.6; r4 = abs(bx["sig_theta"] - 0.35) <= 0.12
-out = dict(score_truth=s_truth, score_priors=s_pri, best=best, tried=tried, rule1=r1, rule2=r2, rule3=r3, rule4=r4,
-           pass_=bool(r1 and r2 and r3 and r4), seconds=round(time.time() - t0))
+out = dict(score_truth=s_truth, score_priors=s_pri, best=best, tried=tried,
+           rule1=bool(r1), rule2=bool(r2), rule3=bool(r3), rule4=bool(r4), pass_=bool(r1 and r2 and r3 and r4), seconds=round(time.time() - t0))
 json.dump(out, open(os.path.join(here, "results_embercal.json"), "w"), indent=1)
 print(json.dumps({k: v for k, v in out.items() if k != "tried"}, indent=1))

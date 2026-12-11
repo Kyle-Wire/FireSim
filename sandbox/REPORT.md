@@ -332,3 +332,13 @@ Reading:
   baseline arm.
 - Neither method can make a valley floor faster than the inflow at neutral, so neither can close Almeda's speed gap (MFR gusts
   34 kt against HRRR about 5 m/s, FAST-LOOP "Wind frame check"). That gap needs stratified or gust physics, not terrain weights.
+
+## EC-S1 planted ember recovery (11 Dec): PASS 4/4
+Synthetic town, planted embers gen 6e-5, sig_theta 0.35, p_ign 0.15, brands 8; start from the M5 priors; 24 BO tries
+(gridzip bo_loop). Score (house bits + 1 - Jaccard): truth 0.3835, priors 0.5114 (rule 1 margin 0.128). Best try 12
+scored 0.385 (rule 2: within 0.02 of truth) at gen 2.5e-5, sig_theta 0.384, p_ign 0.306, brands 10.7.
+gen x p_ign = 0.85 x truth (rule 3, x1.6), sig_theta off by 0.034 (rule 4, 0.12).
+Reading: the search finds the ember strength and fan width. It cannot split gen from p_ign (only their product), and
+brands per house lands at 10.7 against 8, so the real-fire fit should tune the product and keep p_ign fixed.
+The script's JSON write failed on a numpy bool after the run; results_embercal.json was rebuilt from the run log and
+the write is fixed. Next: real-fire tuning with scripts/ember_cal.py (Camp, Tubbs, Eaton, Palisades), on Kyle's word.
