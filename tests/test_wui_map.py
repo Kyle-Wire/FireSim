@@ -105,6 +105,14 @@ def test_h1_roof_and_pavement_add_up():
     assert f(a=A, roof=0.2, paved=0.3) == [W.T2, 102] and f(roof=0.2, paved=0.29) == [W.T2, 102] and f(roof=0.4, paved=0.6, water=1.) == [W.WATER, 98]
 
 
+def test_amendment_5_undoes_h1_and_only_adds_a_flag():
+    f = lambda **k: [int(x[0, 0]) for x in W.classify(cells(**k))[:3]]
+    assert f(roof=0.2, paved=0.29)[:2] == f(roof=0.2, paved=0.3)[:2] == [W.T2, 102]
+    for k in (dict(), dict(roof=0.6), dict(paved=0.2, roof=0.2), dict(cc4=0.5, green=True), dict(n_first=0), dict(crop=77, cc4=0.2)):
+        a, b = f(**k), f(built_up=True, **k); assert a[:2] == b[:2] and b[2] == a[2] + W.HARD_UNSURE and f(built_up=False, **k) == a
+    assert W.built_up(np.array([21, 21, 22, 24, 42]), np.array([False, True, False, False, True])).tolist() == [False, True, True, True, False]
+
+
 def test_30m_majority_tie_and_outside():
     a = np.full((3, 9), 102); a[0, :3] = 147; a[1, 0] = 147; a[2, 3:6] = 91; a[1, 3] = 91; a[1, 4] = 165
     a[0, 3:6] = 102; a[1, 5] = 102; ins = np.ones((3, 9), bool); ins[2, 8] = False          # middle cell: 4 x 91 (low rank), 4 x 102, 1 x 165

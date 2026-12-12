@@ -206,6 +206,15 @@ points in 008, 49 were roof or pavement in the photo. The rules follow from how 
 - **H3, orchard.** A1 is grass with a crop note. It already had grass's fuel codes (GR1 or GR2 by its own green test), so no fuel changes. It
   keeps its class number as the note and is counted and scored as grass.
 
+**Amendment 5, 12 Dec 2026 (EXP-2026-009, withdrawn before its draw), written before the rebuild.** H1 and H2 are undone; H3 stays. Read on
+008's 390 spent points, amendment 4 left built-up land at 0.573 right (0.577 before) and town-grass users at 0.459 (0.454 before). The amount
+of hard surface in town is right (51 % against 49 % in the photo labels); its place at 10 m is not. Numbers and scripts:
+`results/wui/v1c_sizing/`.
+- **The map is 978325d's again, cell for cell.** Rows R, P and M hold as first written. The TIGER roads are not used.
+- **New flag, "hard share uncertain"** (`HARD_UNSURE`, bit 16 of the flags raster): every built-up cell, meaning NLCD 2019 class 22-24, or
+  class 21 within 100 m of a FEMA building. There the split between plants, pavement and roof in a 10 m cell is not reliable. It is a label,
+  not a switch: no class, fuel or green flag changes. V2 (burned vs unburned) uses roofs only there.
+
 Where a cell's vegetated part is mixed, the class with the largest vegetated share wins. Ties go to the more flammable
 class.
 

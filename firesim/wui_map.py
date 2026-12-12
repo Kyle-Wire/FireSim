@@ -66,6 +66,11 @@ H2  place_paved() replaces share_paved(). Per 30 m cell the paved area is NLCD i
     This ends the "no road buffers" part of choice 4.
 H3  an orchard/vineyard cell (A1) is grass with a crop note: it already had grass's codes, GR1 or GR2 by its own green test. It keeps its class
     number as the note and its fuel; from here on it is counted and scored as grass.
+AMENDMENT 5, 12 Dec 2026 (EXP-2026-009 withdrawn before its draw): H1 and H2 are undone, H3 stays. On EXP-2026-008's spent points they did not
+lift the town scores: the amount of hard surface was right, its 10 m place was not. The map is 978325d's again, cell for cell. "H1" and
+place_paved() stay only so the sizing can be rerun. New flag HARD_UNSURE ("hard share uncertain") on every built-up cell, NLCD 22-24 or
+NLCD 21 within 100 m of a FEMA building: there the split between plants, pavement and roof at 10 m is not reliable. It is a label and changes
+no class, fuel or green flag.
 """
 import numpy as np
 
@@ -74,7 +79,7 @@ NAMES = {ROOF: "Roof", PAVED: "Pavement", WATER: "Water", T1: "Green lawn / turf
          T3: "Tall dry grass", S1: "Woody, unknown height (away from creeks)", S2: "Creekside shrub thicket", S3: "Trees over shrubs",
          S4: "Trees over lawn / litter", A1: "Grass under orchard / vineyard (CDL)", A2: "Pasture / hay", YARD: "Yard rule (unknown, town)",
          KEPT: "LANDFIRE code kept (unknown)", FOREST: "Forest away from buildings (LANDFIRE timber)"}
-MIXED, GREEN, NO_LIDAR, LIDAR_STALE = 1, 2, 4, 8
+MIXED, GREEN, NO_LIDAR, LIDAR_STALE, HARD_UNSURE = 1, 2, 4, 8, 16
 # more flammable last; LANDFIRE codes not listed rank by position of their group only when a tie needs them
 RANK = {98: 0, 99: 0, 93: 0, 92: 0, 91: 1, 101: 2, 161: 3, 102: 4, 142: 5, 104: 6, 165: 7, 145: 8, 147: 9}
 BARE_IMP, GREEN_NDVI, GREEN_NDMI, GREEN_CURING, WET_NDMI = 80.0, 0.40, 0.0, 0.20, 0.30
@@ -179,9 +184,14 @@ def developed(nlcd, near_building):
     return np.isin(nlcd, (22, 23, 24)) | np.asarray(near_building, bool)
 
 
-def classify(m, amend=("R1", "R2", "R3", "WOODY", "H1")):
+def built_up(nlcd, near_building):
+    """Amendment 5: NLCD 22-24, or NLCD 21 with a FEMA building within 100 m."""
+    return np.isin(nlcd, (22, 23, 24)) | ((np.asarray(nlcd) == 21) & np.asarray(near_building, bool))
+
+
+def classify(m, amend=("R1", "R2", "R3", "WOODY")):
     """Section 4.3 in the order of choice 1. m: dict of 10 m arrays roof, paved, water, cc4, shrub, shrub_top, herb, h95,
-    n_first, green, ndmi, crop, d_stream, tcc, naip_ndvi, naip_bare, bare_cut, landfire; also developed and ndvi where known. amend: the rules of amendments 3 and 4 to apply (H2 is in paved, H3 changes no cell). Returns cls, fbfm40, flags, veg_frac."""
+    n_first, green, ndmi, crop, d_stream, tcc, naip_ndvi, naip_bare, bare_cut, landfire; also developed, built_up and ndvi where known. amend: the rules of amendments 3 and 4 to apply (H2 is in paved, H3 changes no cell). Returns cls, fbfm40, flags, veg_frac."""
     nol = ~(np.asarray(m["n_first"]) > 0); f = lambda k: np.nan_to_num(m[k], nan=0.0)
     cc4 = np.where(nol, m["tcc"], f("cc4")); green = np.asarray(m["green"]); woody = (f("shrub_top") >= 0.10) | (f("cc4") >= 0.10) | (f("tcc") >= 0.10)
     dev = np.asarray(m.get("developed", np.ones(cc4.shape, bool)))
@@ -215,6 +225,7 @@ def classify(m, amend=("R1", "R2", "R3", "WOODY", "H1")):
     hard = np.isin(cls, [ROOF, PAVED, WATER])
     flags = ((built > 0.3) & ~hard) * MIXED + fire_green * GREEN + nol * NO_LIDAR
     flags = flags + ((shrubby | (tree & ~nol)) & ~hard & (np.nan_to_num(m["naip_bare"], nan=0) > 0.5)) * LIDAR_STALE
+    flags = flags + np.asarray(m.get("built_up", np.zeros(cc4.shape, bool))) * HARD_UNSURE
     return cls, fb, flags.astype(np.uint8), np.clip(1.0 - built - m["water"], 0, 1).astype(np.float32), veg
 
 

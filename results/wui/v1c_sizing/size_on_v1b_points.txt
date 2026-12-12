@@ -1,0 +1,31 @@
+== before
+overall                      n=376 area=0.842 [0.79-0.89] plain=0.654
+built-up overall             n=208 area=0.577 [0.49-0.66] plain=0.524
+town grass users             n=131 area=0.454 [0.37-0.54] plain=0.450
+woody users                  n= 55 area=0.598 [0.45-0.74] plain=0.600
+grass users                  n=189 area=0.736 [0.62-0.83] plain=0.540
+grass producers              n=119 area=0.940 [0.89-0.97] plain=0.857
+strip                        n= 60 area=0.750 [0.63-0.85] plain=0.750
+roof users                   n= 25 area=0.722 [0.52-0.90] plain=0.640
+pavement users               n= 30 area=0.594 [0.39-0.78] plain=0.633
+pavement producers           n= 56 area=0.601 [0.43-0.74] plain=0.339
+hard users                   n= 55 area=0.721 [0.59-0.85] plain=0.727
+hard producers, built-up     n= 92 area=0.713 [0.61-0.79] plain=0.413
+hard users away from town    n=  5 area=0.477 [0.00-0.99] plain=0.400
+green/dry usable 68 right 51
+== after
+overall                      n=378 area=0.818 [0.75-0.87] plain=0.664
+built-up overall             n=208 area=0.573 [0.48-0.66] plain=0.553
+town grass users             n=115 area=0.459 [0.36-0.57] plain=0.478
+woody users                  n= 54 area=0.605 [0.46-0.75] plain=0.611
+grass users                  n=172 area=0.738 [0.62-0.84] plain=0.570
+grass producers              n=120 area=0.903 [0.81-0.96] plain=0.817
+strip                        n= 60 area=0.750 [0.63-0.85] plain=0.750
+roof users                   n= 26 area=0.725 [0.54-0.90] plain=0.654
+pavement users               n= 51 area=0.391 [0.22-0.64] plain=0.549
+pavement producers           n= 56 area=0.580 [0.40-0.74] plain=0.500
+hard users                   n= 77 area=0.575 [0.42-0.77] plain=0.675
+hard producers, built-up     n= 92 area=0.712 [0.60-0.81] plain=0.533
+hard users away from town    n= 10 area=0.131 [0.00-0.64] plain=0.300
+green/dry usable 63 right 48
+usable share of built-up grass/woody map points 0.46

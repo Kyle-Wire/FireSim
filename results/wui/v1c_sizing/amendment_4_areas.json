@@ -1,0 +1,98 @@
+{
+ "H1 alone": {
+  "class_changed_km2": 4.68,
+  "fuel_code_changed_km2": 4.68,
+  "any_change_km2": 4.68,
+  "any_change_share": 0.0083,
+  "plant_to_hard_built_up_km2": 4.55,
+  "hard_to_plant_built_up_km2": 0.0,
+  "plant_to_hard_elsewhere_km2": 0.13,
+  "hard_to_plant_elsewhere_km2": 0.0,
+  "class_moves_km2": {
+   "Dry short grass / vacant -> Roof": 1.32,
+   "Dry short grass / vacant -> Pavement": 1.11,
+   "Green lawn / turf -> Roof": 0.62,
+   "Green lawn / turf -> Pavement": 0.34,
+   "Woody, unknown height (away from creeks) -> Roof": 0.28,
+   "Trees over lawn / litter -> Roof": 0.26,
+   "Trees over shrubs -> Roof": 0.19,
+   "Trees over lawn / litter -> Pavement": 0.13,
+   "Woody, unknown height (away from creeks) -> Pavement": 0.12,
+   "Pasture / hay -> Roof": 0.07,
+   "Trees over shrubs -> Pavement": 0.07,
+   "Pasture / hay -> Pavement": 0.05,
+   "Tall dry grass -> Roof": 0.03,
+   "Tall dry grass -> Pavement": 0.02
+  }
+ },
+ "H2 alone": {
+  "class_changed_km2": 20.95,
+  "fuel_code_changed_km2": 20.92,
+  "any_change_km2": 20.95,
+  "any_change_share": 0.037,
+  "plant_to_hard_built_up_km2": 8.26,
+  "hard_to_plant_built_up_km2": 4.42,
+  "plant_to_hard_elsewhere_km2": 7.46,
+  "hard_to_plant_elsewhere_km2": 0.82,
+  "class_moves_km2": {
+   "Dry short grass / vacant -> Pavement": 5.45,
+   "Pavement -> Dry short grass / vacant": 2.81,
+   "Forest away from buildings (LANDFIRE timber) -> Pavement": 2.5,
+   "Green lawn / turf -> Pavement": 2.36,
+   "Trees over lawn / litter -> Pavement": 1.54,
+   "Pasture / hay -> Pavement": 1.23,
+   "LANDFIRE code kept (unknown) -> Pavement": 1.05,
+   "Pavement -> Green lawn / turf": 0.76,
+   "Pavement -> Trees over lawn / litter": 0.42,
+   "Trees over shrubs -> Pavement": 0.41,
+   "Tall dry grass -> Pavement": 0.39,
+   "Woody, unknown height (away from creeks) -> Pavement": 0.34,
+   "Pavement -> Pasture / hay": 0.27,
+   "Yard rule (unknown, town) -> Pavement": 0.23
+  }
+ },
+ "H1 and H2": {
+  "class_changed_km2": 22.1,
+  "fuel_code_changed_km2": 22.05,
+  "any_change_km2": 22.1,
+  "any_change_share": 0.0391,
+  "plant_to_hard_built_up_km2": 9.39,
+  "hard_to_plant_built_up_km2": 4.31,
+  "plant_to_hard_elsewhere_km2": 7.57,
+  "hard_to_plant_elsewhere_km2": 0.82,
+  "class_moves_km2": {
+   "Dry short grass / vacant -> Pavement": 5.74,
+   "Pavement -> Dry short grass / vacant": 2.75,
+   "Green lawn / turf -> Pavement": 2.52,
+   "Forest away from buildings (LANDFIRE timber) -> Pavement": 2.5,
+   "Trees over lawn / litter -> Pavement": 1.6,
+   "Pasture / hay -> Pavement": 1.24,
+   "LANDFIRE code kept (unknown) -> Pavement": 1.05,
+   "Pavement -> Green lawn / turf": 0.73,
+   "Trees over shrubs -> Pavement": 0.45,
+   "Pavement -> Trees over lawn / litter": 0.41,
+   "Tall dry grass -> Pavement": 0.4,
+   "Woody, unknown height (away from creeks) -> Pavement": 0.37,
+   "Dry short grass / vacant -> Roof": 0.29,
+   "Pavement -> Pasture / hay": 0.27
+  }
+ },
+ "inputs": {
+  "road_km": {
+   "S1100": 94.4,
+   "S1200": 149.0,
+   "S1400": 1737.3,
+   "S1630": 16.3,
+   "S1640": 1.6,
+   "S1730": 2.9
+  },
+  "road_km2": 16.98,
+  "paved_before_km2": 34.99,
+  "paved_now_km2": 40.61,
+  "above_nlcd_because_of_roads_km2": 5.62,
+  "built_up_km2": 107.4,
+  "built_up_plant_before_km2": 57.62,
+  "built_up_plant_now_km2": 52.54,
+  "fbfm40_30m_changed_km2": 16.19
+ }
+}
