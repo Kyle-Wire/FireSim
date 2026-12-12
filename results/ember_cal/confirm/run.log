@@ -1,0 +1,219 @@
+fatal: not a git repository: /mnt/c/Users/kylew/Desktop/FireSim/wt-cal/C:/Users/kylew/Desktop/FireSim/repo/.git/worktrees/wt-cal
+2026-12-11T21:42:27Z START FireSim/EXP-2026-001 at , out /mnt/c/Users/kylew/Desktop/FireSim/repo/results/ember_cal/confirm
+21:42:27 job 1 of 2 (M5) x=2e-05,150.0,0.2,0.3,20.0
+16:42:29 4f19e80d73 camp_2018 seed 2
+17:00:56 4f19e80d73 camp_2018 seed 3
+   camp_2018 {'score': 2.6238667343839284, 'house_bits': 1.801437665261891, 'jaccard': 0.177570930877963, 'capped': False}
+17:19:33 4f19e80d73 tubbs_2017 seed 2
+17:30:06 4f19e80d73 tubbs_2017 seed 3
+   tubbs_2017 {'score': 0.68349982774123, 'house_bits': 0.68349982774123, 'jaccard': None, 'capped': False}
+17:39:57 4f19e80d73 eaton_2025 seed 2
+18:32:30 4f19e80d73 eaton_2025 seed 3
+   eaton_2025 {'score': 2.4464396044020162, 'house_bits': 1.596138979384911, 'jaccard': 0.1496993749828949, 'capped': False}
+19:17:23 4f19e80d73 palisades_2025 seed 2
+19:30:42 4f19e80d73 palisades_2025 seed 3
+   palisades_2025 {'score': 2.011842635347373, 'house_bits': 1.352185605598049, 'jaccard': 0.34034297025067595, 'capped': False}
+{
+ "x": [
+  2e-05,
+  150.0,
+  0.2,
+  0.3,
+  20.0
+ ],
+ "score": 1.941412200468637,
+ "fires": {
+  "camp_2018": {
+   "score": 2.6238667343839284,
+   "house_bits": 1.801437665261891,
+   "own_rate_bits": 0.9925641309974034,
+   "auc": 0.7089503191820644,
+   "jaccard": 0.177570930877963,
+   "area_ratio": 0.5326440675772472,
+   "outlines": [
+    [
+     3.35,
+     221.7,
+     81.6
+    ],
+    [
+     9.45,
+     285.1,
+     219.8
+    ]
+   ],
+   "burned_km2": 391.2219,
+   "expected_lost": 8803.692299999999,
+   "destroyed": 16493,
+   "n": 29948,
+   "capped": false
+  },
+  "tubbs_2017": {
+   "score": 0.68349982774123,
+   "house_bits": 0.68349982774123,
+   "own_rate_bits": 0.6293227762521323,
+   "auc": 0.7656207325728875,
+   "jaccard": null,
+   "area_ratio": null,
+   "outlines": [],
+   "burned_km2": 174.16845,
+   "expected_lost": 7185.445049999998,
+   "destroyed": 5185,
+   "n": 32832,
+   "capped": false
+  },
+  "eaton_2025": {
+   "score": 2.4464396044020162,
+   "house_bits": 1.596138979384911,
+   "own_rate_bits": 0.595326336442292,
+   "auc": 0.3662172786643203,
+   "jaccard": 0.1496993749828949,
+   "area_ratio": 1.849084876378037,
+   "outlines": [
+    [
+     4.3,
+     8.4,
+     15.5
+    ]
+   ],
+   "burned_km2": 73.8198,
+   "expected_lost": 28801.952649999992,
+   "destroyed": 9419,
+   "n": 65285,
+   "capped": false
+  },
+  "palisades_2025": {
+   "score": 2.011842635347373,
+   "house_bits": 1.352185605598049,
+   "own_rate_bits": 0.7925398387880984,
+   "auc": 0.6327697409331274,
+   "jaccard": 0.34034297025067595,
+   "area_ratio": 1.4111889709802725,
+   "outlines": [
+    [
+     11.51,
+     11.8,
+     16.7
+    ]
+   ],
+   "burned_km2": 25.735049999999998,
+   "expected_lost": 2246.6755,
+   "destroyed": 6845,
+   "n": 28700,
+   "capped": false
+  }
+ },
+ "minutes": 182.6,
+ "model": "a04dff58b6-472371a09d",
+ "runs": "4f19e80d73"
+}
+00:45:06 job 1 done in 10959 s
+00:45:06 job 2 of 2 (pick #17) x=2.7616908307354584e-05,397.1597597456147,0.0626584617687808,0.3,56.4727550485952
+19:45:08 454816f9fc camp_2018 seed 2
+20:12:40 454816f9fc camp_2018 seed 3
+   camp_2018 {'score': 2.2326159371013516, 'house_bits': 1.4472063709094842, 'jaccard': 0.21459043380813253, 'capped': False}
+20:39:29 454816f9fc tubbs_2017 seed 2
+20:50:10 454816f9fc tubbs_2017 seed 3
+   tubbs_2017 {'score': 0.7415357121287132, 'house_bits': 0.7415357121287132, 'jaccard': None, 'capped': False}
+21:00:53 454816f9fc eaton_2025 seed 2
+21:57:36 454816f9fc eaton_2025 seed 3
+   eaton_2025 {'score': 2.290022920190423, 'house_bits': 1.4135882239493864, 'jaccard': 0.12356530375896349, 'capped': False}
+22:20:47 454816f9fc palisades_2025 seed 2
+22:24:07 454816f9fc palisades_2025 seed 3
+   palisades_2025 {'score': 1.7641251425755384, 'house_bits': 1.115825291807431, 'jaccard': 0.3517001492318925, 'capped': False}
+{
+ "x": [
+  2.7616908307354584e-05,
+  397.1597597456147,
+  0.0626584617687808,
+  0.3,
+  56.4727550485952
+ ],
+ "score": 1.7570749279990068,
+ "fires": {
+  "camp_2018": {
+   "score": 2.2326159371013516,
+   "house_bits": 1.4472063709094842,
+   "own_rate_bits": 0.9925641309974034,
+   "auc": 0.7245315969436084,
+   "jaccard": 0.21459043380813253,
+   "area_ratio": 0.7948690756951676,
+   "outlines": [
+    [
+     3.35,
+     221.7,
+     114.9
+    ],
+    [
+     9.45,
+     285.1,
+     347.6
+    ]
+   ],
+   "burned_km2": 603.486,
+   "expected_lost": 10395.9479,
+   "destroyed": 16493,
+   "n": 29948,
+   "capped": false
+  },
+  "tubbs_2017": {
+   "score": 0.7415357121287132,
+   "house_bits": 0.7415357121287132,
+   "own_rate_bits": 0.6293227762521323,
+   "auc": 0.7563468656141892,
+   "jaccard": null,
+   "area_ratio": null,
+   "outlines": [],
+   "burned_km2": 199.7919,
+   "expected_lost": 10091.525149999998,
+   "destroyed": 5185,
+   "n": 32832,
+   "capped": false
+  },
+  "eaton_2025": {
+   "score": 2.290022920190423,
+   "house_bits": 1.4135882239493864,
+   "own_rate_bits": 0.595326336442292,
+   "auc": 0.4818774887858909,
+   "jaccard": 0.12356530375896349,
+   "area_ratio": 2.085625602055014,
+   "outlines": [
+    [
+     4.3,
+     8.4,
+     17.5
+    ]
+   ],
+   "burned_km2": 162.6606,
+   "expected_lost": 36520.04849999999,
+   "destroyed": 9419,
+   "n": 65285,
+   "capped": false
+  },
+  "palisades_2025": {
+   "score": 1.7641251425755384,
+   "house_bits": 1.115825291807431,
+   "own_rate_bits": 0.7925398387880984,
+   "auc": 0.7013586526109481,
+   "jaccard": 0.3517001492318925,
+   "area_ratio": 1.3547871124990478,
+   "outlines": [
+    [
+     11.51,
+     11.8,
+     16.0
+    ]
+   ],
+   "burned_km2": 24.8922,
+   "expected_lost": 3282.0688999999998,
+   "destroyed": 6845,
+   "n": 28700,
+   "capped": false
+  }
+ },
+ "minutes": 162.6,
+ "model": "a04dff58b6-472371a09d",
+ "runs": "454816f9fc"
+}
+03:27:42 job 2 done in 9756 s
+03:27:42 ALL_DONE rc=0
