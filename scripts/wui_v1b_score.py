@@ -79,12 +79,12 @@ def plot(M, R):
     a.set_xticks(range(7), [NAME[c].replace(" / ", " /\n") for c in C], fontsize=10.5); a.set_yticks(range(8), [NAME[c].replace("Woody / shrub", "Shrub") for c in C + ["B"]], fontsize=11)
     a.set_xlabel("What the map says", fontsize=12, labelpad=8); a.set_ylabel("What the July 2020 photo shows (blind label)", fontsize=12); a.set_xticks(np.arange(-.5, 7), minor=True); a.set_yticks(np.arange(-.5, 8), minor=True)
     a.grid(which="minor", color="#fcfcfb", lw=2); a.tick_params(which="both", length=0); [s.set_visible(False) for s in a.spines.values()]; a.set_title("Points in each pair (darker = larger share of that map class)", fontsize=11.5, loc="left")
-    b = f.add_axes([0.73, 0.13, 0.22, 0.7]); P = R["pass_line"][::-1]
+    b = f.add_axes([0.73, 0.13, 0.17, 0.7]); P = R["pass_line"][::-1]
     for i, x in enumerate(P):
         v = x["area_weighted"]; b.plot(x["ci95"], [i, i], color="#b5b3ab", lw=2, solid_capstyle="round", zorder=1); b.plot([x["need"]] * 2, [i - .3, i + .3], color="#0b0b0b", lw=2, zorder=2)
-        b.plot(v, i, "o", ms=10, mfc="#2a78d6" if x["passes"] else "#fcfcfb", mec="#2a78d6", mew=2, zorder=3); b.text(1.03, i, f"{v:.2f} " + ("void" if x["void"] else "pass" if x["passes"] else "FAIL"), va="center", fontsize=11, weight="normal" if x["passes"] else "bold")
+        b.plot(v, i, "o", ms=10, mfc="#2a78d6" if x["passes"] else "#fcfcfb", mec="#2a78d6", mew=2, zorder=3); b.text(1.03, i, f"{v:.3f} " + ("void" if x["void"] else "pass" if x["passes"] else "FAIL"), va="center", fontsize=11, weight="normal" if x["passes"] else "bold")
     b.set_yticks(range(len(P)), [f"{x['check']}\n({x['points']} points)" for x in P], fontsize=10.5); b.set_xlim(0, 1); b.set_ylim(-.6, len(P) - .4); b.tick_params(length=0); [b.spines[k].set_visible(False) for k in ("top", "right", "left")]; b.grid(axis="x", color="#e8e6df", lw=.8); b.set_axisbelow(True)
-    b.set_title("Share right by area. Black tick = needed, grey = 95% range", fontsize=11.5, loc="left", x=-0.75)
+    b.set_title("Share right by area. Black tick = needed, grey = 95% range", fontsize=11.5, loc="left", x=-0.95)
     f.suptitle(f"Almeda fuel map, second blind label check: {R['verdict']} ({sum(x['passes'] for x in P)} of {len(P)} checks pass)", fontsize=16, weight="bold", x=0.02, ha="left", y=0.955); f.savefig(os.path.join(V, "confusion.png")); plt.close(f)
 
 

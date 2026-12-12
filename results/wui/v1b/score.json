@@ -1,0 +1,760 @@
+{
+ "experiment": "EXP-2026-008",
+ "map_commit": "978325d",
+ "key_sha256": "28b4a477bb072ec397258ac936fb8e641cef5535a0089cb1210e44b86ef3d374",
+ "labels_sha256": "54db3a46bc0df3d821c55ecfa673834291b81d84135bf3329ca3c6efd0e7ee41",
+ "verdict": "FAIL",
+ "pass_line": [
+  {
+   "check": "overall, trees and shrub merged",
+   "need": 0.75,
+   "points": 376,
+   "right": 235,
+   "area_weighted": 0.819,
+   "ci95": [
+    0.769,
+    0.863
+   ],
+   "plain": 0.625,
+   "void": false,
+   "passes": true,
+   "plain_count_agrees": false
+  },
+  {
+   "check": "woody group users",
+   "need": 0.6,
+   "points": 55,
+   "right": 33,
+   "area_weighted": 0.598,
+   "ci95": [
+    0.454,
+    0.738
+   ],
+   "plain": 0.6,
+   "void": false,
+   "passes": false,
+   "plain_count_agrees": false
+  },
+  {
+   "check": "grass/turf users",
+   "need": 0.6,
+   "points": 167,
+   "right": 83,
+   "area_weighted": 0.702,
+   "ci95": [
+    0.573,
+    0.815
+   ],
+   "plain": 0.497,
+   "void": false,
+   "passes": true,
+   "plain_count_agrees": false
+  },
+  {
+   "check": "grass/turf producers",
+   "need": 0.6,
+   "points": 107,
+   "right": 83,
+   "area_weighted": 0.897,
+   "ci95": [
+    0.854,
+    0.933
+   ],
+   "plain": 0.776,
+   "void": false,
+   "passes": true,
+   "plain_count_agrees": true
+  },
+  {
+   "check": "orchard users",
+   "need": 0.6,
+   "points": 22,
+   "right": 8,
+   "area_weighted": 0.379,
+   "ci95": [
+    0.189,
+    0.571
+   ],
+   "plain": 0.364,
+   "void": false,
+   "passes": false,
+   "plain_count_agrees": true
+  },
+  {
+   "check": "orchard producers",
+   "need": 0.6,
+   "points": 12,
+   "right": 8,
+   "area_weighted": 0.482,
+   "ci95": [
+    0.207,
+    0.955
+   ],
+   "plain": 0.667,
+   "void": false,
+   "passes": false,
+   "plain_count_agrees": false
+  },
+  {
+   "check": "green/dry, built-up grass and woody",
+   "need": 0.7,
+   "points": 66,
+   "right": 51,
+   "area_weighted": 0.782,
+   "ci95": [
+    0.677,
+    0.881
+   ],
+   "plain": 0.773,
+   "void": false,
+   "passes": true,
+   "plain_count_agrees": true
+  },
+  {
+   "check": "Bear Creek strip, merged",
+   "need": 0.7,
+   "points": 60,
+   "right": 45,
+   "area_weighted": 0.75,
+   "ci95": [
+    0.633,
+    0.85
+   ],
+   "plain": 0.75,
+   "void": false,
+   "passes": true,
+   "plain_count_agrees": true
+  }
+ ],
+ "cant_tell": 1,
+ "overall_7_class": {
+  "points": 376,
+  "right": 211,
+  "area_weighted": 0.779,
+  "ci95": [
+   0.719,
+   0.834
+  ],
+  "plain": 0.561
+ },
+ "photo_shrub_producers": {
+  "points": 20,
+  "right": 12,
+  "area_weighted": 0.275,
+  "ci95": [
+   0.116,
+   0.787
+  ],
+  "plain": 0.6
+ },
+ "per_class_7": {
+  "Roof": {
+   "users": {
+    "points": 25,
+    "right": 16,
+    "area_weighted": 0.722,
+    "ci95": [
+     0.539,
+     0.903
+    ],
+    "plain": 0.64
+   },
+   "producers": {
+    "points": 40,
+    "right": 16,
+    "area_weighted": 0.698,
+    "ci95": [
+     0.58,
+     0.805
+    ],
+    "plain": 0.4
+   }
+  },
+  "Pavement": {
+   "users": {
+    "points": 30,
+    "right": 19,
+    "area_weighted": 0.594,
+    "ci95": [
+     0.372,
+     0.776
+    ],
+    "plain": 0.633
+   },
+   "producers": {
+    "points": 56,
+    "right": 19,
+    "area_weighted": 0.601,
+    "ci95": [
+     0.468,
+     0.709
+    ],
+    "plain": 0.339
+   }
+  },
+  "Water": {
+   "users": {
+    "points": 9,
+    "right": 9,
+    "area_weighted": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "plain": 1.0
+   },
+   "producers": {
+    "points": 11,
+    "right": 9,
+    "area_weighted": 0.694,
+    "ci95": [
+     0.475,
+     1.0
+    ],
+    "plain": 0.818
+   }
+  },
+  "Trees": {
+   "users": {
+    "points": 68,
+    "right": 64,
+    "area_weighted": 0.944,
+    "ci95": [
+     0.862,
+     1.0
+    ],
+    "plain": 0.941
+   },
+   "producers": {
+    "points": 112,
+    "right": 64,
+    "area_weighted": 0.887,
+    "ci95": [
+     0.831,
+     0.935
+    ],
+    "plain": 0.571
+   }
+  },
+  "Woody / shrub": {
+   "users": {
+    "points": 55,
+    "right": 12,
+    "area_weighted": 0.271,
+    "ci95": [
+     0.144,
+     0.404
+    ],
+    "plain": 0.218
+   },
+   "producers": {
+    "points": 20,
+    "right": 12,
+    "area_weighted": 0.275,
+    "ci95": [
+     0.116,
+     0.787
+    ],
+    "plain": 0.6
+   }
+  },
+  "Grass / turf": {
+   "users": {
+    "points": 167,
+    "right": 83,
+    "area_weighted": 0.702,
+    "ci95": [
+     0.573,
+     0.815
+    ],
+    "plain": 0.497
+   },
+   "producers": {
+    "points": 107,
+    "right": 83,
+    "area_weighted": 0.897,
+    "ci95": [
+     0.854,
+     0.933
+    ],
+    "plain": 0.776
+   }
+  },
+  "Orchard / vineyard": {
+   "users": {
+    "points": 22,
+    "right": 8,
+    "area_weighted": 0.379,
+    "ci95": [
+     0.189,
+     0.571
+    ],
+    "plain": 0.364
+   },
+   "producers": {
+    "points": 12,
+    "right": 8,
+    "area_weighted": 0.482,
+    "ci95": [
+     0.207,
+     0.955
+    ],
+    "plain": 0.667
+   }
+  }
+ },
+ "town_grass": {
+  "users": {
+   "points": 129,
+   "right": 57,
+   "area_weighted": 0.445,
+   "ci95": [
+    0.356,
+    0.528
+   ],
+   "plain": 0.442
+  },
+  "photo": {
+   "B": 7,
+   "G": 57,
+   "O": 1,
+   "P": 30,
+   "R": 19,
+   "S": 2,
+   "T": 12,
+   "W": 1
+  },
+  "pavement": {
+   "points": 129,
+   "right": 30,
+   "area_weighted": 0.234,
+   "ci95": [
+    0.166,
+    0.308
+   ],
+   "plain": 0.233
+  }
+ },
+ "lidar": {
+  "with_lidar": {
+   "points": 343,
+   "right": 204,
+   "area_weighted": 0.745,
+   "ci95": [
+    0.668,
+    0.81
+   ],
+   "plain": 0.595
+  },
+  "without_lidar": {
+   "points": 33,
+   "right": 31,
+   "area_weighted": 0.999,
+   "ci95": [
+    0.998,
+    1.0
+   ],
+   "plain": 0.939
+  }
+ },
+ "built_up": {
+  "points": 208,
+  "right": 108,
+  "area_weighted": 0.575,
+  "ci95": [
+   0.486,
+   0.658
+  ],
+  "plain": 0.519
+ },
+ "not_built_up": {
+  "points": 168,
+  "right": 127,
+  "area_weighted": 0.874,
+  "ci95": [
+   0.818,
+   0.926
+  ],
+  "plain": 0.756
+ },
+ "strip": {
+  "seven_class": {
+   "points": 60,
+   "right": 40,
+   "area_weighted": 0.667,
+   "ci95": [
+    0.55,
+    0.783
+   ],
+   "plain": 0.667
+  },
+  "by_map_class": {
+   "Creekside shrub thicket": {
+    "points": 7,
+    "photo": {
+     "G": 2,
+     "S": 1,
+     "T": 4
+    }
+   },
+   "Dry short grass / vacant": {
+    "points": 7,
+    "photo": {
+     "B": 2,
+     "G": 3,
+     "T": 2
+    }
+   },
+   "Forest away from buildings (LANDFIRE timber)": {
+    "points": 4,
+    "photo": {
+     "T": 4
+    }
+   },
+   "Green lawn / turf": {
+    "points": 1,
+    "photo": {
+     "T": 1
+    }
+   },
+   "Orchard / vineyard": {
+    "points": 1,
+    "photo": {
+     "T": 1
+    }
+   },
+   "Pavement": {
+    "points": 8,
+    "photo": {
+     "B": 1,
+     "P": 6,
+     "T": 1
+    }
+   },
+   "Roof": {
+    "points": 3,
+    "photo": {
+     "P": 2,
+     "T": 1
+    }
+   },
+   "Tall dry grass": {
+    "points": 1,
+    "photo": {
+     "S": 1
+    }
+   },
+   "Trees over lawn / litter": {
+    "points": 4,
+    "photo": {
+     "R": 1,
+     "T": 3
+    }
+   },
+   "Trees over shrubs": {
+    "points": 24,
+    "photo": {
+     "S": 1,
+     "T": 23
+    }
+   }
+  }
+ },
+ "green_dry": {
+  "photo_green_map_dry": 6,
+  "photo_dry_map_green": 9,
+  "both_green": 14,
+  "both_dry": 37
+ },
+ "by_fine_map_class": {
+  "Creekside shrub thicket": {
+   "points": 10,
+   "photo": {
+    "G": 3,
+    "S": 2,
+    "T": 5
+   }
+  },
+  "Dry short grass / vacant": {
+   "points": 77,
+   "photo": {
+    "B": 6,
+    "G": 38,
+    "O": 1,
+    "P": 20,
+    "R": 10,
+    "T": 2
+   }
+  },
+  "Forest away from buildings (LANDFIRE timber)": {
+   "points": 33,
+   "photo": {
+    "S": 1,
+    "T": 32
+   }
+  },
+  "Green lawn / turf": {
+   "points": 55,
+   "photo": {
+    "B": 2,
+    "G": 19,
+    "O": 1,
+    "P": 10,
+    "R": 8,
+    "S": 2,
+    "T": 12,
+    "W": 1
+   }
+  },
+  "Orchard / vineyard": {
+   "points": 22,
+   "photo": {
+    "G": 9,
+    "O": 8,
+    "R": 1,
+    "T": 4
+   }
+  },
+  "Pasture / hay": {
+   "points": 27,
+   "photo": {
+    "B": 4,
+    "G": 19,
+    "R": 1,
+    "T": 3
+   }
+  },
+  "Pavement": {
+   "points": 30,
+   "photo": {
+    "B": 5,
+    "G": 2,
+    "P": 19,
+    "R": 1,
+    "T": 3
+   }
+  },
+  "Roof": {
+   "points": 25,
+   "photo": {
+    "P": 4,
+    "R": 16,
+    "S": 2,
+    "T": 3
+   }
+  },
+  "Tall dry grass": {
+   "points": 8,
+   "photo": {
+    "G": 7,
+    "S": 1
+   }
+  },
+  "Trees over lawn / litter": {
+   "points": 7,
+   "photo": {
+    "R": 1,
+    "T": 6
+   }
+  },
+  "Trees over shrubs": {
+   "points": 28,
+   "photo": {
+    "S": 2,
+    "T": 26
+   }
+  },
+  "Water": {
+   "points": 9,
+   "photo": {
+    "W": 9
+   }
+  },
+  "Woody, unknown height (away from creeks)": {
+   "points": 45,
+   "photo": {
+    "B": 1,
+    "G": 10,
+    "O": 2,
+    "P": 3,
+    "R": 2,
+    "S": 10,
+    "T": 16,
+    "W": 1
+   }
+  }
+ },
+ "unknown": {
+  "LANDFIRE code kept (unknown)": {
+   "G": 3,
+   "S": 2,
+   "T": 3
+  },
+  "Yard rule (unknown, town)": {
+   "G": 1,
+   "R": 1,
+   "T": 3
+  }
+ },
+ "confusion": {
+  "rows": "photo label, then B",
+  "columns": "map",
+  "order": [
+   "R",
+   "P",
+   "W",
+   "T",
+   "S",
+   "G",
+   "O"
+  ],
+  "counts": [
+   [
+    16.0,
+    1.0,
+    0.0,
+    1.0,
+    2.0,
+    19.0,
+    1.0
+   ],
+   [
+    4.0,
+    19.0,
+    0.0,
+    0.0,
+    3.0,
+    30.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    9.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0
+   ],
+   [
+    3.0,
+    3.0,
+    0.0,
+    64.0,
+    21.0,
+    17.0,
+    4.0
+   ],
+   [
+    2.0,
+    0.0,
+    0.0,
+    3.0,
+    12.0,
+    3.0,
+    0.0
+   ],
+   [
+    0.0,
+    2.0,
+    0.0,
+    0.0,
+    13.0,
+    83.0,
+    9.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    2.0,
+    8.0
+   ],
+   [
+    0.0,
+    5.0,
+    0.0,
+    0.0,
+    1.0,
+    12.0,
+    0.0
+   ]
+  ],
+  "km2": [
+   [
+    18.48,
+    1.32,
+    0.0,
+    0.06,
+    0.56,
+    5.31,
+    0.73
+   ],
+   [
+    2.43,
+    17.54,
+    0.0,
+    0.0,
+    0.84,
+    8.38,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.27,
+    0.0,
+    0.28,
+    0.28,
+    0.0
+   ],
+   [
+    2.37,
+    2.7,
+    0.0,
+    217.83,
+    7.18,
+    13.25,
+    2.26
+   ],
+   [
+    2.31,
+    0.0,
+    0.0,
+    12.77,
+    5.94,
+    0.62,
+    0.0
+   ],
+   [
+    0.0,
+    2.64,
+    0.0,
+    0.0,
+    5.38,
+    127.77,
+    6.6
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.18,
+    5.13,
+    5.87
+   ],
+   [
+    0.0,
+    5.35,
+    0.0,
+    0.0,
+    0.59,
+    21.22,
+    0.0
+   ]
+  ]
+ }
+}
