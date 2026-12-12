@@ -1,6 +1,6 @@
 # EXP-2026-007 blind labels
 
-- Labeller: cloud Claude session (thread "Improve the fire model under the new standard"), 2026-12-12 ~17:10-17:40Z.
+- Labeller: cloud Claude session (thread "Improve the fire model under the new standard"), 2026-12-12, about 16:35-16:55Z (the commit a3a718b at 16:55Z is the record; an earlier version of this line gave a wrong time).
 - Method: the chips were viewed in contact sheets of 20, with ids only. The labeller never saw the key, any coordinates, map classes or fire data.
   The labeller had seen the whole-map PNG (chart 53) before the draw; see A1.
 - Cover codes:

@@ -47,3 +47,28 @@ Amendment A1 (2026-12-12 ~17:05Z, written after the chips were drawn and before 
 - "Built-up" for the green/dry check means NLCD 22-24, as flagged in the key.
 - Chips with no usable photo over the centre cell (25815 and 46631, at the photo edge) are labelled "can't tell" and left out, not replaced. Other unclear chips are also labelled "can't tell". The count is reported, and if it exceeds 10 % the test is void.
 - Labeller note: the cloud labeller saw the whole-map PNG (chart 53) before the draw. It does not know any point's location, and the chips carry no coordinates.
+
+Time correction (appended 2026-12-12 17:00Z, wording above unchanged): A1 says "~17:05Z", and LABELS-README says the labels were made at 17:10-17:40Z. Both times were wrong guesses by the labeller. The commit times are what count: A1 at 1dc258c (16:54Z), labels at a3a718b (16:55Z, labelled ~16:35-16:55Z), scoring script at 81bf30d (16:56Z), key opened and scored at 8ccd2e2 (16:57Z). The order (amendment, labels, script, key) holds.
+
+### Result (2026-12-12, FireSim 8ccd2e2; map 7524c01; key sha 41dd944e..., labels sha 292b3f10...)
+**FAIL.** The map goes back to the class rules, and no fire runs on it.
+- Overall agreement passes: 0.805 by area (95 % range 0.76-0.85), 0.752 by plain count, on 246 points.
+- Grass/turf passes: users 0.75, producers 0.90 (by area).
+- Shrub fails: users 0.125 (3 of 24), producers 0.22 by area (3 of 7).
+  11 of the 24 map-shrub points are trees in the photo. The 2009 lidar may be too old (11 years of growth); that is untested.
+- Green/dry in built-up cells fails: 0.24 (3 of 12).
+  8 of the 9 misses are green in the photo but not flagged green on the map. "Trees over shrubs" never carries the flag by rule (3 misses).
+- Other classes, users / producers by area: roof 0.88 / 0.76, pavement 0.73 / 0.59, water 1.00 / 0.23 (2 heavily weighted misses), trees 0.96 / 0.88, orchard 0.52 / 0.68.
+  9 of the 25 orchard points are grass.
+- Built-up cells alone: 0.63 (70 points). With lidar 0.74, without 0.92 (mostly easy hill forest).
+- Prediction check:
+  - Overall 0.70-0.80: right (0.805, at the edge).
+  - Roof, pavement and water at 0.85+: wrong for pavement, and for water producers.
+  - Shrub worst at 0.55-0.65: right that it is worst, but far lower.
+  - Yard worry of 25-40 % green: untested (only 5 built-up dry-grass points were drawn).
+  - No-lidar about 0.1 lower: wrong sign (a confound).
+- Limits:
+  - No point fell in the 50 m Bear Creek strip.
+  - Green/dry rests on 12 points and shrub producers on 7.
+  - These 300 labels are now spent as a test: they may guide a rule fix, but never score it.
+- Next: a dated rule amendment for shrub and green (first principles, written before new labels), then a new blind label set with fixed quotas for the Bear Creek strip and built-up yards (EXP-2026-008).
