@@ -38,7 +38,7 @@
   "forest_with_landfire_timber_km2": 155.5,
   "forest_where_landfire_has_no_timber_km2": 10.5,
   "trees_over_shrubs_not_developed_km2": 20.52,
-  "fuel_code_changed_km2": 183.43
+  "fuel_code_changed_km2": 201.0
  },
  "amendment_3": {
   "R1 alone": {
@@ -48,7 +48,7 @@
    "any_change_km2": 8.57,
    "any_change_share": 0.0151,
    "class_moves_km2": {
-    "Shrub / hedge away from creeks -> Trees over shrubs": 2.92,
+    "Woody, unknown height (away from creeks) -> Trees over shrubs": 2.92,
     "Green lawn / turf -> Forest away from buildings (LANDFIRE timber)": 1.69,
     "Green lawn / turf -> Trees over lawn / litter": 1.25,
     "Dry short grass / vacant -> Trees over lawn / litter": 0.89,
@@ -94,7 +94,36 @@
    "class_moves_km2": {
     "Dry short grass / vacant -> Green lawn / turf": 11.14,
     "Orchard / vineyard -> Dry short grass / vacant": 5.94,
-    "Shrub / hedge away from creeks -> Trees over shrubs": 2.92,
+    "Woody, unknown height (away from creeks) -> Trees over shrubs": 2.92,
+    "Orchard / vineyard -> Green lawn / turf": 2.64,
+    "Green lawn / turf -> Forest away from buildings (LANDFIRE timber)": 1.69,
+    "Green lawn / turf -> Trees over lawn / litter": 1.25,
+    "Tall dry grass -> Green lawn / turf": 1.08,
+    "Dry short grass / vacant -> Trees over lawn / litter": 0.89,
+    "Dry short grass / vacant -> Forest away from buildings (LANDFIRE timber)": 0.77,
+    "Creekside shrub thicket -> Trees over shrubs": 0.61,
+    "Tall dry grass -> Forest away from buildings (LANDFIRE timber)": 0.28,
+    "Orchard / vineyard -> LANDFIRE code kept (unknown)": 0.24
+   }
+  },
+  "WOODY fuel alone": {
+   "class_changed_km2": 0.0,
+   "fuel_code_changed_km2": 20.49,
+   "green_changed_km2": 0.0,
+   "any_change_km2": 20.49,
+   "any_change_share": 0.0362,
+   "class_moves_km2": {}
+  },
+  "R1-R3 and WOODY": {
+   "class_changed_km2": 29.84,
+   "fuel_code_changed_km2": 48.4,
+   "green_changed_km2": 26.92,
+   "any_change_km2": 54.54,
+   "any_change_share": 0.0964,
+   "class_moves_km2": {
+    "Dry short grass / vacant -> Green lawn / turf": 11.14,
+    "Orchard / vineyard -> Dry short grass / vacant": 5.94,
+    "Woody, unknown height (away from creeks) -> Trees over shrubs": 2.92,
     "Orchard / vineyard -> Green lawn / turf": 2.64,
     "Green lawn / turf -> Forest away from buildings (LANDFIRE timber)": 1.69,
     "Green lawn / turf -> Trees over lawn / litter": 1.25,
@@ -142,7 +171,7 @@
    "km2": 12.08,
    "share": 0.0213
   },
-  "Shrub / hedge away from creeks": {
+  "Woody, unknown height (away from creeks)": {
    "km2": 17.57,
    "share": 0.0311
   },
@@ -204,7 +233,7 @@
    "km2": 0.04,
    "share": 0.0122
   },
-  "Shrub / hedge away from creeks": {
+  "Woody, unknown height (away from creeks)": {
    "km2": 0.0,
    "share": 0.0
   },
@@ -255,7 +284,7 @@
  "fbfm40_30m_km2": {
   "91": {
    "landfire": 93.74,
-   "ours": 58.44
+   "ours": 57.71
   },
   "93": {
    "landfire": 3.88,
@@ -271,15 +300,15 @@
   },
   "101": {
    "landfire": 8.99,
-   "ours": 88.09
+   "ours": 87.16
   },
   "102": {
    "landfire": 140.54,
-   "ours": 115.51
+   "ours": 114.62
   },
   "104": {
    "landfire": 0.0,
-   "ours": 11.89
+   "ours": 11.56
   },
   "121": {
    "landfire": 6.88,
@@ -295,19 +324,19 @@
   },
   "142": {
    "landfire": 0.03,
-   "ours": 0.21
+   "ours": 0.01
   },
   "145": {
    "landfire": 0.24,
-   "ours": 15.03
+   "ours": 0.16
   },
   "147": {
    "landfire": 0.62,
-   "ours": 2.39
+   "ours": 2.37
   },
   "161": {
    "landfire": 1.09,
-   "ours": 45.15
+   "ours": 44.59
   },
   "162": {
    "landfire": 0.94,
@@ -315,7 +344,7 @@
   },
   "165": {
    "landfire": 157.52,
-   "ours": 160.95
+   "ours": 179.65
   },
   "181": {
    "landfire": 0.05,
@@ -323,7 +352,7 @@
   },
   "182": {
    "landfire": 5.4,
-   "ours": 0.53
+   "ours": 0.52
   },
   "183": {
    "landfire": 10.02,
@@ -339,7 +368,7 @@
   },
   "186": {
    "landfire": 49.09,
-   "ours": 20.65
+   "ours": 20.49
   },
   "187": {
    "landfire": 0.84,
@@ -347,21 +376,21 @@
   },
   "188": {
    "landfire": 9.6,
-   "ours": 3.61
+   "ours": 3.6
   },
   "189": {
    "landfire": 21.51,
-   "ours": 16.65
+   "ours": 16.63
   }
  },
  "burnable_share": {
   "landfire": 0.8218,
   "ours_10m": 0.899,
-  "ours_30m": 0.8934,
+  "ours_30m": 0.8946,
   "bear_creek_50m": {
    "landfire": 0.7086,
    "ours_10m": 0.8203,
-   "ours_30m": 0.811
+   "ours_30m": 0.8111
   }
  },
  "thicket_green_wet_share": 0.1331,
