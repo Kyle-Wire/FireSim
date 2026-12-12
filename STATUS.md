@@ -4,7 +4,7 @@ Last Updated: 11 Dec 2026 (standard put in place; fire is the one model Kyle lef
 this file current)
 Current Champion Commit: M5 on `claude/project-thread-duioh2` (tip 10c464f; FireSim 0.1.0)
 Current Model Version: 0.1.0
-Active Experiment: FireSim/EXP-2026-001 EC-R1 confirmation on seeds 2-3 (CPU, THE-COW, pinned worktree 7aec255; search finished 18/18 at 20:02Z 11 Dec)
+Active Experiment: none (EXP-2026-006 finished 12 Dec 06:54Z: FAIL, #17 not kept)
 Current Development Priority: (EXP-002/003: ranking inside the burned area, and no house-rule lead on open layers) Kyle's levers #1-3 (town fuel map, ember tuning, valley wind), then the A42 exam only when a candidate is ready
 
 Rules: `MODEL_SPECIFIC_RULES.md`, `README.md`, `docs/FAST-LOOP.md`, climate-home-inspection `docs/standards/MODEL-DEV-STANDARD.md`.
@@ -47,11 +47,12 @@ check rule fixed, not run; licences: 2009 DOGAMI lidar licence unnamed, ODbL foo
 
 | ID | Hypothesis | Stage | Owner | Status |
 |---|---|---|---|---|
-| EXP-2026-001 (EC-R1) | tuning ember generation, distance and fan on 4 tune fires beats M5 by ≥ 0.09 without worse area | T4 (CPU search) | fire standard thread | PASS on seeds 2-3: #17 1.757 vs M5 1.941 (by 0.184, line 0.045), area better; brands/d_med near upper bounds; fast-loop row waits on Kyle's yes |
+| EXP-2026-001 (EC-R1) | tuning ember generation, distance and fan on 4 tune fires beats M5 by ≥ 0.09 without worse area | T4 (CPU search) | fire standard thread | PASS on seeds 2-3: #17 1.757 vs M5 1.941 (by 0.184, line 0.045), area better; brands/d_med near upper bounds; fast-loop row = EXP-2026-006 |
 | EXP-2026-002 | house error on over-spread fires is mostly reach (outside the real perimeter), not ranking | T0 (saved runs) | fire standard thread | done: ranking first (Almeda, Palisades); Eaton is reach, its over-burn after 17 h (H3) |
 | EXP-2026-003 | a reading not in the house rule ranks inside-perimeter loss at AUC >= 0.65 | T0 (saved runs) | fire standard thread | done: no lead (best density 0.601); H4 dropped, house rule waits for the town fuel map |
 | EXP-2026-004 | Eaton's late over-burn is under light wind (no stop, H3) or strong wind (H2) | T0 (saved runs + HRRR) | fire standard thread | done: neither (38 % <5 m/s, 8 % >=10); late burn is moderate wind in very dry air, mostly before M5's hold rule starts (56 h) |
 | EXP-2026-005 | M5's wind-event end (held-edge start) comes too late | T0 (saved runs + HRRR + stations) | fire standard thread | done: no lead (Eaton alone: a second weak HRRR bump holds its cut at 56 h; a >=6h form gives 22 h and covers 80 % of its late over-burn; Almeda, Palisades unchanged) |
+| EXP-2026-006 | #17 holds on the fast-loop fires (one-line rule, ET amendment) | T3 (CPU, 12 seeds) | fire standard thread | done: FAIL. Almeda AUC +0.002; Marshall bits +0.184 worse (area x1.37); ET better (bits -0.271, area 0.45->0.60); Almeda area x2.04. M5 stays |
 
 ## 6. Approved Experiment Queue
 
