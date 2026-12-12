@@ -1,0 +1,17 @@
+class,km2,share,share_within_50m_of_bear_creek,km2_rules_as_first_written,km2_without_lidar,km2_green_no_ember_catch,km2_green_rules_as_first_written
+Roof,25.62,0.0453,0.0493,25.62,4.24,0.0,0.0
+Pavement,29.56,0.0523,0.13,29.56,1.35,0.0,0.0
+Water,1.32,0.0023,0.0004,1.32,0.28,0.0,0.0
+Green lawn / turf,21.36,0.0378,0.0964,21.36,0.0,21.36,21.36
+Dry short grass / vacant,69.0,0.122,0.1147,69.0,0.0,0.0,0.0
+Tall dry grass,13.36,0.0236,0.0178,13.36,0.0,0.0,0.0
+Shrub / hedge away from creeks,20.49,0.0362,0.0,20.49,0.0,6.71,6.71
+Creekside shrub thicket,3.05,0.0054,0.1531,3.05,0.0,0.64,0.64
+Trees over shrubs,29.11,0.0515,0.2573,29.11,0.0,0.0,0.0
+Trees over lawn / litter,38.53,0.0681,0.0633,196.53,15.62,26.72,161.98
+Orchard / vineyard,24.6,0.0435,0.0279,24.6,0.45,10.95,10.95
+Pasture / hay,78.05,0.138,0.0403,78.05,0.0,13.56,13.56
+"Yard rule (unknown, town)",1.78,0.0032,0.0,1.78,1.78,0.0,0.0
+LANDFIRE code kept (unknown),51.94,0.0918,0.0,51.94,51.94,0.0,0.0
+Forest away from buildings (LANDFIRE timber),158.0,0.2793,0.0496,0.0,131.0,0.0,0.0
+TOTAL,565.78,1.0,,565.78,206.66,79.94,215.19

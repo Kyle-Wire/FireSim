@@ -240,8 +240,13 @@ def step_classes(A):
                naip_bare_cut=round(float(N["cut"]), 4), naip_paved_median=round(float(N["paved_median"]), 4), naip_grass_median=round(float(N["grass_median"]), 4))
     o = os.path.join(REPO, "results", "wui"); os.makedirs(o, exist_ok=True); json.dump(res, open(os.path.join(o, "almeda_2020_stats.json"), "w"), indent=1)
     with open(os.path.join(o, "almeda_2020_class_table.csv"), "w", newline="") as f:
-        w = csv.writer(f); w.writerow(["class", "km2", "share", "share_within_50m_of_bear_creek"])
-        for k in res["classes_whole_area"]: w.writerow([k, res["classes_whole_area"][k]["km2"], res["classes_whole_area"][k]["share"], res["classes_within_50m_of_bear_creek"][k]["share"]])
+        w = csv.writer(f); w.writerow(["class", "km2", "share", "share_within_50m_of_bear_creek", "km2_rules_as_first_written", "km2_without_lidar", "km2_green_no_ember_catch", "km2_green_rules_as_first_written"])
+        inv = {v: k for k, v in W.NAMES.items()}; kk = [inv[n] for n in res["classes_whole_area"]]; kk += [k for k in W.NAMES if k not in kk and ((s_cls == k) & i).any()]
+        for k in kk:
+            n = W.NAMES[k]; c_ = cls == k; z = dict(km2=0.0, share=0.0)
+            w.writerow([n, res["classes_whole_area"].get(n, z)["km2"], res["classes_whole_area"].get(n, z)["share"], res["classes_within_50m_of_bear_creek"].get(n, z)["share"], q(s_cls == k),
+                        q(c_ & (flags & W.NO_LIDAR > 0)), q(c_ & (flags & W.GREEN > 0)), q((s_cls == k) & (s_fl & W.GREEN > 0))])
+        t_ = np.ones_like(i); w.writerow(["TOTAL", q(t_), 1.0, "", q(t_), q(flags & W.NO_LIDAR > 0), q(flags & W.GREEN > 0), q(s_fl & W.GREEN > 0)])
     print(json.dumps(res, indent=1))
 
 
@@ -253,13 +258,17 @@ def step_map(A):
     from pyproj import Transformer
     with rasterio.open(os.path.join(A.b, "wui_class_10m.tif")) as d: c = d.read(1)
     col = {0: "#ffffff", W.ROOF: "#3a3a3a", W.PAVED: "#a6a6a6", W.WATER: "#2f7ed8", W.T1: "#b7e4a0", W.T2: "#f3e3a1", W.T3: "#e0b040", W.S1: "#b58ad6", W.S2: "#d62728", W.S3: "#7a3b1d",
-           W.S4: "#2f7d32", W.A1: "#f29ac0", W.A2: "#8fd3c8", W.YARD: "#d8d2c0", W.KEPT: "#efefef", W.FOREST: "#9db89a"}
+           W.S4: "#2f7d32", W.A1: "#f29ac0", W.A2: "#8fd3c8", W.YARD: "#d8d2c0", W.KEPT: "#c3cbe3", W.FOREST: "#9db89a"}
     cm = ListedColormap([col[k] for k in range(16)]); S = json.load(open(os.path.join(REPO, "results", "wui", "almeda_2020_stats.json"))); T = S["classes_whole_area"]
     ext = [0, c.shape[1] / 100, 0, c.shape[0] / 100]; tr = Transformer.from_crs(4326, 5070, always_xy=True)
     km = lambda lo, la: (lambda p: ((p[0] - A.x0) / 1000, ext[3] - (A.y1 - p[1]) / 1000))(tr.transform(lo, la)); towns = dict(Medford=(-122.8756, 42.3265), Phoenix=(-122.8181, 42.2754), Talent=(-122.7887, 42.2457), Ashland=(-122.7095, 42.1946))
     fig = plt.figure(figsize=(17, 12.6), dpi=130); a1 = fig.add_axes([0.03, 0.24, 0.46, 0.68]); a2 = fig.add_axes([0.52, 0.24, 0.46, 0.68])
     a1.imshow(c, extent=ext, cmap=cm, vmin=-0.5, vmax=15.5, interpolation="nearest"); a2.imshow(c, extent=ext, cmap=cm, vmin=-0.5, vmax=15.5, interpolation="nearest")
     cx, cy = km(-122.797, 42.256); h = 2.6; a2.set_xlim(cx - h, cx + h); a2.set_ylim(cy - h * 1.07, cy + h * 1.07); a1.add_patch(Rectangle((cx - h, cy - h * 1.07), 2 * h, 2.14 * h, fill=False, ec="k", lw=1.8))
+    with rasterio.open(os.path.join(A.b, "wui_flags_10m.tif")) as d: nol = ((d.read(1) & W.NO_LIDAR) > 0) & (c > 0)
+    b = 20; v = nol[:nol.shape[0] // b * b, :nol.shape[1] // b * b].reshape(nol.shape[0] // b, b, nol.shape[1] // b, b).mean((1, 3)) > 0.5      # 200 m blocks, so the hatch stays readable
+    X = (np.arange(v.shape[1]) + 0.5) * b / 100; Y = ext[3] - (np.arange(v.shape[0]) + 0.5) * b / 100; plt.rcParams["hatch.linewidth"] = 0.6
+    for a in (a1, a2): a.contourf(X, Y, v.astype(float), levels=[0.5, 1.5], colors="none", hatches=["////"])
     for a in (a1, a2):
         for n, (lo, la) in towns.items():
             x, y = km(lo, la)
@@ -267,11 +276,11 @@ def step_map(A):
         a.set_xlabel("km (grid east)"); a.set_ylabel("km (grid north)")
     a1.set_title(f"Whole map area, {S['map_area_km2']:.0f} km², 10 m cells (box = right panel)", fontsize=12); a2.set_title("Talent to Phoenix, Bear Creek corridor", fontsize=12)
     fig.suptitle("Almeda 2020: our own town fuel map, before the fire (EXPLORATORY, not yet checked against hand labels)", fontsize=16, weight="bold", y=0.965)
-    fig.legend([Patch(fc=col[k], ec="#666") for k in W.NAMES], [f"{v}  {100 * T[v]['share']:.1f} %" for k, v in W.NAMES.items()], loc="lower center", bbox_to_anchor=(0.5, 0.115), ncol=5, fontsize=11, frameon=False, title="Class and share of the map area", title_fontsize=12)
+    fig.legend([Patch(fc=col[k], ec="#666") for k in W.NAMES] + [Patch(fc="white", ec="#333", hatch="////")], [f"{v}  {100 * T[v]['share']:.1f} %" for k, v in W.NAMES.items()] + [f"No 2009 lidar here  {100 * S['flags_share']['no_lidar']:.1f} %"], loc="lower center", bbox_to_anchor=(0.5, 0.1), ncol=5, fontsize=10, columnspacing=1.2, handlelength=1.6, frameon=False, title="Class and share of the map area", title_fontsize=12)
     fig.text(0.03, 0.015, "Sources: 2009 DOGAMI Medford lidar via NOAA Digital Coast (heights); USDA NAIP July 2020; contains modified Copernicus Sentinel data 2020 (greenness); USGS Landsat (peak NDVI); USGS Annual NLCD 2019;\n"
-             "USDA CDL 2020; FEMA USA Structures; USGS NHD; USFS tree canopy 2019; LANDFIRE 2016 outside the map area. White = outside the town mask: LANDFIRE is used there.\n"
+             "USDA CDL 2020; FEMA USA Structures; USGS NHD; USFS tree canopy 2019; LANDFIRE 2016 for forest, unknown cells and outside the map area (white).\n"
              "Gaps: the lidar is 11 years older than the fire. Most FEMA buildings were drawn after the fire, so homes built 2009-2020 and burned can be missing. Greenness cuts are provisional. No mobile-home, park or\n"
-             "golf layer (share-alike licence). Pavement is estimated from 30 m NLCD. No burn perimeter or damage record was used for any cell.", fontsize=10, va="bottom")
+             "golf layer (share-alike licence). Pavement is estimated from 30 m NLCD. No burn perimeter or damage record set any cell; only the outer edge of the study box comes from the fire's extent.", fontsize=10, va="bottom")
     p = os.path.join(REPO, "results", "wui", "almeda_2020_wui_classes.png"); fig.savefig(p); log("wrote", p)
 
 
