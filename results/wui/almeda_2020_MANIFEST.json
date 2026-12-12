@@ -1687,10 +1687,18 @@
    "bytes": 2732213,
    "sha256": "6f81390fdec45a824361dd8d108eac62fbd9ea3c22674baa772ca397261c14fb",
    "recorded_utc": "2026-12-12T00:29:37Z"
+  },
+  "build/lidar/ (10 m measures only)": {
+   "source_url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/1171/ept.json",
+   "vintage": "2009-04-29 to 2009-05-12",
+   "producer": "Oregon DOGAMI (Watershed Sciences), hosted by NOAA Digital Coast",
+   "fetched_utc": "2026-12-12",
+   "licence": "none named in metadata (Access Constraints: None); used on Kyle's decision 2026-12-12 13:59Z (NOAA-hosted)",
+   "licence_url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/1171/metadata_2009_OR_DOGAMI_MedfordforHumans.html",
+   "method": "streamed in 900 m blocks over the map area by scripts/wui_build.py; points not stored, so no sha256"
   }
  },
  "skipped": {
-  "lidar (DOGAMI 2009 Medford, NOAA EPT 1171)": "only pre-fire lidar over the towns; NOAA metadata says 'Access Constraints: None' but names no licence (WUI_FUEL_MAP N4, open question 3): not fetched until Kyle rules or DOGAMI confirms",
   "lidar (DOGAMI/OLC 2022-23 Jackson County, CC0)": "post-fire (Nov 2022 - Jun 2023): vegetation after the fire, not the pre-fire fuel",
   "lidar (USGS 3DEP)": "no 3DEP EPT project over Talent/Phoenix (WUI_FUEL_MAP 6.1)",
   "OSM / Overture / Microsoft footprints": "ODbL: kept out of the public-domain core (WUI_FUEL_MAP 3.3)"

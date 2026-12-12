@@ -168,6 +168,13 @@ moisture.
 | H | Mobile home park | >= 6 `static_caravan` (or trailer-park tagged) units within 70 m | Surface fuel by the rules above | `mh_park` flag for the house model: denser spacing; ignition parameters looked up separately (no source opened here) | OPB reported whole "trailer parks in Talent and Phoenix" destroyed (FL_corridor.md). The prototype found the 2009 lidar roofs of parks that are gone in 2023 |
 | Y | Yard rule (unknown inside town) | None of the above; LANDFIRE says 91 | 102 (GR2) if `herb` or NDVI says vegetated, else 91 | | Same intent as U1 (FM9 for developed EVT) but by what is there, not by EVT name |
 
+**Amendment 12 Dec 2026, before any scoring:** evergreen hillside forest reads green all year in NDVI, which says nothing about
+litter moisture; the green-tree rule (S4's "green if `green`") is limited to developed land. Developed land is NLCD 2019
+classes 21-24, or cells with at least 1 FEMA building within 100 m. Elsewhere, tree cells without shrubs keep LANDFIRE's timber
+fuel model (161-189, as in M5) and are never green. Where LANDFIRE has no timber code under trees the lidar sees, they take TU1 (161),
+not green. S3 is unchanged. No burn or damage record had been read for this map when this was written. Seen before writing it: 86 %
+of the map area's CDL evergreen-forest cells read green in July-August 2020. The build table gives both versions' areas.
+
 Where a cell's vegetated part is mixed, the class with the largest vegetated share wins. Ties go to the more flammable
 class.
 

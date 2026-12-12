@@ -5,14 +5,15 @@ as the source states it with its URL, sha256, bytes). Window reads only (COGs ov
 python scripts/wui_fetch.py <data_root> <fire> <step> [--threads 2]
 steps (run in this order): mask0, nlcd, mask, cdl, s2, naip, reuse, all
   mask0  town-mask seed from USA Structures on disk (>= 4 buildings/ha within 100 m, section 4.1), + 300 m
-  nlcd   Annual NLCD C1V1 land cover and fractional impervious, 2019 and 2020, clipped to the fire's 30 m grid box
-  mask   section 4.1 town mask: NLCD 2019 developed (21-24) or the building rule, + 300 m; inside the grid box
-  cdl    USDA CDL 2020 (NASS CropScape clip service) over the grid box
-  s2     Sentinel-2 L2A dry-season scenes (Element84 Earth Search, AWS COGs): B02 B03 B04 B08 (10 m), B11 B12 SCL (20 m)
-  naip   NAIP 2020 (Planetary Computer, 0.6 m, 4 band) inside the town mask only (cells outside set to 0)
+  nlcd   Annual NLCD C1V1 land cover and fractional impervious (CFG years), clipped to the fire's 30 m grid box
+  mask   section 4.1 town mask: developed (21-24) in the NLCD of the year before the fire, or the building rule, + 300 m; inside the grid box
+  cdl    USDA CDL of the fire year (NASS CropScape clip service) over the grid box
+  s2     Sentinel-2 L2A scenes of CFG dates (Element84 Earth Search, AWS COGs): B02 B03 B04 B08 (10 m), B11 B12 SCL (20 m)
+  naip   last NAIP before the fire (Planetary Computer, 0.6 m, 4 band) inside the town mask only (cells outside set to 0)
+  lidar  USGS 3DEP tiles (LAZ, rockyweb) that touch the town mask, where CFG names work units
   reuse  hash and list inputs already on disk that the map reuses (USA Structures, USFS TCC, NHD, LANDFIRE)
-No OSM / Overture / Microsoft layer is fetched here (section 3.2/3.3: public-domain core). Lidar is not fetched here:
-the only pre-fire lidar over the Rogue Valley towns (DOGAMI 2009 Medford) names no licence (section 8, question 3).
+No OSM / Overture / Microsoft layer is fetched here (section 3.2/3.3: public-domain core). Almeda's lidar (DOGAMI 2009
+Medford) is not fetched here: scripts/wui_build.py streams it and keeps only the 10 m measures.
 """
 import hashlib, json, os, sys, time
 from datetime import datetime, timezone
@@ -25,7 +26,7 @@ MRLC = "https://www.mrlc.gov/downloads/sciweb1/shared/mrlc/data-bundles/Annual_N
 LIC = {
     "nlcd": ("Public domain (usa.gov label 1.0), Annual NLCD Collection 1", "https://data.usgs.gov/datacatalog/data/USGS:66f5b26fd34e791ae5dfd2f7"),
     "cdl": ("'public domain and free to redistribute' (NASS CDL metadata)", "https://www.nass.usda.gov/Research_and_Science/Cropland/metadata/metadata_CDL24_FGDC-STD-001-1998.htm"),
-    "s2": ("Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data 2020'. "
+    "s2": ("Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. "
            "Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
            "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel"),
     "naip": ("Public domain (usa.gov label 1.0)", "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery"),
@@ -33,6 +34,20 @@ LIC = {
     "tcc": ("USFS Tree Canopy Cover: 'can be used without additional permissions or fees'", "https://data.fs.usda.gov/geodata/rastergateway/treecanopycover/"),
     "nhd": ("USGS federal product; no licence named on the catalogue page (WUI_FUEL_MAP N17)", "https://catalog.data.gov/dataset/national-hydrography-dataset-plus-high-resolution-nhdplus-hr-usgs-national-map-downloadabl"),
     "landfire": ("USGS/USFS product, public domain (usa.gov label 1.0 for FCCS 2023; LF2016 as already used by FireSim)", "https://landfire.gov/"),
+}
+
+
+CFG = {       # per fire; the mask year is the year before the fire (section 4.1)
+    "almeda_2020": dict(nlcd=(2019, 2020), mask=2019, cdl=2020, naip="2020-01-01/2020-09-07", s2=("2020-07-16", "2020-08-10", "2020-08-30"),
+                        usast="OR file 13 Sep 2026", tcc=("tcc/science_tcc_2019_clip.tif", "2019 (USFS TCC Science v2025-6)"), fbfm=("landfire/LF2016_FBFM40.tif", "LF2016 Remap"),
+                        skip={"lidar (DOGAMI/OLC 2022-23 Jackson County, CC0)": "post-fire (Nov 2022 - Jun 2023): vegetation after the fire, not the pre-fire fuel",
+                              "lidar (USGS 3DEP)": "no 3DEP EPT project over Talent/Phoenix (WUI_FUEL_MAP 6.1)"}),
+    # Marshall, 30 Dec 2021. NAIP: Colorado was flown in 2019 and again 26 Jul - 13 Aug 2021; the later one is still before the fire.
+    # Sentinel-2: passes that cover tile 13TDE whole with the least cloud; Jul-Sep for irrigation, Nov-Dec for the dormant state.
+    "marshall_2021": dict(nlcd=(2019, 2020, 2021), mask=2020, cdl=2021, naip="2021-01-01/2021-12-29",
+                          s2=("2021-07-10", "2021-07-20", "2021-08-24", "2021-09-08", "2021-09-18", "2021-11-07", "2021-12-02", "2021-12-22"),
+                          usast="CO file 13 Sep 2025", tcc=("tcc/science_tcc_2020_clip.tif", "2020 (USFS TCC Science)"), fbfm=("landfire/LF2020_FBFM40.tif", "LF 2020 (LF 2.2.0)"),
+                          lidar=("CO_DRCOG_2020_B20", ("CO_DRCOG_1_2020", "CO_DRCOG_2_2020")), skip={}),
 }
 
 
@@ -107,7 +122,7 @@ def step_mask0(fz, data, d, man):
     pts = shapely.points(xy[n >= 4.0])
     m = shapely.intersection(shapely.union_all(shapely.buffer(pts, 100.0 + 300.0, quad_segs=4)), shapely.box(*bb))
     out = os.path.join(d, "town_mask_buildings.geojson"); gpd.GeoSeries([m], crs=f.crs).to_file(out, driver="GeoJSON")
-    man.add(out, source_url="derived: data/<fire>/buildings_usast/usa_structures.gpkg", fetched_utc=now(), vintage="USA Structures (OR file 13 Sep 2026)",
+    man.add(out, source_url="derived: data/<fire>/buildings_usast/usa_structures.gpkg", fetched_utc=now(), vintage=f"USA Structures ({CFG[fz]['usast']})",
             licence=LIC["usast"][0], licence_url=LIC["usast"][1], method=">= 4 buildings/ha within 100 m of a centroid, disc 100 m + 300 m buffer, inside the 30 m grid box",
             area_km2=round(m.area / 1e6, 1))
 
@@ -115,7 +130,7 @@ def step_mask0(fz, data, d, man):
 def step_nlcd(fz, data, d, man):
     f, bb = fire_box(fz, data); os.makedirs(os.path.join(d, "nlcd"), exist_ok=True)
     for p in ("LndCov", "FctImp"):
-        for y in (2019, 2020):
+        for y in CFG[fz]["nlcd"]:
             url = MRLC.format(p=p, y=y); tif = f"Annual_NLCD_{p}_{y}_CU_C1V1.tif"
             out = os.path.join(d, "nlcd", f"annual_nlcd_{p.lower()}_{y}_clip.tif")
             if os.path.exists(out) and f"nlcd/{os.path.basename(out)}" in man.m["files"]:
@@ -135,7 +150,7 @@ def step_mask(fz, data, d, man):
     import geopandas as gpd, shapely, rasterio
     from rasterio import features
     f, bb = fire_box(fz, data)
-    with rasterio.open(os.path.join(d, "nlcd", "annual_nlcd_lndcov_2019_clip.tif")) as s:
+    with rasterio.open(os.path.join(d, "nlcd", f"annual_nlcd_lndcov_{CFG[fz]['mask']}_clip.tif")) as s:
         a = s.read(1); dev = np.isin(a, [21, 22, 23, 24]).astype(np.uint8)
         shapes = [shapely.geometry.shape(g) for g, v in features.shapes(dev, mask=dev.astype(bool), transform=s.transform)]
         crs = s.crs
@@ -143,7 +158,7 @@ def step_mask(fz, data, d, man):
     bm = gpd.read_file(os.path.join(d, "town_mask_buildings.geojson")).to_crs(f.crs).geometry[0]
     m = shapely.intersection(shapely.union_all([shapely.buffer(shapely.union_all(nl.values), 300.0, quad_segs=4), bm]), shapely.box(*bb))
     out = os.path.join(d, "town_mask.geojson"); gpd.GeoSeries([m], crs=f.crs).to_file(out, driver="GeoJSON")
-    man.add(out, source_url="derived: nlcd/annual_nlcd_lndcov_2019_clip.tif + town_mask_buildings.geojson", fetched_utc=now(), vintage="NLCD 2019 (year before the fire)",
+    man.add(out, source_url=f"derived: nlcd/annual_nlcd_lndcov_{CFG[fz]['mask']}_clip.tif + town_mask_buildings.geojson", fetched_utc=now(), vintage=f"NLCD {CFG[fz]['mask']} (year before the fire)",
             licence="derived from public-domain inputs", licence_url=LIC["nlcd"][1], method="WUI_FUEL_MAP 4.1: NLCD developed 21-24 or >= 4 buildings/ha, + 300 m",
             area_km2=round(m.area / 1e6, 1))
 
@@ -153,15 +168,14 @@ def step_cdl(fz, data, d, man):
     from pyproj import Transformer
     f, bb = fire_box(fz, data); os.makedirs(os.path.join(d, "cdl"), exist_ok=True)
     t = Transformer.from_crs(f.crs, 5070, always_xy=True); xs, ys = zip(*[t.transform(x, y) for x in (bb[0], bb[2]) for y in (bb[1], bb[3])])
-    q = f"https://nassgeodata.gmu.edu/axis2/services/CDLService/GetCDLFile?year=2020&bbox={min(xs):.0f},{min(ys):.0f},{max(xs):.0f},{max(ys):.0f}"
+    q = f"https://nassgeodata.gmu.edu/axis2/services/CDLService/GetCDLFile?year={CFG[fz]['cdl']}&bbox={min(xs):.0f},{min(ys):.0f},{max(xs):.0f},{max(ys):.0f}"
     r = requests.get(q, timeout=300); u = re.search(r"<returnURL>([^<]+)</returnURL>", r.text).group(1)
-    out = os.path.join(d, "cdl", "cdl_2020_clip.tif")
+    out = os.path.join(d, "cdl", f"cdl_{CFG[fz]['cdl']}_clip.tif")
     with requests.get(u, stream=True, timeout=600) as g, open(out, "wb") as o:
         g.raise_for_status(); [o.write(b) for b in g.iter_content(1 << 20)]
-    man.add(out, source_url=q, fetched_utc=now(), vintage="2020", licence=LIC["cdl"][0], licence_url=LIC["cdl"][1], method="CropScape GetCDLFile clip over the grid box (EPSG:5070, 30 m)")
+    man.add(out, source_url=q, fetched_utc=now(), vintage=str(CFG[fz]["cdl"]), licence=LIC["cdl"][0], licence_url=LIC["cdl"][1], method="CropScape GetCDLFile clip over the grid box (EPSG:5070, 30 m)")
 
 
-S2_DATES = ["2020-07-16", "2020-08-10", "2020-08-30"]
 S2_BANDS = ["blue", "green", "red", "nir", "swir16", "swir22", "scl"]
 
 
@@ -170,7 +184,7 @@ def step_s2(fz, data, d, man):
     f, bb = fire_box(fz, data); os.makedirs(os.path.join(d, "s2"), exist_ok=True)
     from rasterio.warp import transform_bounds
     ll = transform_bounds(f.crs, "EPSG:4326", *bb)
-    for day in S2_DATES:
+    for day in CFG[fz]["s2"]:
         r = requests.post("https://earth-search.aws.element84.com/v1/search", json={"collections": ["sentinel-2-l2a"], "bbox": list(ll),
                           "datetime": f"{day}T00:00:00Z/{day}T23:59:59Z", "limit": 50}, timeout=120).json()
         best = {}
@@ -180,9 +194,10 @@ def step_s2(fz, data, d, man):
         for tile, it in sorted(best.items()):
             for band in S2_BANDS:
                 url = it["assets"][band]["href"]; out = os.path.join(d, "s2", f"s2l2a_{day}_{tile.replace('MGRS-', '')}_{band}.tif")
+                if "s2/" + os.path.basename(out) in man.m["files"] and os.path.exists(out): continue
                 clip_remote(url, bb, f.crs, out)
                 man.add(out, source_url=url, fetched_utc=now(), vintage=it["properties"]["datetime"], licence=LIC["s2"][0], licence_url=LIC["s2"][1],
-                        method=f"window over the grid box, native UTM grid; item {it['id']}, cloud {it['properties'].get('eo:cloud_cover')} %")
+                        method=f"window over the grid box, native UTM grid; item {it['id']}, cloud {it['properties'].get('eo:cloud_cover')} %, BOA offset applied: {it['properties'].get('earthsearch:boa_offset_applied')}")
 
 
 def step_naip(fz, data, d, man):
@@ -197,7 +212,7 @@ def step_naip(fz, data, d, man):
     print(f"  NAIP area: town mask inside box.json bbox_with_margin, {mask.geometry[0].area / 1e6:.0f} km2", flush=True)
     ll = mask.to_crs(4326).total_bounds
     r = requests.post("https://planetarycomputer.microsoft.com/api/stac/v1/search", json={"collections": ["naip"], "bbox": list(ll),
-                      "datetime": "2020-01-01/2020-09-07", "limit": 1000}, timeout=120).json()
+                      "datetime": CFG[fz]["naip"], "limit": 1000}, timeout=120).json()
     m4326 = mask.to_crs(4326).geometry[0]
     items = [i for i in r["features"] if shapely.geometry.shape(i["geometry"]).intersects(m4326)]     # only quads the town mask touches
     tokens = {}
@@ -212,7 +227,7 @@ def step_naip(fz, data, d, man):
             else:
                 raise RuntimeError(f"no SAS token for {acct}/{cont}")
         return u + "?" + tokens[k][0]
-    print(f"  NAIP 2020 items over the mask box: {len(items)}", flush=True)
+    print(f"  NAIP items over the mask box: {len(items)}", flush=True)
     seen = set()
     for k, it in enumerate(sorted(items, key=lambda i: i["properties"]["datetime"], reverse=True)):     # newest first; one per quarter-quad
         qq = it["id"].split("_")[1] + "_" + it["id"].split("_")[2] if it["id"].count("_") >= 3 else it["id"]
@@ -252,10 +267,49 @@ def read_naip(href, mask):
         return a, prof
 
 
+DRCOG = ("No licence named; metadata: 'No restrictions apply to these data.' Use: 'None. However, users should be aware that temporal changes may have occurred ...'; "
+         "'Acknowledgement of the U.S. Geological Survey would be appreciated for products derived from these data.'")
+ROCKY = "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation"
+
+
+def lidar_tiles(fz, d):
+    """(work unit, name, url) of the tiles whose points can reach the town mask. Names hold the tile corner in km (UTM 13N, w = west, n = north
+    or south edge by unit), tiles are 1 to 1.5 km, so a 1.5 km margin is kept and the LAZ header decides."""
+    import re, requests, geopandas as gpd, shapely, struct
+    proj, units = CFG[fz]["lidar"]; m = gpd.read_file(os.path.join(d, "town_mask.geojson")).to_crs(6342).geometry[0]; out = []
+    S = requests.Session()
+    for u in units:
+        base = f"{ROCKY}/LPC/Projects/{proj}/{u}/LAZ/"; r = S.get(base, timeout=120); r.raise_for_status()
+        for n in sorted(set(re.findall(r'href="([^"/]*\.laz)"', r.text))):
+            e, nn = map(int, re.search(r"w(\d{4})n(\d{4})", n).groups())
+            if not m.intersects(shapely.box(e * 1e3 - 1500, nn * 1e3 - 1500, e * 1e3 + 2500, nn * 1e3 + 2500)): continue
+            h = S.get(base + n, headers={"Range": "bytes=0-374"}, timeout=60); size = int(h.headers["Content-Range"].split("/")[1]); b = h.content
+            x1, x0, y1, y0 = struct.unpack("<4d", b[179:211]); pts = struct.unpack("<Q", b[247:255])[0]
+            if m.intersects(shapely.box(x0, y0, x1, y1)): out.append(dict(unit=u, name=n, url=base + n, bytes=size, points=pts, box=[x0, y0, x1, y1]))
+    return out
+
+
+def step_lidar(fz, data, d, man):
+    import subprocess, shutil
+    T = lidar_tiles(fz, d); tot = sum(t["bytes"] for t in T); o = os.path.join(d, "lidar"); os.makedirs(o, exist_ok=True)
+    json.dump(T, open(os.path.join(o, "tiles.json"), "w"), indent=1); print(f"  lidar: {len(T)} tiles, {tot / 1e9:.1f} GB, {sum(t['points'] for t in T) / 1e9:.2f} G points", flush=True)
+    if "--list-only" in sys.argv: return
+    assert shutil.disk_usage(o).free - tot > 100e9, "would leave under 100 GB free"
+    for i, t in enumerate(T, 1):
+        p = os.path.join(o, t["name"])
+        if "lidar/" + t["name"] in man.m["files"] and os.path.exists(p): continue
+        subprocess.run(["curl", "-sS", "--fail", "--retry", "6", "--retry-delay", "10", "-C", "-", "-o", p + ".part", t["url"]], check=True)
+        assert os.path.getsize(p + ".part") == t["bytes"], p; os.replace(p + ".part", p)
+        man.add(p, source_url=t["url"], fetched_utc=now(), vintage={"CO_DRCOG_1_2020": "2020-05-29 to 2020-08-03 (QL1)", "CO_DRCOG_2_2020": "2020-05-26 to 2020-06-12 (QL2)"}[t["unit"]],
+                licence=DRCOG, licence_url=f"{ROCKY}/metadata/CO_DRCOG_2020_B20/{t['unit']}/reports/vendor_provided_xml/", credit="U.S. Geological Survey, 3D Elevation Program (CO_DRCOG_2020_B20)",
+                points=t["points"], method="whole tile, unchanged")
+        if i % 10 == 0: print(f"  lidar tile {i} of {len(T)}", flush=True)
+
+
 def step_reuse(fz, data, d, man):
-    for rel, key, vint in (("buildings_usast/usa_structures.gpkg", "usast", "FEMA USA Structures, OR file 13 Sep 2026 (per-footprint IMAGE_DATE)"),
-                           ("tcc/science_tcc_2019_clip.tif", "tcc", "2019 (USFS TCC Science v2025-6)"), ("nhd/nhd_flowline.geojson", "nhd", "on disk since 8 Dec 2026"),
-                           ("landfire/LF2016_FBFM40.tif", "landfire", "LF2016 Remap"), ("landfire/LF2016_EVT.tif", "landfire", "LF2016 Remap")):
+    for rel, key, vint in (("buildings_usast/usa_structures.gpkg", "usast", f"FEMA USA Structures, {CFG[fz]['usast']} (per-footprint IMAGE_DATE)"),
+                           (CFG[fz]["tcc"][0], "tcc", CFG[fz]["tcc"][1]), ("nhd/nhd_flowline.geojson", "nhd", "on disk since 8 Dec 2026"),
+                           (CFG[fz]["fbfm"][0], "landfire", CFG[fz]["fbfm"][1]), ("landfire/LF2016_EVT.tif", "landfire", "LF2016 Remap")):
         p = os.path.join(data, fz, rel)
         if not os.path.exists(p): man.skip(rel, "not on disk"); continue
         man.m["files"]["../" + rel] = dict(reused=True, source_url="already on disk (see FireSim scripts that fetched it)", vintage=vint, licence=LIC[key][0],
@@ -266,11 +320,9 @@ def step_reuse(fz, data, d, man):
 def main():
     a = sys.argv[1:]; data, fz, step = a[0], a[1], a[2]
     d = os.path.join(data, fz, "wui"); os.makedirs(d, exist_ok=True); man = Man(d); man.m["fire"] = fz
-    man.skip("lidar (DOGAMI 2009 Medford, NOAA EPT 1171)", "only pre-fire lidar over the towns; NOAA metadata says 'Access Constraints: None' but names no licence (WUI_FUEL_MAP N4, open question 3): not fetched until Kyle rules or DOGAMI confirms")
-    man.skip("lidar (DOGAMI/OLC 2022-23 Jackson County, CC0)", "post-fire (Nov 2022 - Jun 2023): vegetation after the fire, not the pre-fire fuel")
-    man.skip("lidar (USGS 3DEP)", "no 3DEP EPT project over Talent/Phoenix (WUI_FUEL_MAP 6.1)")
+    for k, v in CFG[fz]["skip"].items(): man.skip(k, v)
     man.skip("OSM / Overture / Microsoft footprints", "ODbL: kept out of the public-domain core (WUI_FUEL_MAP 3.3)")
-    steps = ["mask0", "nlcd", "mask", "cdl", "s2", "naip", "reuse"] if step == "all" else [step]
+    steps = ["mask0", "nlcd", "mask", "cdl", "s2", "naip", "reuse"] + (["lidar"] if "lidar" in CFG[fz] else []) if step == "all" else [step]
     for i, s in enumerate(steps, 1):
         t0 = time.time(); print(f"{now()} job {i} of {len(steps)}: {s}", flush=True)
         globals()[f"step_{s}"](fz, data, d, man)
