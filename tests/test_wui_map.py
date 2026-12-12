@@ -82,6 +82,29 @@ def test_paved_keeps_the_nlcd_total_and_prefers_bare_cells():
     assert W.share_paved(np.array([[0.05]]), roof, bare).sum() == 0                        # roofs already explain it
 
 
+def test_h2_fills_low_ndvi_cells_whole_and_keeps_the_30m_total():
+    v = np.arange(9.).reshape(3, 3)[::-1]; no = np.zeros((3, 3)); p = W.place_paved(np.array([[3.5 / 9]]), no, v, no)
+    assert np.allclose(p[2], 1) and np.isclose(p[1, 0], 0.5) and np.isclose(p.sum(), 3.5)                # lowest NDVI is the south row here
+    v[2, 0] = np.nan; p = W.place_paved(np.array([[3.5 / 9]]), no, v, no); assert p[2, 0] == 0 and np.isclose(p.sum(), 3.5)   # no NAIP: last
+    r = np.random.default_rng(4); imp = r.random((40, 50)); roof = np.clip(r.random((120, 150)) * 1.5 - 0.6, 0, 1); road = np.where(r.random((120, 150)) < 0.2, r.random((120, 150)), 0); nd = r.normal(size=(120, 150))
+    p = W.place_paved(imp, roof, nd, road); nine = lambda a: W.block_mean(a, 3) * 9; rd = nine(np.minimum(road, 1 - roof)); want = np.clip(imp * 9 - nine(roof), 0, None)
+    assert np.allclose(nine(p), np.maximum(want, rd)) and (p >= np.minimum(road, 1 - roof) - 1e-9).all() and (p + roof <= 1 + 1e-9).all()
+
+
+def test_h2_roads_are_always_paved():
+    road = np.zeros((3, 3)); road[:, 1] = 0.9; nd = np.full((3, 3), -0.5); nd[:, 1] = 0.9; no = np.zeros((3, 3))
+    p = W.place_paved(np.array([[0.0]]), no, nd, road); assert np.allclose(p, road)                       # green tree crowns over it, NLCD sees nothing
+    assert (W.classify(cells(3, paved=0.9, cc4=0.9, green=True))[0] == W.PAVED).all()
+    p = W.place_paved(np.array([[0.5]]), no, nd, road); assert np.isclose(p.sum(), 4.5) and np.allclose(p[:, 1], 0.9) and np.isclose(p[0, 0], 1)
+    roof = no.copy(); roof[0, 1] = 1; assert W.place_paved(np.array([[0.0]]), roof, nd, road)[0, 1] == 0    # never more than the cell holds
+
+
+def test_h1_roof_and_pavement_add_up():
+    A = ("R1", "R2", "R3", "WOODY"); f = lambda a=A + ("H1",), **k: [int(x[0, 0]) for x in W.classify(cells(**k), a)[:2]]
+    assert f(roof=0.2, paved=0.3) == [W.PAVED, 91] and f(roof=0.3, paved=0.2) == [W.ROOF, 91] and f(roof=0.25, paved=0.25) == [W.ROOF, 91]
+    assert f(a=A, roof=0.2, paved=0.3) == [W.T2, 102] and f(roof=0.2, paved=0.29) == [W.T2, 102] and f(roof=0.4, paved=0.6, water=1.) == [W.WATER, 98]
+
+
 def test_30m_majority_tie_and_outside():
     a = np.full((3, 9), 102); a[0, :3] = 147; a[1, 0] = 147; a[2, 3:6] = 91; a[1, 3] = 91; a[1, 4] = 165
     a[0, 3:6] = 102; a[1, 5] = 102; ins = np.ones((3, 9), bool); ins[2, 8] = False          # middle cell: 4 x 91 (low rank), 4 x 102, 1 x 165

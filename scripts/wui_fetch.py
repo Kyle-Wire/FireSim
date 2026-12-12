@@ -10,6 +10,7 @@ steps (run in this order): mask0, nlcd, mask, cdl, s2, naip, reuse, all
   cdl    USDA CDL of the fire year (NASS CropScape clip service) over the grid box
   s2     Sentinel-2 L2A scenes of CFG dates (Element84 Earth Search, AWS COGs): B02 B03 B04 B08 (10 m), B11 B12 SCL (20 m)
   naip   last NAIP before the fire (Planetary Computer, 0.6 m, 4 band) inside the town mask only (cells outside set to 0)
+  tiger  US Census TIGER/Line roads of CFG's county, where named
   lidar  USGS 3DEP points (EPT nodes on AWS) that touch the town mask, where CFG names work units
   reuse  hash and list inputs already on disk that the map reuses (USA Structures, USFS TCC, NHD, LANDFIRE)
 No OSM / Overture / Microsoft layer is fetched here (section 3.2/3.3: public-domain core). Almeda's lidar (DOGAMI 2009
@@ -33,12 +34,14 @@ LIC = {
     "usast": ("US government works (FEMA USA Structures)", "https://catalog.data.gov/dataset/usa-structures"),
     "tcc": ("USFS Tree Canopy Cover: 'can be used without additional permissions or fees'", "https://data.fs.usda.gov/geodata/rastergateway/treecanopycover/"),
     "nhd": ("USGS federal product; no licence named on the catalogue page (WUI_FUEL_MAP N17)", "https://catalog.data.gov/dataset/national-hydrography-dataset-plus-high-resolution-nhdplus-hr-usgs-national-map-downloadabl"),
+    "tiger": ("US Census Bureau TIGER/Line, US government work (17 U.S.C. 105). Use constraints are in the .shp.xml inside the zip, copied below; the Census asks to be named as the source",
+              "https://www.census.gov/programs-surveys/geography/guidance/tiger-data-products-guide.html"),
     "landfire": ("USGS/USFS product, public domain (usa.gov label 1.0 for FCCS 2023; LF2016 as already used by FireSim)", "https://landfire.gov/"),
 }
 
 
 CFG = {       # per fire; the mask year is the year before the fire (section 4.1)
-    "almeda_2020": dict(nlcd=(2019, 2020), mask=2019, cdl=2020, naip="2020-01-01/2020-09-07", s2=("2020-07-16", "2020-08-10", "2020-08-30"),
+    "almeda_2020": dict(tiger=(2020, "41029"), nlcd=(2019, 2020), mask=2019, cdl=2020, naip="2020-01-01/2020-09-07", s2=("2020-07-16", "2020-08-10", "2020-08-30"),
                         usast="OR file 13 Sep 2026", tcc=("tcc/science_tcc_2019_clip.tif", "2019 (USFS TCC Science v2025-6)"), fbfm=("landfire/LF2016_FBFM40.tif", "LF2016 Remap"),
                         skip={"lidar (DOGAMI/OLC 2022-23 Jackson County, CC0)": "post-fire (Nov 2022 - Jun 2023): vegetation after the fire, not the pre-fire fuel",
                               "lidar (USGS 3DEP)": "no 3DEP EPT project over Talent/Phoenix (WUI_FUEL_MAP 6.1)"}),
@@ -338,6 +341,20 @@ def step_lidar(fz, data, d, man):
                 method="whole EPT nodes (EPSG:3857) that touch the town mask, unchanged, under lidar/<unit>/ept-data; this list holds each node's sha256")
 
 
+def step_tiger(fz, data, d, man):
+    """All roads of the county in the TIGER/Line year before the fire (boundaries and roads as of 1 January of that year). The zip is read in place."""
+    import re, zipfile
+    import requests
+    y, fips = CFG[fz]["tiger"]; n = f"tl_{y}_{fips}_roads.zip"; url = f"https://www2.census.gov/geo/tiger/TIGER{y}/ROADS/{n}"; out = os.path.join(d, "tiger", n); os.makedirs(os.path.dirname(out), exist_ok=True)
+    if not os.path.exists(out):
+        q = requests.get(url, timeout=300); q.raise_for_status(); open(out + ".part", "wb").write(q.content); os.replace(out + ".part", out)
+    with zipfile.ZipFile(out) as z:
+        assert z.testzip() is None; x = " ".join(z.read(k).decode("utf8", "replace") for k in z.namelist() if k.endswith(".xml"))
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", " ".join(re.findall(r"<(?:useconst|gmd:useLimitation|gmd:otherConstraints)>.*?</(?:useconst|gmd:useLimitation|gmd:otherConstraints)>", x, re.S)))).strip()
+    man.add(out, source_url=url, fetched_utc=now(), vintage=f"TIGER/Line {y}, all roads, county {fips}", licence=LIC["tiger"][0], licence_url=LIC["tiger"][1], use_constraints=text[:1500], method="whole county file, unchanged")
+    print("  use constraints:", text[:1500], flush=True)
+
+
 def step_reuse(fz, data, d, man):
     for rel, key, vint in (("buildings_usast/usa_structures.gpkg", "usast", f"FEMA USA Structures, {CFG[fz]['usast']} (per-footprint IMAGE_DATE)"),
                            (CFG[fz]["tcc"][0], "tcc", CFG[fz]["tcc"][1]), ("nhd/nhd_flowline.geojson", "nhd", "on disk since 8 Dec 2026"),
@@ -354,7 +371,7 @@ def main():
     d = os.path.join(data, fz, "wui"); os.makedirs(d, exist_ok=True); man = Man(d); man.m["fire"] = fz
     for k, v in CFG[fz]["skip"].items(): man.skip(k, v)
     man.skip("OSM / Overture / Microsoft footprints", "ODbL: kept out of the public-domain core (WUI_FUEL_MAP 3.3)")
-    steps = ["mask0", "nlcd", "mask", "cdl", "s2", "naip", "reuse"] + (["lidar"] if "lidar" in CFG[fz] else []) if step == "all" else [step]
+    steps = ["mask0", "nlcd", "mask", "cdl", "s2", "naip", "reuse"] + [k for k in ("tiger", "lidar") if k in CFG[fz]] if step == "all" else [step]
     for i, s in enumerate(steps, 1):
         t0 = time.time(); print(f"{now()} job {i} of {len(steps)}: {s}", flush=True)
         globals()[f"step_{s}"](fz, data, d, man)

@@ -1696,6 +1696,17 @@
    "licence": "none named in metadata (Access Constraints: None); used on Kyle's decision 2026-12-12 13:59Z (NOAA-hosted)",
    "licence_url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/1171/metadata_2009_OR_DOGAMI_MedfordforHumans.html",
    "method": "streamed in 900 m blocks over the map area by scripts/wui_build.py; points not stored, so no sha256"
+  },
+  "tiger/tl_2020_41029_roads.zip": {
+   "source_url": "https://www2.census.gov/geo/tiger/TIGER2020/ROADS/tl_2020_41029_roads.zip",
+   "fetched_utc": "2026-12-12T17:12:38Z",
+   "vintage": "TIGER/Line 2020, all roads, county 41029",
+   "licence": "US Census Bureau TIGER/Line, US government work (17 U.S.C. 105). Use constraints are in the .shp.xml inside the zip, copied below; the Census asks to be named as the source",
+   "licence_url": "https://www.census.gov/programs-surveys/geography/guidance/tiger-data-products-guide.html",
+   "use_constraints": "The TIGER/Line Shapefile products are not copyrighted. However, TIGER/Line and Census TIGER are registered trademarks of the U.S. Census Bureau. These products are free to use in a product or publication, however acknowledgement must be given to the U.S. Census Bureau as the source.",
+   "method": "whole county file, unchanged",
+   "bytes": 2697022,
+   "sha256": "86813476647586ca55007199c0e7de0b111b3ece9dc9d314f2cf58535fccb4b3"
   }
  },
  "skipped": {

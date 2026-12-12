@@ -192,6 +192,20 @@ label.** Each rule is argued from how the inputs are made and is not fitted to t
   shrub could not reach its pass line. S1 is now "woody, unknown height" with fuel TU5 (165) until newer lidar exists, because the 2009
   lidar cannot tell a shrub from a tree that has grown since. It keeps R3's green test. S2 keeps its class and fuel.
 
+**Amendment 4, 12 Dec 2026 (EXP-2026-009), written after EXP-2026-008 failed and before the rebuild and any new label.** Of 129 town-grass
+points in 008, 49 were roof or pavement in the photo. The rules follow from how the inputs are made; the 008 labels set no number here.
+- **H1, hard cell.** A cell is hard (FBFM 91) when `roof` + `paved` >= 0.5. Its class is the larger of the two; a tie is roof. This replaces
+  the two separate >= 0.5 tests of rows R and P. Row M (mixed lot) is now 0.3 to 0.5.
+- **H2, where the pavement lies.** Per 30 m cell the paved area is still NLCD impervious 2019 minus the roof area. It now fills the nine 10 m
+  cells whole, lowest July 2020 NAIP NDVI first, instead of being spread over them. Roads of US Census TIGER/Line 2020 go in before that and
+  always stay. Where a road is larger than what NLCD leaves, the road wins, and only there does the 30 m total rise above NLCD's. The build
+  reports that area.
+- **Road widths** (our own round figures, fixed before the rebuild): S1100 12 m per carriageway, S1200 14 m, S1400 9 m, ramps and service
+  drives (S1630, S1640) 8 m, parking-lot roads (S1780) 6 m, alleys (S1730) 5 m. 4WD tracks, private and internal roads, walks and paths are
+  left out, because TIGER does not say they are paved. Some rural S1400 roads are gravel; they count as hard too, since gravel does not burn.
+- **H3, orchard.** A1 is grass with a crop note. It already had grass's fuel codes (GR1 or GR2 by its own green test), so no fuel changes. It
+  keeps its class number as the note and is counted and scored as grass.
+
 Where a cell's vegetated part is mixed, the class with the largest vegetated share wins. Ties go to the more flammable
 class.
 

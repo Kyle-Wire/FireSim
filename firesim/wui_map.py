@@ -58,13 +58,21 @@ R3  on developed land a grass or shrub cell is green on NDVI >= 0.40 and NDMI >=
 WOODY, the fallback of R1, taken 12 Dec 2026 (EXP-2026-008 A1, after the R1-R3 rebuild moved only 15 % of the shrub area, before any new
 label): S1 is "woody, unknown height" with fuel TU5 (165) until newer lidar exists. The 2009 lidar cannot tell a shrub from a tree that has
 grown since. S1 keeps R3's green test (it is still scored as a shrub cell for green/dry). S2 keeps its class and fuel.
+AMENDMENT 4, 12 Dec 2026 (EXP-2026-009, after EXP-2026-008 failed, before the rebuild and any new label):
+H1  a cell is hard (NB1, 91) when roof + paved >= 0.50, not only when one of them is; its class is the larger of the two, a tie is roof.
+H2  place_paved() replaces share_paved(). Per 30 m cell the paved area is NLCD impervious 2019 minus roof, as before, but it fills the 10 m
+    cells whole, lowest July 2020 NAIP NDVI first (cells without NAIP last). Road area from US Census TIGER/Line 2020 goes in before that and
+    always stays, also where NLCD holds less than the road: only there does the 30 m total rise above NLCD's. Road widths by class: ROAD_W.
+    This ends the "no road buffers" part of choice 4.
+H3  an orchard/vineyard cell (A1) is grass with a crop note: it already had grass's codes, GR1 or GR2 by its own green test. It keeps its class
+    number as the note and its fuel; from here on it is counted and scored as grass.
 """
 import numpy as np
 
 ROOF, PAVED, WATER, T1, T2, T3, S1, S2, S3, S4, A1, A2, YARD, KEPT, FOREST = range(1, 16)
 NAMES = {ROOF: "Roof", PAVED: "Pavement", WATER: "Water", T1: "Green lawn / turf", T2: "Dry short grass / vacant",
          T3: "Tall dry grass", S1: "Woody, unknown height (away from creeks)", S2: "Creekside shrub thicket", S3: "Trees over shrubs",
-         S4: "Trees over lawn / litter", A1: "Orchard / vineyard", A2: "Pasture / hay", YARD: "Yard rule (unknown, town)",
+         S4: "Trees over lawn / litter", A1: "Grass under orchard / vineyard (CDL)", A2: "Pasture / hay", YARD: "Yard rule (unknown, town)",
          KEPT: "LANDFIRE code kept (unknown)", FOREST: "Forest away from buildings (LANDFIRE timber)"}
 MIXED, GREEN, NO_LIDAR, LIDAR_STALE = 1, 2, 4, 8
 # more flammable last; LANDFIRE codes not listed rank by position of their group only when a tie needs them
@@ -73,6 +81,12 @@ BARE_IMP, GREEN_NDVI, GREEN_NDMI, GREEN_CURING, WET_NDMI = 80.0, 0.40, 0.0, 0.20
 # CDL codes. Tree crops and grapes; pasture and hay (the spec's 37, 62, 176 plus 36 alfalfa, which is hay)
 CDL_ORCHARD = [66, 67, 68, 69, 70, 71, 72, 74, 75, 76, 77, 204, 210, 211, 212, 215, 217, 218, 220, 223]
 CDL_PASTURE = [36, 37, 62, 176]
+
+
+# H2: paved width in metres per TIGER line, our own round figures (12 ft lanes plus shoulders or parking). S1100 and ramps are one line per
+# carriageway. Left out because TIGER does not say they are paved, or they are not roads: S1500 (4WD), S1740 and S1750 (private, internal),
+# S1710, S1720, S1820, S1830 (walks, stairs, bike and bridle paths).
+ROAD_W = {"S1100": 12.0, "S1200": 14.0, "S1400": 9.0, "S1630": 8.0, "S1640": 8.0, "S1730": 5.0, "S1780": 6.0}
 
 
 def block_mean(a, k):
@@ -142,6 +156,17 @@ def share_paved(imp30, roof10, bare10):
     return out
 
 
+def place_paved(imp30, roof10, ndvi10, road10):
+    """H2. Paved share per 10 m cell. imp30: NLCD impervious share 0-1 (30 m); roof10, road10: shares; ndvi10: mean NAIP NDVI (NaN = unknown)."""
+    k = 3; ny, nx = imp30.shape; nine = lambda a: a.reshape(ny, k, nx, k).transpose(0, 2, 1, 3).reshape(ny, nx, 9)
+    free = np.clip(1.0 - nine(np.asarray(roof10, np.float64)), 0, 1); road = np.minimum(nine(np.asarray(road10, np.float64)), free)
+    left = np.clip(np.clip(np.asarray(imp30, np.float64) * 9 - (9 - free.sum(2)), 0, None) - road.sum(2), 0, None)
+    o = np.argsort(np.nan_to_num(nine(ndvi10), nan=np.inf), axis=2, kind="stable"); cap = np.take_along_axis(free - road, o, 2)
+    put = np.clip(left[..., None] - (np.cumsum(cap, 2) - cap), 0, cap); out = road.copy()
+    np.put_along_axis(out, o, np.take_along_axis(road, o, 2) + put, 2)
+    return out.reshape(ny, nx, k, k).transpose(0, 2, 1, 3).reshape(ny * k, nx * k)
+
+
 def green_flag(ndvi, ndmi, peak, cut=GREEN_NDVI):
     """Choice 6. NaN anywhere = not green."""
     with np.errstate(invalid="ignore", divide="ignore"):
@@ -154,15 +179,15 @@ def developed(nlcd, near_building):
     return np.isin(nlcd, (22, 23, 24)) | np.asarray(near_building, bool)
 
 
-def classify(m, amend3=("R1", "R2", "R3", "WOODY")):
+def classify(m, amend=("R1", "R2", "R3", "WOODY", "H1")):
     """Section 4.3 in the order of choice 1. m: dict of 10 m arrays roof, paved, water, cc4, shrub, shrub_top, herb, h95,
-    n_first, green, ndmi, crop, d_stream, tcc, naip_ndvi, naip_bare, bare_cut, landfire; also developed and ndvi where known. amend3: the rules of amendment 3 to apply. Returns cls, fbfm40, flags, veg_frac."""
+    n_first, green, ndmi, crop, d_stream, tcc, naip_ndvi, naip_bare, bare_cut, landfire; also developed and ndvi where known. amend: the rules of amendments 3 and 4 to apply (H2 is in paved, H3 changes no cell). Returns cls, fbfm40, flags, veg_frac."""
     nol = ~(np.asarray(m["n_first"]) > 0); f = lambda k: np.nan_to_num(m[k], nan=0.0)
     cc4 = np.where(nol, m["tcc"], f("cc4")); green = np.asarray(m["green"]); woody = (f("shrub_top") >= 0.10) | (f("cc4") >= 0.10) | (f("tcc") >= 0.10)
     dev = np.asarray(m.get("developed", np.ones(cc4.shape, bool)))
-    if "R1" in amend3: cc4 = np.maximum(cc4, f("tcc"))
+    if "R1" in amend: cc4 = np.maximum(cc4, f("tcc"))
     gs = green                                                                               # the green test of grass and shrub cells
-    if "R3" in amend3 and "ndvi" in m: gs = green | (dev & (np.nan_to_num(m["ndvi"], nan=-1) >= GREEN_NDVI) & (np.nan_to_num(m["ndmi"], nan=-1) >= GREEN_NDMI))
+    if "R3" in amend and "ndvi" in m: gs = green | (dev & (np.nan_to_num(m["ndvi"], nan=-1) >= GREEN_NDVI) & (np.nan_to_num(m["ndmi"], nan=-1) >= GREEN_NDMI))
     creek = m["d_stream"] <= 60.0
     shrubby = ~nol & ((f("shrub") >= 0.25) | (f("shrub_top") >= 0.30)); tree = cc4 >= 0.40; grass = ~shrubby & ~tree & ~nol
     cls = np.zeros(cc4.shape, np.uint8); fb = np.zeros(cc4.shape, np.int16); fire_green = np.zeros(cc4.shape, bool)
@@ -173,18 +198,20 @@ def classify(m, amend3=("R1", "R2", "R3", "WOODY")):
     put(grass & gs, T1, 101, gs)
     put(grass & ~gs & ~tall, T2, np.where(f("h95") < 0.15, 101, 102))
     put(grass & ~gs & tall, T3, 104)
-    put(shrubby & ~tree & ~creek, S1, 165 if "WOODY" in amend3 else np.where(f("h95") < 1.5, 142, 145), gs)
+    put(shrubby & ~tree & ~creek, S1, 165 if "WOODY" in amend else np.where(f("h95") < 1.5, 142, 145), gs)
     put(shrubby & ~tree & creek, S2, 147, gs & (np.nan_to_num(m["ndmi"], nan=-1) >= WET_NDMI))
     put(shrubby & tree, S3, 165)
     lf = np.asarray(m["landfire"]); s4 = tree & ~shrubby
     put(s4 & dev, S4, 161, green); put(s4 & ~dev, FOREST, np.where((lf >= 161) & (lf <= 189), lf, 161))
     g12 = np.where(green, 101, 102)
     put(grass & np.isin(m["crop"], CDL_PASTURE), A2, np.where(gs, 101, 102), gs)
-    put(np.isin(m["crop"], CDL_ORCHARD) & ~(shrubby & creek) & (woody | ("R2" not in amend3)), A1, g12, green)
+    put(np.isin(m["crop"], CDL_ORCHARD) & ~(shrubby & creek) & (woody | ("R2" not in amend)), A1, g12, green)
     unk = cls == 0; ur = unk & (lf == 91)
     put(unk & ~ur, KEPT, lf); put(ur, YARD, np.where(np.nan_to_num(m["naip_ndvi"], nan=-1) > m["bare_cut"], 102, 91))
     veg = cls.copy(); built = m["roof"] + m["paved"]
-    put(m["paved"] >= 0.5, PAVED, 91); put(m["roof"] >= 0.5, ROOF, 91); put(m["water"] >= 0.5, WATER, 98)
+    if "H1" in amend: h = built >= 0.5 - 1e-9; put(h & (m["paved"] > m["roof"]), PAVED, 91); put(h & (m["paved"] <= m["roof"]), ROOF, 91)
+    else: put(m["paved"] >= 0.5, PAVED, 91); put(m["roof"] >= 0.5, ROOF, 91)
+    put(m["water"] >= 0.5, WATER, 98)
     hard = np.isin(cls, [ROOF, PAVED, WATER])
     flags = ((built > 0.3) & ~hard) * MIXED + fire_green * GREEN + nol * NO_LIDAR
     flags = flags + ((shrubby | (tree & ~nol)) & ~hard & (np.nan_to_num(m["naip_bare"], nan=0) > 0.5)) * LIDAR_STALE

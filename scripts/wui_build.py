@@ -193,6 +193,16 @@ def step_lidar(A, data, workers):
     log(f"lidar done: {total / 1e9:.2f} G points; footprints used {used[0]}, dropped {used[1]}; map area with returns {(G['n_first'] > 0)[A.in10].mean():.4f}")
 
 
+def road_share(A):
+    """Amendment 4, H2: share of each 10 m cell under a TIGER/Line road of W.ROAD_W's width, on 2 m pixels."""
+    import geopandas as gpd
+    from rasterio import features
+    from rasterio.transform import from_origin
+    g = gpd.read_file("zip://" + glob.glob(os.path.join(A.w, "tiger", "tl_*_roads.zip"))[0]).to_crs(5070); g = g[g["MTFCC"].isin(list(W.ROAD_W))]; g = g[g.intersects(A.geom.buffer(100))]
+    s = features.rasterize(g.geometry.buffer(g["MTFCC"].map(W.ROAD_W).values / 2, cap_style="flat").values, out_shape=(A.shape10[0] * 5, A.shape10[1] * 5), transform=from_origin(A.x0, A.y1, 2, 2), dtype="uint8")
+    return W.block_mean(s, 5).astype(np.float64), {k: round(float(v) / 1000, 1) for k, v in g.clip(A.geom).length.groupby(g["MTFCC"]).sum().items()}
+
+
 def table(cls, m):
     n = int(m.sum()); return {W.NAMES[k]: dict(km2=round(float((cls[m] == k).sum()) * 1e-4, 2), share=round(float((cls[m] == k).sum()) / max(n, 1), 4)) for k in W.NAMES}
 
@@ -203,14 +213,15 @@ def step_classes(A):
     from scipy import ndimage
     N, G, L = A.load("naip"), A.load("green"), A.load("lidar"); nl = os.path.join(A.w, "nlcd")
     imp = A.same_grid(os.path.join(nl, "annual_nlcd_fctimp_2019_clip.tif")); imp = np.where(imp <= 100, imp, 0) / 100.0; lc = A.same_grid(os.path.join(nl, "annual_nlcd_lndcov_2019_clip.tif"))
-    roof = np.nan_to_num(L["roof"]).astype(np.float64); paved = W.share_paved(imp, roof, np.nan_to_num(N["bare"]).astype(np.float64))
+    roof = np.nan_to_num(L["roof"]).astype(np.float64); paved3 = W.share_paved(imp, roof, np.nan_to_num(N["bare"]).astype(np.float64))      # paved3 = before amendment 4
+    road, road_km = road_share(A); paved = W.place_paved(imp, roof, N["ndvi"], road)
     n = gpd.read_file(os.path.join(A.d, "nhd", "nhd_flowline.geojson"), bbox=tuple(gpd.GeoSeries([A.geom.buffer(1000)], crs=5070).to_crs(4326).total_bounds)).to_crs(5070)
     n = n[n["gnis_name"].notna() & n["ftype"].isin([460, 558])]
 
     def dist(g): return ndimage.distance_transform_edt(~features.rasterize(g.geometry.values, out_shape=A.shape10, transform=A.t10, all_touched=True, dtype="uint8").astype(bool)) * 10.0
     ds = dist(n); db = dist(n[n["gnis_name"] == "Bear Creek"])
     with rasterio.open(os.path.join(A.d, "tcc", "science_tcc_2019_clip.tif")) as s: t = s.read(1).astype(np.float32); tcc = A.warp(np.where(t <= 100, t, np.nan), s.transform, s.crs, "nearest")
-    m = dict(roof=roof, paved=paved, water=W.up((lc == 11).astype(float)), cc4=L["cc4"], shrub=L["shrub"], shrub_top=L["shrub_top"], herb=L["herb"], h95=L["h95"], n_first=L["n_first"],
+    m = dict(roof=roof, paved=paved3, water=W.up((lc == 11).astype(float)), cc4=L["cc4"], shrub=L["shrub"], shrub_top=L["shrub_top"], herb=L["herb"], h95=L["h95"], n_first=L["n_first"],
              green=G["green"], ndvi=G["ndvi"], ndmi=G["ndmi"], crop=W.up(A.same_grid(os.path.join(A.w, "cdl", "cdl_2020_clip.tif"))), d_stream=ds, tcc=np.nan_to_num(tcc) / 100.0,
              naip_ndvi=N["ndvi"], naip_bare=N["bare"], bare_cut=float(N["cut"]), landfire=W.up(A.landfire))
     c = A.footprints().geometry.centroid; pt = np.ones(A.shape10, bool); r_ = ((A.y1 - c.y.values) // 10).astype(int); c_ = ((c.x.values - A.x0) // 10).astype(int)
@@ -218,7 +229,8 @@ def step_classes(A):
     near = ndimage.distance_transform_edt(pt) * 10.0 <= 100.0; dev = W.developed(W.up(lc), near); dev1 = W.up(np.isin(lc, (21, 22, 23, 24))) | near      # dev1 = amendment 1
     s_cls, s_fb, s_fl, _, _ = W.classify(m, ()); a_cls, a_fb, a_fl, _, _ = W.classify(dict(m, developed=dev1), ()); m["developed"] = dev                              # s_ = the spec as first written
     step3 = {k: W.classify(m, a)[:3] for k, a in (("amendment_2", ()), ("R1 alone", ("R1",)), ("R2 alone", ("R2",)), ("R3 alone", ("R3",)), ("R1-R3", ("R1", "R2", "R3")), ("WOODY fuel alone", ("WOODY",)), ("R1-R3 and WOODY", ("R1", "R2", "R3", "WOODY")))}
-    cls, fb, flags, vf, veg = W.classify(m); out = ~A.in10
+    A3 = ("R1", "R2", "R3", "WOODY"); m4 = dict(m, paved=paved); step4 = {k: W.classify(q_, a)[:3] for k, q_, a in (("before", m, A3), ("H1 alone", m, A3 + ("H1",)), ("H2 alone", m4, A3), ("H1 and H2", m4, A3 + ("H1",)))}
+    m = m4; cls, fb, flags, vf, veg = W.classify(m); out = ~A.in10
     cls[out] = 0; fb[out] = 0; flags[out] = 0; f30 = W.to30(fb, A.in10, A.landfire)
     A.tif("wui_class_10m", cls, 0); A.tif("wui_fbfm40_10m", fb, 0); A.tif("wui_flags_10m", flags); A.tif("wui_fbfm40_30m", f30, None, A.t30)
     for k in ("cc4", "h95", "cbh"): A.tif("wui_" + {"cc4": "cc", "h95": "ch", "cbh": "cbh"}[k] + "_10m", np.where(out, np.nan, L[k]).astype(np.float32), np.nan)
@@ -238,7 +250,16 @@ def step_classes(A):
         c3, f3, g3 = step3[k]; mv = (c3 != c2) & i; pr, nn = np.unique(c2[mv].astype(int) * 100 + c3[mv], return_counts=True); gc = (g3 & W.GREEN) != (g2 & W.GREEN)
         am3[k] = dict(class_changed_km2=q(mv), fuel_code_changed_km2=q(f3 != f2), green_changed_km2=q(gc), any_change_km2=q(mv | (f3 != f2) | gc), any_change_share=round(float(((mv | (f3 != f2) | gc) & i).sum() / i.sum()), 4),
                       class_moves_km2={f"{W.NAMES[int(p) // 100]} -> {W.NAMES[int(p) % 100]}": round(int(n) * 1e-4, 2) for p, n in sorted(zip(pr, nn), key=lambda t: -t[1])[:12]})
-    res = dict(fire=FZ, amendment=amend, amendment_3=am3, map_area_km2=round(float(i.sum()) * 1e-4, 1), grid=dict(crs=A.crs, x0=A.x0, y1=A.y1, rows10=A.shape10[0], cols10=A.shape10[1], row0_in_fire_grid=int(A.r0), col0_in_fire_grid=int(A.c0)),
+    c2, f2, g2 = step4["before"]; hard = lambda a: np.isin(a, (W.ROOF, W.PAVED)); built = np.isin(W.up(lc), (22, 23, 24)); am4 = {}; b30 = W.to30(np.where(A.in10, f2, 0), A.in10, A.landfire)
+    for k in ("H1 alone", "H2 alone", "H1 and H2"):
+        c3, f3, g3 = step4[k]; mv = (c3 != c2) & i; pr, nn = np.unique(c2[mv].astype(int) * 100 + c3[mv], return_counts=True); anyc = mv | (f3 != f2) | ((g3 & W.GREEN) != (g2 & W.GREEN))
+        am4[k] = dict(class_changed_km2=q(mv), fuel_code_changed_km2=q(f3 != f2), any_change_km2=q(anyc), any_change_share=round(float((anyc & i).sum() / i.sum()), 4),
+                      **{f"{n}_{w}_km2": q(x & y) for w, y in (("built_up", built), ("elsewhere", ~built)) for n, x in (("plant_to_hard", ~hard(c2) & hard(c3)), ("hard_to_plant", hard(c2) & ~hard(c3)))},
+                      class_moves_km2={f"{W.NAMES[int(p) // 100]} -> {W.NAMES[int(p) % 100]}": round(int(n) * 1e-4, 2) for p, n in sorted(zip(pr, nn), key=lambda t: -t[1])[:14]})
+    ar = lambda a: round(float(a[i].sum()) * 1e-4, 2)
+    am4["inputs"] = dict(road_km=road_km, road_km2=ar(np.minimum(road, 1 - roof)), paved_before_km2=ar(paved3), paved_now_km2=ar(paved), above_nlcd_because_of_roads_km2=ar(paved - paved3), built_up_km2=q(built), built_up_plant_before_km2=q(built & ~hard(c2) & (c2 != W.WATER)),
+                        built_up_plant_now_km2=q(built & ~hard(cls) & (cls != W.WATER)), fbfm40_30m_changed_km2=round(float((f30 != b30)[A.in30].sum()) * 9e-4, 2))
+    res = dict(fire=FZ, amendment=amend, amendment_3=am3, amendment_4=am4, map_area_km2=round(float(i.sum()) * 1e-4, 1), grid=dict(crs=A.crs, x0=A.x0, y1=A.y1, rows10=A.shape10[0], cols10=A.shape10[1], row0_in_fire_grid=int(A.r0), col0_in_fire_grid=int(A.c0)),
                classes_whole_area=table(cls, i), classes_within_50m_of_bear_creek=table(cls, creek),
                flags_share=dict(mixed=fl(W.MIXED), green=fl(W.GREEN), no_lidar=fl(W.NO_LIDAR), lidar_stale=fl(W.LIDAR_STALE)), green_share_by_ndvi_cut=json.load(open(os.path.join(A.b, "green_share.json"))),
                fbfm40_30m_km2={str(c): dict(landfire=km(A.landfire[A.in30], c), ours=km(f30[A.in30], c)) for c in codes},
@@ -288,7 +309,7 @@ def step_map(A):
     fig.text(0.03, 0.015, "Sources: 2009 DOGAMI Medford lidar via NOAA Digital Coast (heights); USDA NAIP July 2020; contains modified Copernicus Sentinel data 2020 (greenness); USGS Landsat (peak NDVI); USGS Annual NLCD 2019;\n"
              "USDA CDL 2020; FEMA USA Structures; USGS NHD; USFS tree canopy 2019; LANDFIRE 2016 for forest, unknown cells and outside the map area (white).\n"
              "Gaps: the lidar is 11 years older than the fire. Most FEMA buildings were drawn after the fire, so homes built 2009-2020 and burned can be missing. Greenness cuts are provisional. No mobile-home, park or\n"
-             "golf layer (share-alike licence). Pavement is estimated from 30 m NLCD. No burn perimeter or damage record set any cell; only the outer edge of the study box comes from the fire's extent.", fontsize=10, va="bottom")
+             "golf layer (share-alike licence). Pavement is 30 m NLCD placed by photo, plus US Census TIGER/Line 2020 roads. No burn perimeter or damage record set any cell; only the outer edge of the study box comes from the fire's extent.", fontsize=10, va="bottom")
     p = os.path.join(REPO, "results", "wui", "almeda_2020_wui_classes.png"); fig.savefig(p); log("wrote", p)
 
 
