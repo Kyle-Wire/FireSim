@@ -139,3 +139,10 @@ def test_build_opens_no_burn_record():
     d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
     src = open(os.path.join(d, "scripts", "wui_build.py"), encoding="utf-8").read() + open(os.path.join(d, "firesim", "wui_map.py"), encoding="utf-8").read()
     assert not re.search(r"[\"'](perimeters|damage|viirs|burn_history|mtbs)", src)
+
+
+def test_fire_settings_hold_paths_and_dates_only():
+    import json
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts", "wui_fires.json"); S = json.load(open(d, encoding="utf-8")); a, m = S["almeda_2020"], S["marshall_2021"]
+    assert set(m) - set(a) == {"frozen_rules", "frozen_rules_sha256"} and set(a) <= set(m) and set(a) == {"fire_day", "s2", "naip_epsg", "nlcd_year", "cdl", "tcc", "lidar", "strip", "map"}
+    for q in (a, m): assert max(q["s2"]) < q["fire_day"] and not re.search(r"perimeter_|damage/|viirs|mtbs", json.dumps({k: v for k, v in q.items() if k != "map"}))
