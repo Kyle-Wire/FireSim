@@ -879,6 +879,34 @@
    "bytes": 488385,
    "sha256": "7fd92c42b1ab6d87f475bc1d99fc3b2d04c0d66a19e860686ad5f899d5dd688b",
    "recorded_utc": "2026-12-12T15:19:23Z"
+  },
+  "lidar/nodes_CO_DRCOG_1_2020.csv": {
+   "source_url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CO_DRCOG_1_2020/ept.json",
+   "fetched_utc": "2026-12-12T18:03:05Z",
+   "vintage": "2020-05-29 to 2020-08-03 (QL1)",
+   "licence": "No licence named; metadata: 'No restrictions apply to these data.' Use: 'None. However, users should be aware that temporal changes may have occurred ...'; 'Acknowledgement of the U.S. Geological Survey would be appreciated for products derived from these data.'",
+   "licence_url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/metadata/CO_DRCOG_2020_B20/CO_DRCOG_1_2020/reports/vendor_provided_xml/",
+   "credit": "U.S. Geological Survey, 3D Elevation Program (CO_DRCOG_2020_B20)",
+   "nodes": 76835,
+   "points": 3174407870,
+   "nodes_bytes": 19820068450,
+   "method": "whole EPT nodes (EPSG:3857) that touch the town mask, unchanged, under lidar/<unit>/ept-data; this list holds each node's sha256",
+   "bytes": 7105545,
+   "sha256": "5cc40de95b8108be7a9588c6f9636849756adb1e73239c297b91d46dbe03632c"
+  },
+  "lidar/nodes_CO_DRCOG_2_2020.csv": {
+   "source_url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CO_DRCOG_2_2020/ept.json",
+   "fetched_utc": "2026-12-12T18:27:39Z",
+   "vintage": "2020-05-26 to 2020-06-12 (QL2)",
+   "licence": "No licence named; metadata: 'No restrictions apply to these data.' Use: 'None. However, users should be aware that temporal changes may have occurred ...'; 'Acknowledgement of the U.S. Geological Survey would be appreciated for products derived from these data.'",
+   "licence_url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/metadata/CO_DRCOG_2020_B20/CO_DRCOG_2_2020/reports/vendor_provided_xml/",
+   "credit": "U.S. Geological Survey, 3D Elevation Program (CO_DRCOG_2020_B20)",
+   "nodes": 13296,
+   "points": 586658223,
+   "nodes_bytes": 3513717514,
+   "method": "whole EPT nodes (EPSG:3857) that touch the town mask, unchanged, under lidar/<unit>/ept-data; this list holds each node's sha256",
+   "bytes": 1232956,
+   "sha256": "8a2bc35005b13a0ad294ee26c5a8db6d89b66e39d9abb5cc26a110341fafda1c"
   }
  },
  "skipped": {
