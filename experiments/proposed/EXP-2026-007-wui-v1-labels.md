@@ -40,3 +40,10 @@ Champion commit: M5 (unchanged; the map is not used by any run yet)   Candidate:
    It falls under the coordinator's standing approval (T0, CPU, under 1 h, DEV, proposal pushed first).
 
 ## Result (append only, never edit the lines above)
+
+Amendment A1 (2026-12-12 ~17:05Z, written after the chips were drawn and before any chip is labelled; key not seen):
+- The pass line's overall agreement is area-weighted, using the stratum sizes in the key. The plain count is reported beside it.
+- The two "unknown" map classes (LANDFIRE kept, yard rule; 51 points) are left out of the overall score and reported apart.
+- "Built-up" for the green/dry check means NLCD 22-24, as flagged in the key.
+- Chips with no usable photo over the centre cell (25815 and 46631, at the photo edge) are labelled "can't tell" and left out, not replaced. Other unclear chips are also labelled "can't tell". The count is reported, and if it exceeds 10 % the test is void.
+- Labeller note: the cloud labeller saw the whole-map PNG (chart 53) before the draw. It does not know any point's location, and the chips carry no coordinates.
