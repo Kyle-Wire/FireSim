@@ -217,7 +217,7 @@ def step_classes(A):
     ok = (r_ >= 0) & (r_ < pt.shape[0]) & (c_ >= 0) & (c_ < pt.shape[1]); pt[r_[ok], c_[ok]] = False
     near = ndimage.distance_transform_edt(pt) * 10.0 <= 100.0; dev = W.developed(W.up(lc), near); dev1 = W.up(np.isin(lc, (21, 22, 23, 24))) | near      # dev1 = amendment 1
     s_cls, s_fb, s_fl, _, _ = W.classify(m, ()); a_cls, a_fb, a_fl, _, _ = W.classify(dict(m, developed=dev1), ()); m["developed"] = dev                              # s_ = the spec as first written
-    step3 = {k: W.classify(m, a)[:3] for k, a in (("amendment_2", ()), ("R1 alone", ("R1",)), ("R2 alone", ("R2",)), ("R3 alone", ("R3",)), ("R1-R3", ("R1", "R2", "R3")))}
+    step3 = {k: W.classify(m, a)[:3] for k, a in (("amendment_2", ()), ("R1 alone", ("R1",)), ("R2 alone", ("R2",)), ("R3 alone", ("R3",)), ("R1-R3", ("R1", "R2", "R3")), ("WOODY fuel alone", ("WOODY",)), ("R1-R3 and WOODY", ("R1", "R2", "R3", "WOODY")))}
     cls, fb, flags, vf, veg = W.classify(m); out = ~A.in10
     cls[out] = 0; fb[out] = 0; flags[out] = 0; f30 = W.to30(fb, A.in10, A.landfire)
     A.tif("wui_class_10m", cls, 0); A.tif("wui_fbfm40_10m", fb, 0); A.tif("wui_flags_10m", flags); A.tif("wui_fbfm40_30m", f30, None, A.t30)
@@ -234,7 +234,7 @@ def step_classes(A):
                  all_green_km2=trio(lambda a, f_: f_ & W.GREEN > 0), forest_km2=dict(amendment_1=q(a_cls == W.FOREST), amended=q(moved)), forest_with_landfire_timber_km2=q(moved & (lf10 >= 161) & (lf10 <= 189)),
                  forest_where_landfire_has_no_timber_km2=q(moved & ((lf10 < 161) | (lf10 > 189))), trees_over_shrubs_not_developed_km2=q((cls == W.S3) & ~dev), fuel_code_changed_km2=q(s_fb != fb))
     c2, f2, g2 = step3["amendment_2"]; am3 = {}
-    for k in ("R1 alone", "R2 alone", "R3 alone", "R1-R3"):
+    for k in ("R1 alone", "R2 alone", "R3 alone", "R1-R3", "WOODY fuel alone", "R1-R3 and WOODY"):
         c3, f3, g3 = step3[k]; mv = (c3 != c2) & i; pr, nn = np.unique(c2[mv].astype(int) * 100 + c3[mv], return_counts=True); gc = (g3 & W.GREEN) != (g2 & W.GREEN)
         am3[k] = dict(class_changed_km2=q(mv), fuel_code_changed_km2=q(f3 != f2), green_changed_km2=q(gc), any_change_km2=q(mv | (f3 != f2) | gc), any_change_share=round(float(((mv | (f3 != f2) | gc) & i).sum() / i.sum()), 4),
                       class_moves_km2={f"{W.NAMES[int(p) // 100]} -> {W.NAMES[int(p) % 100]}": round(int(n) * 1e-4, 2) for p, n in sorted(zip(pr, nn), key=lambda t: -t[1])[:12]})

@@ -13,8 +13,8 @@ def cells(n=1, **k):
 
 @pytest.mark.parametrize("k,cls,code", [
     (dict(), W.T2, 102), (dict(h95=0.1), W.T2, 101), (dict(green=True), W.T1, 101), (dict(herb=0.4), W.T3, 104),
-    (dict(shrub=0.3, h95=1.0), W.S1, 142), (dict(shrub=0.3, h95=2.0), W.S1, 145), (dict(shrub=0.3, h95=2.0, d_stream=40.), W.S2, 147),
-    (dict(shrub=0.3, cc4=0.5, d_stream=40.), W.S3, 165), (dict(cc4=0.5), W.S4, 161), (dict(shrub_top=0.35, h95=2.0), W.S1, 145),
+    (dict(shrub=0.3, h95=1.0), W.S1, 165), (dict(shrub=0.3, h95=2.0), W.S1, 165), (dict(shrub=0.3, h95=2.0, d_stream=40.), W.S2, 147),
+    (dict(shrub=0.3, cc4=0.5, d_stream=40.), W.S3, 165), (dict(cc4=0.5), W.S4, 161), (dict(shrub_top=0.35, h95=2.0), W.S1, 165),
     (dict(crop=176), W.A2, 102), (dict(crop=37, green=True), W.A2, 101), (dict(crop=77, cc4=0.6, green=True), W.A1, 101),
     (dict(crop=176, shrub=0.3, d_stream=40.), W.S2, 147), (dict(crop=77, shrub=0.3, d_stream=40.), W.S2, 147),        # crops do not erase the creek thicket
     (dict(roof=0.6, cc4=0.9), W.ROOF, 91), (dict(paved=0.5), W.PAVED, 91), (dict(water=1.), W.WATER, 98),
@@ -62,6 +62,12 @@ def test_amendment_3_r3_no_curing_term_on_developed_grass_and_shrub():
     assert f(crop=176) == [W.A2, 101, W.GREEN] and f(shrub=0.3)[2] == W.GREEN and f(shrub=0.3, d_stream=30.)[2] == 0 and f(shrub=0.3, d_stream=30., ndmi=0.3)[2] == W.GREEN
     assert f(cc4=0.5) == [W.S4, 161, 0] and f(crop=77, cc4=0.2) == [W.A1, 102, 0]             # trees and orchards keep the old test
     assert f(ndvi=np.nan)[2] == 0 and f(developed=False, green=True)[2] == W.GREEN
+
+
+def test_woody_fallback_changes_only_the_fuel_of_s1():
+    f = lambda a, **k: [int(x[0, 0]) for x in W.classify(cells(shrub=0.3, h95=2.0, **k), a)[:3]]
+    A = ("R1", "R2", "R3"); assert f(A) == [W.S1, 145, 0] and f(A + ("WOODY",)) == [W.S1, 165, 0]
+    assert f(A + ("WOODY",), d_stream=30.) == f(A, d_stream=30.) == [W.S2, 147, 0] and f(A + ("WOODY",), ndvi=0.5, ndmi=0.1)[2] == W.GREEN
 
 
 def test_green_needs_all_three():

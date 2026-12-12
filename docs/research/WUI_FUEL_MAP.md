@@ -188,6 +188,9 @@ label.** Each rule is argued from how the inputs are made and is not fitted to t
 - **R3, green.** On developed land (amendment 2), a grass or shrub cell (T1-T3, A2, S1, S2) is green on Sentinel-2 NDVI >= 0.40 and NDMI >= 0
   alone. The curing term's peak comes from 30 m Landsat, which mixes roofs and streets in there. S2 keeps its wet-interior test. Elsewhere,
   and for trees and orchards, green is unchanged.
+- **WOODY, the fallback of R1** (EXP-2026-008 A1; after the first rebuild, before any new label). R1 moved only 15 % of the shrub area, so
+  shrub could not reach its pass line. S1 is now "woody, unknown height" with fuel TU5 (165) until newer lidar exists, because the 2009
+  lidar cannot tell a shrub from a tree that has grown since. It keeps R3's green test. S2 keeps its class and fuel.
 
 Where a cell's vegetated part is mixed, the class with the largest vegetated share wins. Ties go to the more flammable
 class.

@@ -55,12 +55,15 @@ R2  a CDL orchard/vineyard cell is A1 only with woody cover: lidar shrub_top or 
     rules go on as if CDL named no crop. Without lidar that means the unknown rules (choice 10), as there is no lidar to call it grass.
 R3  on developed land a grass or shrub cell is green on NDVI >= 0.40 and NDMI >= 0 alone: the curing term's 30 m Landsat peak mixes roofs and
     streets in there. Grass = T1-T3 and A2. S2 still needs its wet interior (choice 7). Trees and orchards keep the old green test.
+WOODY, the fallback of R1, taken 12 Dec 2026 (EXP-2026-008 A1, after the R1-R3 rebuild moved only 15 % of the shrub area, before any new
+label): S1 is "woody, unknown height" with fuel TU5 (165) until newer lidar exists. The 2009 lidar cannot tell a shrub from a tree that has
+grown since. S1 keeps R3's green test (it is still scored as a shrub cell for green/dry). S2 keeps its class and fuel.
 """
 import numpy as np
 
 ROOF, PAVED, WATER, T1, T2, T3, S1, S2, S3, S4, A1, A2, YARD, KEPT, FOREST = range(1, 16)
 NAMES = {ROOF: "Roof", PAVED: "Pavement", WATER: "Water", T1: "Green lawn / turf", T2: "Dry short grass / vacant",
-         T3: "Tall dry grass", S1: "Shrub / hedge away from creeks", S2: "Creekside shrub thicket", S3: "Trees over shrubs",
+         T3: "Tall dry grass", S1: "Woody, unknown height (away from creeks)", S2: "Creekside shrub thicket", S3: "Trees over shrubs",
          S4: "Trees over lawn / litter", A1: "Orchard / vineyard", A2: "Pasture / hay", YARD: "Yard rule (unknown, town)",
          KEPT: "LANDFIRE code kept (unknown)", FOREST: "Forest away from buildings (LANDFIRE timber)"}
 MIXED, GREEN, NO_LIDAR, LIDAR_STALE = 1, 2, 4, 8
@@ -151,7 +154,7 @@ def developed(nlcd, near_building):
     return np.isin(nlcd, (22, 23, 24)) | np.asarray(near_building, bool)
 
 
-def classify(m, amend3=("R1", "R2", "R3")):
+def classify(m, amend3=("R1", "R2", "R3", "WOODY")):
     """Section 4.3 in the order of choice 1. m: dict of 10 m arrays roof, paved, water, cc4, shrub, shrub_top, herb, h95,
     n_first, green, ndmi, crop, d_stream, tcc, naip_ndvi, naip_bare, bare_cut, landfire; also developed and ndvi where known. amend3: the rules of amendment 3 to apply. Returns cls, fbfm40, flags, veg_frac."""
     nol = ~(np.asarray(m["n_first"]) > 0); f = lambda k: np.nan_to_num(m[k], nan=0.0)
@@ -170,7 +173,7 @@ def classify(m, amend3=("R1", "R2", "R3")):
     put(grass & gs, T1, 101, gs)
     put(grass & ~gs & ~tall, T2, np.where(f("h95") < 0.15, 101, 102))
     put(grass & ~gs & tall, T3, 104)
-    put(shrubby & ~tree & ~creek, S1, np.where(f("h95") < 1.5, 142, 145), gs)
+    put(shrubby & ~tree & ~creek, S1, 165 if "WOODY" in amend3 else np.where(f("h95") < 1.5, 142, 145), gs)
     put(shrubby & ~tree & creek, S2, 147, gs & (np.nan_to_num(m["ndmi"], nan=-1) >= WET_NDMI))
     put(shrubby & tree, S3, 165)
     lf = np.asarray(m["landfire"]); s4 = tree & ~shrubby

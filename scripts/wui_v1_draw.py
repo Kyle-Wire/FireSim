@@ -34,13 +34,28 @@ def draw(cls, frame, rng):
     return out
 
 
-def main():
-    import geopandas as gpd, rasterio, wui_build as B
+def chip(src, x, y):
+    """(picture, NAIP files used, whether the centre cell has a hole) of the 60 m chip round the cell centre x, y (EPSG:5070)."""
+    import rasterio
     from PIL import Image, ImageDraw
-    from rasterio import features
     from rasterio.enums import Resampling
     from rasterio.transform import from_origin
     from rasterio.warp import reproject, transform_bounds
+    h = CHIP_M / 2; t = from_origin(x - h, y + h, CHIP_M / PX, CHIP_M / PX); im = np.zeros((3, PX, PX), np.uint8); used = []
+    for s in src:
+        b = transform_bounds(5070, s.crs, x - h, y - h, x + h, y + h)
+        if b[0] > s.bounds.right or b[2] < s.bounds.left or b[1] > s.bounds.top or b[3] < s.bounds.bottom: continue
+        a = np.zeros_like(im); reproject(rasterio.band(s, [1, 2, 3]), a, dst_transform=t, dst_crs="EPSG:5070", src_nodata=0, dst_nodata=0, resampling=Resampling.cubic)
+        hole = (im == 0).all(0) & (a > 0).any(0)
+        if hole.any(): im[:, hole] = a[:, hole]; used.append(os.path.basename(s.name))
+    e = int(round(PX * (CHIP_M / 2 - 5) / CHIP_M)); f = int(round(PX * (CHIP_M / 2 + 5) / CHIP_M)); gap = bool((im[:, e:f, e:f] == 0).all(0).any())
+    pic = Image.fromarray(im.transpose(1, 2, 0)); d = ImageDraw.Draw(pic); d.rectangle([e - 2, e - 2, f + 1, f + 1], outline=(0, 0, 0)); d.rectangle([e - 1, e - 1, f, f], outline=(255, 255, 0))
+    return pic, used, gap
+
+
+def main():
+    import geopandas as gpd, rasterio, wui_build as B
+    from rasterio import features
     from scipy import ndimage
     data, kd = sys.argv[1], os.path.abspath(sys.argv[2]); assert not kd.startswith(REPO + os.sep), "the key must stay outside the repository"
     A = B.Area(data); rd = lambda n: rasterio.open(os.path.join(A.b, n + ".tif")).read(1); cls, flags, fb = rd("wui_class_10m"), rd("wui_flags_10m"), rd("wui_fbfm40_10m")
@@ -53,15 +68,7 @@ def main():
     src = [rasterio.open(p) for p in sorted(glob.glob(os.path.join(A.w, "naip", "*.tif")))]; o = os.path.join(REPO, "results", "wui", "v1"); os.makedirs(os.path.join(o, "chips"), exist_ok=True)
     os.makedirs(kd, exist_ok=True); rows = []; blank = 0
     for pid, (k, r, c, Nk, nk) in sorted(zip(ids, P)):
-        x, y = A.x0 + (c + 0.5) * 10, A.y1 - (r + 0.5) * 10; h = CHIP_M / 2; t = from_origin(x - h, y + h, CHIP_M / PX, CHIP_M / PX); im = np.zeros((3, PX, PX), np.uint8); used = []
-        for s in src:
-            b = transform_bounds(5070, s.crs, x - h, y - h, x + h, y + h)
-            if b[0] > s.bounds.right or b[2] < s.bounds.left or b[1] > s.bounds.top or b[3] < s.bounds.bottom: continue
-            a = np.zeros_like(im); reproject(rasterio.band(s, [1, 2, 3]), a, dst_transform=t, dst_crs="EPSG:5070", src_nodata=0, dst_nodata=0, resampling=Resampling.cubic)
-            hole = (im == 0).all(0) & (a > 0).any(0)
-            if hole.any(): im[:, hole] = a[:, hole]; used.append(os.path.basename(s.name))
-        e = int(round(PX * (CHIP_M / 2 - 5) / CHIP_M)); f = int(round(PX * (CHIP_M / 2 + 5) / CHIP_M)); mid = im[:, e:f, e:f]; blank += int((mid == 0).all(0).any())
-        pic = Image.fromarray(im.transpose(1, 2, 0)); d = ImageDraw.Draw(pic); d.rectangle([e - 2, e - 2, f + 1, f + 1], outline=(0, 0, 0)); d.rectangle([e - 1, e - 1, f, f], outline=(255, 255, 0))
+        x, y = A.x0 + (c + 0.5) * 10, A.y1 - (r + 0.5) * 10; pic, used, gap = chip(src, x, y); blank += gap
         pic.save(os.path.join(o, "chips", pid + ".png"), optimize=True)
         rows.append([pid, k, W.NAMES[int(cls[r, c])], int(fb[r, c]), int(flags[r, c] & W.GREEN > 0), int(flags[r, c] & W.NO_LIDAR == 0), int(built[r, c]), int(creek[r, c]), int(r), int(c), x, y, Nk, nk, "|".join(used)])
     with open(os.path.join(kd, "key.csv"), "w", newline="") as q:
