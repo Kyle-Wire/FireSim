@@ -44,3 +44,27 @@ Champion commit: M5 (unchanged; no run uses the map)   Candidate: the map at 752
    This is under the coordinator's standing approval (T0, CPU, under 1 h, DEV, proposal pushed first).
 
 ## Result (append only, never edit the lines above)
+
+Amendment A1 (2026-12-12 ~17:10Z, after the rebuild at 40fe735 and before any draw or new label):
+- **Why.** The sizing from THE-COW used the 007 labels only to size the test, never to set a rule or score it. It shows that R1 moved only 15 % of shrub area, so shrub users cannot reach 0.6 (best case about 0.15-0.38). It also shows that 60 built-up points would leave about 17 usable for green/dry, under the 30 needed.
+- **Fallback taken now (written in the proposal as the R1 fallback).**
+  - Class S1 (shrub away from creeks) becomes WOODY ("woody, unknown height"), fuel TU5.
+  - S2 (creekside thicket) keeps its class and fuel, and is scored in the same woody group.
+  - In scoring, a WOODY, S2 or S3 map cell counts as right when the photo shows trees or shrub. Orchard does not count.
+- **Pass line changes, replacing line 4's shrub part.**
+  - The woody group (WOODY + S2) must reach users accuracy of at least 0.60.
+  - Photo-shrub producers accuracy is reported, not scored, because at 10 m the photo cannot reliably separate shrub height.
+  - Grass/turf and orchard keep users and producers accuracy of at least 0.6.
+  - Overall agreement is at least 0.75 by area, on the coarse set with trees and shrub merged into one woody class. The 7-class version is reported beside it.
+  - Green/dry stays at 0.70 or better on built-up grass and shrub cells with 30 or more points.
+  - The strip must reach 0.70 or better.
+- **Draw changes.**
+  - 390 points in all: 60 in the Bear Creek strip and 150 built-up vegetation cells (NLCD 22-24).
+  - The other 180 have floors: 20 each for trees, grass, orchard, roof and pavement; 25 for woody; 10 for water; 5 for each unknown class. The remaining 35 are shared by area.
+  - Seed 7008, excluding the 300 points from 007.
+- **Known issue, not scored here.** Built-up "grass" cells are often pavement in the photo (4 of 11 in 007). Pavement comes from 30 m NLCD, and R1-R3 do not touch it. Town-grass users accuracy is reported. A pavement fix (footprints and roads at 10 m) is its own next amendment.
+- **Prediction update.**
+  - Woody group users 0.65-0.85.
+  - Green/dry 0.60-0.75.
+  - Overall agreement, merged, 0.82-0.88.
+  - R2 and R3 moved more area than predicted (1.6 % and 4.0 % vs under 1 % and 2 %). That prediction missed.
