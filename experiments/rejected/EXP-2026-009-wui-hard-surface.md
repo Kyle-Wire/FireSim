@@ -42,3 +42,25 @@ Champion commit: M5 (unchanged; no run uses the map)   Candidate: map 978325d pl
    This is under the coordinator's standing approval (T0, CPU, under 1 h, DEV, proposal pushed first).
 
 ## Result (append only, never edit the lines above)
+
+### Result (2026-12-12 ~17:20Z): WITHDRAWN before any draw; no new labels spent
+- **What ran.** Amendment 4 was pushed (374b01d) and rebuilt (13fc0db). TIGER/Line 2020 roads are public domain, with the Census Bureau credited.
+- **What moved.** 22.1 km2 changed class. In built-up land 5.1 km2 net went from plant to hard (predicted 5-9). Another 7.6 km2 outside built-up land also went hard, which was not predicted; 2.5 km2 of it is hill forest, under road lines given a 9 m width.
+- **Sizing on the spent 008 points** (sizing only, no rule changed after it):
+
+  | Check | Old map | New map | 95 % range, new | Line |
+  |---|---|---|---|---|
+  | Built-up overall | 0.577 | 0.573 | 0.48-0.66 | 0.70 |
+  | Town-grass users | 0.454 | 0.459 | 0.36-0.57 | 0.60 |
+
+  Both new checks sit below their line even at the top of the range. Green/dry would likely be void (about 25 usable points).
+- **Why.** The layers line up and the total hard share is right (51 % map vs 49 % photo). The hard surface is in the wrong 10 m cells:
+  - lowest-NDVI placement still misses 24 of 56 photo-pavement points;
+  - 20 of 37 photo roofs are not hard on the map (partly mapped or missing footprints).
+- **Prediction check.** "Town-grass users 0.60-0.75" was wrong: no change in sizing.
+- **Decision.** The proposal's own fallback applies.
+  - Built-up cells are flagged "hard share uncertain".
+  - V2 uses roofs only.
+  - The map rules go back to 978325d plus the H3 orchard fold, which is fuel-neutral. The H1/H2 changes are not kept: they gave no measured gain and paved 2.5 km2 of forest.
+  - A NAIP-pixel hard-surface rule (THE-COW's option 1) is NOT pursued on Almeda now. It would be shaped partly by spent labels, and each try costs a fresh label set.
+- **Spent labels.** The 690 labelled points from 007/008 are spent for scoring. Under this standard, sizing a rule on them is itself a weak form of peeking, and is now stopped.
