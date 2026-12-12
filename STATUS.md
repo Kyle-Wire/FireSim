@@ -47,7 +47,7 @@ check rule fixed, not run; licences: 2009 DOGAMI lidar licence unnamed, ODbL foo
 
 | ID | Hypothesis | Stage | Owner | Status |
 |---|---|---|---|---|
-| EXP-2026-001 (EC-R1) | tuning ember generation, distance and fan on 4 tune fires beats M5 by ≥ 0.09 without worse area | T4 (CPU search) | fire standard thread | search done 18/18: pick #17 1.764 vs M5 1.910 (brands, d_med near upper bounds); confirmation on seeds 2-3 running |
+| EXP-2026-001 (EC-R1) | tuning ember generation, distance and fan on 4 tune fires beats M5 by ≥ 0.09 without worse area | T4 (CPU search) | fire standard thread | PASS on seeds 2-3: #17 1.757 vs M5 1.941 (by 0.184, line 0.045), area better; brands/d_med near upper bounds; fast-loop row waits on Kyle's yes |
 | EXP-2026-002 | house error on over-spread fires is mostly reach (outside the real perimeter), not ranking | T0 (saved runs) | fire standard thread | done: ranking first (Almeda, Palisades); Eaton is reach, its over-burn after 17 h (H3) |
 | EXP-2026-003 | a reading not in the house rule ranks inside-perimeter loss at AUC >= 0.65 | T0 (saved runs) | fire standard thread | done: no lead (best density 0.601); H4 dropped, house rule waits for the town fuel map |
 | EXP-2026-004 | Eaton's late over-burn is under light wind (no stop, H3) or strong wind (H2) | T0 (saved runs + HRRR) | fire standard thread | done: neither (38 % <5 m/s, 8 % >=10); late burn is moderate wind in very dry air, mostly before M5's hold rule starts (56 h) |
