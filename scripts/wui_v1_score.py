@@ -78,7 +78,7 @@ def plot(M, R):
     a.set_xticks(range(7), [f"{NAME[c]}\n{100 * R['per_class'][NAME[c]]['users']['plain']:.0f}% right".replace(" / ", " /\n") for c in C], fontsize=10.5); a.set_yticks(range(8), [NAME[c] for c in C + ["B"]], fontsize=11)
     a.set_xlabel("What the map says", fontsize=12, labelpad=8); a.set_ylabel("What the July 2020 photo shows (blind label)", fontsize=12)
     a.set_xticks(np.arange(-.5, 7), minor=True); a.set_yticks(np.arange(-.5, 8), minor=True); a.grid(which="minor", color="#fcfcfb", lw=2); a.tick_params(which="both", length=0); [s.set_visible(False) for s in a.spines.values()]
-    o = R["overall"]; f.suptitle(f"Almeda fuel map vs blind photo labels: {100 * o['area_weighted']:.0f}% right by area ({R['verdict']})", fontsize=15, weight="bold", x=0.02, ha="left")
+    o = R["overall"]; miss = [x["check"] for x in R["pass_line"] if not x["passes"]]; f.suptitle(f"Almeda fuel map label check: {R['verdict']}" + (" on shrub and green/dry" if any("Shrub" in x for x in miss) and any("green" in x for x in miss) else "") + f"; {100 * o['area_weighted']:.0f}% right by area", fontsize=15, weight="bold", x=0.02, ha="left")
     a.set_title(f"{o['points']} points, {o['right']} right ({100 * o['plain']:.0f}% by plain count). Darker = larger share of that map class.\nUnknown map classes and can't-tell points left out.", fontsize=10.5, loc="left", color="#52514e")
     f.tight_layout(); f.savefig(os.path.join(V, "confusion.png")); plt.close(f)
 
