@@ -68,3 +68,36 @@ Amendment A1 (2026-12-12 ~17:10Z, after the rebuild at 40fe735 and before any dr
   - Green/dry 0.60-0.75.
   - Overall agreement, merged, 0.82-0.88.
   - R2 and R3 moved more area than predicted (1.6 % and 4.0 % vs under 1 % and 2 %). That prediction missed.
+
+### Result (2026-12-12 ~17:10Z; FireSim bea9e67; map 978325d; key sha 28b4a477..., labels sha 54db3a46...)
+**FAIL, 5 of 8 checks pass. No fire runs on the map.**
+
+Checks (by area):
+| Check | Result | 95 % range | Points | |
+|---|---|---|---|---|
+| Overall, trees and shrub merged | 0.819 | 0.77-0.86 | 376 | pass |
+| Woody group, users | 0.598 | 0.45-0.74 | 55 | **fail by a hair** (33/55 by count = 0.60) |
+| Grass, users | 0.70 | | | pass |
+| Grass, producers | 0.90 | | | pass |
+| Orchard, users | 0.38 | | | **fail** |
+| Orchard, producers | 0.48 | | | **fail** |
+| Green/dry, built-up | 0.782 | | 66 | pass (was 0.24 in 007; R3 likely helped, but the points and definition differ) |
+| Bear Creek strip | 0.75 | | 60 | pass |
+
+Reported only:
+- 7-class overall 0.779; photo-shrub producers 0.275.
+- With lidar 0.745, without 0.999. Built-up 0.575, the rest 0.874.
+- Town-grass users 0.445: 57 of 129, with 30 pavement and 19 roof in the photo.
+
+Plain counts read lower because the draw oversampled town: overall 0.625, grass users 0.50.
+
+Prediction check:
+- Right: woody 0.65-0.85 (just under), green/dry 0.60-0.75 (0.78, above), overall 0.82-0.88, strip 0.65-0.80.
+- Wrong: orchard 0.65-0.80.
+
+Learned:
+- The biggest error left is town hard surface. Cells that are mostly roof plus pavement keep a plant class, because each of the two is under half on its own. Pavement comes from 30 m NLCD and is under-read.
+- Orchard gets the same GR1/GR2 fuel codes as grass, so its misses barely change fire behaviour.
+- Both label sets (007, 008) are now spent as tests.
+
+Next: EXP-2026-009, a hard-surface rule plus an orchard-into-grass fold argued from fuel codes, with a third fresh label set.

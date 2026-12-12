@@ -4,7 +4,7 @@ Last Updated: 11 Dec 2026 (standard put in place; fire is the one model Kyle lef
 this file current)
 Current Champion Commit: M5 on `claude/project-thread-duioh2` (tip 10c464f; FireSim 0.1.0)
 Current Model Version: 0.1.0
-Active Experiment: none (EXP-2026-007 finished 12 Dec 16:57Z: FAIL, Almeda town fuel map shrub and green/dry classes miss the label check; map not used by any run)
+Active Experiment: none (EXP-2026-008 finished 12 Dec ~17:10Z: FAIL 5 of 8; Almeda town fuel map overall 0.82 by area, green/dry and Bear Creek strip pass, orchard and woody miss; town hard surface is the main error; map not used by any run)
 Current Development Priority: (EXP-002/003: ranking inside the burned area, and no house-rule lead on open layers) Kyle's levers #1-3 (town fuel map, ember tuning, valley wind), then the A42 exam only when a candidate is ready
 
 Rules: `MODEL_SPECIFIC_RULES.md`, `README.md`, `docs/FAST-LOOP.md`, climate-home-inspection `docs/standards/MODEL-DEV-STANDARD.md`.
