@@ -175,6 +175,10 @@ fuel model (161-189, as in M5) and are never green. Where LANDFIRE has no timber
 not green. S3 is unchanged. No burn or damage record had been read for this map when this was written. Seen before writing it: 86 %
 of the map area's CDL evergreen-forest cells read green in July-August 2020. The build table gives both versions' areas.
 
+**Amendment 2, 12 Dec 2026, before any scoring:** NLCD class 21 (developed open space) counts as developed only if a FEMA building is
+within 100 m; classes 22-24 stay as they are. Reason, seen in the first build (1fbda2d): 4.1 km2 of green trees lay over 100 m from
+any building, many along forest roads that NLCD maps as class 21. No fire had been run and no burn or damage record read.
+
 Where a cell's vegetated part is mixed, the class with the largest vegetated share wins. Ties go to the more flammable
 class.
 

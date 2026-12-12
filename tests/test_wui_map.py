@@ -38,6 +38,11 @@ def test_amendment_green_trees_only_on_developed_land():
     assert f(developed=False, shrub=0.4, d_stream=30.)[:2] == [W.S3, 165]
 
 
+def test_amendment_2_open_space_needs_a_building():
+    n = np.array([21, 21, 22, 24, 42, 42]); b = np.array([False, True, False, False, False, True])
+    assert W.developed(n, b).tolist() == [False, True, True, True, False, True]
+
+
 def test_green_needs_all_three():
     f = lambda v, w, p: bool(W.green_flag(np.array([v]), np.array([w]), np.array([p]))[0][0])
     assert f(0.6, 0.2, 0.65); assert not f(0.6, -0.1, 0.65); assert not f(0.42, 0.1, 0.9); assert not f(0.35, 0.1, 0.36); assert not f(np.nan, 0.1, 0.6)

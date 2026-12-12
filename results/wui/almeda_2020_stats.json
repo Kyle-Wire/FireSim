@@ -1,25 +1,40 @@
 {
  "fire": "almeda_2020",
  "amendment": {
-  "rule": "green-tree rule on developed land only (12 Dec 2026, before any scoring)",
-  "developed_km2": 249.42,
+  "rule": "green-tree rule on developed land only; amendment 2: NLCD 21 counts as developed only within 100 m of a FEMA building (12 Dec 2026, before any scoring)",
+  "developed_km2": {
+   "amendment_1": 249.42,
+   "amended": 234.2
+  },
+  "fuel_code_changed_by_amendment_2_km2": 4.58,
   "trees_over_lawn_km2": {
    "as_written": 196.53,
-   "amended": 38.53
+   "amendment_1": 38.53,
+   "amended": 33.29
   },
   "green_trees_km2": {
    "as_written": 161.98,
-   "amended": 26.72
+   "amendment_1": 26.72,
+   "amended": 23.15
+  },
+  "green_trees_over_100m_from_a_building_km2": {
+   "as_written": 139.38,
+   "amendment_1": 4.13,
+   "amended": 0.56
   },
   "all_green_km2": {
    "as_written": 215.19,
-   "amended": 79.94
+   "amendment_1": 79.94,
+   "amended": 76.37
   },
-  "forest_km2": 158.0,
-  "forest_with_landfire_timber_km2": 148.45,
-  "forest_where_landfire_has_no_timber_km2": 9.55,
-  "trees_over_shrubs_not_developed_km2": 17.43,
-  "fuel_code_changed_km2": 148.03
+  "forest_km2": {
+   "amendment_1": 158.0,
+   "amended": 163.24
+  },
+  "forest_with_landfire_timber_km2": 153.04,
+  "forest_where_landfire_has_no_timber_km2": 10.2,
+  "trees_over_shrubs_not_developed_km2": 17.99,
+  "fuel_code_changed_km2": 152.6
  },
  "map_area_km2": 565.8,
  "grid": {
@@ -69,8 +84,8 @@
    "share": 0.0515
   },
   "Trees over lawn / litter": {
-   "km2": 38.53,
-   "share": 0.0681
+   "km2": 33.29,
+   "share": 0.0588
   },
   "Orchard / vineyard": {
    "km2": 24.6,
@@ -89,8 +104,8 @@
    "share": 0.0918
   },
   "Forest away from buildings (LANDFIRE timber)": {
-   "km2": 158.0,
-   "share": 0.2793
+   "km2": 163.24,
+   "share": 0.2885
   }
  },
  "classes_within_50m_of_bear_creek": {
@@ -131,8 +146,8 @@
    "share": 0.2573
   },
   "Trees over lawn / litter": {
-   "km2": 0.23,
-   "share": 0.0633
+   "km2": 0.22,
+   "share": 0.0591
   },
   "Orchard / vineyard": {
    "km2": 0.1,
@@ -151,13 +166,13 @@
    "share": 0.0
   },
   "Forest away from buildings (LANDFIRE timber)": {
-   "km2": 0.18,
-   "share": 0.0496
+   "km2": 0.2,
+   "share": 0.0538
   }
  },
  "flags_share": {
   "mixed": 0.0456,
-  "green": 0.1413,
+  "green": 0.135,
   "no_lidar": 0.3653,
   "lidar_stale": 0.0026
  },
@@ -189,7 +204,7 @@
   },
   "102": {
    "landfire": 140.54,
-   "ours": 141.16
+   "ours": 141.12
   },
   "104": {
    "landfire": 0.0,
@@ -221,15 +236,15 @@
   },
   "161": {
    "landfire": 1.09,
-   "ours": 47.09
+   "ours": 42.12
   },
   "162": {
    "landfire": 0.94,
-   "ours": 0.88
+   "ours": 0.89
   },
   "165": {
    "landfire": 157.52,
-   "ours": 155.92
+   "ours": 158.92
   },
   "181": {
    "landfire": 0.05,
@@ -237,35 +252,35 @@
   },
   "182": {
    "landfire": 5.4,
-   "ours": 0.44
+   "ours": 0.51
   },
   "183": {
    "landfire": 10.02,
-   "ours": 4.12
+   "ours": 4.83
   },
   "184": {
    "landfire": 0.78,
-   "ours": 0.73
+   "ours": 0.74
   },
   "185": {
    "landfire": 4.45,
-   "ours": 2.19
+   "ours": 2.24
   },
   "186": {
    "landfire": 49.09,
-   "ours": 20.23
+   "ours": 20.47
   },
   "187": {
    "landfire": 0.84,
-   "ours": 0.8
+   "ours": 0.81
   },
   "188": {
    "landfire": 9.6,
-   "ours": 3.35
+   "ours": 3.52
   },
   "189": {
    "landfire": 21.51,
-   "ours": 15.58
+   "ours": 16.32
   }
  },
  "burnable_share": {

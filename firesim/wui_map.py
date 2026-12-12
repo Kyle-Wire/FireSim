@@ -45,6 +45,8 @@ AMENDMENT 12 Dec 2026, before any scoring (spec section 4.3): evergreen hillside
 says nothing about litter moisture; the green-tree rule is limited to developed land. Developed = NLCD 2019 classes 21-24, or
 a FEMA building within 100 m (any image date). Elsewhere a tree cell without shrubs (S4's test) is class FOREST: it keeps LANDFIRE's
 timber code (161-189, as M5) and is never green. Where LANDFIRE has no timber code under those trees it takes S4's TU1, not green.
+AMENDMENT 2, 12 Dec 2026, before any scoring: NLCD 21 (developed open space, which takes in forest roads) counts as developed only with
+a FEMA building within 100 m; 22-24 stay. See developed().
 S3 (trees over shrubs, TU5) is unchanged: it never carried the green flag. classify(m) without "developed" = the spec as written.
 """
 import numpy as np
@@ -135,6 +137,11 @@ def green_flag(ndvi, ndmi, peak, cut=GREEN_NDVI):
     with np.errstate(invalid="ignore", divide="ignore"):
         curing = np.clip(1.0 - (ndvi - 0.2) / (np.maximum(peak, 0.3) - 0.2), 0, 1)
         return (ndvi >= cut) & (ndmi >= GREEN_NDMI) & (curing < GREEN_CURING), curing
+
+
+def developed(nlcd, near_building):
+    """Spec 4.3, amendments of 12 Dec 2026: NLCD 22-24, or a FEMA building within 100 m (so NLCD 21 alone does not count)."""
+    return np.isin(nlcd, (22, 23, 24)) | np.asarray(near_building, bool)
 
 
 def classify(m):

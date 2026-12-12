@@ -215,8 +215,8 @@ def step_classes(A):
              naip_ndvi=N["ndvi"], naip_bare=N["bare"], bare_cut=float(N["cut"]), landfire=W.up(A.landfire))
     c = A.footprints().geometry.centroid; pt = np.ones(A.shape10, bool); r_ = ((A.y1 - c.y.values) // 10).astype(int); c_ = ((c.x.values - A.x0) // 10).astype(int)
     ok = (r_ >= 0) & (r_ < pt.shape[0]) & (c_ >= 0) & (c_ < pt.shape[1]); pt[r_[ok], c_[ok]] = False
-    dev = W.up(np.isin(lc, (21, 22, 23, 24))) | (ndimage.distance_transform_edt(pt) * 10.0 <= 100.0)
-    s_cls, s_fb, s_fl, _, _ = W.classify(m); m["developed"] = dev                              # s_ = the spec as first written
+    near = ndimage.distance_transform_edt(pt) * 10.0 <= 100.0; dev = W.developed(W.up(lc), near); dev1 = W.up(np.isin(lc, (21, 22, 23, 24))) | near      # dev1 = amendment 1
+    s_cls, s_fb, s_fl, _, _ = W.classify(m); a_cls, a_fb, a_fl, _, _ = W.classify(dict(m, developed=dev1)); m["developed"] = dev                              # s_ = the spec as first written
     cls, fb, flags, vf, veg = W.classify(m); out = ~A.in10
     cls[out] = 0; fb[out] = 0; flags[out] = 0; f30 = W.to30(fb, A.in10, A.landfire)
     A.tif("wui_class_10m", cls, 0); A.tif("wui_fbfm40_10m", fb, 0); A.tif("wui_flags_10m", flags); A.tif("wui_fbfm40_30m", f30, None, A.t30)
@@ -226,9 +226,11 @@ def step_classes(A):
     codes = sorted(set(np.unique(A.landfire[A.in30]).tolist()) | set(np.unique(f30[A.in30]).tolist())); km = lambda a, c: round(float((a == c).sum()) * 9e-4, 2)
     burn = lambda a: round(float((a >= 101).mean()), 4)
     q = lambda w: round(float((w & i).sum()) * 1e-4, 2); moved = cls == W.FOREST
-    amend = dict(rule="green-tree rule on developed land only (12 Dec 2026, before any scoring)", developed_km2=q(dev),
-                 trees_over_lawn_km2=dict(as_written=q(s_cls == W.S4), amended=q(cls == W.S4)), green_trees_km2=dict(as_written=q((s_cls == W.S4) & (s_fl & W.GREEN > 0)), amended=q((cls == W.S4) & (flags & W.GREEN > 0))),
-                 all_green_km2=dict(as_written=q(s_fl & W.GREEN > 0), amended=q(flags & W.GREEN > 0)), forest_km2=q(moved), forest_with_landfire_timber_km2=q(moved & (lf10 >= 161) & (lf10 <= 189)),
+    trio = lambda f: dict(as_written=q(f(s_cls, s_fl)), amendment_1=q(f(a_cls, a_fl)), amended=q(f(cls, flags)))
+    amend = dict(rule="green-tree rule on developed land only; amendment 2: NLCD 21 counts as developed only within 100 m of a FEMA building (12 Dec 2026, before any scoring)",
+                 developed_km2=dict(amendment_1=q(dev1), amended=q(dev)), fuel_code_changed_by_amendment_2_km2=q(a_fb != fb),
+                 trees_over_lawn_km2=trio(lambda a, f_: a == W.S4), green_trees_km2=trio(lambda a, f_: (a == W.S4) & (f_ & W.GREEN > 0)), green_trees_over_100m_from_a_building_km2=trio(lambda a, f_: (a == W.S4) & (f_ & W.GREEN > 0) & ~near),
+                 all_green_km2=trio(lambda a, f_: f_ & W.GREEN > 0), forest_km2=dict(amendment_1=q(a_cls == W.FOREST), amended=q(moved)), forest_with_landfire_timber_km2=q(moved & (lf10 >= 161) & (lf10 <= 189)),
                  forest_where_landfire_has_no_timber_km2=q(moved & ((lf10 < 161) | (lf10 > 189))), trees_over_shrubs_not_developed_km2=q((cls == W.S3) & ~dev), fuel_code_changed_km2=q(s_fb != fb))
     res = dict(fire=FZ, amendment=amend, map_area_km2=round(float(i.sum()) * 1e-4, 1), grid=dict(crs=A.crs, x0=A.x0, y1=A.y1, rows10=A.shape10[0], cols10=A.shape10[1], row0_in_fire_grid=int(A.r0), col0_in_fire_grid=int(A.c0)),
                classes_whole_area=table(cls, i), classes_within_50m_of_bear_creek=table(cls, creek),
