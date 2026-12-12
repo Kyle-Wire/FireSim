@@ -43,6 +43,27 @@ def test_amendment_2_open_space_needs_a_building():
     assert W.developed(n, b).tolist() == [False, True, True, True, False, True]
 
 
+def test_amendment_3_r1_tcc_makes_a_tree():
+    f = lambda a=("R1",), **k: [int(x[0, 0]) for x in W.classify(cells(tcc=0.4, **k), a)[:2]]
+    assert f() == [W.S4, 161] and f(shrub=0.3) == [W.S3, 165] and f(a=()) == [W.T2, 102] and f(a=(), shrub=0.3, h95=2.0) == [W.S1, 145]
+    assert f(roof=0.6) == [W.ROOF, 91]
+    assert int(W.classify(cells(tcc=0.39))[0][0, 0]) == W.T2
+
+
+def test_amendment_3_r2_orchard_needs_woody_cover():
+    f = lambda a=("R2",), **k: int(W.classify(cells(crop=77, **k), a)[0][0, 0])
+    assert f() == W.T2 and f(green=True) == W.T1 and f(a=()) == W.A1 and f(n_first=0, landfire=165) == W.KEPT
+    assert [f(**{k: 0.1}) for k in ("shrub_top", "cc4", "tcc")] == [W.A1] * 3 and f(shrub_top=0.09) == W.T2
+
+
+def test_amendment_3_r3_no_curing_term_on_developed_grass_and_shrub():
+    f = lambda a=("R3",), **k: [int(x[0, 0]) for x in W.classify(cells(**{**dict(ndvi=0.45, ndmi=0.0), **k}), a)[:3]]
+    assert f() == [W.T1, 101, W.GREEN] and f(a=()) == [W.T2, 102, 0] and f(developed=False) == [W.T2, 102, 0] and f(ndmi=-0.01)[0] == W.T2 and f(ndvi=0.39)[0] == W.T2
+    assert f(crop=176) == [W.A2, 101, W.GREEN] and f(shrub=0.3)[2] == W.GREEN and f(shrub=0.3, d_stream=30.)[2] == 0 and f(shrub=0.3, d_stream=30., ndmi=0.3)[2] == W.GREEN
+    assert f(cc4=0.5) == [W.S4, 161, 0] and f(crop=77, cc4=0.2) == [W.A1, 102, 0]             # trees and orchards keep the old test
+    assert f(ndvi=np.nan)[2] == 0 and f(developed=False, green=True)[2] == W.GREEN
+
+
 def test_green_needs_all_three():
     f = lambda v, w, p: bool(W.green_flag(np.array([v]), np.array([w]), np.array([p]))[0][0])
     assert f(0.6, 0.2, 0.65); assert not f(0.6, -0.1, 0.65); assert not f(0.42, 0.1, 0.9); assert not f(0.35, 0.1, 0.36); assert not f(np.nan, 0.1, 0.6)

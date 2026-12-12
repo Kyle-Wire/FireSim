@@ -47,7 +47,14 @@ a FEMA building within 100 m (any image date). Elsewhere a tree cell without shr
 timber code (161-189, as M5) and is never green. Where LANDFIRE has no timber code under those trees it takes S4's TU1, not green.
 AMENDMENT 2, 12 Dec 2026, before any scoring: NLCD 21 (developed open space, which takes in forest roads) counts as developed only with
 a FEMA building within 100 m; 22-24 stay. See developed().
-S3 (trees over shrubs, TU5) is unchanged: it never carried the green flag. classify(m) without "developed" = the spec as written.
+S3 (trees over shrubs, TU5) is unchanged: it never carried the green flag. classify(m, ()) without "developed" = the spec as written.
+AMENDMENT 3, 12 Dec 2026 (EXP-2026-008, after EXP-2026-007 failed, before the rebuild and any new label). Each rule is argued from how the
+inputs are made, not fitted to the 007 labels:
+R1  tree = lidar cc4 >= 0.40 OR USFS TCC 2019 >= 0.40 (the 2009 lidar is 11 years old). Lidar shrub cells that TCC calls tree become S3.
+R2  a CDL orchard/vineyard cell is A1 only with woody cover: lidar shrub_top or cc4, or TCC, >= 0.10 (CDL is a 30 m guess). Otherwise the
+    rules go on as if CDL named no crop. Without lidar that means the unknown rules (choice 10), as there is no lidar to call it grass.
+R3  on developed land a grass or shrub cell is green on NDVI >= 0.40 and NDMI >= 0 alone: the curing term's 30 m Landsat peak mixes roofs and
+    streets in there. Grass = T1-T3 and A2. S2 still needs its wet interior (choice 7). Trees and orchards keep the old green test.
 """
 import numpy as np
 
@@ -144,28 +151,33 @@ def developed(nlcd, near_building):
     return np.isin(nlcd, (22, 23, 24)) | np.asarray(near_building, bool)
 
 
-def classify(m):
+def classify(m, amend3=("R1", "R2", "R3")):
     """Section 4.3 in the order of choice 1. m: dict of 10 m arrays roof, paved, water, cc4, shrub, shrub_top, herb, h95,
-    n_first, green, ndmi, crop, d_stream, tcc, naip_ndvi, naip_bare, bare_cut, landfire. Returns cls, fbfm40, flags, veg_frac."""
+    n_first, green, ndmi, crop, d_stream, tcc, naip_ndvi, naip_bare, bare_cut, landfire; also developed and ndvi where known. amend3: the rules of amendment 3 to apply. Returns cls, fbfm40, flags, veg_frac."""
     nol = ~(np.asarray(m["n_first"]) > 0); f = lambda k: np.nan_to_num(m[k], nan=0.0)
-    cc4 = np.where(nol, m["tcc"], f("cc4")); green = m["green"]; creek = m["d_stream"] <= 60.0
+    cc4 = np.where(nol, m["tcc"], f("cc4")); green = np.asarray(m["green"]); woody = (f("shrub_top") >= 0.10) | (f("cc4") >= 0.10) | (f("tcc") >= 0.10)
+    dev = np.asarray(m.get("developed", np.ones(cc4.shape, bool)))
+    if "R1" in amend3: cc4 = np.maximum(cc4, f("tcc"))
+    gs = green                                                                               # the green test of grass and shrub cells
+    if "R3" in amend3 and "ndvi" in m: gs = green | (dev & (np.nan_to_num(m["ndvi"], nan=-1) >= GREEN_NDVI) & (np.nan_to_num(m["ndmi"], nan=-1) >= GREEN_NDMI))
+    creek = m["d_stream"] <= 60.0
     shrubby = ~nol & ((f("shrub") >= 0.25) | (f("shrub_top") >= 0.30)); tree = cc4 >= 0.40; grass = ~shrubby & ~tree & ~nol
     cls = np.zeros(cc4.shape, np.uint8); fb = np.zeros(cc4.shape, np.int16); fire_green = np.zeros(cc4.shape, bool)
 
     def put(w, c, code, g=None):
         cls[w] = c; fb[w] = np.broadcast_to(code, cc4.shape)[w]; fire_green[w] = False if g is None else g[w]
     tall = f("herb") >= 0.25
-    put(grass & green, T1, 101, green)
-    put(grass & ~green & ~tall, T2, np.where(f("h95") < 0.15, 101, 102))
-    put(grass & ~green & tall, T3, 104)
-    put(shrubby & ~tree & ~creek, S1, np.where(f("h95") < 1.5, 142, 145), green)
-    put(shrubby & ~tree & creek, S2, 147, green & (np.nan_to_num(m["ndmi"], nan=-1) >= WET_NDMI))
+    put(grass & gs, T1, 101, gs)
+    put(grass & ~gs & ~tall, T2, np.where(f("h95") < 0.15, 101, 102))
+    put(grass & ~gs & tall, T3, 104)
+    put(shrubby & ~tree & ~creek, S1, np.where(f("h95") < 1.5, 142, 145), gs)
+    put(shrubby & ~tree & creek, S2, 147, gs & (np.nan_to_num(m["ndmi"], nan=-1) >= WET_NDMI))
     put(shrubby & tree, S3, 165)
-    dev = np.asarray(m.get("developed", np.ones(cc4.shape, bool))); lf = np.asarray(m["landfire"]); s4 = tree & ~shrubby
+    lf = np.asarray(m["landfire"]); s4 = tree & ~shrubby
     put(s4 & dev, S4, 161, green); put(s4 & ~dev, FOREST, np.where((lf >= 161) & (lf <= 189), lf, 161))
     g12 = np.where(green, 101, 102)
-    put(grass & np.isin(m["crop"], CDL_PASTURE), A2, g12, green)
-    put(np.isin(m["crop"], CDL_ORCHARD) & ~(shrubby & creek), A1, g12, green)
+    put(grass & np.isin(m["crop"], CDL_PASTURE), A2, np.where(gs, 101, 102), gs)
+    put(np.isin(m["crop"], CDL_ORCHARD) & ~(shrubby & creek) & (woody | ("R2" not in amend3)), A1, g12, green)
     unk = cls == 0; ur = unk & (lf == 91)
     put(unk & ~ur, KEPT, lf); put(ur, YARD, np.where(np.nan_to_num(m["naip_ndvi"], nan=-1) > m["bare_cut"], 102, 91))
     veg = cls.copy(); built = m["roof"] + m["paved"]

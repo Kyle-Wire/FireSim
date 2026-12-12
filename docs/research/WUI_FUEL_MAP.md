@@ -179,6 +179,16 @@ of the map area's CDL evergreen-forest cells read green in July-August 2020. The
 within 100 m; classes 22-24 stay as they are. Reason, seen in the first build (1fbda2d): 4.1 km2 of green trees lay over 100 m from
 any building, many along forest roads that NLCD maps as class 21. No fire had been run and no burn or damage record read.
 
+**Amendment 3, 12 Dec 2026 (EXP-2026-008), written after EXP-2026-007 failed on shrub and green/dry, and before the rebuild and any new
+label.** Each rule is argued from how the inputs are made and is not fitted to the 007 labels, which are spent.
+- **R1, tree.** A cell is tree when lidar cc4 >= 0.40 or USFS TCC 2019 >= 0.40: the lidar is 11 years older than the fire. Lidar shrub
+  cells that TCC calls tree become S3.
+- **R2, orchard.** A CDL orchard or vineyard cell is A1 only with woody cover (lidar shrub_top, lidar cc4 or TCC 2019 >= 0.10). Otherwise
+  the rules go on as if CDL named no crop. Without lidar that leads to the unknown rules.
+- **R3, green.** On developed land (amendment 2), a grass or shrub cell (T1-T3, A2, S1, S2) is green on Sentinel-2 NDVI >= 0.40 and NDMI >= 0
+  alone. The curing term's peak comes from 30 m Landsat, which mixes roofs and streets in there. S2 keeps its wet-interior test. Elsewhere,
+  and for trees and orchards, green is unchanged.
+
 Where a cell's vegetated part is mixed, the class with the largest vegetated share wins. Ties go to the more flammable
 class.
 
