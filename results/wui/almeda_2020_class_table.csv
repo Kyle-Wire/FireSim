@@ -1,17 +1,17 @@
 class,km2,share,share_within_50m_of_bear_creek,km2_rules_as_first_written,km2_without_lidar,km2_green_no_ember_catch,km2_green_rules_as_first_written
-Roof,26.26,0.0464,0.0514,25.62,4.25,0.0,0.0
-Pavement,40.76,0.072,0.148,29.56,4.61,0.0,0.0
+Roof,25.62,0.0453,0.0493,25.62,4.24,0.0,0.0
+Pavement,29.56,0.0523,0.13,29.56,1.35,0.0,0.0
 Water,1.32,0.0023,0.0004,1.32,0.28,0.0,0.0
-Green lawn / turf,31.36,0.0554,0.0887,21.36,0.0,31.36,21.36
-Dry short grass / vacant,58.86,0.104,0.0851,69.0,0.0,0.0,0.0
-Tall dry grass,11.8,0.0209,0.0113,13.36,0.0,0.0,0.0
-"Woody, unknown height (away from creeks)",17.34,0.0307,0.0,20.49,0.0,6.89,6.71
-Creekside shrub thicket,2.41,0.0043,0.0948,3.05,0.0,0.32,0.64
-Trees over shrubs,32.28,0.0571,0.3114,29.11,0.0,0.0,0.0
-Trees over lawn / litter,34.34,0.0607,0.0752,196.53,10.95,23.77,161.98
-Grass under orchard / vineyard (CDL),15.42,0.0273,0.0173,24.6,0.19,9.48,10.95
-Pasture / hay,77.0,0.1361,0.0384,78.05,0.0,20.45,13.56
-"Yard rule (unknown, town)",1.61,0.0028,0.0,1.78,1.61,0.0,0.0
-LANDFIRE code kept (unknown),51.35,0.0908,0.0,51.94,51.35,0.0,0.0
-Forest away from buildings (LANDFIRE timber),163.67,0.2893,0.0782,0.0,133.42,0.0,0.0
-TOTAL,565.78,1.0,,565.78,206.66,92.28,215.19
+Green lawn / turf,33.3,0.0589,0.094,21.36,0.0,33.3,21.36
+Dry short grass / vacant,62.15,0.1098,0.0894,69.0,0.0,0.0,0.0
+Tall dry grass,12.08,0.0213,0.0122,13.36,0.0,0.0,0.0
+"Woody, unknown height (away from creeks)",17.57,0.0311,0.0,20.49,0.0,7.0,6.71
+Creekside shrub thicket,2.44,0.0043,0.0966,3.05,0.0,0.32,0.64
+Trees over shrubs,32.64,0.0577,0.3138,29.11,0.0,0.0,0.0
+Trees over lawn / litter,35.58,0.0629,0.0771,196.53,11.25,24.43,161.98
+Grass under orchard / vineyard (CDL),15.56,0.0275,0.0182,24.6,0.19,9.51,10.95
+Pasture / hay,77.99,0.1378,0.0398,78.05,0.0,20.64,13.56
+"Yard rule (unknown, town)",1.8,0.0032,0.0,1.78,1.8,0.0,0.0
+LANDFIRE code kept (unknown),52.18,0.0922,0.0,51.94,52.18,0.0,0.0
+Forest away from buildings (LANDFIRE timber),166.0,0.2934,0.0792,0.0,135.37,0.0,0.0
+TOTAL,565.78,1.0,,565.78,206.66,95.21,215.19
