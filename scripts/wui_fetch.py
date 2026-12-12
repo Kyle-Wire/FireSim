@@ -10,7 +10,7 @@ steps (run in this order): mask0, nlcd, mask, cdl, s2, naip, reuse, all
   cdl    USDA CDL of the fire year (NASS CropScape clip service) over the grid box
   s2     Sentinel-2 L2A scenes of CFG dates (Element84 Earth Search, AWS COGs): B02 B03 B04 B08 (10 m), B11 B12 SCL (20 m)
   naip   last NAIP before the fire (Planetary Computer, 0.6 m, 4 band) inside the town mask only (cells outside set to 0)
-  lidar  USGS 3DEP tiles (LAZ, rockyweb) that touch the town mask, where CFG names work units
+  lidar  USGS 3DEP points (EPT nodes on AWS) that touch the town mask, where CFG names work units
   reuse  hash and list inputs already on disk that the map reuses (USA Structures, USFS TCC, NHD, LANDFIRE)
 No OSM / Overture / Microsoft layer is fetched here (section 3.2/3.3: public-domain core). Almeda's lidar (DOGAMI 2009
 Medford) is not fetched here: scripts/wui_build.py streams it and keeps only the 10 m measures.
@@ -269,41 +269,73 @@ def read_naip(href, mask):
 
 DRCOG = ("No licence named; metadata: 'No restrictions apply to these data.' Use: 'None. However, users should be aware that temporal changes may have occurred ...'; "
          "'Acknowledgement of the U.S. Geological Survey would be appreciated for products derived from these data.'")
-ROCKY = "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation"
+ROCKY = "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation"      # metadata and LAZ tiles; about 75 KB/s and 429s on 12 Dec 2026
+EPTS = "https://s3-us-west-2.amazonaws.com/usgs-lidar-public"                 # the same points as USGS's EPT copy on AWS: over 10 times faster
 
 
-def lidar_tiles(fz, d):
-    """(work unit, name, url) of the tiles whose points can reach the town mask. Names hold the tile corner in km (UTM 13N, w = west, n = north
-    or south edge by unit), tiles are 1 to 1.5 km, so a 1.5 km margin is kept and the LAZ header decides."""
-    import re, requests, geopandas as gpd, shapely, struct
-    proj, units = CFG[fz]["lidar"]; m = gpd.read_file(os.path.join(d, "town_mask.geojson")).to_crs(6342).geometry[0]; out = []
+def ept_nodes(base, o, mask):
+    """[(key, points)] of the EPT nodes whose footprint touches mask (EPSG:3857). ept.json and the hierarchy files are kept under o."""
+    import requests, shapely
     S = requests.Session()
-    for u in units:
-        base = f"{ROCKY}/LPC/Projects/{proj}/{u}/LAZ/"; r = S.get(base, timeout=120); r.raise_for_status()
-        for n in sorted(set(re.findall(r'href="([^"/]*\.laz)"', r.text))):
-            e, nn = map(int, re.search(r"w(\d{4})n(\d{4})", n).groups())
-            if not m.intersects(shapely.box(e * 1e3 - 1500, nn * 1e3 - 1500, e * 1e3 + 2500, nn * 1e3 + 2500)): continue
-            h = S.get(base + n, headers={"Range": "bytes=0-374"}, timeout=60); size = int(h.headers["Content-Range"].split("/")[1]); b = h.content
-            x1, x0, y1, y0 = struct.unpack("<4d", b[179:211]); pts = struct.unpack("<Q", b[247:255])[0]
-            if m.intersects(shapely.box(x0, y0, x1, y1)): out.append(dict(unit=u, name=n, url=base + n, bytes=size, points=pts, box=[x0, y0, x1, y1]))
-    return out
+
+    def get(rel):
+        p = os.path.join(o, *rel.split("/")); os.makedirs(os.path.dirname(p), exist_ok=True)
+        if not os.path.exists(p): r = S.get(f"{base}/{rel}", timeout=120); r.raise_for_status(); open(p, "wb").write(r.content)
+        return json.load(open(p))
+    b = get("ept.json")["bounds"]; shapely.prepare(mask); out = []; todo = ["0-0-0-0"]
+
+    def hit(k):
+        d, x, y, _ = map(int, k.split("-")); w = (b[3] - b[0]) / 2 ** d
+        return mask.intersects(shapely.box(b[0] + x * w, b[1] + y * w, b[0] + (x + 1) * w, b[1] + (y + 1) * w))
+    while todo:
+        nxt = []
+        for k in todo:
+            for a, v in get(f"ept-hierarchy/{k}.json").items():
+                if v == 0 or not hit(a): continue
+                (nxt if v == -1 else out).append(a if v == -1 else (a, v))
+        todo = nxt
+    return sorted(set(out), key=lambda t: tuple(map(int, t[0].split("-"))))
 
 
 def step_lidar(fz, data, d, man):
-    import subprocess, shutil
-    T = lidar_tiles(fz, d); tot = sum(t["bytes"] for t in T); o = os.path.join(d, "lidar"); os.makedirs(o, exist_ok=True)
-    json.dump(T, open(os.path.join(o, "tiles.json"), "w"), indent=1); print(f"  lidar: {len(T)} tiles, {tot / 1e9:.1f} GB, {sum(t['points'] for t in T) / 1e9:.2f} G points", flush=True)
+    """Whole EPT nodes that touch the town mask, unchanged, in EPT's own folder layout, two at a time. nodes_<unit>.csv lists points, bytes, sha256."""
+    import requests, shutil, threading, geopandas as gpd
+    from concurrent.futures import ThreadPoolExecutor
+    m = gpd.read_file(os.path.join(d, "town_mask.geojson")).to_crs(3857).geometry[0]; proj, units = CFG[fz]["lidar"]
+    N = {u: ept_nodes(f"{EPTS}/{u}", os.path.join(d, "lidar", u), m) for u in units}; tot = sum(v for n in N.values() for _, v in n)
+    print(f"  lidar: {sum(map(len, N.values()))} nodes, {tot / 1e9:.2f} G points, about {tot * 10.5 / 1e9:.0f} GB", flush=True)
     if "--list-only" in sys.argv: return
-    assert shutil.disk_usage(o).free - tot > 100e9, "would leave under 100 GB free"
-    for i, t in enumerate(T, 1):
-        p = os.path.join(o, t["name"])
-        if "lidar/" + t["name"] in man.m["files"] and os.path.exists(p): continue
-        subprocess.run(["curl", "-sS", "--fail", "--retry", "6", "--retry-delay", "10", "-C", "-", "-o", p + ".part", t["url"]], check=True)
-        assert os.path.getsize(p + ".part") == t["bytes"], p; os.replace(p + ".part", p)
-        man.add(p, source_url=t["url"], fetched_utc=now(), vintage={"CO_DRCOG_1_2020": "2020-05-29 to 2020-08-03 (QL1)", "CO_DRCOG_2_2020": "2020-05-26 to 2020-06-12 (QL2)"}[t["unit"]],
-                licence=DRCOG, licence_url=f"{ROCKY}/metadata/CO_DRCOG_2020_B20/{t['unit']}/reports/vendor_provided_xml/", credit="U.S. Geological Survey, 3D Elevation Program (CO_DRCOG_2020_B20)",
-                points=t["points"], method="whole tile, unchanged")
-        if i % 10 == 0: print(f"  lidar tile {i} of {len(T)}", flush=True)
+    i = 0; t0 = time.time(); new = 0; n_all = sum(map(len, N.values())); lock = threading.Lock(); loc = threading.local()
+    for u in units:
+        o = os.path.join(d, "lidar", u, "ept-data"); os.makedirs(o, exist_ok=True); c = os.path.join(d, "lidar", f"nodes_{u}.csv")
+        have = {r.split(",")[0]: r for r in open(c).read().split("\n")[1:] if r.count(",") == 3} if os.path.exists(c) else {}
+        if not os.path.exists(c): open(c, "w").write("node,points,bytes,sha256\n")
+
+        def one(kv):
+            nonlocal i, new
+            k, pts = kv; p = os.path.join(o, k + ".laz")
+            if not (k in have and os.path.exists(p) and os.path.getsize(p) == int(have[k].split(",")[2])):
+                if not hasattr(loc, "s"): loc.s = requests.Session()
+                for a in range(8):
+                    try:
+                        r = loc.s.get(f"{EPTS}/{u}/ept-data/{k}.laz", timeout=120); r.raise_for_status()
+                        assert r.content[:4] == b"LASF" and len(r.content) == int(r.headers["Content-Length"]); break
+                    except Exception:
+                        if a == 7: raise
+                        time.sleep(10 * (a + 1))
+                open(p, "wb").write(r.content)
+                with lock: open(c, "a").write(f"{k},{pts},{len(r.content)},{hashlib.sha256(r.content).hexdigest()}\n"); new += len(r.content)
+            with lock:
+                i += 1
+                if i % 200 == 0:
+                    if shutil.disk_usage(o).free < 100e9: raise RuntimeError("under 100 GB free on the disk: stopped")
+                    print(f"  {now()[11:]} lidar node [{i}/{n_all}], {new / 1e9:.2f} GB in {(time.time() - t0) / 60:.0f} min", flush=True)
+        with ThreadPoolExecutor(2) as ex: list(ex.map(one, N[u]))
+        rows = {r.split(",")[0]: r.split(",") for r in open(c).read().split("\n")[1:] if r.count(",") == 3}
+        man.add(c, source_url=f"{EPTS}/{u}/ept.json", fetched_utc=now(), vintage={"CO_DRCOG_1_2020": "2020-05-29 to 2020-08-03 (QL1)", "CO_DRCOG_2_2020": "2020-05-26 to 2020-06-12 (QL2)"}[u],
+                licence=DRCOG, licence_url=f"{ROCKY}/metadata/CO_DRCOG_2020_B20/{u}/reports/vendor_provided_xml/", credit="U.S. Geological Survey, 3D Elevation Program (CO_DRCOG_2020_B20)",
+                nodes=len(rows), points=sum(int(r[1]) for r in rows.values()), nodes_bytes=sum(int(r[2]) for r in rows.values()),
+                method="whole EPT nodes (EPSG:3857) that touch the town mask, unchanged, under lidar/<unit>/ept-data; this list holds each node's sha256")
 
 
 def step_reuse(fz, data, d, man):

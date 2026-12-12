@@ -1,0 +1,887 @@
+{
+ "fire": "marshall_2021",
+ "note": "WUI fuel map inputs (FireSim docs/research/WUI_FUEL_MAP.md)",
+ "files": {
+  "town_mask_buildings.geojson": {
+   "source_url": "derived: data/<fire>/buildings_usast/usa_structures.gpkg",
+   "fetched_utc": "2026-12-12T14:14:41Z",
+   "vintage": "USA Structures (CO file 13 Sep 2025)",
+   "licence": "US government works (FEMA USA Structures)",
+   "licence_url": "https://catalog.data.gov/dataset/usa-structures",
+   "method": ">= 4 buildings/ha within 100 m of a centroid, disc 100 m + 300 m buffer, inside the 30 m grid box",
+   "area_km2": 153.9,
+   "bytes": 161893,
+   "sha256": "dfb43fd0c8db184b8d95b061e09dbc02359dd9ce401e79cce0a58e009689af1a"
+  },
+  "nlcd/annual_nlcd_lndcov_2019_clip.tif": {
+   "source_url": "https://www.mrlc.gov/downloads/sciweb1/shared/mrlc/data-bundles/Annual_NLCD_LndCov_2019_CU_C1V1.zip (member Annual_NLCD_LndCov_2019_CU_C1V1.tif)",
+   "fetched_utc": "2026-12-12T14:20:02Z",
+   "vintage": "2019",
+   "licence": "Public domain (usa.gov label 1.0), Annual NLCD Collection 1",
+   "licence_url": "https://data.usgs.gov/datacatalog/data/USGS:66f5b26fd34e791ae5dfd2f7",
+   "zip_bytes": 1402035309,
+   "method": "CONUS zip downloaded to a temporary file, window over the fire's 30 m grid box cut (source grid EPSG:5070, 30 m), zip deleted",
+   "bytes": 92455,
+   "sha256": "c15a10ab32accd0e4d4319d7a478fb3674507ddd6508497c91cdadf318512e21"
+  },
+  "nlcd/annual_nlcd_lndcov_2020_clip.tif": {
+   "source_url": "https://www.mrlc.gov/downloads/sciweb1/shared/mrlc/data-bundles/Annual_NLCD_LndCov_2020_CU_C1V1.zip (member Annual_NLCD_LndCov_2020_CU_C1V1.tif)",
+   "fetched_utc": "2026-12-12T14:26:20Z",
+   "vintage": "2020",
+   "licence": "Public domain (usa.gov label 1.0), Annual NLCD Collection 1",
+   "licence_url": "https://data.usgs.gov/datacatalog/data/USGS:66f5b26fd34e791ae5dfd2f7",
+   "zip_bytes": 1406426541,
+   "method": "CONUS zip downloaded to a temporary file, window over the fire's 30 m grid box cut (source grid EPSG:5070, 30 m), zip deleted",
+   "bytes": 92831,
+   "sha256": "c414b4d802c966d66035e9496c64f7699895da2552e53f6d36a9be616880d699"
+  },
+  "nlcd/annual_nlcd_lndcov_2021_clip.tif": {
+   "source_url": "https://www.mrlc.gov/downloads/sciweb1/shared/mrlc/data-bundles/Annual_NLCD_LndCov_2021_CU_C1V1.zip (member Annual_NLCD_LndCov_2021_CU_C1V1.tif)",
+   "fetched_utc": "2026-12-12T14:32:34Z",
+   "vintage": "2021",
+   "licence": "Public domain (usa.gov label 1.0), Annual NLCD Collection 1",
+   "licence_url": "https://data.usgs.gov/datacatalog/data/USGS:66f5b26fd34e791ae5dfd2f7",
+   "zip_bytes": 1412103201,
+   "method": "CONUS zip downloaded to a temporary file, window over the fire's 30 m grid box cut (source grid EPSG:5070, 30 m), zip deleted",
+   "bytes": 92837,
+   "sha256": "6c37a89234717adb5ad4a2e7bb331bf1e9c4d5ad0241b04d39569663874d83e2"
+  },
+  "nlcd/annual_nlcd_fctimp_2019_clip.tif": {
+   "source_url": "https://www.mrlc.gov/downloads/sciweb1/shared/mrlc/data-bundles/Annual_NLCD_FctImp_2019_CU_C1V1.zip (member Annual_NLCD_FctImp_2019_CU_C1V1.tif)",
+   "fetched_utc": "2026-12-12T14:36:53Z",
+   "vintage": "2019",
+   "licence": "Public domain (usa.gov label 1.0), Annual NLCD Collection 1",
+   "licence_url": "https://data.usgs.gov/datacatalog/data/USGS:66f5b26fd34e791ae5dfd2f7",
+   "zip_bytes": 946108061,
+   "method": "CONUS zip downloaded to a temporary file, window over the fire's 30 m grid box cut (source grid EPSG:5070, 30 m), zip deleted",
+   "bytes": 157193,
+   "sha256": "2c2f844a4c765c1c67eabb095a656392ba52842a270e4f3610c99bc74203e7c3"
+  },
+  "nlcd/annual_nlcd_fctimp_2020_clip.tif": {
+   "source_url": "https://www.mrlc.gov/downloads/sciweb1/shared/mrlc/data-bundles/Annual_NLCD_FctImp_2020_CU_C1V1.zip (member Annual_NLCD_FctImp_2020_CU_C1V1.tif)",
+   "fetched_utc": "2026-12-12T14:40:16Z",
+   "vintage": "2020",
+   "licence": "Public domain (usa.gov label 1.0), Annual NLCD Collection 1",
+   "licence_url": "https://data.usgs.gov/datacatalog/data/USGS:66f5b26fd34e791ae5dfd2f7",
+   "zip_bytes": 950689697,
+   "method": "CONUS zip downloaded to a temporary file, window over the fire's 30 m grid box cut (source grid EPSG:5070, 30 m), zip deleted",
+   "bytes": 157923,
+   "sha256": "7e910a732695bf6b4a42cd555507bccd5f49fad72806b88987871dd0781fba9d"
+  },
+  "nlcd/annual_nlcd_fctimp_2021_clip.tif": {
+   "source_url": "https://www.mrlc.gov/downloads/sciweb1/shared/mrlc/data-bundles/Annual_NLCD_FctImp_2021_CU_C1V1.zip (member Annual_NLCD_FctImp_2021_CU_C1V1.tif)",
+   "fetched_utc": "2026-12-12T14:44:35Z",
+   "vintage": "2021",
+   "licence": "Public domain (usa.gov label 1.0), Annual NLCD Collection 1",
+   "licence_url": "https://data.usgs.gov/datacatalog/data/USGS:66f5b26fd34e791ae5dfd2f7",
+   "zip_bytes": 956308388,
+   "method": "CONUS zip downloaded to a temporary file, window over the fire's 30 m grid box cut (source grid EPSG:5070, 30 m), zip deleted",
+   "bytes": 158263,
+   "sha256": "6c073557729d07b2941c3d4d3ab6f63d032b8994f3f9c83a8c2df68ce90e0680"
+  },
+  "town_mask.geojson": {
+   "source_url": "derived: nlcd/annual_nlcd_lndcov_2020_clip.tif + town_mask_buildings.geojson",
+   "fetched_utc": "2026-12-12T14:44:39Z",
+   "vintage": "NLCD 2020 (year before the fire)",
+   "licence": "derived from public-domain inputs",
+   "licence_url": "https://data.usgs.gov/datacatalog/data/USGS:66f5b26fd34e791ae5dfd2f7",
+   "method": "WUI_FUEL_MAP 4.1: NLCD developed 21-24 or >= 4 buildings/ha, + 300 m",
+   "area_km2": 301.0,
+   "bytes": 187034,
+   "sha256": "ed6e1f75368c6f9471acdf4cabcaa8ce11649ba1c8701e282fb92b5d7ff5cad4"
+  },
+  "cdl/cdl_2021_clip.tif": {
+   "source_url": "https://nassgeodata.gmu.edu/axis2/services/CDLService/GetCDLFile?year=2021&bbox=-786345,1910685,-766305,1928865",
+   "fetched_utc": "2026-12-12T14:45:28Z",
+   "vintage": "2021",
+   "licence": "'public domain and free to redistribute' (NASS CDL metadata)",
+   "licence_url": "https://www.nass.usda.gov/Research_and_Science/Cropland/metadata/metadata_CDL24_FGDC-STD-001-1998.htm",
+   "method": "CropScape GetCDLFile clip over the grid box (EPSG:5070, 30 m)",
+   "bytes": 407536,
+   "sha256": "19cfefec3700dfcd18ead1978af8b55be6a000b43e846570fc4496b79c4d9560"
+  },
+  "s2/s2l2a_2021-07-10_13TDE_blue.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/7/S2A_13TDE_20210710_0_L2A/B02.tif",
+   "fetched_utc": "2026-12-12T14:45:34Z",
+   "vintage": "2021-07-10T18:02:58.413000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210710_0_L2A, cloud 1.401243 %, BOA offset applied: False",
+   "bytes": 6092086,
+   "sha256": "56632b152fad9636902969e93887b27998c7e87c824397ab790eb838273e6cb1"
+  },
+  "s2/s2l2a_2021-07-10_13TDE_green.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/7/S2A_13TDE_20210710_0_L2A/B03.tif",
+   "fetched_utc": "2026-12-12T14:45:38Z",
+   "vintage": "2021-07-10T18:02:58.413000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210710_0_L2A, cloud 1.401243 %, BOA offset applied: False",
+   "bytes": 6156392,
+   "sha256": "57272de0455f9b193d21f5fb77193f99f20224307c3561a30d4b26608aa8c1b6"
+  },
+  "s2/s2l2a_2021-07-10_13TDE_red.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/7/S2A_13TDE_20210710_0_L2A/B04.tif",
+   "fetched_utc": "2026-12-12T14:45:44Z",
+   "vintage": "2021-07-10T18:02:58.413000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210710_0_L2A, cloud 1.401243 %, BOA offset applied: False",
+   "bytes": 6315278,
+   "sha256": "1d35dfe8e8b025e5506854a9e5eeac6b63f9892d85e79943beae54132046bd6f"
+  },
+  "s2/s2l2a_2021-07-10_13TDE_nir.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/7/S2A_13TDE_20210710_0_L2A/B08.tif",
+   "fetched_utc": "2026-12-12T14:45:49Z",
+   "vintage": "2021-07-10T18:02:58.413000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210710_0_L2A, cloud 1.401243 %, BOA offset applied: False",
+   "bytes": 6510555,
+   "sha256": "cdd692af1ab54020abf9a413361ef4a834270839462d3267d72d393228bd1524"
+  },
+  "s2/s2l2a_2021-07-10_13TDE_swir16.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/7/S2A_13TDE_20210710_0_L2A/B11.tif",
+   "fetched_utc": "2026-12-12T14:45:52Z",
+   "vintage": "2021-07-10T18:02:58.413000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210710_0_L2A, cloud 1.401243 %, BOA offset applied: False",
+   "bytes": 1634292,
+   "sha256": "2005e0652e5fe1f74edacb8e3826b9655dc22285b25cba1ea9e6f18d4500e54d"
+  },
+  "s2/s2l2a_2021-07-10_13TDE_swir22.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/7/S2A_13TDE_20210710_0_L2A/B12.tif",
+   "fetched_utc": "2026-12-12T14:45:54Z",
+   "vintage": "2021-07-10T18:02:58.413000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210710_0_L2A, cloud 1.401243 %, BOA offset applied: False",
+   "bytes": 1627113,
+   "sha256": "b6410e48f14ae97af5c5c7886a65d7eb201b72fc223eaeff442499372ff3835e"
+  },
+  "s2/s2l2a_2021-07-10_13TDE_scl.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/7/S2A_13TDE_20210710_0_L2A/SCL.tif",
+   "fetched_utc": "2026-12-12T14:45:56Z",
+   "vintage": "2021-07-10T18:02:58.413000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210710_0_L2A, cloud 1.401243 %, BOA offset applied: False",
+   "bytes": 137744,
+   "sha256": "92a7b55f35e0e71ae5f87764dbc41ca4b006a5505321fe993e39eeed82938210"
+  },
+  "s2/s2l2a_2021-07-20_13TDE_blue.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/7/S2A_13TDE_20210720_0_L2A/B02.tif",
+   "fetched_utc": "2026-12-12T14:45:59Z",
+   "vintage": "2021-07-20T18:02:58.839000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210720_0_L2A, cloud 4.163921 %, BOA offset applied: False",
+   "bytes": 6028579,
+   "sha256": "ffb5fdfecfe706eba81a128ded8149131b9b716e412712fbff83c99a5b21c92a"
+  },
+  "s2/s2l2a_2021-07-20_13TDE_green.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/7/S2A_13TDE_20210720_0_L2A/B03.tif",
+   "fetched_utc": "2026-12-12T14:46:03Z",
+   "vintage": "2021-07-20T18:02:58.839000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210720_0_L2A, cloud 4.163921 %, BOA offset applied: False",
+   "bytes": 6080323,
+   "sha256": "06ec6689845ba3703634101b12d88a31c015e379a1c433f2d2a6d4111ec2c5fd"
+  },
+  "s2/s2l2a_2021-07-20_13TDE_red.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/7/S2A_13TDE_20210720_0_L2A/B04.tif",
+   "fetched_utc": "2026-12-12T14:46:08Z",
+   "vintage": "2021-07-20T18:02:58.839000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210720_0_L2A, cloud 4.163921 %, BOA offset applied: False",
+   "bytes": 6247716,
+   "sha256": "9ba9b66c8dca34b59e70a0e27fab37ba68c1d29fbe8149759213001b2dfb27b5"
+  },
+  "s2/s2l2a_2021-07-20_13TDE_nir.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/7/S2A_13TDE_20210720_0_L2A/B08.tif",
+   "fetched_utc": "2026-12-12T14:46:14Z",
+   "vintage": "2021-07-20T18:02:58.839000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210720_0_L2A, cloud 4.163921 %, BOA offset applied: False",
+   "bytes": 6454255,
+   "sha256": "955928ace54e9b5860b99c8b4ae6f42949140b6836d41b4383898417a37a8373"
+  },
+  "s2/s2l2a_2021-07-20_13TDE_swir16.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/7/S2A_13TDE_20210720_0_L2A/B11.tif",
+   "fetched_utc": "2026-12-12T14:46:17Z",
+   "vintage": "2021-07-20T18:02:58.839000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210720_0_L2A, cloud 4.163921 %, BOA offset applied: False",
+   "bytes": 1630341,
+   "sha256": "52cf824a8666ccac478575fcd9b3123b3162981ae30bece1816187d2d4030525"
+  },
+  "s2/s2l2a_2021-07-20_13TDE_swir22.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/7/S2A_13TDE_20210720_0_L2A/B12.tif",
+   "fetched_utc": "2026-12-12T14:46:19Z",
+   "vintage": "2021-07-20T18:02:58.839000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210720_0_L2A, cloud 4.163921 %, BOA offset applied: False",
+   "bytes": 1618022,
+   "sha256": "e4a2a5dc3d9efb988d52a3fc3b139a276702de5b6fef1b960137aacd80dc004f"
+  },
+  "s2/s2l2a_2021-07-20_13TDE_scl.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/7/S2A_13TDE_20210720_0_L2A/SCL.tif",
+   "fetched_utc": "2026-12-12T14:46:21Z",
+   "vintage": "2021-07-20T18:02:58.839000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210720_0_L2A, cloud 4.163921 %, BOA offset applied: False",
+   "bytes": 152261,
+   "sha256": "2ae1aeaed4d0523e53db46b39d31c49e5059ba35899a2fb595189a9377d29e60"
+  },
+  "s2/s2l2a_2021-08-24_13TDE_blue.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/8/S2B_13TDE_20210824_1_L2A/B02.tif",
+   "fetched_utc": "2026-12-12T14:46:29Z",
+   "vintage": "2021-08-24T18:02:53.934000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2B_13TDE_20210824_1_L2A, cloud 8.323715 %, BOA offset applied: True",
+   "bytes": 6157718,
+   "sha256": "34989144f0091d1b48ef865f54883ca6738439917b564a6f108242e0baed78fe"
+  },
+  "s2/s2l2a_2021-08-24_13TDE_green.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/8/S2B_13TDE_20210824_1_L2A/B03.tif",
+   "fetched_utc": "2026-12-12T14:46:35Z",
+   "vintage": "2021-08-24T18:02:53.934000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2B_13TDE_20210824_1_L2A, cloud 8.323715 %, BOA offset applied: True",
+   "bytes": 6178946,
+   "sha256": "15ce2f8d1fcdc304a835638479892cdda13d485fe6c0737083ca574c7b691e32"
+  },
+  "s2/s2l2a_2021-08-24_13TDE_red.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/8/S2B_13TDE_20210824_1_L2A/B04.tif",
+   "fetched_utc": "2026-12-12T14:46:42Z",
+   "vintage": "2021-08-24T18:02:53.934000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2B_13TDE_20210824_1_L2A, cloud 8.323715 %, BOA offset applied: True",
+   "bytes": 6259660,
+   "sha256": "c7cc73f9ae9e94c1b6af1b8470aecb48f8502e95792508c79e41125bfd3102c5"
+  },
+  "s2/s2l2a_2021-08-24_13TDE_nir.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/8/S2B_13TDE_20210824_1_L2A/B08.tif",
+   "fetched_utc": "2026-12-12T14:46:49Z",
+   "vintage": "2021-08-24T18:02:53.934000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2B_13TDE_20210824_1_L2A, cloud 8.323715 %, BOA offset applied: True",
+   "bytes": 6441015,
+   "sha256": "3a4d7bfb66d1e5f6a9ee5c18ab00cfebc66e38640cc384dd407ea0559ccc4dc6"
+  },
+  "s2/s2l2a_2021-08-24_13TDE_swir16.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/8/S2B_13TDE_20210824_1_L2A/B11.tif",
+   "fetched_utc": "2026-12-12T14:46:52Z",
+   "vintage": "2021-08-24T18:02:53.934000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2B_13TDE_20210824_1_L2A, cloud 8.323715 %, BOA offset applied: True",
+   "bytes": 1664748,
+   "sha256": "3a7dcba032727bc2482c1a07563f3a399609f18d7c25e7890852bf64df606ef5"
+  },
+  "s2/s2l2a_2021-08-24_13TDE_swir22.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/8/S2B_13TDE_20210824_1_L2A/B12.tif",
+   "fetched_utc": "2026-12-12T14:46:55Z",
+   "vintage": "2021-08-24T18:02:53.934000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2B_13TDE_20210824_1_L2A, cloud 8.323715 %, BOA offset applied: True",
+   "bytes": 1650095,
+   "sha256": "1afe6cfd7684491590be6453f125771b236edb82eab305235ae4202decfca534"
+  },
+  "s2/s2l2a_2021-08-24_13TDE_scl.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/8/S2B_13TDE_20210824_1_L2A/SCL.tif",
+   "fetched_utc": "2026-12-12T14:46:56Z",
+   "vintage": "2021-08-24T18:02:53.934000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2B_13TDE_20210824_1_L2A, cloud 8.323715 %, BOA offset applied: True",
+   "bytes": 146389,
+   "sha256": "3cbe62899fe369d225a43404198f0cbc582a707fa14ce196c0c4398e719904d4"
+  },
+  "s2/s2l2a_2021-09-08_13TDE_blue.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/9/S2A_13TDE_20210908_1_L2A/B02.tif",
+   "fetched_utc": "2026-12-12T14:47:03Z",
+   "vintage": "2021-09-08T18:02:55.619000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210908_1_L2A, cloud 3.763866 %, BOA offset applied: True",
+   "bytes": 5887674,
+   "sha256": "d552dcb996ab8658d7a58f0d6a76edfa4a4aab317bad3fca42bc0868ee85368a"
+  },
+  "s2/s2l2a_2021-09-08_13TDE_green.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/9/S2A_13TDE_20210908_1_L2A/B03.tif",
+   "fetched_utc": "2026-12-12T14:47:11Z",
+   "vintage": "2021-09-08T18:02:55.619000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210908_1_L2A, cloud 3.763866 %, BOA offset applied: True",
+   "bytes": 5842315,
+   "sha256": "8538906a3d33c4106cdaa28da4627bfffe3a872de5580cc1444e3799803fb8b1"
+  },
+  "s2/s2l2a_2021-09-08_13TDE_red.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/9/S2A_13TDE_20210908_1_L2A/B04.tif",
+   "fetched_utc": "2026-12-12T14:47:18Z",
+   "vintage": "2021-09-08T18:02:55.619000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210908_1_L2A, cloud 3.763866 %, BOA offset applied: True",
+   "bytes": 5968518,
+   "sha256": "f24ed653a7ce12356e9c7e832885d0bcd66b2556ee22e8fe253438edc1edfae2"
+  },
+  "s2/s2l2a_2021-09-08_13TDE_nir.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/9/S2A_13TDE_20210908_1_L2A/B08.tif",
+   "fetched_utc": "2026-12-12T14:47:30Z",
+   "vintage": "2021-09-08T18:02:55.619000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210908_1_L2A, cloud 3.763866 %, BOA offset applied: True",
+   "bytes": 6098206,
+   "sha256": "855e20dd37c4a84aae7d8982e00582d9bd667e239d69940d888cd6af1591ce49"
+  },
+  "s2/s2l2a_2021-09-08_13TDE_swir16.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/9/S2A_13TDE_20210908_1_L2A/B11.tif",
+   "fetched_utc": "2026-12-12T14:47:35Z",
+   "vintage": "2021-09-08T18:02:55.619000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210908_1_L2A, cloud 3.763866 %, BOA offset applied: True",
+   "bytes": 1618535,
+   "sha256": "691ea16f6e2dafb0cff2f4f99d3790c8bc9619634dc415aa102a4252a4d6f5fa"
+  },
+  "s2/s2l2a_2021-09-08_13TDE_swir22.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/9/S2A_13TDE_20210908_1_L2A/B12.tif",
+   "fetched_utc": "2026-12-12T14:47:37Z",
+   "vintage": "2021-09-08T18:02:55.619000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210908_1_L2A, cloud 3.763866 %, BOA offset applied: True",
+   "bytes": 1594467,
+   "sha256": "2433e6b2e8958b778e35ab099be9da8b254440b4596079bf902ab80760a92a61"
+  },
+  "s2/s2l2a_2021-09-08_13TDE_scl.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/9/S2A_13TDE_20210908_1_L2A/SCL.tif",
+   "fetched_utc": "2026-12-12T14:47:39Z",
+   "vintage": "2021-09-08T18:02:55.619000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210908_1_L2A, cloud 3.763866 %, BOA offset applied: True",
+   "bytes": 113675,
+   "sha256": "c9e23326b59c2c23e8819473345c530ea7cac7f2d6153f4970304f97f277bf06"
+  },
+  "s2/s2l2a_2021-09-18_13TDE_blue.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/9/S2A_13TDE_20210918_1_L2A/B02.tif",
+   "fetched_utc": "2026-12-12T14:47:48Z",
+   "vintage": "2021-09-18T18:02:57.698000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210918_1_L2A, cloud 0.443446 %, BOA offset applied: True",
+   "bytes": 6167275,
+   "sha256": "50b7851a553c7bd25a95807f270846aa6fbc3a3a2b82898a061a1ac2ee93caaa"
+  },
+  "s2/s2l2a_2021-09-18_13TDE_green.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/9/S2A_13TDE_20210918_1_L2A/B03.tif",
+   "fetched_utc": "2026-12-12T14:48:03Z",
+   "vintage": "2021-09-18T18:02:57.698000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210918_1_L2A, cloud 0.443446 %, BOA offset applied: True",
+   "bytes": 6216499,
+   "sha256": "bf524f5c48afb0aaee19c59fd1e32018fe762c3225a1b5541ae0a4e0969465ed"
+  },
+  "s2/s2l2a_2021-09-18_13TDE_red.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/9/S2A_13TDE_20210918_1_L2A/B04.tif",
+   "fetched_utc": "2026-12-12T14:48:19Z",
+   "vintage": "2021-09-18T18:02:57.698000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210918_1_L2A, cloud 0.443446 %, BOA offset applied: True",
+   "bytes": 6277469,
+   "sha256": "b36af98bd8053a1ec1ef5079d9df17fad5286029dad2b9f7a045966dbd56a768"
+  },
+  "s2/s2l2a_2021-09-18_13TDE_nir.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/9/S2A_13TDE_20210918_1_L2A/B08.tif",
+   "fetched_utc": "2026-12-12T14:48:34Z",
+   "vintage": "2021-09-18T18:02:57.698000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210918_1_L2A, cloud 0.443446 %, BOA offset applied: True",
+   "bytes": 6581859,
+   "sha256": "42de5daef79480278d26018e23f8bdeb7cde155c22cf2a898193e78e2cd9f464"
+  },
+  "s2/s2l2a_2021-09-18_13TDE_swir16.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/9/S2A_13TDE_20210918_1_L2A/B11.tif",
+   "fetched_utc": "2026-12-12T14:48:37Z",
+   "vintage": "2021-09-18T18:02:57.698000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210918_1_L2A, cloud 0.443446 %, BOA offset applied: True",
+   "bytes": 1653200,
+   "sha256": "5b90b4652aaa989b8bbda462e5b7faa1f6fc94eb94c76ddf95dd7576f4762e30"
+  },
+  "s2/s2l2a_2021-09-18_13TDE_swir22.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/9/S2A_13TDE_20210918_1_L2A/B12.tif",
+   "fetched_utc": "2026-12-12T14:48:39Z",
+   "vintage": "2021-09-18T18:02:57.698000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210918_1_L2A, cloud 0.443446 %, BOA offset applied: True",
+   "bytes": 1631330,
+   "sha256": "b115add5ecf4dd1c8c83fb31153fe1f1c86469406d76b5e8df9e04505117c2d8"
+  },
+  "s2/s2l2a_2021-09-18_13TDE_scl.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/9/S2A_13TDE_20210918_1_L2A/SCL.tif",
+   "fetched_utc": "2026-12-12T14:48:41Z",
+   "vintage": "2021-09-18T18:02:57.698000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20210918_1_L2A, cloud 0.443446 %, BOA offset applied: True",
+   "bytes": 128780,
+   "sha256": "b201e540a66b5a67a9c83ee6706fb50dd96f7da10cdf3411a2e21fe57cc90423"
+  },
+  "s2/s2l2a_2021-11-07_13TDE_blue.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/11/S2A_13TDE_20211107_1_L2A/B02.tif",
+   "fetched_utc": "2026-12-12T14:48:46Z",
+   "vintage": "2021-11-07T18:02:58.598000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20211107_1_L2A, cloud 0.003935 %, BOA offset applied: True",
+   "bytes": 6070227,
+   "sha256": "345bea18c2bfc142edad028adb31f6bdb60e51a0e33c6a44789a5a3a6d8068f3"
+  },
+  "s2/s2l2a_2021-11-07_13TDE_green.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/11/S2A_13TDE_20211107_1_L2A/B03.tif",
+   "fetched_utc": "2026-12-12T14:48:52Z",
+   "vintage": "2021-11-07T18:02:58.598000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20211107_1_L2A, cloud 0.003935 %, BOA offset applied: True",
+   "bytes": 6251370,
+   "sha256": "07cb46df45fe807a97aa7e0504851d2f223dbba25308832ab541bfd1f0d4a4e9"
+  },
+  "s2/s2l2a_2021-11-07_13TDE_red.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/11/S2A_13TDE_20211107_1_L2A/B04.tif",
+   "fetched_utc": "2026-12-12T14:48:59Z",
+   "vintage": "2021-11-07T18:02:58.598000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20211107_1_L2A, cloud 0.003935 %, BOA offset applied: True",
+   "bytes": 6313000,
+   "sha256": "7affc40372d1ed599888ac58819e96fe38eb5b9d8759ee288fc456e93b862d9f"
+  },
+  "s2/s2l2a_2021-11-07_13TDE_nir.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/11/S2A_13TDE_20211107_1_L2A/B08.tif",
+   "fetched_utc": "2026-12-12T14:49:06Z",
+   "vintage": "2021-11-07T18:02:58.598000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20211107_1_L2A, cloud 0.003935 %, BOA offset applied: True",
+   "bytes": 6649165,
+   "sha256": "e58e1f1782bf777ce41f45ba8126edbd4d10f2c8ca3b84c8b791e02b7b62fbbc"
+  },
+  "s2/s2l2a_2021-11-07_13TDE_swir16.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/11/S2A_13TDE_20211107_1_L2A/B11.tif",
+   "fetched_utc": "2026-12-12T14:49:09Z",
+   "vintage": "2021-11-07T18:02:58.598000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20211107_1_L2A, cloud 0.003935 %, BOA offset applied: True",
+   "bytes": 1662851,
+   "sha256": "7dbec5c50fe1ad82fc9171ab2e7333556febf783ba907c49f8ce7af9912528fe"
+  },
+  "s2/s2l2a_2021-11-07_13TDE_swir22.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/11/S2A_13TDE_20211107_1_L2A/B12.tif",
+   "fetched_utc": "2026-12-12T14:49:11Z",
+   "vintage": "2021-11-07T18:02:58.598000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20211107_1_L2A, cloud 0.003935 %, BOA offset applied: True",
+   "bytes": 1628726,
+   "sha256": "3015b83ca9b43217834dfe307f3398c41e8fadeaff9847281ac1b9aaec6370c1"
+  },
+  "s2/s2l2a_2021-11-07_13TDE_scl.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/11/S2A_13TDE_20211107_1_L2A/SCL.tif",
+   "fetched_utc": "2026-12-12T14:49:12Z",
+   "vintage": "2021-11-07T18:02:58.598000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2A_13TDE_20211107_1_L2A, cloud 0.003935 %, BOA offset applied: True",
+   "bytes": 80068,
+   "sha256": "4c4fe1ff19d3aa157c1c20738acfcf2e8c19d59c656e8a40f28ea88a94986871"
+  },
+  "s2/s2l2a_2021-12-02_13TDE_blue.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/12/S2B_13TDE_20211202_1_L2A/B02.tif",
+   "fetched_utc": "2026-12-12T14:49:21Z",
+   "vintage": "2021-12-02T18:02:50.862000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2B_13TDE_20211202_1_L2A, cloud 0.000325 %, BOA offset applied: True",
+   "bytes": 6070005,
+   "sha256": "59c9cbb48114994deb0defb307a6adb53e8199d398144a1358b96979a309366c"
+  },
+  "s2/s2l2a_2021-12-02_13TDE_green.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/12/S2B_13TDE_20211202_1_L2A/B03.tif",
+   "fetched_utc": "2026-12-12T14:49:26Z",
+   "vintage": "2021-12-02T18:02:50.862000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2B_13TDE_20211202_1_L2A, cloud 0.000325 %, BOA offset applied: True",
+   "bytes": 6227221,
+   "sha256": "e24a8461c7d6991ca9ddb02f9aead0358bc57270fc287c521e0a0a0284c1a639"
+  },
+  "s2/s2l2a_2021-12-02_13TDE_red.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/12/S2B_13TDE_20211202_1_L2A/B04.tif",
+   "fetched_utc": "2026-12-12T14:49:32Z",
+   "vintage": "2021-12-02T18:02:50.862000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2B_13TDE_20211202_1_L2A, cloud 0.000325 %, BOA offset applied: True",
+   "bytes": 6198132,
+   "sha256": "8d4d90983827e2566c3b9f42399a4817d85e59aabad5ccb4f26832bc7a9cc730"
+  },
+  "s2/s2l2a_2021-12-02_13TDE_nir.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/12/S2B_13TDE_20211202_1_L2A/B08.tif",
+   "fetched_utc": "2026-12-12T14:49:37Z",
+   "vintage": "2021-12-02T18:02:50.862000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2B_13TDE_20211202_1_L2A, cloud 0.000325 %, BOA offset applied: True",
+   "bytes": 6659126,
+   "sha256": "51af2b004695b08f6bfb9862c0a60c7e42a8eded99e31159c944dfd890c1c43b"
+  },
+  "s2/s2l2a_2021-12-02_13TDE_swir16.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/12/S2B_13TDE_20211202_1_L2A/B11.tif",
+   "fetched_utc": "2026-12-12T14:49:39Z",
+   "vintage": "2021-12-02T18:02:50.862000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2B_13TDE_20211202_1_L2A, cloud 0.000325 %, BOA offset applied: True",
+   "bytes": 1680765,
+   "sha256": "90623cd89fa0dcbc7b3e3b56453a08a38463259cbe278e401fc94ac92f650298"
+  },
+  "s2/s2l2a_2021-12-02_13TDE_swir22.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/12/S2B_13TDE_20211202_1_L2A/B12.tif",
+   "fetched_utc": "2026-12-12T14:49:41Z",
+   "vintage": "2021-12-02T18:02:50.862000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2B_13TDE_20211202_1_L2A, cloud 0.000325 %, BOA offset applied: True",
+   "bytes": 1644778,
+   "sha256": "83b1fdb0134ff35bc39524cdea0c4bc5a5ed80e476408d0c125daf50a12160f5"
+  },
+  "s2/s2l2a_2021-12-02_13TDE_scl.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/12/S2B_13TDE_20211202_1_L2A/SCL.tif",
+   "fetched_utc": "2026-12-12T14:49:43Z",
+   "vintage": "2021-12-02T18:02:50.862000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2B_13TDE_20211202_1_L2A, cloud 0.000325 %, BOA offset applied: True",
+   "bytes": 59986,
+   "sha256": "292c18d440cfaca195241a20972c1bde70233e0277d5fbe80ae8e289b746415c"
+  },
+  "s2/s2l2a_2021-12-22_13TDE_blue.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/12/S2B_13TDE_20211222_1_L2A/B02.tif",
+   "fetched_utc": "2026-12-12T14:49:48Z",
+   "vintage": "2021-12-22T18:02:50.364000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2B_13TDE_20211222_1_L2A, cloud 15.520048 %, BOA offset applied: True",
+   "bytes": 4966219,
+   "sha256": "53bf456128a80ee48a8829ee60b414add4b72ae745d7f7076f866fdec8cc440a"
+  },
+  "s2/s2l2a_2021-12-22_13TDE_green.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/12/S2B_13TDE_20211222_1_L2A/B03.tif",
+   "fetched_utc": "2026-12-12T14:49:54Z",
+   "vintage": "2021-12-22T18:02:50.364000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2B_13TDE_20211222_1_L2A, cloud 15.520048 %, BOA offset applied: True",
+   "bytes": 4744273,
+   "sha256": "0c4cef1c27cb029e645e840dac37752baecac0602e5c975f69d6727363054b86"
+  },
+  "s2/s2l2a_2021-12-22_13TDE_red.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/12/S2B_13TDE_20211222_1_L2A/B04.tif",
+   "fetched_utc": "2026-12-12T14:50:01Z",
+   "vintage": "2021-12-22T18:02:50.364000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2B_13TDE_20211222_1_L2A, cloud 15.520048 %, BOA offset applied: True",
+   "bytes": 4597452,
+   "sha256": "98f5a16c3c0ebc9ec75a92a499750fba766864692afae20815183e5bcf7e0e04"
+  },
+  "s2/s2l2a_2021-12-22_13TDE_nir.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/12/S2B_13TDE_20211222_1_L2A/B08.tif",
+   "fetched_utc": "2026-12-12T14:50:08Z",
+   "vintage": "2021-12-22T18:02:50.364000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2B_13TDE_20211222_1_L2A, cloud 15.520048 %, BOA offset applied: True",
+   "bytes": 5249868,
+   "sha256": "5f99660f8d9da4646e71af2ecee5b6378598de196f996c8bc668cdb399f928e6"
+  },
+  "s2/s2l2a_2021-12-22_13TDE_swir16.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/12/S2B_13TDE_20211222_1_L2A/B11.tif",
+   "fetched_utc": "2026-12-12T14:50:12Z",
+   "vintage": "2021-12-22T18:02:50.364000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2B_13TDE_20211222_1_L2A, cloud 15.520048 %, BOA offset applied: True",
+   "bytes": 1241254,
+   "sha256": "2320edfe4674121aca123533a83ed9c2bf39005f4b0aa14a8e8ade8a2d83a509"
+  },
+  "s2/s2l2a_2021-12-22_13TDE_swir22.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/12/S2B_13TDE_20211222_1_L2A/B12.tif",
+   "fetched_utc": "2026-12-12T14:50:14Z",
+   "vintage": "2021-12-22T18:02:50.364000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2B_13TDE_20211222_1_L2A, cloud 15.520048 %, BOA offset applied: True",
+   "bytes": 1205533,
+   "sha256": "57558615e95b76d63cf20c347448452c541a99eeac9638c033f8a14f5e50f182"
+  },
+  "s2/s2l2a_2021-12-22_13TDE_scl.tif": {
+   "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/T/DE/2021/12/S2B_13TDE_20211222_1_L2A/SCL.tif",
+   "fetched_utc": "2026-12-12T14:50:15Z",
+   "vintage": "2021-12-22T18:02:50.364000Z",
+   "licence": "Copernicus Sentinel data licence: free reproduction, distribution, adaptation; attribution 'Contains modified Copernicus Sentinel data [year]'. Commercial use not named on the page read (WUI_FUEL_MAP N15); confirm against the legal notice before product use",
+   "licence_url": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+   "method": "window over the grid box, native UTM grid; item S2B_13TDE_20211222_1_L2A, cloud 15.520048 %, BOA offset applied: True",
+   "bytes": 28186,
+   "sha256": "c42e5d9ffa8c704729f975271e77617c8520dc8153bd17bdcffefaacb5e748df"
+  },
+  "naip/m_4010564_sw_13_060_20210813.tif": {
+   "source_url": "https://naipeuwest.blob.core.windows.net/naip/v002/co/2021/co_060cm_2021/40105/64/m_4010564_sw_13_060_20210813.tif",
+   "fetched_utc": "2026-12-12T14:52:10Z",
+   "vintage": "2021-08-13",
+   "licence": "Public domain (usa.gov label 1.0)",
+   "licence_url": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery",
+   "method": "Planetary Computer COG, window over the town mask, cells outside the mask set to 0 (nodata); 4 bands RGBN",
+   "bytes": 165584566,
+   "sha256": "98fe2cb29a2f084c78641d0648ee06b68458e24dca43134e30955098682dd0bc"
+  },
+  "naip/m_4010563_se_13_060_20210813.tif": {
+   "source_url": "https://naipeuwest.blob.core.windows.net/naip/v002/co/2021/co_060cm_2021/40105/63/m_4010563_se_13_060_20210813.tif",
+   "fetched_utc": "2026-12-12T14:54:34Z",
+   "vintage": "2021-08-13",
+   "licence": "Public domain (usa.gov label 1.0)",
+   "licence_url": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery",
+   "method": "Planetary Computer COG, window over the town mask, cells outside the mask set to 0 (nodata); 4 bands RGBN",
+   "bytes": 167886872,
+   "sha256": "e474f0ab906ae33a36649636af92979d08e8a07e8d4a59f3aa851682446e4c73"
+  },
+  "naip/m_3910508_sw_13_060_20210813.tif": {
+   "source_url": "https://naipeuwest.blob.core.windows.net/naip/v002/co/2021/co_060cm_2021/39105/08/m_3910508_sw_13_060_20210813.tif",
+   "fetched_utc": "2026-12-12T14:57:02Z",
+   "vintage": "2021-08-13",
+   "licence": "Public domain (usa.gov label 1.0)",
+   "licence_url": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery",
+   "method": "Planetary Computer COG, window over the town mask, cells outside the mask set to 0 (nodata); 4 bands RGBN",
+   "bytes": 257601273,
+   "sha256": "8b5a3814b03904507457750fe9c9c82d2f204e268893db4d053a5a3b4bb9d82c"
+  },
+  "naip/m_3910508_se_13_060_20210813.tif": {
+   "source_url": "https://naipeuwest.blob.core.windows.net/naip/v002/co/2021/co_060cm_2021/39105/08/m_3910508_se_13_060_20210813.tif",
+   "fetched_utc": "2026-12-12T14:57:39Z",
+   "vintage": "2021-08-13",
+   "licence": "Public domain (usa.gov label 1.0)",
+   "licence_url": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery",
+   "method": "Planetary Computer COG, window over the town mask, cells outside the mask set to 0 (nodata); 4 bands RGBN",
+   "bytes": 26322612,
+   "sha256": "f79c81409bc4ad12cae2e8f9d486f1669b93945c4c7a1cb96534ef8cd4a820a1"
+  },
+  "naip/m_3910508_nw_13_060_20210813.tif": {
+   "source_url": "https://naipeuwest.blob.core.windows.net/naip/v002/co/2021/co_060cm_2021/39105/08/m_3910508_nw_13_060_20210813.tif",
+   "fetched_utc": "2026-12-12T15:00:54Z",
+   "vintage": "2021-08-13",
+   "licence": "Public domain (usa.gov label 1.0)",
+   "licence_url": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery",
+   "method": "Planetary Computer COG, window over the town mask, cells outside the mask set to 0 (nodata); 4 bands RGBN",
+   "bytes": 256240991,
+   "sha256": "cea57ed1c3a001bc7c14b7a9dd4542320b7e511544d01e3e38f655cfb93b821a"
+  },
+  "naip/m_3910507_se_13_060_20210813.tif": {
+   "source_url": "https://naipeuwest.blob.core.windows.net/naip/v002/co/2021/co_060cm_2021/39105/07/m_3910507_se_13_060_20210813.tif",
+   "fetched_utc": "2026-12-12T15:03:55Z",
+   "vintage": "2021-08-13",
+   "licence": "Public domain (usa.gov label 1.0)",
+   "licence_url": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery",
+   "method": "Planetary Computer COG, window over the town mask, cells outside the mask set to 0 (nodata); 4 bands RGBN",
+   "bytes": 184340763,
+   "sha256": "0a6dd603a65f914dd76ae2cd535150feabc2d31c675507e779a19432dc768fdf"
+  },
+  "naip/m_3910507_ne_13_060_20210813.tif": {
+   "source_url": "https://naipeuwest.blob.core.windows.net/naip/v002/co/2021/co_060cm_2021/39105/07/m_3910507_ne_13_060_20210813.tif",
+   "fetched_utc": "2026-12-12T15:06:21Z",
+   "vintage": "2021-08-13",
+   "licence": "Public domain (usa.gov label 1.0)",
+   "licence_url": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery",
+   "method": "Planetary Computer COG, window over the town mask, cells outside the mask set to 0 (nodata); 4 bands RGBN",
+   "bytes": 281165532,
+   "sha256": "9688bb14ad1fce24b6c01bad88ec7da9869bed019b3632b6b5819bbc4fa9a9cb"
+  },
+  "naip/m_3910508_ne_13_060_20210728.tif": {
+   "source_url": "https://naipeuwest.blob.core.windows.net/naip/v002/co/2021/co_060cm_2021/39105/08/m_3910508_ne_13_060_20210728.tif",
+   "fetched_utc": "2026-12-12T15:06:28Z",
+   "vintage": "2021-07-28",
+   "licence": "Public domain (usa.gov label 1.0)",
+   "licence_url": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery",
+   "method": "Planetary Computer COG, window over the town mask, cells outside the mask set to 0 (nodata); 4 bands RGBN",
+   "bytes": 3851824,
+   "sha256": "a1e657568fbef48b91be4b6251e30e0f20e5b405d7ed997cde30d0b07c659172"
+  },
+  "naip/m_4010563_sw_13_060_20210727.tif": {
+   "source_url": "https://naipeuwest.blob.core.windows.net/naip/v002/co/2021/co_060cm_2021/40105/63/m_4010563_sw_13_060_20210727.tif",
+   "fetched_utc": "2026-12-12T15:08:22Z",
+   "vintage": "2021-07-27",
+   "licence": "Public domain (usa.gov label 1.0)",
+   "licence_url": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery",
+   "method": "Planetary Computer COG, window over the town mask, cells outside the mask set to 0 (nodata); 4 bands RGBN",
+   "bytes": 158522592,
+   "sha256": "91b7c05cd99a0495e37856cc0ee4fc428c9a07fd0f9de7cb7a3070669495ea27"
+  },
+  "naip/m_4010562_sw_13_060_20210727.tif": {
+   "source_url": "https://naipeuwest.blob.core.windows.net/naip/v002/co/2021/co_060cm_2021/40105/62/m_4010562_sw_13_060_20210727.tif",
+   "fetched_utc": "2026-12-12T15:08:24Z",
+   "vintage": "2021-07-27",
+   "licence": "Public domain (usa.gov label 1.0)",
+   "licence_url": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery",
+   "method": "Planetary Computer COG, window over the town mask, cells outside the mask set to 0 (nodata); 4 bands RGBN",
+   "bytes": 382666,
+   "sha256": "7009e96eef3a6582812faccb0289df056646fa0c1ca35cd13525fb58cc5c52bc"
+  },
+  "naip/m_3910515_nw_13_060_20210727.tif": {
+   "source_url": "https://naipeuwest.blob.core.windows.net/naip/v002/co/2021/co_060cm_2021/39105/15/m_3910515_nw_13_060_20210727.tif",
+   "fetched_utc": "2026-12-12T15:08:30Z",
+   "vintage": "2021-07-27",
+   "licence": "Public domain (usa.gov label 1.0)",
+   "licence_url": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery",
+   "method": "Planetary Computer COG, window over the town mask, cells outside the mask set to 0 (nodata); 4 bands RGBN",
+   "bytes": 6265574,
+   "sha256": "f72bb261ec159023fdb8e541f58e52e546feecc1d3318a96c5f51e4bbb23c9e4"
+  },
+  "naip/m_3910514_ne_13_060_20210727.tif": {
+   "source_url": "https://naipeuwest.blob.core.windows.net/naip/v002/co/2021/co_060cm_2021/39105/14/m_3910514_ne_13_060_20210727.tif",
+   "fetched_utc": "2026-12-12T15:08:38Z",
+   "vintage": "2021-07-27",
+   "licence": "Public domain (usa.gov label 1.0)",
+   "licence_url": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery",
+   "method": "Planetary Computer COG, window over the town mask, cells outside the mask set to 0 (nodata); 4 bands RGBN",
+   "bytes": 10951802,
+   "sha256": "4680988ef684442fa966b0131f7c7f410579979ac01398dc6dffd9c7b07f9105"
+  },
+  "naip/m_3910507_sw_13_060_20210727.tif": {
+   "source_url": "https://naipeuwest.blob.core.windows.net/naip/v002/co/2021/co_060cm_2021/39105/07/m_3910507_sw_13_060_20210727.tif",
+   "fetched_utc": "2026-12-12T15:10:27Z",
+   "vintage": "2021-07-27",
+   "licence": "Public domain (usa.gov label 1.0)",
+   "licence_url": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery",
+   "method": "Planetary Computer COG, window over the town mask, cells outside the mask set to 0 (nodata); 4 bands RGBN",
+   "bytes": 155047055,
+   "sha256": "7c1fabd02bab5e2f5d09900890edd2a560a488b97a8aa755f59a39601309fcf2"
+  },
+  "naip/m_3910507_nw_13_060_20210727.tif": {
+   "source_url": "https://naipeuwest.blob.core.windows.net/naip/v002/co/2021/co_060cm_2021/39105/07/m_3910507_nw_13_060_20210727.tif",
+   "fetched_utc": "2026-12-12T15:13:05Z",
+   "vintage": "2021-07-27",
+   "licence": "Public domain (usa.gov label 1.0)",
+   "licence_url": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery",
+   "method": "Planetary Computer COG, window over the town mask, cells outside the mask set to 0 (nodata); 4 bands RGBN",
+   "bytes": 217486627,
+   "sha256": "24bd8812e09ad0c7d889d38ab808117cabedaee69848b664f22a746fd4b4ae25"
+  },
+  "naip/m_3910506_se_13_060_20210727.tif": {
+   "source_url": "https://naipeuwest.blob.core.windows.net/naip/v002/co/2021/co_060cm_2021/39105/06/m_3910506_se_13_060_20210727.tif",
+   "fetched_utc": "2026-12-12T15:14:55Z",
+   "vintage": "2021-07-27",
+   "licence": "Public domain (usa.gov label 1.0)",
+   "licence_url": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery",
+   "method": "Planetary Computer COG, window over the town mask, cells outside the mask set to 0 (nodata); 4 bands RGBN",
+   "bytes": 125188492,
+   "sha256": "befaf321ae83526789c20d1414d95dad077abb17185bb6f9f0d53b53facec8a2"
+  },
+  "naip/m_3910506_ne_13_060_20210727.tif": {
+   "source_url": "https://naipeuwest.blob.core.windows.net/naip/v002/co/2021/co_060cm_2021/39105/06/m_3910506_ne_13_060_20210727.tif",
+   "fetched_utc": "2026-12-12T15:18:08Z",
+   "vintage": "2021-07-27",
+   "licence": "Public domain (usa.gov label 1.0)",
+   "licence_url": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery",
+   "method": "Planetary Computer COG, window over the town mask, cells outside the mask set to 0 (nodata); 4 bands RGBN",
+   "bytes": 111831943,
+   "sha256": "b73a3d9a100a5a77e94ac46df208d9185cfff0e7f206ac2d686fff2a0e3f7b15"
+  },
+  "naip/m_4010562_se_13_060_20210726.tif": {
+   "source_url": "https://naipeuwest.blob.core.windows.net/naip/v002/co/2021/co_060cm_2021/40105/62/m_4010562_se_13_060_20210726.tif",
+   "fetched_utc": "2026-12-12T15:19:21Z",
+   "vintage": "2021-07-26",
+   "licence": "Public domain (usa.gov label 1.0)",
+   "licence_url": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery",
+   "method": "Planetary Computer COG, window over the town mask, cells outside the mask set to 0 (nodata); 4 bands RGBN",
+   "bytes": 143644528,
+   "sha256": "09f2abc3433370c3980176a4f0f99c84e3173f30e455919e7c0f64dfb3f80600"
+  },
+  "../buildings_usast/usa_structures.gpkg": {
+   "reused": true,
+   "source_url": "already on disk (see FireSim scripts that fetched it)",
+   "vintage": "FEMA USA Structures, CO file 13 Sep 2025 (per-footprint IMAGE_DATE)",
+   "licence": "US government works (FEMA USA Structures)",
+   "licence_url": "https://catalog.data.gov/dataset/usa-structures",
+   "bytes": 26640384,
+   "sha256": "080ccddaff43270d37840a0ce56dbbb58e762eea1b6f9e6bc0a8b7d63af47351",
+   "recorded_utc": "2026-12-12T15:19:23Z"
+  },
+  "../tcc/science_tcc_2020_clip.tif": {
+   "reused": true,
+   "source_url": "already on disk (see FireSim scripts that fetched it)",
+   "vintage": "2020 (USFS TCC Science)",
+   "licence": "USFS Tree Canopy Cover: 'can be used without additional permissions or fees'",
+   "licence_url": "https://data.fs.usda.gov/geodata/rastergateway/treecanopycover/",
+   "bytes": 235062,
+   "sha256": "72cfc2e561204bf10cd8a7722d633ed36df775158826b07f2f34a9d361b9865a",
+   "recorded_utc": "2026-12-12T15:19:23Z"
+  },
+  "../nhd/nhd_flowline.geojson": {
+   "reused": true,
+   "source_url": "already on disk (see FireSim scripts that fetched it)",
+   "vintage": "on disk since 8 Dec 2026",
+   "licence": "USGS federal product; no licence named on the catalogue page (WUI_FUEL_MAP N17)",
+   "licence_url": "https://catalog.data.gov/dataset/national-hydrography-dataset-plus-high-resolution-nhdplus-hr-usgs-national-map-downloadabl",
+   "bytes": 1118842,
+   "sha256": "c732048dd8b742160f5ed8cb47304ab702c261af2c6053539940e84bb1a5175d",
+   "recorded_utc": "2026-12-12T15:19:23Z"
+  },
+  "../landfire/LF2020_FBFM40.tif": {
+   "reused": true,
+   "source_url": "already on disk (see FireSim scripts that fetched it)",
+   "vintage": "LF 2020 (LF 2.2.0)",
+   "licence": "USGS/USFS product, public domain (usa.gov label 1.0 for FCCS 2023; LF2016 as already used by FireSim)",
+   "licence_url": "https://landfire.gov/",
+   "bytes": 332646,
+   "sha256": "99e6246f1c2ad15f361a5b30c50b4b86513139239e8a8ce698edd656509ee3a5",
+   "recorded_utc": "2026-12-12T15:19:23Z"
+  },
+  "../landfire/LF2016_EVT.tif": {
+   "reused": true,
+   "source_url": "already on disk (see FireSim scripts that fetched it)",
+   "vintage": "LF2016 Remap",
+   "licence": "USGS/USFS product, public domain (usa.gov label 1.0 for FCCS 2023; LF2016 as already used by FireSim)",
+   "licence_url": "https://landfire.gov/",
+   "bytes": 488385,
+   "sha256": "7fd92c42b1ab6d87f475bc1d99fc3b2d04c0d66a19e860686ad5f899d5dd688b",
+   "recorded_utc": "2026-12-12T15:19:23Z"
+  }
+ },
+ "skipped": {
+  "OSM / Overture / Microsoft footprints": "ODbL: kept out of the public-domain core (WUI_FUEL_MAP 3.3)"
+ }
+}
