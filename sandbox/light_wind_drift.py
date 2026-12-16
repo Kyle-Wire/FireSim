@@ -39,6 +39,8 @@ SPEEDS = (2.0, 3.5, 5.0, 7.0)                             # 10 m wind, m/s
 ROWS = (("R91", "r91", False, True), ("R91+H2", "r91", True, True), ("C1", "cruz05", False, True),
         ("C1+H2", "cruz05", True, True), ("C1+H2 no embers", "cruz05", True, False))
 ROWS_H2F = (("R91+H2f", "r91", "flank", True), ("C1+H2f", "cruz05", "flank", True))   # EXP-2026-024
+ROWS_025 = (("R91", "r91", False, True), ("C1", "cruz05", False, True), ("C1+CS1", ("cruz05", "r91c", None), False, True),
+            ("AS", ("r91", "surface", "anderson15"), False, True), ("AS+CS1", ("r91", "r91c", "anderson15"), False, True))   # EXP-2026-025
 HOLD_FLANK_LB = 1e6                                       # as firesim.real.HOLD_FLANK_LB
 
 
@@ -68,7 +70,11 @@ def build(fuel, cc, ch, cbh, cbd, u10, crown_rate, hold):
     """Fields as Fire.coarse: 10 m wind to 20 ft (/1.15, no gust share), landscape.fields, then H2."""
     u20 = u10 / 1.15
     to = np.radians(90.0 - TO_COMPASS)                     # solver angle: 0 = +x (east), counter-clockwise, +y = north
-    F = fields(fuel, MOIST, u20, to, 0.0, 0.0, cc, ch, cbh, cbd, crown=True, crown_rate=crown_rate)
+    extra = {}
+    if isinstance(crown_rate, tuple):                      # EXP-2026-025: (crown rate, crown_lb, shrub_rate)
+        crown_rate, clb, shr = crown_rate
+        extra = dict(crown_lb=clb, shrub_rate=shr)
+    F = fields(fuel, MOIST, u20, to, 0.0, 0.0, cc, ch, cbh, cbd, crown=True, crown_rate=crown_rate, **extra)
     hot = (F["rate"] > 0) & (F["flame"] >= HOLD)
     if hold:
         weak = (F["rate"] > 0) & ~hot
@@ -108,7 +114,7 @@ def one(job):
         bearing = (90.0 - np.degrees(np.arctan2(dy, dx))) % 360.0
         out.update(bearing=round(float(bearing), 1), err=round(float((bearing - TO_COMPASS + 180.0) % 360.0 - 180.0), 1),
                    reach_km=round(float(np.hypot(dx, dy) / 1000.0), 2))
-        if seed in (-1, 0, 1) and u10 == 3.5 and name in ("C1", "C1+H2", "C1+H2f"):
+        if seed in (-1, 0, 1) and u10 == 3.5 and name in ("C1", "C1+H2", "C1+H2f", "C1+CS1", "AS", "AS+CS1"):
             np.savez_compressed(os.path.join(OUT, f"shape_s{seed}_{name.replace('+', '')}.npz"),
                                 arr=np.where(b, arr, np.nan).astype(np.float32), hot=hot, fuel=fuel.astype(np.int16), ign=np.array(ign[0][:2]))
     else:
@@ -123,17 +129,17 @@ def main():
     global OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("out"); ap.add_argument("--scenes", type=int, default=8); ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--rows", default="exp022", choices=("exp022", "h2f"))
+    ap.add_argument("--rows", default="exp022", choices=("exp022", "h2f", "exp025"))
     a = ap.parse_args()
     OUT = a.out; os.makedirs(OUT, exist_ok=True)
-    jobs = [(s, u, n, cr, h, e) for s in [-1] + list(range(a.scenes)) for u in SPEEDS for n, cr, h, e in (ROWS if a.rows == "exp022" else ROWS_H2F)]
+    jobs = [(s, u, n, cr, h, e) for s in [-1] + list(range(a.scenes)) for u in SPEEDS for n, cr, h, e in {"exp022": ROWS, "h2f": ROWS_H2F, "exp025": ROWS_025}[a.rows]]
     print(f"[0/{len(jobs)}] EXP-2026-022 sandbox: {len(jobs)} runs", flush=True)
     res = []
     with ProcessPoolExecutor(a.workers, initializer=_init, initargs=(OUT,)) as ex:
         for i, r in enumerate(ex.map(one, jobs), 1):
             res.append(r)
             print(f"[{i}/{len(jobs)}] scene {r['scene']:2d} u10 {r['u10']} {r['row']:16s} {r['km2']:8.2f} km2 err {r['err']} hot {r['hot_share']} ({r['wall_s']} s)", flush=True)
-    json.dump(dict(experiment="FireSim/EXP-2026-022" if a.rows == "exp022" else "FireSim/EXP-2026-024", runs=res), open(os.path.join(OUT, "runs.json"), "w"), indent=1)
+    json.dump(dict(experiment={"exp022": "FireSim/EXP-2026-022", "h2f": "FireSim/EXP-2026-024", "exp025": "FireSim/EXP-2026-025"}[a.rows], runs=res), open(os.path.join(OUT, "runs.json"), "w"), indent=1)
     print("ALL_DONE", flush=True)
 
 
