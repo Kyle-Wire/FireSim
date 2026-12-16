@@ -3,7 +3,7 @@
 Last Updated: 16 Dec 2026 (cycle 1 under the standard closed: EXP-2026-001 to 010)
 Current Champion Commit: M5 on `claude/project-thread-duioh2` (tip 10c464f; FireSim 0.1.0)
 Current Model Version: 0.1.0
-Active Experiment: EXP-2026-010 (Marshall town fuel map, frozen rules, blind label check) PAUSED before the draw: THE-COW data folders marshall_2021 and almeda_2020 went missing ~14 Dec; Kyle card restore / re-download (coordinator OK for ~3 h fetch + 2 h CPU rebuild) / hold
+Active Experiment: none (EXP-2026-010 withdrawn 16 Dec: data deleted by owner; Kyle moved the first release region to PA/NJ/NY and fire to a NJ Pinelands case, for a new fire agent under the company operating system)
 Current Development Priority: (EXP-002/003: ranking inside the burned area, and no house-rule lead on open layers) Kyle's levers #1-3 (town fuel map, ember tuning, valley wind), then the A42 exam only when a candidate is ready
 
 Rules: `MODEL_SPECIFIC_RULES.md`, `README.md`, `docs/FAST-LOOP.md`, climate-home-inspection `docs/standards/MODEL-DEV-STANDARD.md`.

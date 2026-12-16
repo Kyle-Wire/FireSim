@@ -47,3 +47,12 @@ Amendment A1 (written 2026-12-16 01:0xZ, after the build at 43d9832 and before a
 - **Reading notes, before scoring.**
   - The frozen lidar roof rule finds 62 % of Marshall's mapped roof cells, against 93 % at Almeda. The rule needs 90 % single returns, and Marshall roofs give 72-86 %. Footprints fill much of the gap. Nothing was changed, because the rules are frozen.
   - The town-edge band is 83 km2 (28 % of the map) and 83 % grass, so its 0.70 check is mostly a grass check.
+
+### Result (2026-12-16 ~01:55Z): WITHDRAWN before any draw; no labels spent
+- The Marshall map was built at 43d9832 with the frozen rules, and A1 quotas were set at 942d35d.
+- Before the draw, the THE-COW data folders (marshall_2021, almeda_2020) were gone. Kyle removed them around 14 Dec, thinking the work was finished.
+- A re-fetch started on Kyle's card at 01:43Z. It was stopped at about 01:52Z when Kyle moved the first regional release to PA/NJ/NY. Fire moves to a NJ Pinelands case, to be scoped by a new fire agent under the company operating system.
+- What carries over to Pinelands:
+  - the frozen rules (ab81c29);
+  - the blind-label method and its lessons from 007/008/009: pavement placement at 10 m, the age of the lidar, quotas weighted by area, and sizing before the draw;
+  - the Marshall build and draw scripts, as templates.
