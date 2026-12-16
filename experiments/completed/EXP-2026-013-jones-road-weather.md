@@ -10,3 +10,19 @@ Champion commit: M5 (unchanged)   Candidate: none (input check). Region coastal-
 5. **Cost.** About 0.2-0.4 CPU h, 20 HRRR hours x ~3 small fields by byte range.
 
 ## Result (append only, never edit the lines above)
+2026-12-16 02:20-02:22Z. Script `scripts/pine_weather.py`, chart `scripts/pine_weather_chart.py` -> `results/pinelands/58_jones_road_weather.png`
+(project files `fire-pinelands/58-jones-road-hrrr-vs-stations.png`), tables `exp013_result.json`, `exp013_hours.csv`.
+Stations were fixed by distance before reading: KMJX, KNEL, KWRI, KBLM inland and JCNERR on the coast. KNEL has only 4 usable hours. HRRR U/V are grid-relative (uvRelativeToGrid = 1) and were rotated by sin(38.5)·(lon+97.5).
+- **PASS, 4 of 4 inland stations** (the line was 3 of 4). Direction difference (HRRR minus observed, vector mean, hours >= 2 m/s): KMJX -3°, KNEL +4°, KWRI -17°, KBLM -8°. Speed bias: -25 %, -13 %, -4 %, -24 %.
+- HRRR runs slow by about a quarter at the two stations nearest the fire.
+- **Prediction scorecard.**
+  - Direction within 15° was right at 3 of 4 (KWRI 17°).
+  - Speed within ±25 % was right at all 4, with two at the edge.
+  - RH within ±10 points was right on average (-7, -6, -3, +6). But at night HRRR runs 10-25 points drier than KMJX from 03Z to 08Z, while the fire was still growing.
+  - Gusts under by 15-35 % was right: the HRRR/observed ratio was 0.77-0.89.
+  - The sea-breeze timing could not be scored. The flow was westerly offshore all afternoon; only the coastal marsh station (JCNERR) shows SW winds that HRRR misses by 44°.
+- **Learned.** On flat ground, HRRR is fine for direction (unlike Almeda's 10-15° clockwise lean). It is a little slow and too dry at night.
+  - The main run happened under moderate wind (4-7 m/s observed) and 30-45 % RH: a drought-and-fuel fire, not a wind-event fire.
+  - Valley wind (WS-1) does not apply here.
+  - Next weather item for the region: a night-RH check against the fire's own night growth, after the fuel map.
+- Approval: standing approval (T0, CPU < 1 h, DEV only), about 0.2 CPU h.

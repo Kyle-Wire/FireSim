@@ -10,3 +10,11 @@ Champion commit: M5 (unchanged)   Candidate: none (data only). Region coastal-nj
 5. **Cost.** Seconds. No data download.
 
 ## Result (append only, never edit the lines above)
+2026-12-16 02:12Z, commit after 990915d (`fires/pinelands/buckets.json`). Seed 7011, drawn once.
+- DEV: P08 Jones Road 2025 (fixed), P02 Berkeley Township 2014, P06 Wharton campfire fire 2022.
+- TEST: P01 Wharton State Forest 2014, P04 Woodmansie 2015, P07 Route 539 2023.
+- SEALED: P03 Waterford Township 2014 (Camden County, the release-wave county), P05 Penn State Forest 2019.
+- **Test-size check: FAIL as predicted** (TEST holds 3 fires, the line was 5). No TEST look is allowed until the pool grows.
+  Next: amendment A1 widens the pool with Pinelands fires of 300-1,000 acres from news and state lists only (no
+  detection reads), new fires drawn into buckets with seed 7111; the existing buckets stay as drawn.
+- Approval: standing approval (T0, CPU < 1 h, DEV only); approved_by left for the coordinator to record.

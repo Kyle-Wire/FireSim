@@ -1,9 +1,9 @@
 # FireSim — Model Development Status
 
-Last Updated: 16 Dec 2026 (cycle 1 under the standard closed: EXP-2026-001 to 010)
+Last Updated: 16 Dec 2026 (Pinelands cycle: EXP-2026-011 to 013 done, 014 proposed)
 Current Champion Commit: M5 on `claude/project-thread-duioh2` (tip 10c464f; FireSim 0.1.0)
 Current Model Version: 0.1.0
-Active Experiment: none (EXP-2026-010 withdrawn 16 Dec: data deleted by owner; Kyle moved the first release region to PA/NJ/NY and fire to a NJ Pinelands case, for a new fire agent under the company operating system)
+Active Experiment: none running. EXP-2026-014 (M5 row on Jones Road) proposed; needs THE-COW for LANDFIRE fuels
 Current Development Priority: (EXP-002/003: ranking inside the burned area, and no house-rule lead on open layers) Kyle's levers #1-3 (town fuel map, ember tuning, valley wind), then the A42 exam only when a candidate is ready
 
 Rules: `MODEL_SPECIFIC_RULES.md`, `README.md`, `docs/FAST-LOOP.md`, climate-home-inspection `docs/standards/MODEL-DEV-STANDARD.md`.
@@ -47,6 +47,28 @@ level. Research engine: the report's wildfire section does not use a FireSim sco
 - **Spent labels.** The 007 and 008 points (690) are spent.
 - **Next (new fire agent).** A NJ Pinelands case under the company operating system (first release region PA/NJ/NY, Kyle 16 Dec). Reuse the frozen WUI rules (ab81c29) and the blind-label method with the lessons from EXP-007 to 009. The Marshall and Almeda map data were deleted on THE-COW; their tables, pictures and scripts stay in git. Valley wind (lever #3, WS-1) is still unrun.
 
+## NJ Pinelands case (from 16 Dec 2026; thread "Build the NJ Pinelands fire case")
+Region coastal-nj (Jones Road, Ocean County), burlington-nj, camden-nj (P03). Task contract, data inventory and limits: `docs/research/PINELANDS_CASE.md`.
+- **Pool and buckets (EXP-011).** Eight large Pinelands fires since 2014 (`fires/pinelands/pool.json`), drawn with seed 7011 (`buckets.json`).
+  - DEV: Jones Road 2025, Berkeley 2014, Wharton 2022.
+  - TEST: Wharton 2014, Woodmansie 2015, Route 539 2023.
+  - SEALED: Waterford 2014 (Camden County), Penn State Forest 2019.
+  - The test-size check FAILS (3 TEST fires): grow the pool (A1, fires of 300-1,000 acres, from lists, not detections) before any TEST look.
+- **Jones Road observed outlines (EXP-012), from open satellites only.**
+  - Sentinel-2 dNBR scar: 5,525 ha (0.89 of the 6,192 reported). 97 % of 657 VIIRS detections (NOAA-20, S-NPP, NOAA-21) lie on it.
+  - GOES-19 saw the fire at 16:16Z, 75 min before the reported 1:30 PM EDT start.
+  - Most growth was in the first night (about 12,200 of 13,650 ac by 07:47Z on 23 Apr, exploratory).
+  - GOES is blind under the smoke plume 22Z-03Z.
+  - The final scar is usable; timed outlines are pre-registered in EXP-014.
+- **Weather input (EXP-013).** HRRR passes 4 of 4 inland stations.
+  - Direction is within 3-17°; speed runs 4-25 % slow.
+  - At night HRRR runs 10-25 RH points drier than Miller Air Park.
+  - The run was moderate wind (4-7 m/s) in a drought: a fuel fire, not a wind-event fire.
+  - Valley wind (WS-1) does not apply to the flat Pinelands.
+- **Limits.** There is no house-loss test in the region: Jones Road destroyed one commercial building, and Warren Grove 2007 destroyed 5 homes. The Pinelands case scores spread, reach and arrival time, not which houses burn.
+- **Reachable from the cloud.** VIIRS, GOES-19, HRRR, Global Hourly stations, Sentinel-2, 3DEP lidar (`NJ_South_Jersey_FEMA_2018`), Overture.
+- **THE-COW only.** LANDFIRE, WFIGS, MTBS and NJ state GIS (the NJ licence is unchecked: quarantine).
+
 ## 4. Active Research
 
 Stages 1-4 under the standard (11 Dec): `docs/STANDARD-STAGES-1-4.md`, chart `results/standard/46_m5_scorecard.png`.
@@ -86,10 +108,10 @@ None recorded.
 
 ## 10. Next Priorities
 
-1. Finish EC-R1 (confirmation seeds), record it here and in REGISTRY.csv under an EXP id.
-2. WS-1 station check (CPU, no fire run) before any downscaled-wind fire row.
-3. Almeda WUI fuel map on THE-COW, then an FL-WUI fast-loop row.
-4. A42 exam only after one candidate clears the fast loop and an independent verifier.
+1. EXP-2026-014: M5 baseline row on Jones Road (THE-COW: LANDFIRE fuels, run id via tools/os, under 1 CPU h; coordinator approval, T3).
+2. EXP-011 A1: grow the Pinelands pool (300-1,000 acre fires from lists) before any regional TEST look.
+3. Pinelands fuel check before physics: LANDFIRE fuel vs 2018 lidar canopy/shrub and prescribed-burn history (frozen WUI rules ab81c29 and the blind-label method for the towns at the fire edge: Waretown, Barnegat).
+4. Western levers stay open as vd-western-fires: WS-1 (valley wind) unrun; A42 exam only after a candidate clears the fast loop and an independent verifier.
 
 ## 11. Agent Instructions
 
