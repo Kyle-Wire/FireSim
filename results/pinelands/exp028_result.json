@@ -1,0 +1,107 @@
+{
+ "experiment": "FireSim/EXP-2026-028",
+ "run": "FIRE-NJC-20261216-0006",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "rows": [
+  {
+   "seed": 0,
+   "model_day2_km2": 136.2816,
+   "model_only_day2_km2": 117.9045,
+   "crossed_share": 0.1206366169230182,
+   "connected_open_share": 0.8793633830769818,
+   "by_phase_km2": {
+    "07:47-15Z NW-N wind": 26.5113,
+    "15-23Z sea breeze": 75.564,
+    "23-08Z S wind, night 2": 15.8292
+   },
+   "rate_20_35_km2_per_h": 8.3691,
+   "rate_35_40_km2_per_h": 0.017099999999999997,
+   "sh8_model_only": 0.6556009312621656,
+   "sh8_real_day2": 0.4760405960945529,
+   "fuel_top_model_only": {
+    "148": 0.656,
+    "149": 0.095,
+    "105": 0.084,
+    "186": 0.046
+   },
+   "fuel_top_real_day2": {
+    "148": 0.476,
+    "149": 0.21,
+    "105": 0.178,
+    "91": 0.03
+   }
+  },
+  {
+   "seed": 1,
+   "model_day2_km2": 121.1832,
+   "model_only_day2_km2": 104.24159999999999,
+   "crossed_share": 0.15781703273932865,
+   "connected_open_share": 0.8421829672606713,
+   "by_phase_km2": {
+    "07:47-15Z NW-N wind": 25.1316,
+    "15-23Z sea breeze": 64.9683,
+    "23-08Z S wind, night 2": 14.1417
+   },
+   "rate_20_35_km2_per_h": 7.3214999999999995,
+   "rate_35_40_km2_per_h": 0.00468,
+   "sh8_model_only": 0.6290751485011742,
+   "sh8_real_day2": 0.4760405960945529,
+   "fuel_top_model_only": {
+    "148": 0.629,
+    "149": 0.102,
+    "105": 0.091,
+    "186": 0.046
+   },
+   "fuel_top_real_day2": {
+    "148": 0.476,
+    "149": 0.21,
+    "105": 0.178,
+    "91": 0.03
+   }
+  },
+  {
+   "seed": 2,
+   "model_day2_km2": 128.142,
+   "model_only_day2_km2": 111.07889999999999,
+   "crossed_share": 0.13206828659628425,
+   "connected_open_share": 0.8679317134037158,
+   "by_phase_km2": {
+    "07:47-15Z NW-N wind": 26.118,
+    "15-23Z sea breeze": 69.9444,
+    "23-08Z S wind, night 2": 15.016499999999999
+   },
+   "rate_20_35_km2_per_h": 7.839119999999999,
+   "rate_35_40_km2_per_h": 0.00324,
+   "sh8_model_only": 0.623589178502848,
+   "sh8_real_day2": 0.4760405960945529,
+   "fuel_top_model_only": {
+    "148": 0.624,
+    "149": 0.095,
+    "105": 0.086,
+    "186": 0.044
+   },
+   "fuel_top_real_day2": {
+    "148": 0.476,
+    "149": 0.21,
+    "105": 0.178,
+    "91": 0.03
+   }
+  }
+ ],
+ "median": {
+  "crossed_share": 0.13206828659628425,
+  "connected_open_share": 0.8679317134037158,
+  "model_only_day2_km2": 111.07889999999999,
+  "rate_20_35": 7.839119999999999,
+  "rate_35_40": 0.00468,
+  "pre_seabreeze_share": 0.2351301642346116,
+  "sh8_gap_points": 15.303455240662128
+ },
+ "barrier_cells": 277163,
+ "components": 615,
+ "verdict": "suppression residual"
+}
