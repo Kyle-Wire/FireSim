@@ -1,0 +1,20 @@
+{
+  "schema": "firesim-fire-pool/1",
+  "written": "2026-12-16",
+  "region_note": "NJ Pinelands. Ocean County = coastal-nj, Burlington County = burlington-nj, Camden County = camden-nj (northeast-1). Not opened: no detection, perimeter or damage read for any fire except P08 before the draw.",
+  "rule": "Large (>= ~1,000 ac) Pinelands fires since VIIRS 375 m (2012). P08 Jones Road is DEV by owner's choice (Kyle 16 Dec). P03 is the only fire in a release-wave county and is never DEV. The rest are drawn by seed 7011 with scripts/pine_pool_draw.py.",
+  "sources": [
+    "NJ State Hazard Mitigation Plan 2024, Section 4.12 Wildfire (nj.gov/njoem/mitigation/pdf/2024-mit/SHMP_FEMA_V2_PDF/17_Section_4_12_Wildfire.pdf), opened 16 Dec 2026",
+    "Wikipedia, Jones Road Fire (en.wikipedia.org/wiki/Jones_Road_Fire), opened 16 Dec 2026"
+  ],
+  "fires": [
+    {"id": "P01", "name": "Wharton State Forest fire", "start": "2014-04-06", "county": "Burlington", "region_id": "burlington-nj", "acres_reported": 1600, "weather_note": "before the HRRR archive on AWS (from 2014-07-30): RAP or ERA5"},
+    {"id": "P02", "name": "Berkeley Township fires", "start": "2014-04-24", "county": "Ocean", "region_id": "coastal-nj", "acres_reported": 1535, "weather_note": "before HRRR archive; reported as multiple fires"},
+    {"id": "P03", "name": "Waterford Township fire", "start": "2014-04-26", "county": "Camden", "region_id": "camden-nj", "acres_reported": 1000, "weather_note": "before HRRR archive", "never_dev": true},
+    {"id": "P04", "name": "Woodmansie wildfire", "start": "2015-09-07", "county": "Burlington/Ocean", "region_id": "burlington-nj", "acres_reported": 1012},
+    {"id": "P05", "name": "Penn State Forest fire", "start": "2019-03-30", "county": "Burlington", "region_id": "burlington-nj", "acres_reported": 10000},
+    {"id": "P06", "name": "Wharton State Forest campfire fire (Mullica River / Spring Hill area)", "start": "2022-06-19", "county": "Burlington/Atlantic", "region_id": "burlington-nj", "acres_reported": 15000},
+    {"id": "P07", "name": "Route 539 fire", "start": "2023-04-11", "county": "Ocean", "region_id": "coastal-nj", "acres_reported": 3859},
+    {"id": "P08", "name": "Jones Road fire", "start": "2025-04-22", "county": "Ocean", "region_id": "coastal-nj", "acres_reported": 15300, "bucket_fixed": "DEV"}
+  ]
+}
