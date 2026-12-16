@@ -1,0 +1,388 @@
+{
+ "experiment": "FireSim/EXP-2026-014",
+ "run_dir": "/home/kylew/sparc-data/scratch/FIRE-NJC-20261216-0001",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "verdict": "FAIL",
+ "pass_line": "07:47Z, D375, median Jaccard >= 0.45 and area ratio 0.6-1.6",
+ "medians": {
+  "18:36Z 22 Apr D375": {
+   "jaccard": 0.03,
+   "area_ratio": 0.031,
+   "observed_km2": 16.03,
+   "model_km2": 0.5
+  },
+  "18:36Z 22 Apr D750": {
+   "jaccard": 0.024,
+   "area_ratio": 0.025,
+   "observed_km2": 20.28,
+   "model_km2": 0.5
+  },
+  "07:47Z 23 Apr D375": {
+   "jaccard": 0.118,
+   "area_ratio": 0.121,
+   "observed_km2": 41.26,
+   "model_km2": 4.99
+  },
+  "07:47Z 23 Apr D750": {
+   "jaccard": 0.098,
+   "area_ratio": 0.101,
+   "observed_km2": 49.55,
+   "model_km2": 4.99
+  },
+  "final scar D0": {
+   "jaccard": 0.276,
+   "area_ratio": 0.367,
+   "observed_km2": 55.28,
+   "model_km2": 20.29
+  }
+ },
+ "rows": [
+  {
+   "outline": "18:36Z 22 Apr",
+   "D_m": 375,
+   "seed": 0,
+   "hours": 2.35,
+   "observed_km2": 16.03,
+   "model_km2": 0.51,
+   "area_ratio": 0.032,
+   "jaccard": 0.031,
+   "hit_share": 0.031
+  },
+  {
+   "outline": "18:36Z 22 Apr",
+   "D_m": 375,
+   "seed": 1,
+   "hours": 2.35,
+   "observed_km2": 16.03,
+   "model_km2": 0.5,
+   "area_ratio": 0.031,
+   "jaccard": 0.03,
+   "hit_share": 0.03
+  },
+  {
+   "outline": "18:36Z 22 Apr",
+   "D_m": 375,
+   "seed": 2,
+   "hours": 2.35,
+   "observed_km2": 16.03,
+   "model_km2": 0.5,
+   "area_ratio": 0.031,
+   "jaccard": 0.03,
+   "hit_share": 0.03
+  },
+  {
+   "outline": "18:36Z 22 Apr",
+   "D_m": 750,
+   "seed": 0,
+   "hours": 2.35,
+   "observed_km2": 20.28,
+   "model_km2": 0.51,
+   "area_ratio": 0.025,
+   "jaccard": 0.024,
+   "hit_share": 0.024
+  },
+  {
+   "outline": "18:36Z 22 Apr",
+   "D_m": 750,
+   "seed": 1,
+   "hours": 2.35,
+   "observed_km2": 20.28,
+   "model_km2": 0.5,
+   "area_ratio": 0.025,
+   "jaccard": 0.024,
+   "hit_share": 0.024
+  },
+  {
+   "outline": "18:36Z 22 Apr",
+   "D_m": 750,
+   "seed": 2,
+   "hours": 2.35,
+   "observed_km2": 20.28,
+   "model_km2": 0.5,
+   "area_ratio": 0.025,
+   "jaccard": 0.024,
+   "hit_share": 0.024
+  },
+  {
+   "outline": "07:47Z 23 Apr",
+   "D_m": 375,
+   "seed": 0,
+   "hours": 15.54,
+   "observed_km2": 41.26,
+   "model_km2": 4.99,
+   "area_ratio": 0.121,
+   "jaccard": 0.118,
+   "hit_share": 0.118
+  },
+  {
+   "outline": "07:47Z 23 Apr",
+   "D_m": 375,
+   "seed": 1,
+   "hours": 15.54,
+   "observed_km2": 41.26,
+   "model_km2": 5.04,
+   "area_ratio": 0.122,
+   "jaccard": 0.119,
+   "hit_share": 0.119
+  },
+  {
+   "outline": "07:47Z 23 Apr",
+   "D_m": 375,
+   "seed": 2,
+   "hours": 15.54,
+   "observed_km2": 41.26,
+   "model_km2": 4.9,
+   "area_ratio": 0.119,
+   "jaccard": 0.116,
+   "hit_share": 0.116
+  },
+  {
+   "outline": "07:47Z 23 Apr",
+   "D_m": 750,
+   "seed": 0,
+   "hours": 15.54,
+   "observed_km2": 49.55,
+   "model_km2": 4.99,
+   "area_ratio": 0.101,
+   "jaccard": 0.098,
+   "hit_share": 0.098
+  },
+  {
+   "outline": "07:47Z 23 Apr",
+   "D_m": 750,
+   "seed": 1,
+   "hours": 15.54,
+   "observed_km2": 49.55,
+   "model_km2": 5.04,
+   "area_ratio": 0.102,
+   "jaccard": 0.099,
+   "hit_share": 0.099
+  },
+  {
+   "outline": "07:47Z 23 Apr",
+   "D_m": 750,
+   "seed": 2,
+   "hours": 15.54,
+   "observed_km2": 49.55,
+   "model_km2": 4.9,
+   "area_ratio": 0.099,
+   "jaccard": 0.096,
+   "hit_share": 0.097
+  },
+  {
+   "outline": "final scar",
+   "D_m": 0,
+   "seed": 0,
+   "hours": 40.0,
+   "observed_km2": 55.28,
+   "model_km2": 20.29,
+   "area_ratio": 0.367,
+   "jaccard": 0.276,
+   "hit_share": 0.296
+  },
+  {
+   "outline": "final scar",
+   "D_m": 0,
+   "seed": 1,
+   "hours": 40.0,
+   "observed_km2": 55.28,
+   "model_km2": 20.54,
+   "area_ratio": 0.372,
+   "jaccard": 0.282,
+   "hit_share": 0.301
+  },
+  {
+   "outline": "final scar",
+   "D_m": 0,
+   "seed": 2,
+   "hours": 40.0,
+   "observed_km2": 55.28,
+   "model_km2": 20.05,
+   "area_ratio": 0.363,
+   "jaccard": 0.273,
+   "hit_share": 0.292
+  }
+ ],
+ "direction": {
+  "observed": [
+   60.62972804117097,
+   4.2571770700950955
+  ],
+  "model": {
+   "0": [
+    77.47609418555359,
+    0.7993498186619951
+   ],
+   "1": [
+    76.66377732309253,
+    0.8229236277239286
+   ],
+   "2": [
+    77.80184215259086,
+    0.7799323765940138
+   ]
+  },
+  "note": "bearing (deg from grid north, clockwise) and distance (km) from the ignition to the burned-area centroid at 07:47Z"
+ },
+ "hourly_km2": {
+  "0": [
+   0.07,
+   0.21,
+   0.43,
+   0.67,
+   1.14,
+   1.66,
+   2.13,
+   2.49,
+   2.85,
+   3.26,
+   3.55,
+   3.78,
+   4.0,
+   4.25,
+   4.51,
+   4.77,
+   5.2,
+   5.66,
+   6.06,
+   6.49,
+   7.12,
+   7.9,
+   8.69,
+   9.38,
+   9.96,
+   10.61,
+   11.54,
+   12.79,
+   13.84,
+   14.67,
+   15.53,
+   16.64,
+   17.59,
+   18.54,
+   19.4,
+   20.26,
+   20.26,
+   20.26,
+   20.26,
+   20.26,
+   20.29
+  ],
+  "1": [
+   0.07,
+   0.21,
+   0.43,
+   0.66,
+   1.15,
+   1.67,
+   2.16,
+   2.52,
+   2.88,
+   3.29,
+   3.59,
+   3.82,
+   4.05,
+   4.29,
+   4.55,
+   4.83,
+   5.26,
+   5.72,
+   6.11,
+   6.56,
+   7.18,
+   7.97,
+   8.76,
+   9.47,
+   10.05,
+   10.73,
+   11.68,
+   12.92,
+   13.97,
+   14.82,
+   15.7,
+   16.85,
+   17.82,
+   18.78,
+   19.63,
+   20.53,
+   20.53,
+   20.53,
+   20.53,
+   20.53,
+   20.54
+  ],
+  "2": [
+   0.07,
+   0.21,
+   0.43,
+   0.65,
+   1.12,
+   1.64,
+   2.12,
+   2.47,
+   2.83,
+   3.23,
+   3.52,
+   3.74,
+   3.95,
+   4.19,
+   4.44,
+   4.69,
+   5.12,
+   5.58,
+   5.96,
+   6.39,
+   7.02,
+   7.76,
+   8.54,
+   9.23,
+   9.8,
+   10.45,
+   11.33,
+   12.54,
+   13.6,
+   14.42,
+   15.27,
+   16.4,
+   17.32,
+   18.31,
+   19.17,
+   20.03,
+   20.03,
+   20.03,
+   20.03,
+   20.03,
+   20.05
+  ]
+ },
+ "reported_acres": [
+  [
+   "2025-04-22T18:08",
+   150
+  ],
+  [
+   "2025-04-22T21:07",
+   1200
+  ],
+  [
+   "2025-04-23T00:10",
+   3200
+  ],
+  [
+   "2025-04-23T02:46",
+   8500
+  ],
+  [
+   "2025-04-23T11:51",
+   11500
+  ],
+  [
+   "2025-04-24T14:20",
+   15000
+  ]
+ ]
+}
