@@ -1,0 +1,80 @@
+{
+ "name": "Jones Road 2025",
+ "role": "DEV (Pinelands, EXP-2026-011 bucket)",
+ "folder": "firesim.fire-inputs.jones-road.2025",
+ "region_id": "coastal-nj",
+ "ignition_utc": "2025-04-22T16:15:00Z",
+ "ignition_source": "EXP-2026-012: GOES-19 first fire pixel 16:16Z at 39.821 N, 74.326 W; EXP-2026-014 fixes 16:15Z at the centroid of the 16:56Z VIIRS detections",
+ "ignition": {
+  "lat": 39.81357,
+  "lon": -74.32352,
+  "radius_m": 150.0,
+  "source": "centroid of the 7 NOAA-20 VIIRS detections at 16:56:41Z 22 Apr 2025 (results/pinelands/jones_viirs.csv)"
+ },
+ "hours": 40,
+ "box": [
+  -74.4404,
+  39.7157,
+  -74.1032,
+  39.9432
+ ],
+ "box_note": "Sentinel-2 dNBR scar (EXP-012) bounding box plus 8 km",
+ "landfire": {
+  "fbfm40": "landfire/LF2024_FBFM40.tif",
+  "cc": "landfire/LF2024_CC.tif",
+  "ch": "landfire/LF2024_CH.tif",
+  "cbh": "landfire/LF2024_CBH.tif",
+  "cbd": "landfire/LF2024_CBD.tif",
+  "elev": "landfire/LF2020_Elev.tif",
+  "units": {
+   "cc": 0.01,
+   "ch": 0.1,
+   "cbh": 0.1,
+   "cbd": 0.01
+  },
+  "units_source": "LANDFIRE LF 2024 encodings as in FireSim data/eaton_2025/landfire/VERSION.md: CC %, CH m x 10, CBH m x 10, CBD kg/m3 x 100"
+ },
+ "live_moisture": [
+  0.6,
+  0.9
+ ],
+ "live_moisture_note": "Scott and Burgan 2005 (RMRS-GTR-153) live scenario L2 (herbaceous 60 %, woody 90 %): an assumption, not a measurement, for a pre-green-up April in a drought (deciduous scrub oak and huckleberry not leafed out; pitch pine old foliage). Fixed before any run (EXP-2026-014 A1).",
+ "stations": [
+  {
+   "id": "KMJX",
+   "kind": "asos",
+   "lat": 39.9275,
+   "lon": -74.2924,
+   "file": "weather/asos_MJX_main.csv"
+  },
+  {
+   "id": "KNEL",
+   "kind": "asos",
+   "lat": 40.0334,
+   "lon": -74.3536,
+   "file": "weather/asos_NEL_main.csv"
+  },
+  {
+   "id": "KWRI",
+   "kind": "asos",
+   "lat": 40.0156,
+   "lon": -74.5917,
+   "file": "weather/asos_WRI_main.csv"
+  },
+  {
+   "id": "KBLM",
+   "kind": "asos",
+   "lat": 40.18,
+   "lon": -74.13,
+   "file": "weather/asos_BLM_main.csv"
+  }
+ ],
+ "buildings": {
+  "file": "buildings/ms_v2_centroids.gpkg",
+  "layer": "buildings",
+  "area_m2": 150.0,
+  "note": "Microsoft US Building Footprints v2 centroids (ODbL); no loss labels: houses are not scored in the Pinelands case"
+ },
+ "perimeters": [],
+ "perimeters_note": "scored by scripts/pine_m5_score.py on the EXP-2026-014 VIIRS-pass outlines, not here"
+}

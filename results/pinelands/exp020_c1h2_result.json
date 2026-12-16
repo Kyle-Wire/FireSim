@@ -1,0 +1,262 @@
+{
+ "experiment": "FireSim/EXP-2026-020_c1h2",
+ "label": "M5 + C1 + H2 (held edge from the start)",
+ "run_dir": "/home/kylew/sparc-data/scratch/FIRE-BUR-20261216-0005",
+ "seeds": [
+  0,
+  1
+ ],
+ "verdict": "FAIL",
+ "pass_line": "05:54Z 20 Jun, D375, median Jaccard >= 0.45 and area ratio 0.6-1.6",
+ "fire": "Wharton State Forest 2022",
+ "medians": {
+  "18:26Z 19 Jun D375": {
+   "jaccard": 0.10650000000000001,
+   "area_ratio": 2.157,
+   "observed_km2": 1.23,
+   "model_km2": 2.6550000000000002
+  },
+  "18:26Z 19 Jun D750": {
+   "jaccard": 0.188,
+   "area_ratio": 0.7929999999999999,
+   "observed_km2": 3.35,
+   "model_km2": 2.6550000000000002
+  },
+  "05:54Z 20 Jun D375": {
+   "jaccard": 0.2485,
+   "area_ratio": 1.3345,
+   "observed_km2": 11.55,
+   "model_km2": 15.405
+  },
+  "05:54Z 20 Jun D750": {
+   "jaccard": 0.29300000000000004,
+   "area_ratio": 0.827,
+   "observed_km2": 18.63,
+   "model_km2": 15.405
+  },
+  "final scar D0": {
+   "jaccard": 0.16649999999999998,
+   "area_ratio": 0.4385,
+   "observed_km2": 41.51,
+   "model_km2": 18.19
+  }
+ },
+ "rows": [
+  {
+   "outline": "18:26Z 19 Jun",
+   "D_m": 375,
+   "seed": 0,
+   "hours": 0.88,
+   "observed_km2": 1.23,
+   "model_km2": 2.85,
+   "area_ratio": 2.314,
+   "jaccard": 0.101,
+   "hit_share": 0.303
+  },
+  {
+   "outline": "18:26Z 19 Jun",
+   "D_m": 375,
+   "seed": 1,
+   "hours": 0.88,
+   "observed_km2": 1.23,
+   "model_km2": 2.46,
+   "area_ratio": 2.0,
+   "jaccard": 0.112,
+   "hit_share": 0.303
+  },
+  {
+   "outline": "18:26Z 19 Jun",
+   "D_m": 750,
+   "seed": 0,
+   "hours": 0.88,
+   "observed_km2": 3.35,
+   "model_km2": 2.85,
+   "area_ratio": 0.851,
+   "jaccard": 0.181,
+   "hit_share": 0.284
+  },
+  {
+   "outline": "18:26Z 19 Jun",
+   "D_m": 750,
+   "seed": 1,
+   "hours": 0.88,
+   "observed_km2": 3.35,
+   "model_km2": 2.46,
+   "area_ratio": 0.735,
+   "jaccard": 0.195,
+   "hit_share": 0.283
+  },
+  {
+   "outline": "05:54Z 20 Jun",
+   "D_m": 375,
+   "seed": 0,
+   "hours": 12.35,
+   "observed_km2": 11.55,
+   "model_km2": 16.95,
+   "area_ratio": 1.468,
+   "jaccard": 0.222,
+   "hit_share": 0.448
+  },
+  {
+   "outline": "05:54Z 20 Jun",
+   "D_m": 375,
+   "seed": 1,
+   "hours": 12.35,
+   "observed_km2": 11.55,
+   "model_km2": 13.86,
+   "area_ratio": 1.201,
+   "jaccard": 0.275,
+   "hit_share": 0.474
+  },
+  {
+   "outline": "05:54Z 20 Jun",
+   "D_m": 750,
+   "seed": 0,
+   "hours": 12.35,
+   "observed_km2": 18.63,
+   "model_km2": 16.95,
+   "area_ratio": 0.91,
+   "jaccard": 0.266,
+   "hit_share": 0.401
+  },
+  {
+   "outline": "05:54Z 20 Jun",
+   "D_m": 750,
+   "seed": 1,
+   "hours": 12.35,
+   "observed_km2": 18.63,
+   "model_km2": 13.86,
+   "area_ratio": 0.744,
+   "jaccard": 0.32,
+   "hit_share": 0.423
+  },
+  {
+   "outline": "final scar",
+   "D_m": 0,
+   "seed": 0,
+   "hours": 40.0,
+   "observed_km2": 41.51,
+   "model_km2": 21.78,
+   "area_ratio": 0.525,
+   "jaccard": 0.15,
+   "hit_share": 0.199
+  },
+  {
+   "outline": "final scar",
+   "D_m": 0,
+   "seed": 1,
+   "hours": 40.0,
+   "observed_km2": 41.51,
+   "model_km2": 14.6,
+   "area_ratio": 0.352,
+   "jaccard": 0.183,
+   "hit_share": 0.209
+  }
+ ],
+ "direction": {
+  "observed": [
+   131.15409703627725,
+   4.455071636486603
+  ],
+  "model": {
+   "0": [
+    93.90266952288574,
+    2.3606932145854227
+   ],
+   "1": [
+    115.67894304326266,
+    2.372786573147367
+   ]
+  },
+  "note": "bearing (deg from grid north, clockwise) and distance (km) from the ignition to the burned-area centroid at 05:54Z 20 Jun"
+ },
+ "hourly_km2": {
+  "0": [
+   0.07,
+   3.42,
+   7.08,
+   10.13,
+   12.12,
+   13.49,
+   15.09,
+   16.28,
+   16.69,
+   16.79,
+   16.79,
+   16.87,
+   16.93,
+   17.0,
+   17.0,
+   17.0,
+   17.0,
+   17.0,
+   17.0,
+   17.04,
+   17.34,
+   17.41,
+   17.45,
+   19.12,
+   19.75,
+   20.59,
+   21.14,
+   21.21,
+   21.35,
+   21.43,
+   21.44,
+   21.73,
+   21.78,
+   21.78,
+   21.78,
+   21.78,
+   21.78,
+   21.78,
+   21.78,
+   21.78,
+   21.78
+  ],
+  "1": [
+   0.07,
+   2.89,
+   6.83,
+   8.73,
+   10.84,
+   12.11,
+   13.29,
+   13.79,
+   13.85,
+   13.86,
+   13.86,
+   13.86,
+   13.86,
+   13.86,
+   13.86,
+   13.86,
+   13.86,
+   13.86,
+   13.86,
+   13.86,
+   13.89,
+   13.91,
+   13.91,
+   14.38,
+   14.4,
+   14.46,
+   14.48,
+   14.48,
+   14.54,
+   14.59,
+   14.6,
+   14.6,
+   14.6,
+   14.6,
+   14.6,
+   14.6,
+   14.6,
+   14.6,
+   14.6,
+   14.6,
+   14.6
+  ]
+ },
+ "reported_acres": []
+}

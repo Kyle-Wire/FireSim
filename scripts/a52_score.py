@@ -126,7 +126,7 @@ class FireCtx:
                 ex = inring & ~np.isfinite(dr)
                 bx = np.r_[bx, b["x"][ex]]; by = np.r_[by, b["y"][ex]]; y = np.r_[y, np.zeros(ex.sum())]; lit = np.r_[lit, lit_b[ex]]
         r = np.clip(((by + 0.5 * fire.cell) // fire.res).astype(int), 0, fire.ny30 - 1); c = np.clip(((bx + 0.5 * fire.cell) // fire.res).astype(int), 0, fire.nx30 - 1)
-        return dict(lit=lit, y=y, d=self.dwild[r, c])
+        return dict(lit=lit, y=y, d=self.dwild[r, c], bx=bx, by=by)   # bx, by: grid metres (EXP-2026-002 reads them; nothing else does)
 
     def spread(self, A):
         rows = []

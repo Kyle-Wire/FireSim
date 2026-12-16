@@ -1,0 +1,303 @@
+{
+ "experiment": "FireSim/EXP-2026-023",
+ "light_ms": 4.5,
+ "fires": {
+  "jones": {
+   "intervals": [
+    {
+     "t0": "2025-04-22T16:56:00+00:00",
+     "t1": "2025-04-22T17:47:00+00:00",
+     "obs_new_km2": 3.28,
+     "obs_bearing": 147.0,
+     "hrrr_toward": 89.5,
+     "hrrr_ms": 4.58,
+     "M5": null,
+     "C1": {
+      "bearing": 89.4,
+      "new_km2": 2.09,
+      "minus_hrrr": -0.1
+     },
+     "C1+H2": {
+      "bearing": 76.9,
+      "new_km2": 1.79,
+      "minus_hrrr": -12.6
+     },
+     "light": false
+    },
+    {
+     "t0": "2025-04-22T17:47:00+00:00",
+     "t1": "2025-04-22T18:13:00+00:00",
+     "obs_new_km2": 5.6,
+     "obs_bearing": 94.3,
+     "hrrr_toward": 94.7,
+     "hrrr_ms": 5.0,
+     "M5": null,
+     "C1": {
+      "bearing": 88.9,
+      "new_km2": 2.58,
+      "minus_hrrr": -5.8
+     },
+     "C1+H2": {
+      "bearing": 87.8,
+      "new_km2": 1.71,
+      "minus_hrrr": -6.9
+     },
+     "light": false
+    },
+    {
+     "t0": "2025-04-22T18:13:00+00:00",
+     "t1": "2025-04-22T18:36:00+00:00",
+     "obs_new_km2": 4.6,
+     "obs_bearing": 86.3,
+     "hrrr_toward": 90.2,
+     "hrrr_ms": 4.49,
+     "M5": null,
+     "C1": {
+      "bearing": 88.0,
+      "new_km2": 2.68,
+      "minus_hrrr": -2.2
+     },
+     "C1+H2": {
+      "bearing": 92.1,
+      "new_km2": 1.82,
+      "minus_hrrr": 1.9
+     },
+     "light": "True"
+    },
+    {
+     "t0": "2025-04-22T18:36:00+00:00",
+     "t1": "2025-04-23T06:06:00+00:00",
+     "obs_new_km2": 9.98,
+     "obs_bearing": 63.7,
+     "hrrr_toward": 103.7,
+     "hrrr_ms": 2.86,
+     "M5": {
+      "bearing": 91.7,
+      "new_km2": 3.97,
+      "minus_hrrr": -12.0
+     },
+     "C1": {
+      "bearing": 87.2,
+      "new_km2": 69.36,
+      "minus_hrrr": -16.5
+     },
+     "C1+H2": {
+      "bearing": 82.9,
+      "new_km2": 40.12,
+      "minus_hrrr": -20.8
+     },
+     "light": "True"
+    },
+    {
+     "t0": "2025-04-23T06:06:00+00:00",
+     "t1": "2025-04-23T06:33:00+00:00",
+     "obs_new_km2": 5.22,
+     "obs_bearing": 63.0,
+     "hrrr_toward": 111.9,
+     "hrrr_ms": 1.9,
+     "M5": null,
+     "C1": {
+      "bearing": 104.7,
+      "new_km2": 0.79,
+      "minus_hrrr": -7.2
+     },
+     "C1+H2": null,
+     "light": "True"
+    },
+    {
+     "t0": "2025-04-23T06:33:00+00:00",
+     "t1": "2025-04-23T06:55:00+00:00",
+     "obs_new_km2": 3.53,
+     "obs_bearing": 51.7,
+     "hrrr_toward": 128.3,
+     "hrrr_ms": 2.07,
+     "M5": null,
+     "C1": {
+      "bearing": 121.2,
+      "new_km2": 0.59,
+      "minus_hrrr": -7.1
+     },
+     "C1+H2": null,
+     "light": "True"
+    },
+    {
+     "t0": "2025-04-23T06:55:00+00:00",
+     "t1": "2025-04-23T07:47:00+00:00",
+     "obs_new_km2": 6.49,
+     "obs_bearing": 352.5,
+     "hrrr_toward": 154.8,
+     "hrrr_ms": 2.68,
+     "M5": null,
+     "C1": {
+      "bearing": 191.6,
+      "new_km2": 1.83,
+      "minus_hrrr": 36.8
+     },
+     "C1+H2": null,
+     "light": "True"
+    },
+    {
+     "t0": "2025-04-23T16:37:00+00:00",
+     "t1": "2025-04-23T17:28:00+00:00",
+     "obs_new_km2": 0.72,
+     "obs_bearing": 26.0,
+     "hrrr_toward": 296.3,
+     "hrrr_ms": 2.46,
+     "M5": {
+      "bearing": 300.1,
+      "new_km2": 0.61,
+      "minus_hrrr": 3.8
+     },
+     "C1": {
+      "bearing": 354.8,
+      "new_km2": 8.21,
+      "minus_hrrr": 58.5
+     },
+     "C1+H2": {
+      "bearing": 84.1,
+      "new_km2": 2.41,
+      "minus_hrrr": 147.8
+     },
+     "light": "True"
+    }
+   ],
+   "key_intervals": 1,
+   "c1_scored": 1,
+   "c1_within20": 0,
+   "c1_off30": 1
+  },
+  "wharton22": {
+   "intervals": [
+    {
+     "t0": "2022-06-19T17:35:00+00:00",
+     "t1": "2022-06-19T18:26:00+00:00",
+     "obs_new_km2": 0.62,
+     "obs_bearing": 170.8,
+     "hrrr_toward": 128.1,
+     "hrrr_ms": 5.49,
+     "M5": null,
+     "C1": {
+      "bearing": 123.0,
+      "new_km2": 2.58,
+      "minus_hrrr": -5.1
+     },
+     "C1+H2": {
+      "bearing": 128.3,
+      "new_km2": 2.66,
+      "minus_hrrr": 0.2
+     },
+     "light": false
+    },
+    {
+     "t0": "2022-06-19T18:26:00+00:00",
+     "t1": "2022-06-20T05:54:00+00:00",
+     "obs_new_km2": 10.3,
+     "obs_bearing": 140.7,
+     "hrrr_toward": 142.1,
+     "hrrr_ms": 3.52,
+     "M5": {
+      "bearing": 142.5,
+      "new_km2": 2.02,
+      "minus_hrrr": 0.4
+     },
+     "C1": {
+      "bearing": 108.6,
+      "new_km2": 32.23,
+      "minus_hrrr": -33.5
+     },
+     "C1+H2": {
+      "bearing": 75.5,
+      "new_km2": 14.22,
+      "minus_hrrr": -66.6
+     },
+     "light": "True"
+    },
+    {
+     "t0": "2022-06-20T05:54:00+00:00",
+     "t1": "2022-06-20T06:45:00+00:00",
+     "obs_new_km2": 12.91,
+     "obs_bearing": 302.5,
+     "hrrr_toward": 123.7,
+     "hrrr_ms": 1.79,
+     "M5": null,
+     "C1": null,
+     "C1+H2": null,
+     "light": "True"
+    },
+    {
+     "t0": "2022-06-20T06:45:00+00:00",
+     "t1": "2022-06-20T07:35:00+00:00",
+     "obs_new_km2": 0.62,
+     "obs_bearing": 271.6,
+     "hrrr_toward": 95.0,
+     "hrrr_ms": 1.57,
+     "M5": null,
+     "C1": null,
+     "C1+H2": null,
+     "light": "True"
+    },
+    {
+     "t0": "2022-06-20T07:35:00+00:00",
+     "t1": "2022-06-20T17:17:00+00:00",
+     "obs_new_km2": 3.89,
+     "obs_bearing": 306.5,
+     "hrrr_toward": 138.6,
+     "hrrr_ms": 1.9,
+     "M5": null,
+     "C1": {
+      "bearing": 28.7,
+      "new_km2": 2.88,
+      "minus_hrrr": -109.9
+     },
+     "C1+H2": {
+      "bearing": 36.4,
+      "new_km2": 2.56,
+      "minus_hrrr": -102.2
+     },
+     "light": "True"
+    },
+    {
+     "t0": "2022-06-20T17:17:00+00:00",
+     "t1": "2022-06-20T18:07:00+00:00",
+     "obs_new_km2": 8.36,
+     "obs_bearing": 290.3,
+     "hrrr_toward": 136.8,
+     "hrrr_ms": 2.24,
+     "M5": null,
+     "C1": null,
+     "C1+H2": {
+      "bearing": 38.9,
+      "new_km2": 0.72,
+      "minus_hrrr": -97.9
+     },
+     "light": "True"
+    },
+    {
+     "t0": "2022-06-20T18:07:00+00:00",
+     "t1": "2022-06-20T18:57:00+00:00",
+     "obs_new_km2": 1.5,
+     "obs_bearing": 265.7,
+     "hrrr_toward": 131.9,
+     "hrrr_ms": 2.13,
+     "M5": null,
+     "C1": null,
+     "C1+H2": {
+      "bearing": 35.7,
+      "new_km2": 0.57,
+      "minus_hrrr": -96.2
+     },
+     "light": "True"
+    }
+   ],
+   "key_intervals": 4,
+   "c1_scored": 2,
+   "c1_within20": 0,
+   "c1_off30": 2
+  }
+ },
+ "verdict": "NOT ONLY THE HOLD",
+ "by_fire": {
+  "jones": "no verdict",
+  "wharton22": "not only the hold"
+ }
+}

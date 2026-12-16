@@ -1,0 +1,24 @@
+{
+ "experiment": "FireSim/EXP-2026-011",
+ "seed": 7011,
+ "buckets": {
+  "P01": "TEST",
+  "P02": "DEV",
+  "P03": "SEALED",
+  "P04": "TEST",
+  "P05": "SEALED",
+  "P06": "DEV",
+  "P07": "TEST",
+  "P08": "DEV"
+ },
+ "names": {
+  "P01": "Wharton State Forest fire",
+  "P02": "Berkeley Township fires",
+  "P03": "Waterford Township fire",
+  "P04": "Woodmansie wildfire",
+  "P05": "Penn State Forest fire",
+  "P06": "Wharton State Forest campfire fire (Mullica River / Spring Hill area)",
+  "P07": "Route 539 fire",
+  "P08": "Jones Road fire"
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "_about": "Per fire: data paths, dates and labels for scripts/wui_build.py. No rule and no threshold lives here; those are in firesim/wui_map.py.",
+ "almeda_2020": {
+  "fire_day": "2020-09-08",
+  "s2": [
+   "2020-07-16",
+   "2020-08-10",
+   "2020-08-30"
+  ],
+  "naip_epsg": 26910,
+  "nlcd_year": 2019,
+  "cdl": "cdl_2020_clip.tif",
+  "tcc": "tcc/science_tcc_2019_clip.tif",
+  "lidar": {
+   "epsg": 26910,
+   "ept": [
+    "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/1171/ept.json"
+   ]
+  },
+  "strip": {
+   "creek": "Bear Creek",
+   "m": 50,
+   "classes_key": "classes_within_50m_of_bear_creek",
+   "burn_key": "bear_creek_50m",
+   "csv": "share_within_50m_of_bear_creek"
+  },
+  "map": {
+   "title": "Almeda 2020: our own town fuel map, before the fire (EXPLORATORY, failed its two blind label checks)",
+   "zoom": [
+    -122.797,
+    42.256
+   ],
+   "zoom_title": "Talent to Phoenix, Bear Creek corridor",
+   "no_lidar": "No 2009 lidar here",
+   "towns": {
+    "Medford": [
+     -122.8756,
+     42.3265
+    ],
+    "Phoenix": [
+     -122.8181,
+     42.2754
+    ],
+    "Talent": [
+     -122.7887,
+     42.2457
+    ],
+    "Ashland": [
+     -122.7095,
+     42.1946
+    ]
+   },
+   "sources": "Sources: 2009 DOGAMI Medford lidar via NOAA Digital Coast (heights); USDA NAIP July 2020; contains modified Copernicus Sentinel data 2020 (greenness); USGS Landsat (peak NDVI); USGS Annual NLCD 2019;\nUSDA CDL 2020; FEMA USA Structures; USGS NHD; USFS tree canopy 2019; LANDFIRE 2016 for forest, unknown cells and outside the map area (white).\nGaps: the lidar is 11 years older than the fire. Most FEMA buildings were drawn after the fire, so homes built 2009-2020 and burned can be missing. Greenness cuts are provisional. No mobile-home, park or\ngolf layer (share-alike licence). Pavement is estimated from 30 m NLCD; in built-up land its 10 m place is uncertain. No burn perimeter or damage record set any cell; only the outer edge of the study box comes from the fire's extent."
+  }
+ },
+ "marshall_2021": {
+  "frozen_rules": "EXP-2026-010: firesim/wui_map.py as at amendment 5 (ab81c29)",
+  "frozen_rules_sha256": "2ff1df73222088c3f0139dca94f6a241dddb0087e1cf51e0c72e093696423b46",
+  "fire_day": "2021-12-30",
+  "s2": [
+   "2021-11-07",
+   "2021-12-02",
+   "2021-12-22"
+  ],
+  "naip_epsg": 26913,
+  "nlcd_year": 2020,
+  "cdl": "cdl_2021_clip.tif",
+  "tcc": "tcc/science_tcc_2020_clip.tif",
+  "lidar": {
+   "epsg": 3857,
+   "local": [
+    "CO_DRCOG_1_2020",
+    "CO_DRCOG_2_2020"
+   ]
+  },
+  "strip": {
+   "edge_of_built_up": true,
+   "m": 100,
+   "classes_key": "classes_in_100m_town_edge_band",
+   "burn_key": "town_edge_100m",
+   "csv": "share_in_100m_town_edge_band"
+  },
+  "map": {
+   "title": "Marshall 2021: our own town fuel map, before the fire (EXPLORATORY, not yet checked against hand labels)",
+   "zoom": [
+    -105.15,
+    39.962
+   ],
+   "zoom_title": "Superior and Louisville",
+   "no_lidar": "No 2020 lidar here",
+   "towns": {
+    "Boulder": [
+     -105.2705,
+     40.015
+    ],
+    "Louisville": [
+     -105.1319,
+     39.9778
+    ],
+    "Superior": [
+     -105.1686,
+     39.9528
+    ],
+    "Broomfield": [
+     -105.0867,
+     39.9205
+    ],
+    "Lafayette": [
+     -105.0897,
+     39.9936
+    ]
+   },
+   "sources": "Sources: USGS 3DEP lidar, DRCOG May-August 2020 (heights); USDA NAIP July-August 2021; contains modified Copernicus Sentinel data Nov-Dec 2021 (greenness); USGS Landsat (peak NDVI); USGS Annual NLCD 2020;\nUSDA CDL 2021; FEMA USA Structures; USGS NHD; USFS tree canopy 2020; LANDFIRE 2020 for forest, unknown cells and outside the map area (white).\nGaps: many FEMA buildings were drawn after the fire, so homes built after mid-2020 and burned can be missing. Greenness is the dormant state just before the fire; its cuts are provisional. No mobile-home, park or\ngolf layer (share-alike licence). Pavement is estimated from 30 m NLCD; in built-up land its 10 m place is uncertain. No burn perimeter or damage record set any cell; only the outer edge of the study box comes from the fire's extent."
+  }
+ }
+}

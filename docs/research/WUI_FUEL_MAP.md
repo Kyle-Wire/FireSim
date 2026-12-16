@@ -168,6 +168,53 @@ moisture.
 | H | Mobile home park | >= 6 `static_caravan` (or trailer-park tagged) units within 70 m | Surface fuel by the rules above | `mh_park` flag for the house model: denser spacing; ignition parameters looked up separately (no source opened here) | OPB reported whole "trailer parks in Talent and Phoenix" destroyed (FL_corridor.md). The prototype found the 2009 lidar roofs of parks that are gone in 2023 |
 | Y | Yard rule (unknown inside town) | None of the above; LANDFIRE says 91 | 102 (GR2) if `herb` or NDVI says vegetated, else 91 | | Same intent as U1 (FM9 for developed EVT) but by what is there, not by EVT name |
 
+**Amendment 12 Dec 2026, before any scoring:** evergreen hillside forest reads green all year in NDVI, which says nothing about
+litter moisture; the green-tree rule (S4's "green if `green`") is limited to developed land. Developed land is NLCD 2019
+classes 21-24, or cells with at least 1 FEMA building within 100 m. Elsewhere, tree cells without shrubs keep LANDFIRE's timber
+fuel model (161-189, as in M5) and are never green. Where LANDFIRE has no timber code under trees the lidar sees, they take TU1 (161),
+not green. S3 is unchanged. No burn or damage record had been read for this map when this was written. Seen before writing it: 86 %
+of the map area's CDL evergreen-forest cells read green in July-August 2020. The build table gives both versions' areas.
+
+**Amendment 2, 12 Dec 2026, before any scoring:** NLCD class 21 (developed open space) counts as developed only if a FEMA building is
+within 100 m; classes 22-24 stay as they are. Reason, seen in the first build (1fbda2d): 4.1 km2 of green trees lay over 100 m from
+any building, many along forest roads that NLCD maps as class 21. No fire had been run and no burn or damage record read.
+
+**Amendment 3, 12 Dec 2026 (EXP-2026-008), written after EXP-2026-007 failed on shrub and green/dry, and before the rebuild and any new
+label.** Each rule is argued from how the inputs are made and is not fitted to the 007 labels, which are spent.
+- **R1, tree.** A cell is tree when lidar cc4 >= 0.40 or USFS TCC 2019 >= 0.40: the lidar is 11 years older than the fire. Lidar shrub
+  cells that TCC calls tree become S3.
+- **R2, orchard.** A CDL orchard or vineyard cell is A1 only with woody cover (lidar shrub_top, lidar cc4 or TCC 2019 >= 0.10). Otherwise
+  the rules go on as if CDL named no crop. Without lidar that leads to the unknown rules.
+- **R3, green.** On developed land (amendment 2), a grass or shrub cell (T1-T3, A2, S1, S2) is green on Sentinel-2 NDVI >= 0.40 and NDMI >= 0
+  alone. The curing term's peak comes from 30 m Landsat, which mixes roofs and streets in there. S2 keeps its wet-interior test. Elsewhere,
+  and for trees and orchards, green is unchanged.
+- **WOODY, the fallback of R1** (EXP-2026-008 A1; after the first rebuild, before any new label). R1 moved only 15 % of the shrub area, so
+  shrub could not reach its pass line. S1 is now "woody, unknown height" with fuel TU5 (165) until newer lidar exists, because the 2009
+  lidar cannot tell a shrub from a tree that has grown since. It keeps R3's green test. S2 keeps its class and fuel.
+
+**Amendment 4, 12 Dec 2026 (EXP-2026-009), written after EXP-2026-008 failed and before the rebuild and any new label.** Of 129 town-grass
+points in 008, 49 were roof or pavement in the photo. The rules follow from how the inputs are made; the 008 labels set no number here.
+- **H1, hard cell.** A cell is hard (FBFM 91) when `roof` + `paved` >= 0.5. Its class is the larger of the two; a tie is roof. This replaces
+  the two separate >= 0.5 tests of rows R and P. Row M (mixed lot) is now 0.3 to 0.5.
+- **H2, where the pavement lies.** Per 30 m cell the paved area is still NLCD impervious 2019 minus the roof area. It now fills the nine 10 m
+  cells whole, lowest July 2020 NAIP NDVI first, instead of being spread over them. Roads of US Census TIGER/Line 2020 go in before that and
+  always stay. Where a road is larger than what NLCD leaves, the road wins, and only there does the 30 m total rise above NLCD's. The build
+  reports that area.
+- **Road widths** (our own round figures, fixed before the rebuild): S1100 12 m per carriageway, S1200 14 m, S1400 9 m, ramps and service
+  drives (S1630, S1640) 8 m, parking-lot roads (S1780) 6 m, alleys (S1730) 5 m. 4WD tracks, private and internal roads, walks and paths are
+  left out, because TIGER does not say they are paved. Some rural S1400 roads are gravel; they count as hard too, since gravel does not burn.
+- **H3, orchard.** A1 is grass with a crop note. It already had grass's fuel codes (GR1 or GR2 by its own green test), so no fuel changes. It
+  keeps its class number as the note and is counted and scored as grass.
+
+**Amendment 5, 12 Dec 2026 (EXP-2026-009, withdrawn before its draw), written before the rebuild.** H1 and H2 are undone; H3 stays. Read on
+008's 390 spent points, amendment 4 left built-up land at 0.573 right (0.577 before) and town-grass users at 0.459 (0.454 before). The amount
+of hard surface in town is right (51 % against 49 % in the photo labels); its place at 10 m is not. Numbers and scripts:
+`results/wui/v1c_sizing/`.
+- **The map is 978325d's again, cell for cell.** Rows R, P and M hold as first written. The TIGER roads are not used.
+- **New flag, "hard share uncertain"** (`HARD_UNSURE`, bit 16 of the flags raster): every built-up cell, meaning NLCD 2019 class 22-24, or
+  class 21 within 100 m of a FEMA building. There the split between plants, pavement and roof in a 10 m cell is not reliable. It is a label,
+  not a switch: no class, fuel or green flag changes. V2 (burned vs unburned) uses roofs only there.
+
 Where a cell's vegetated part is mixed, the class with the largest vegetated share wins. Ties go to the more flammable
 class.
 

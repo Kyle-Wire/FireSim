@@ -1,0 +1,13 @@
+roof (all): NDVI correlation at no shift -0.190; strongest -0.190 at (rows,cols) (0, 0); plus/minus 1: {(-1, 0): np.float64(-0.052), (1, 0): np.float64(-0.09), (0, -1): np.float64(-0.078), (0, 1): np.float64(-0.081)}
+lidar roof: NDVI correlation at no shift -0.161; strongest -0.161 at (rows,cols) (0, 0); plus/minus 1: {(-1, 0): np.float64(-0.031), (1, 0): np.float64(-0.056), (0, -1): np.float64(-0.052), (0, 1): np.float64(-0.063)}
+TIGER road: NDVI correlation at no shift -0.266; strongest -0.266 at (rows,cols) (0, 0); plus/minus 1: {(-1, 0): np.float64(-0.117), (1, 0): np.float64(-0.114), (0, -1): np.float64(-0.117), (0, 1): np.float64(-0.13)}
+NLCD imp 30 m: NDVI correlation at no shift -0.421; strongest -0.421 at (rows,cols) (0, 0); plus/minus 1: {(-1, 0): np.float64(-0.406), (1, 0): np.float64(-0.402), (0, -1): np.float64(-0.396), (0, 1): np.float64(-0.405)}
+roof vs lidar roof shares built-up 0.216 0.19 road 0.108 imp 0.487 NAIP bare share 0.399 bare cut -0.10402887687087059
+photo shares of built-up land by area: {'R': 0.22, 'P': 0.271, 'G': 0.183, 'S': 0.081, 'T': 0.176, 'O': 0.009, 'B': 0.054, 'W': 0.005}
+photo R 37 roof [0.21, 0.43, 0.81] road [0.0, 0.0, 0.0] 30 m imp [0.37, 0.47, 0.72] NDVI [-0.13, -0.0, 0.05] roof+paved [0.22, 0.49, 1.0] hard 17
+photo P 56 roof [0.0, 0.0, 0.09] road [0.0, 0.0, 0.64] 30 m imp [0.4, 0.52, 0.65] NDVI [-0.25, -0.18, -0.03] roof+paved [0.19, 0.67, 1.0] hard 32
+photo G 63 roof [0.0, 0.0, 0.0] road [0.0, 0.0, 0.0] 30 m imp [0.24, 0.33, 0.45] NDVI [-0.02, 0.05, 0.17] roof+paved [0.0, 0.0, 0.12] hard 6
+photo T 34 roof [0.0, 0.0, 0.11] road [0.0, 0.0, 0.0] 30 m imp [0.27, 0.34, 0.47] NDVI [0.2, 0.31, 0.41] roof+paved [0.0, 0.01, 0.2] hard 6
+photo B 11 roof [0.0, 0.0, 0.03] road [0.0, 0.0, 0.0] 30 m imp [0.35, 0.47, 0.64] NDVI [-0.12, -0.1, -0.03] roof+paved [0.0, 0.23, 0.9] hard 4
+roof share at photo-roof points no shift 0.471 best (1, 0) 0.516
+road share at photo-pavement points no shift 0.303 best (1, 0) 0.326

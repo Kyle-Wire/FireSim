@@ -1,0 +1,70 @@
+{
+ "S2C_18TWK_20250401_0_L2A": {
+  "valid": 1.0,
+  "cloud_of_valid": 0.002875638128109408
+ },
+ "S2A_18TWK_20250403_0_L2A": {
+  "valid": 1.0,
+  "cloud_of_valid": 1.0
+ },
+ "S2C_18TWK_20250404_0_L2A": {
+  "valid": 1.0,
+  "cloud_of_valid": 1.0
+ },
+ "S2B_18TWK_20250406_0_L2A": {
+  "valid": 1.0,
+  "cloud_of_valid": 1.0
+ },
+ "S2B_18TWK_20250409_0_L2A": {
+  "valid": 1.0,
+  "cloud_of_valid": 0.041675090800124194
+ },
+ "S2C_18TWK_20250411_0_L2A": {
+  "valid": 1.0,
+  "cloud_of_valid": 1.0
+ },
+ "S2C_18TWK_20250421_0_L2A": {
+  "valid": 1.0,
+  "cloud_of_valid": 0.8414147850762865
+ },
+ "S2B_18TWK_20250419_0_L2A": {
+  "valid": 1.0,
+  "cloud_of_valid": 1.0
+ },
+ "S2B_18TWK_20250416_0_L2A": {
+  "valid": 1.0,
+  "cloud_of_valid": 0.9931295174415666
+ },
+ "S2A_18TWK_20250423_0_L2A": {
+  "valid": 1.0,
+  "cloud_of_valid": 0.5859974655392769
+ },
+ "S2C_18TWK_20250424_0_L2A": {
+  "valid": 1.0,
+  "cloud_of_valid": 0.9999539681278928
+ },
+ "S2B_18TWK_20250426_0_L2A": {
+  "valid": 1.0,
+  "cloud_of_valid": 0.9965557328635074
+ },
+ "S2B_18TWK_20250429_0_L2A": {
+  "valid": 1.0,
+  "cloud_of_valid": 0.000972084828617022
+ },
+ "S2C_18TWK_20250501_0_L2A": {
+  "valid": 1.0,
+  "cloud_of_valid": 0.3109651529702291
+ },
+ "S2C_18TWK_20250504_0_L2A": {
+  "valid": 1.0,
+  "cloud_of_valid": 1.0
+ },
+ "S2B_18TWK_20250506_0_L2A": {
+  "valid": 1.0,
+  "cloud_of_valid": 1.0
+ },
+ "S2B_18TWK_20250509_0_L2A": {
+  "valid": 1.0,
+  "cloud_of_valid": 1.0
+ }
+}

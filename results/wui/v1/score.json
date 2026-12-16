@@ -1,0 +1,649 @@
+{
+ "experiment": "EXP-2026-007",
+ "map_commit": "7524c01",
+ "key_sha256": "41dd944e0f489df3fca198c3ba9cf517a31117c08ca8b952f943fac2e58ec8d6",
+ "labels_sha256": "292b3f101cf990d76d407e706c47f9367baf2ff3909bd2f04676f58d02c762dd",
+ "verdict": "FAIL",
+ "pass_line": [
+  {
+   "check": "overall agreement",
+   "need": 0.75,
+   "area_weighted": 0.805,
+   "plain": 0.752,
+   "passes": true,
+   "plain_count_agrees": true
+  },
+  {
+   "check": "Shrub users",
+   "need": 0.6,
+   "area_weighted": 0.125,
+   "plain": 0.125,
+   "passes": false,
+   "plain_count_agrees": true
+  },
+  {
+   "check": "Shrub producers",
+   "need": 0.6,
+   "area_weighted": 0.219,
+   "plain": 0.429,
+   "passes": false,
+   "plain_count_agrees": true
+  },
+  {
+   "check": "Grass / turf users",
+   "need": 0.6,
+   "area_weighted": 0.746,
+   "plain": 0.746,
+   "passes": true,
+   "plain_count_agrees": true
+  },
+  {
+   "check": "Grass / turf producers",
+   "need": 0.6,
+   "area_weighted": 0.899,
+   "plain": 0.772,
+   "passes": true,
+   "plain_count_agrees": true
+  },
+  {
+   "check": "green/dry, built-up vegetation",
+   "need": 0.7,
+   "area_weighted": 0.243,
+   "plain": 0.25,
+   "passes": false,
+   "plain_count_agrees": true
+  }
+ ],
+ "overall": {
+  "points": 246,
+  "right": 185,
+  "area_weighted": 0.805,
+  "ci95": [
+   0.757,
+   0.851
+  ],
+  "plain": 0.752
+ },
+ "per_class": {
+  "Roof": {
+   "users": {
+    "points": 26,
+    "right": 23,
+    "area_weighted": 0.885,
+    "ci95": [
+     0.769,
+     1.0
+    ],
+    "plain": 0.885
+   },
+   "producers": {
+    "points": 28,
+    "right": 23,
+    "area_weighted": 0.756,
+    "ci95": [
+     0.584,
+     0.952
+    ],
+    "plain": 0.821
+   }
+  },
+  "Pavement": {
+   "users": {
+    "points": 26,
+    "right": 19,
+    "area_weighted": 0.731,
+    "ci95": [
+     0.538,
+     0.885
+    ],
+    "plain": 0.731
+   },
+   "producers": {
+    "points": 26,
+    "right": 19,
+    "area_weighted": 0.586,
+    "ci95": [
+     0.418,
+     0.826
+    ],
+    "plain": 0.731
+   }
+  },
+  "Water": {
+   "users": {
+    "points": 19,
+    "right": 19,
+    "area_weighted": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "plain": 1.0
+   },
+   "producers": {
+    "points": 21,
+    "right": 19,
+    "area_weighted": 0.225,
+    "ci95": [
+     0.096,
+     1.0
+    ],
+    "plain": 0.905
+   }
+  },
+  "Trees": {
+   "users": {
+    "points": 67,
+    "right": 64,
+    "area_weighted": 0.955,
+    "ci95": [
+     0.896,
+     1.0
+    ],
+    "plain": 0.955
+   },
+   "producers": {
+    "points": 84,
+    "right": 64,
+    "area_weighted": 0.883,
+    "ci95": [
+     0.835,
+     0.929
+    ],
+    "plain": 0.762
+   }
+  },
+  "Shrub": {
+   "users": {
+    "points": 24,
+    "right": 3,
+    "area_weighted": 0.125,
+    "ci95": [
+     0.0,
+     0.292
+    ],
+    "plain": 0.125
+   },
+   "producers": {
+    "points": 7,
+    "right": 3,
+    "area_weighted": 0.219,
+    "ci95": [
+     0.0,
+     0.749
+    ],
+    "plain": 0.429
+   }
+  },
+  "Grass / turf": {
+   "users": {
+    "points": 59,
+    "right": 44,
+    "area_weighted": 0.746,
+    "ci95": [
+     0.627,
+     0.847
+    ],
+    "plain": 0.746
+   },
+   "producers": {
+    "points": 57,
+    "right": 44,
+    "area_weighted": 0.899,
+    "ci95": [
+     0.843,
+     0.947
+    ],
+    "plain": 0.772
+   }
+  },
+  "Orchard / vineyard": {
+   "users": {
+    "points": 25,
+    "right": 13,
+    "area_weighted": 0.52,
+    "ci95": [
+     0.32,
+     0.72
+    ],
+    "plain": 0.52
+   },
+   "producers": {
+    "points": 17,
+    "right": 13,
+    "area_weighted": 0.68,
+    "ci95": [
+     0.451,
+     0.934
+    ],
+    "plain": 0.765
+   }
+  }
+ },
+ "cant_tell": 4,
+ "confusion": {
+  "rows": "photo label, then B",
+  "columns": "map",
+  "order": [
+   "R",
+   "P",
+   "W",
+   "T",
+   "S",
+   "G",
+   "O"
+  ],
+  "counts": [
+   [
+    23.0,
+    2.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    2.0,
+    19.0,
+    0.0,
+    0.0,
+    1.0,
+    4.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    19.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    3.0,
+    0.0,
+    64.0,
+    11.0,
+    4.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    3.0,
+    2.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    3.0,
+    44.0,
+    9.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3.0,
+    1.0,
+    13.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    2.0,
+    3.0,
+    0.0
+   ]
+  ],
+  "km2": [
+   [
+    22.66,
+    2.27,
+    0.0,
+    0.0,
+    0.98,
+    3.08,
+    0.98
+   ],
+   [
+    1.97,
+    21.6,
+    0.0,
+    0.0,
+    0.98,
+    12.31,
+    0.0
+   ],
+   [
+    0.0,
+    1.14,
+    1.31,
+    3.36,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.99,
+    3.41,
+    0.0,
+    214.9,
+    10.77,
+    12.31,
+    0.98
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    3.36,
+    2.94,
+    6.15,
+    0.98
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    3.36,
+    2.94,
+    135.39,
+    8.85
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.94,
+    3.08,
+    12.78
+   ],
+   [
+    0.0,
+    1.14,
+    0.0,
+    0.0,
+    1.96,
+    9.23,
+    0.0
+   ]
+  ]
+ },
+ "green_dry": {
+  "all": {
+   "points": 12,
+   "right": 3,
+   "area_weighted": 0.243,
+   "ci95": [
+    0.0,
+    0.551
+   ],
+   "plain": 0.25
+  },
+  "trees": {
+   "points": 3,
+   "right": 0,
+   "area_weighted": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "plain": 0.0
+  },
+  "grass": {
+   "points": 5,
+   "right": 2,
+   "area_weighted": 0.4,
+   "ci95": [
+    0.0,
+    1.0
+   ],
+   "plain": 0.4
+  },
+  "photo_green_map_dry": 8,
+  "photo_dry_map_green": 1,
+  "by_map_class": {
+   "Creekside shrub thicket": {
+    "points": 2,
+    "right": 0
+   },
+   "Dry short grass / vacant": {
+    "points": 2,
+    "right": 0
+   },
+   "Green lawn / turf": {
+    "points": 3,
+    "right": 2
+   },
+   "Shrub / hedge away from creeks": {
+    "points": 2,
+    "right": 1
+   },
+   "Trees over shrubs": {
+    "points": 3,
+    "right": 0
+   }
+  }
+ },
+ "yard_worry": {
+  "map_dry_short_grass_built_up_points": 5,
+  "photo_cover": {
+   "B": 1,
+   "G": 1,
+   "P": 2,
+   "T": 1
+  },
+  "of_grass_labels_green": 1,
+  "of_grass_labels": 1
+ },
+ "lidar": {
+  "with_lidar": {
+   "points": 184,
+   "right": 129,
+   "area_weighted": 0.744,
+   "ci95": [
+    0.671,
+    0.807
+   ],
+   "plain": 0.701
+  },
+  "without_lidar": {
+   "points": 62,
+   "right": 56,
+   "area_weighted": 0.924,
+   "ci95": [
+    0.85,
+    0.981
+   ],
+   "plain": 0.903
+  }
+ },
+ "built_up": {
+  "points": 70,
+  "right": 47,
+  "area_weighted": 0.629,
+  "ci95": [
+   0.504,
+   0.761
+  ],
+  "plain": 0.671
+ },
+ "not_built_up": {
+  "points": 176,
+  "right": 138,
+  "area_weighted": 0.85,
+  "ci95": [
+   0.795,
+   0.898
+  ],
+  "plain": 0.784
+ },
+ "by_fine_map_class": {
+  "Creekside shrub thicket": {
+   "points": 3,
+   "right": 0,
+   "photo": {
+    "G": 1,
+    "O": 2
+   }
+  },
+  "Dry short grass / vacant": {
+   "points": 26,
+   "right": 18,
+   "photo": {
+    "B": 2,
+    "G": 18,
+    "P": 2,
+    "T": 4
+   }
+  },
+  "Forest away from buildings (LANDFIRE timber)": {
+   "points": 51,
+   "right": 50,
+   "photo": {
+    "S": 1,
+    "T": 50
+   }
+  },
+  "Green lawn / turf": {
+   "points": 10,
+   "right": 5,
+   "photo": {
+    "G": 5,
+    "O": 1,
+    "P": 2,
+    "R": 1,
+    "S": 1
+   }
+  },
+  "Orchard / vineyard": {
+   "points": 25,
+   "right": 13,
+   "photo": {
+    "G": 9,
+    "O": 13,
+    "R": 1,
+    "S": 1,
+    "T": 1
+   }
+  },
+  "Pasture / hay": {
+   "points": 22,
+   "right": 20,
+   "photo": {
+    "B": 1,
+    "G": 20,
+    "S": 1
+   }
+  },
+  "Pavement": {
+   "points": 26,
+   "right": 19,
+   "photo": {
+    "B": 1,
+    "P": 19,
+    "R": 2,
+    "T": 3,
+    "W": 1
+   }
+  },
+  "Roof": {
+   "points": 26,
+   "right": 23,
+   "photo": {
+    "P": 2,
+    "R": 23,
+    "T": 1
+   }
+  },
+  "Shrub / hedge away from creeks": {
+   "points": 21,
+   "right": 3,
+   "photo": {
+    "B": 2,
+    "G": 2,
+    "O": 1,
+    "P": 1,
+    "R": 1,
+    "S": 3,
+    "T": 11
+   }
+  },
+  "Tall dry grass": {
+   "points": 1,
+   "right": 1,
+   "photo": {
+    "G": 1
+   }
+  },
+  "Trees over lawn / litter": {
+   "points": 11,
+   "right": 9,
+   "photo": {
+    "G": 1,
+    "T": 9,
+    "W": 1
+   }
+  },
+  "Trees over shrubs": {
+   "points": 5,
+   "right": 5,
+   "photo": {
+    "T": 5
+   }
+  },
+  "Water": {
+   "points": 19,
+   "right": 19,
+   "photo": {
+    "W": 19
+   }
+  }
+ },
+ "unknown": {
+  "unknown: LANDFIRE kept": {
+   "points": 31,
+   "photo": {
+    "B": 1,
+    "G": 6,
+    "O": 1,
+    "S": 7,
+    "T": 15,
+    "X": 1
+   },
+   "green": {
+    "-": 2,
+    "d": 6,
+    "g": 23
+   }
+  },
+  "unknown: yard rule": {
+   "points": 20,
+   "photo": {
+    "B": 1,
+    "G": 6,
+    "P": 1,
+    "S": 1,
+    "T": 11
+   },
+   "green": {
+    "-": 2,
+    "d": 5,
+    "g": 13
+   }
+  }
+ }
+}

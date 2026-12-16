@@ -1,11 +1,10 @@
 # FireSim — Model Development Status
 
-Last Updated: 11 Dec 2026 (standard put in place; fire is the one model Kyle left running on 11 Dec, so its thread keeps
-this file current)
+Last Updated: 16 Dec 2026 (Pinelands cycle 3 closed: EXP-2026-022 to 024 done)
 Current Champion Commit: M5 on `claude/project-thread-duioh2` (tip 10c464f; FireSim 0.1.0)
 Current Model Version: 0.1.0
-Active Experiment: EC-R1 ember tuning on real fires (CPU, THE-COW, pinned worktree at 7aec255; started 02:42Z 11 Dec)
-Current Development Priority: Kyle's levers #1-3 (town fuel map, ember tuning, valley wind), then the A42 exam only when a candidate is ready
+Active Experiment: none running. Next (cycle 4): the Wharton real-fuel read along C1's path (T0, THE-COW), then a thin-canopy crown rate with no hold
+Current Development Priority: (EXP-002/003: ranking inside the burned area, and no house-rule lead on open layers) Kyle's levers #1-3 (town fuel map, ember tuning, valley wind), then the A42 exam only when a candidate is ready
 
 Rules: `MODEL_SPECIFIC_RULES.md`, `README.md`, `docs/FAST-LOOP.md`, climate-home-inspection `docs/standards/MODEL-DEV-STANDARD.md`.
 Evidence: `sandbox/REPORT.md`, `docs/FAST-LOOP.md`, `docs/research/`, gridzip-lab `physics/PROTOCOL-FIRE.md` (A1-A55),
@@ -26,7 +25,7 @@ level. Research engine: the report's wildfire section does not use a FireSim sco
 | Synthetic landscapes | Numerically Verified | Medium | area median 2.1 % from the 5 m reference |
 | Ember and house ignition, closed cases | Numerically Verified | Medium | all pass; real houses below |
 | Town (burnable WUI) fuel front | Physically Benchmarked (one comparison) | Low-medium | 93 min/km vs 37-111 published; fire survives 8 of 8 |
-| Real fire perimeters | Limited | Low | blind fires: median overlap 0.20 vs 0.51 needed |
+| Real fire perimeters | Limited | Low | blind fires: median overlap 0.20 vs 0.51 needed; Jones Road (Pinelands) 0.12 at 15.5 h, area 0.12x (EXP-014) |
 | Which houses burn | Limited | Low | blind: no better than chance where the model reached them; Camp AUC 0.675 |
 | Valley wind downscaling (masscons) | Experimental | Low | WD-S1 7 of 8 (turning misses 0.4 deg); does not speed up valley floors |
 
@@ -34,9 +33,82 @@ level. Research engine: the report's wildfire section does not use a FireSim sco
 
 - **FR-E1 Fire reach and size**: the model starts small and ends big; Eaton over-burns ~2x in every ember setting (not embers).
 - **FR-E2 House ranking**: Almeda's house ranking runs backwards; town ground missed on 6 of 7 fires (compressor A14).
+- **FR-E4 Pinelands spread**: on Jones Road M5 burns 0.12 of the area by 07:47Z and 0.37 by 40 h; the crown rate (R91) is 4-7 m/min against about 27 m/min observed, no cell goes active (EXP-014 to 016). With Cruz C1 it overruns 1.9x by 07:47Z and 4.6x by 40 h (EXP-017); C1 + H2 gets the size (1.07, 1.84) but not the shape (Jaccard 0.38, EXP-018).
+- **FR-E5 Light-wind drift (cycle 3)**: below about 5 m/s C1 + H2 spreads 35-70 deg off the wind. In made-up scenes H2 alone causes it (whole cells held under 2.44 m, so the fire percolates through torching cells; EXP-022). On Wharton C1 without the hold also drifts (-34 deg overnight, EXP-023): the real fuel layout adds to it. Held flanks (H2f) fix the direction but remove the brake (EXP-024, dropped).
 - **FR-E3 Wind**: HRRR runs 10-15 deg clockwise of stations at Almeda and gusts are under-read; not a frame bug (checked 11 Dec).
 
+## Cycle 1 under the standard (11-16 Dec 2026), closed
+- M5 stays champion. No candidate was kept.
+- **Embers.** Ember setting #17 passed the seed re-test (EXP-001), then failed the fast loop (EXP-006). One global ember setting (H5) is dropped.
+- **House error.** It is ranking inside the burned area, coin-flip on 6 of 7 fires (EXP-002). No open layer ranks it (EXP-003).
+- **Eaton late over-burn.** Neither low-wind no-stop nor strong wind explains it (EXP-004). The event-end idea moves only Eaton (EXP-005).
+- **Town fuel map (lever #1).**
+  - Almeda map built (2009 lidar). Two blind label checks failed: EXP-007, and EXP-008 at 5 of 8. Overall 0.82 by area, green/dry 0.78, Bear Creek strip 0.75; orchard, woody and town hard surface missed.
+  - The pavement fix was withdrawn before labelling (EXP-009). Town cells are flagged "hard share uncertain" (amendment 5, rules frozen ab81c29).
+  - Marshall map built with frozen rules (43d9832). Its blind check, EXP-010, is paused (data folders missing).
+- **Spent labels.** The 007 and 008 points (690) are spent.
+- **Next (new fire agent).** A NJ Pinelands case under the company operating system (first release region PA/NJ/NY, Kyle 16 Dec). Reuse the frozen WUI rules (ab81c29) and the blind-label method with the lessons from EXP-007 to 009. The Marshall and Almeda map data were deleted on THE-COW; their tables, pictures and scripts stay in git. Valley wind (lever #3, WS-1) is still unrun.
+
+## NJ Pinelands case (from 16 Dec 2026; thread "Build the NJ Pinelands fire case")
+Region coastal-nj (Jones Road, Ocean County), burlington-nj, camden-nj (P03). Task contract, data inventory and limits: `docs/research/PINELANDS_CASE.md`.
+- **Pool and buckets (EXP-011).** Eight large Pinelands fires since 2014 (`fires/pinelands/pool.json`), drawn with seed 7011 (`buckets.json`).
+  - DEV: Jones Road 2025, Berkeley 2014, Wharton 2022.
+  - TEST: Wharton 2014, Woodmansie 2015, Route 539 2023.
+  - SEALED: Waterford 2014 (Camden County), Penn State Forest 2019.
+  - The test-size check FAILS (3 TEST fires): grow the pool (A1, fires of 300-1,000 acres, from lists, not detections) before any TEST look.
+- **Jones Road observed outlines (EXP-012), from open satellites only.**
+  - Sentinel-2 dNBR scar: 5,525 ha (0.89 of the 6,192 reported). 97 % of 657 VIIRS detections (NOAA-20, S-NPP, NOAA-21) lie on it.
+  - GOES-19 saw the fire at 16:16Z, 75 min before the reported 1:30 PM EDT start.
+  - Most growth was in the first night (about 12,200 of 13,650 ac by 07:47Z on 23 Apr, exploratory).
+  - GOES is blind under the smoke plume 22Z-03Z.
+  - The final scar is usable; timed outlines are pre-registered in EXP-014.
+- **Weather input (EXP-013).** HRRR passes 4 of 4 inland stations.
+  - Direction is within 3-17°; speed runs 4-25 % slow.
+  - At night HRRR runs 10-25 RH points drier than Miller Air Park.
+  - The run was moderate wind (4-7 m/s) in a drought: a fuel fire, not a wind-event fire.
+  - Valley wind (WS-1) does not apply to the flat Pinelands.
+- **M5 regional baseline (EXP-014, run FIRE-NJC-20261216-0001, THE-COW, 200 s).** LANDFIRE LF 2024 fuels, HRRR, 4 ASOS stations, 54,736 building centroids.
+  - **FAIL.** At 07:47Z 23 Apr: area ratio 0.12, Jaccard 0.12 (line 0.6-1.6 and 0.45). Final scar: ratio 0.37, Jaccard 0.28. Seeds agree within 3 %.
+  - Direction is right (77 vs 61 deg) but the fire stops 0.8 km out instead of 4.3 km. It diverges from the reported acres by hour 3-6.
+  - The early VIIRS outline (18:36Z) is inflated by the 375 m pixel buffer; only the 07:47Z outline and the final scar are scored.
+- **Why (EXP-015, 016; no new run).**
+  - Burned ground is shrub, not timber: SH8 66 %, GR5 11 %, SH9 9 %; canopy on 70 % (CBD 0.09, CBH 1.5 m).
+  - Moisture is not the lever: HRRR humidity moves the head-fire bound by 1.00x. Swapping the fuel code moves it 1.10x.
+  - Active crown fire 0 % in every hour. M5's crown rate (Rothermel 1991) is 4-7 m/min at the observed wind; the crowning index at CBD 0.09 is 14 m/s against 2-4 m/s.
+  - So the rate is the block, not the threshold. The Cruz 2005 rate is in M5 as C1 (A25, not kept: East Troublesome overran outside its fitted range).
+- **Cruz crown rate C1 (EXP-017, run FIRE-NJC-20261216-0002, 16 min).** FAIL the other way: 07:47Z ratio 1.94, Jaccard 0.41; final 4.57 (touches the box edge).
+  - The two crown rates bracket the fire: R91 about 8x too slow, Cruz about 2x too fast by morning and far too fast on day 2.
+  - 26 % of C1's torching cell-hours are inside Cruz's fitted range; it lights about 1,100 building points (real: 1 building).
+  - The compressor read was deferred before the run: one fire's reach residual cannot meet its 5-of-7 lead rule.
+- **C1 + H2 (EXP-018, runs FIRE-NJC-20261216-0003/-0004).** FAIL narrowly: 07:47Z ratio 1.07 but Jaccard 0.38 (line 0.45); final 1.84 (passes <= 2.0).
+  - Right size, wrong place: west and south instead of the north-east lobe; too fast the first evening, then a day-2 run. R91 + H2 dies (0.17 km2).
+- **EXP-019 (16 Dec): no verdict.** Berkeley 2014 withdrawn before any data (LANDFIRE starts at LF 2016, after the fire; no HRRR before Jul 2014). Wharton 2022 scar is clean (4,148 ha, every VIIRS detection on it) but is 0.68 of the 15,000 ac fixed beforehand (line 0.7-1.3), and GOES-16 sees it two hours after VIIRS, so by the pre-set rule no model rows were run.\n- **EXP-020 (16 Dec): the Jones Road order holds on Wharton 2022.** At the night pass M5 0.19, C1 2.79, C1 + H2 1.33 (Jaccard 0.25). C1 rows stall after 6 h while the real fire tripled on day 2, and on both fires the model's second lobe is on the wrong side.
+- **EXP-021 (16 Dec): the wind input is fine, the model leaves light wind.** HRRR matches the ASOS stations within 11-12 deg on both fires. At Wharton overnight the real fire went with HRRR (141 vs 142 deg) and the model went 76 deg. Cycle 2 closed (MIXED is a stop).
+- **Next (cycle 2's plan).** EXP-022: fuels and embers on the off-wind path; burnout check first. Done in cycle 3 below.
+
+## Pinelands cycle 3 (16 Dec 2026; thread "Fix fire spread drifting off light wind"), closed
+- **Burnouts.** NJ Forest Fire Service reported backfiring operations all day on 20 Jun 2022 inside a 15,175 ac containment area
+  (WHYY; Firehouse.com; Courier-Post via Yahoo). Wharton's day-2 shape is no longer scored as free spread; the first night still is.
+- **EXP-022 (T2 sandbox, cloud, FIRE-NEUTRAL-20261216-0001): H2 DRIVES THE DRIFT in made-up scenes.** Same Pinelands-like fuels, 3.5 m/s:
+  C1 follows the wind within 4 deg, C1 + H2 36 deg off (two scenes upwind); both follow at 7 m/s; embers move it 3 deg; uniform control
+  within 2 deg (no solver fault). 56 % of cells pass 2.44 m at 3.5 m/s, so H2 turns the fuel into a percolation network. Chart 70.
+- **EXP-023 (T0, THE-COW, FIRE-BUR-20261216-0006): NOT ONLY THE HOLD on the real fires.** Wharton overnight (HRRR 3.5 m/s to 142 deg):
+  M5 +0.4 deg (but 0.19x size), C1 -34, C1 + H2 -67; day 2 C1 -110. Jones Road no verdict (one interval). Chart 71.
+- **EXP-024 (T2 sandbox, cloud, FIRE-NEUTRAL-20261216-0002): held flanks H2f DROPPED.** A held cell keeps its head and loses flanks
+  and back (lb 1e6, no solver change). Direction fixed (4.8 deg at 3.5 m/s) but it burns 0.92 of C1's area (line <= 0.7): no brake.
+  Kept in code behind `--hold-form flank` (default `cell` = M5). Chart 72.
+- **Learned.** A flame-line hold cannot both brake and steer here. The night size error is C1's crown rate in thin canopy (CBD 0.09,
+  below Cruz's fitted 0.12); the direction error is H2's blocking plus how C1 runs through Wharton's real canopy pattern.
+- **Next (cycle 4).** (1) T0 on THE-COW: LF 2020 fuel, CC, CBH, CBD along C1's 76-110 deg path and the observed 141 deg path at Wharton,
+  with C1's torching cells marked. (2) Sandbox first, then both DEV fires: a crown rate between R91 and C1 for thin canopy, no hold, scored
+  on the two night outlines. (3) Grow the Pinelands pool (EXP-011 A1) before any TEST look.
+- **Limits.** There is no house-loss test in the region: Jones Road destroyed one commercial building, and Warren Grove 2007 destroyed 5 homes. The Pinelands case scores spread, reach and arrival time, not which houses burn.
+- **Reachable from the cloud.** VIIRS, GOES-19, HRRR, Global Hourly stations, Sentinel-2, 3DEP lidar (`NJ_South_Jersey_FEMA_2018`), Overture.
+- **THE-COW only.** LANDFIRE, WFIGS, MTBS and NJ state GIS (the NJ licence is unchecked: quarantine).
+
 ## 4. Active Research
+
+Stages 1-4 under the standard (11 Dec): `docs/STANDARD-STAGES-1-4.md`, chart `results/standard/46_m5_scorecard.png`.
 
 WUI fuel map (Bear Creek prototype tile; Almeda map to build on THE-COW: cloud blocks LANDFIRE/MRLC/NAIP); WS-1 station
 check rule fixed, not run; licences: 2009 DOGAMI lidar licence unnamed, ODbL footprints would make a published fuel map share-alike (Kyle to rule).
@@ -45,7 +117,12 @@ check rule fixed, not run; licences: 2009 DOGAMI lidar licence unnamed, ODbL foo
 
 | ID | Hypothesis | Stage | Owner | Status |
 |---|---|---|---|---|
-| EC-R1 (pre-standard) | tuning ember generation, distance and fan on 4 tune fires beats M5 by ≥ 0.09 without worse area | T4 (CPU search) | fire thread | running; at 13 of 18 best 1.81 vs M5 1.91, confirmation on seeds 2-3 pending |
+| EXP-2026-001 (EC-R1) | tuning ember generation, distance and fan on 4 tune fires beats M5 by ≥ 0.09 without worse area | T4 (CPU search) | fire standard thread | PASS on seeds 2-3: #17 1.757 vs M5 1.941 (by 0.184, line 0.045), area better; brands/d_med near upper bounds; fast-loop row = EXP-2026-006 |
+| EXP-2026-002 | house error on over-spread fires is mostly reach (outside the real perimeter), not ranking | T0 (saved runs) | fire standard thread | done: ranking first (Almeda, Palisades); Eaton is reach, its over-burn after 17 h (H3) |
+| EXP-2026-003 | a reading not in the house rule ranks inside-perimeter loss at AUC >= 0.65 | T0 (saved runs) | fire standard thread | done: no lead (best density 0.601); H4 dropped, house rule waits for the town fuel map |
+| EXP-2026-004 | Eaton's late over-burn is under light wind (no stop, H3) or strong wind (H2) | T0 (saved runs + HRRR) | fire standard thread | done: neither (38 % <5 m/s, 8 % >=10); late burn is moderate wind in very dry air, mostly before M5's hold rule starts (56 h) |
+| EXP-2026-005 | M5's wind-event end (held-edge start) comes too late | T0 (saved runs + HRRR + stations) | fire standard thread | done: no lead (Eaton alone: a second weak HRRR bump holds its cut at 56 h; a >=6h form gives 22 h and covers 80 % of its late over-burn; Almeda, Palisades unchanged) |
+| EXP-2026-006 | #17 holds on the fast-loop fires (one-line rule, ET amendment) | T3 (CPU, 12 seeds) | fire standard thread | done: FAIL. Almeda AUC +0.002; Marshall bits +0.184 worse (area x1.37); ET better (bits -0.271, area 0.45->0.60); Almeda area x2.04. M5 stays |
 
 ## 6. Approved Experiment Queue
 
@@ -68,10 +145,10 @@ None recorded.
 
 ## 10. Next Priorities
 
-1. Finish EC-R1 (confirmation seeds), record it here and in REGISTRY.csv under an EXP id.
-2. WS-1 station check (CPU, no fire run) before any downscaled-wind fire row.
-3. Almeda WUI fuel map on THE-COW, then an FL-WUI fast-loop row.
-4. A42 exam only after one candidate clears the fast loop and an independent verifier.
+1. Cycle 4: Wharton real-fuel read along C1's off-wind path (T0, THE-COW); then a thin-canopy crown rate with no hold, sandbox then both DEV fires (cycle 3 result above).
+2. EXP-011 A1: grow the Pinelands pool (300-1,000 acre fires from lists) before any regional TEST look.
+3. Inputs still unchecked (lower after EXP-015): live fuel moisture (L2 assumed), and the Pinelands fuel check: LANDFIRE fuel vs 2018 lidar canopy/shrub and prescribed-burn history (frozen WUI rules ab81c29 and the blind-label method for the towns at the fire edge: Waretown, Barnegat).
+4. Western levers stay open as vd-western-fires: WS-1 (valley wind) unrun; A42 exam only after a candidate clears the fast loop and an independent verifier.
 
 ## 11. Agent Instructions
 

@@ -1,0 +1,39 @@
+03:52:30 [start] EXP-2026-006 at 7aec2556b305586935592a093fb3f240bf3eb308 pid 1246468, params /mnt/c/Users/kylew/Desktop/FireSim/runs/fastloop/EXP006/params.json
+03:52:30 job 1 of 12 (marshall_2021 seed 0, try 1)
+03:53:10 job 1 done in 40 s
+03:53:10 job 2 of 12 (marshall_2021 seed 1, try 1)
+03:53:50 job 2 done in 40 s
+03:53:50 job 3 of 12 (marshall_2021 seed 2, try 1)
+03:54:30 job 3 done in 40 s
+03:54:30 job 4 of 12 (marshall_2021 seed 3, try 1)
+03:55:09 job 4 done in 39 s
+merged ['seed0', 'seed1'] seeds [0, 1] A8 2.4471803042762055 AUC 0.7565152485512306
+merged ['merge1', 'seed2'] seeds [0, 1, 2] A8 2.3690901503753112 AUC 0.7741919454034863
+merged ['merge2', 'seed3'] seeds [0, 1, 2, 3] A8 2.3029938374497063 AUC 0.7855925287708271
+03:55:13 marshall_2021 ensemble of 4
+03:55:13 job 5 of 12 (east_troublesome_2020 seed 0, try 1)
+04:05:23 job 5 done in 610 s
+04:05:23 job 6 of 12 (east_troublesome_2020 seed 1, try 1)
+04:25:04 job 6 done in 1181 s
+04:25:04 job 7 of 12 (east_troublesome_2020 seed 2, try 1)
+04:34:55 job 7 done in 591 s
+04:34:55 job 8 of 12 (east_troublesome_2020 seed 3, try 1)
+04:52:25 job 8 done in 1049 s
+merged ['seed0', 'seed1'] seeds [0, 1] A8 2.5385330911967383 AUC 0.6048386059050229
+merged ['merge1', 'seed2'] seeds [0, 1, 2] A8 2.201113256224631 AUC 0.6608176185604818
+merged ['merge2', 'seed3'] seeds [0, 1, 2, 3] A8 2.0169219772207017 AUC 0.6995105419264349
+04:52:32 east_troublesome_2020 ensemble of 4
+04:52:32 job 9 of 12 (almeda_2020 seed 0, try 1)
+05:01:10 job 9 done in 518 s
+05:01:10 job 10 of 12 (almeda_2020 seed 1, try 1)
+06:39:29 job 10 done in 5899 s
+06:39:29 job 11 of 12 (almeda_2020 seed 2, try 1)
+06:47:22 job 11 done in 473 s
+06:47:22 job 12 of 12 (almeda_2020 seed 3, try 1)
+06:53:42 job 12 done in 380 s
+merged ['seed0', 'seed1'] seeds [0, 1] A8 None AUC None
+merged ['merge1', 'seed2'] seeds [0, 1, 2] A8 None AUC None
+merged ['merge2', 'seed3'] seeds [0, 1, 2, 3] A8 None AUC None
+06:53:46 almeda_2020 ensemble of 4
+06:53:57 scored rc=0
+06:53:57 ALL_DONE rc=0

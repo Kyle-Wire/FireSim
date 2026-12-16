@@ -1,0 +1,2434 @@
+{
+ "experiment": "FireSim/EXP-2026-005",
+ "fires": {
+  "eaton_2025": {
+   "run": "eaton_2025_M5_72h_ens",
+   "hours": 72,
+   "hold_from_run": 56,
+   "m5_cut": 56,
+   "peak_hour": 5,
+   "box_mean_20ft": [
+    5.49,
+    7.66,
+    7.49,
+    7.82,
+    8.43,
+    7.92,
+    7.73,
+    6.95,
+    6.8,
+    7.44,
+    6.82,
+    7.08,
+    5.88,
+    6.03,
+    5.73,
+    5.64,
+    5.54,
+    5.48,
+    4.82,
+    4.83,
+    4.16,
+    4.17,
+    3.34,
+    3.23,
+    3.24,
+    3.34,
+    3.22,
+    3.02,
+    2.82,
+    2.96,
+    2.75,
+    2.5,
+    2.57,
+    2.52,
+    2.58,
+    2.88,
+    3.17,
+    3.35,
+    3.67,
+    3.66,
+    3.85,
+    4.02,
+    4.12,
+    4.09,
+    4.08,
+    4.04,
+    3.5,
+    3.44,
+    3.59,
+    3.51,
+    4.14,
+    3.91,
+    3.97,
+    4.37,
+    4.32,
+    3.9,
+    3.75,
+    3.91,
+    4.01,
+    3.47,
+    3.14,
+    2.46,
+    2.17,
+    2.12,
+    2.11,
+    2.26,
+    2.43,
+    2.53,
+    2.72,
+    2.71,
+    2.03,
+    1.69
+   ],
+   "running3": [
+    5.49,
+    6.58,
+    6.88,
+    7.66,
+    7.91,
+    8.06,
+    8.03,
+    7.53,
+    7.16,
+    7.06,
+    7.02,
+    7.11,
+    6.59,
+    6.33,
+    5.88,
+    5.8,
+    5.64,
+    5.55,
+    5.28,
+    5.04,
+    4.6,
+    4.39,
+    3.89,
+    3.58,
+    3.27,
+    3.27,
+    3.27,
+    3.2,
+    3.02,
+    2.93,
+    2.84,
+    2.74,
+    2.61,
+    2.53,
+    2.56,
+    2.66,
+    2.88,
+    3.13,
+    3.4,
+    3.56,
+    3.73,
+    3.84,
+    4.0,
+    4.08,
+    4.1,
+    4.07,
+    3.88,
+    3.66,
+    3.51,
+    3.52,
+    3.75,
+    3.85,
+    4.01,
+    4.08,
+    4.22,
+    4.19,
+    3.99,
+    3.85,
+    3.89,
+    3.8,
+    3.54,
+    3.02,
+    2.59,
+    2.25,
+    2.13,
+    2.16,
+    2.27,
+    2.41,
+    2.56,
+    2.65,
+    2.49,
+    2.14
+   ],
+   "station_median": [
+    5.36,
+    6.71,
+    5.81,
+    7.15,
+    5.81,
+    6.71,
+    5.37,
+    5.81,
+    7.6,
+    4.92,
+    5.57,
+    4.47,
+    3.13,
+    4.47,
+    4.02,
+    4.02,
+    2.68,
+    4.02,
+    2.68,
+    3.13,
+    2.24,
+    2.24,
+    5.37,
+    3.13,
+    2.68,
+    3.13,
+    4.02,
+    1.79,
+    2.24,
+    1.34,
+    1.34,
+    1.79,
+    2.24,
+    2.24,
+    1.34,
+    2.24,
+    3.13,
+    2.68,
+    3.58,
+    3.13,
+    1.79,
+    2.24,
+    1.79,
+    2.68,
+    2.68,
+    1.79,
+    2.24,
+    2.24,
+    1.34,
+    1.34,
+    2.24,
+    1.79,
+    1.79,
+    1.34,
+    2.68,
+    2.68,
+    1.34,
+    2.24,
+    1.79,
+    1.79,
+    1.79,
+    1.79,
+    1.79,
+    2.24,
+    2.24,
+    2.02,
+    1.79,
+    2.24,
+    2.24,
+    1.34,
+    2.24,
+    2.24
+   ],
+   "stations": {
+    "MWS": {
+     "missing": false,
+     "coverage": 0.92,
+     "cut": 46,
+     "peak_hour": 4
+    },
+    "EMT": {
+     "missing": false,
+     "coverage": 0.44,
+     "cut": 8,
+     "peak_hour": 0
+    },
+    "BUR": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 22,
+     "peak_hour": 1
+    },
+    "HNGC1": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 13,
+     "peak_hour": 10
+    },
+    "CEKC1": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 60,
+     "peak_hour": 8
+    },
+    "SRXC1": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 25,
+     "peak_hour": 10
+    }
+   },
+   "late_outside_km2": 362.915775,
+   "inside_km2": 48.6302625,
+   "alternatives": {
+    "M5 (HRRR box)": {
+     "cut": 56,
+     "earlier_h": 0,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "HRRR box >=6h": {
+     "cut": 22,
+     "earlier_h": 34,
+     "outside_km2": 289.20813749999996,
+     "inside_km2": 0.3938625,
+     "outside_share_of_late": 0.7969015331449838,
+     "inside_share_of_inside": 0.008099123462473599
+    },
+    "station MWS": {
+     "cut": 46,
+     "earlier_h": 10,
+     "outside_km2": 158.260275,
+     "inside_km2": 0.0009,
+     "outside_share_of_late": 0.4360799003570457,
+     "inside_share_of_inside": 1.8506994487229016e-05
+    },
+    "station EMT": {
+     "cut": 8,
+     "earlier_h": 48,
+     "outside_km2": 328.573125,
+     "inside_km2": 27.679724999999998,
+     "outside_share_of_late": 0.9053701922987504,
+     "inside_share_of_inside": 0.5691872422033502
+    },
+    "station BUR": {
+     "cut": 22,
+     "earlier_h": 34,
+     "outside_km2": 289.20813749999996,
+     "inside_km2": 0.3938625,
+     "outside_share_of_late": 0.7969015331449838,
+     "inside_share_of_inside": 0.008099123462473599
+    },
+    "station HNGC1": {
+     "cut": 13,
+     "earlier_h": 43,
+     "outside_km2": 325.61325,
+     "inside_km2": 13.223587499999999,
+     "outside_share_of_late": 0.8972143743269357,
+     "inside_share_of_inside": 0.27192095662654503
+    },
+    "station CEKC1": {
+     "cut": 60,
+     "earlier_h": -4,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station SRXC1": {
+     "cut": 25,
+     "earlier_h": 31,
+     "outside_km2": 278.9971875,
+     "inside_km2": 0.1688625,
+     "outside_share_of_late": 0.7687656660832668,
+     "inside_share_of_inside": 0.003472374840666344
+    },
+    "station median": {
+     "cut": 27,
+     "earlier_h": 29,
+     "outside_km2": 269.902575,
+     "inside_km2": 0.0880875,
+     "outside_share_of_late": 0.7437058226526527,
+     "inside_share_of_inside": 0.00181137208543754
+    }
+   }
+  },
+  "almeda_2020": {
+   "run": "almeda_2020_M5_72h_ens",
+   "hours": 72,
+   "hold_from_run": 29,
+   "m5_cut": 29,
+   "peak_hour": 3,
+   "box_mean_20ft": [
+    7.88,
+    8.17,
+    8.21,
+    7.99,
+    7.69,
+    7.05,
+    6.33,
+    5.35,
+    4.33,
+    4.35,
+    4.74,
+    5.16,
+    5.3,
+    5.22,
+    5.1,
+    4.95,
+    4.83,
+    4.61,
+    4.3,
+    4.04,
+    4.0,
+    4.2,
+    4.72,
+    5.0,
+    5.17,
+    5.26,
+    4.93,
+    4.39,
+    3.84,
+    3.39,
+    3.18,
+    2.37,
+    2.14,
+    2.49,
+    2.25,
+    2.01,
+    1.71,
+    1.8,
+    1.97,
+    2.2,
+    2.43,
+    2.33,
+    2.25,
+    2.28,
+    2.18,
+    1.79,
+    1.78,
+    2.03,
+    2.13,
+    1.99,
+    1.81,
+    2.03,
+    2.51,
+    3.21,
+    3.63,
+    3.8,
+    3.34,
+    3.01,
+    2.79,
+    2.11,
+    1.67,
+    1.58,
+    1.53,
+    1.54,
+    1.68,
+    1.73,
+    1.63,
+    1.65,
+    1.62,
+    1.23,
+    1.21,
+    1.61
+   ],
+   "running3": [
+    7.88,
+    8.03,
+    8.09,
+    8.12,
+    7.96,
+    7.57,
+    7.02,
+    6.24,
+    5.34,
+    4.68,
+    4.48,
+    4.75,
+    5.07,
+    5.23,
+    5.21,
+    5.09,
+    4.96,
+    4.79,
+    4.58,
+    4.32,
+    4.12,
+    4.08,
+    4.31,
+    4.64,
+    4.96,
+    5.14,
+    5.12,
+    4.86,
+    4.39,
+    3.87,
+    3.47,
+    2.98,
+    2.56,
+    2.33,
+    2.29,
+    2.25,
+    1.99,
+    1.84,
+    1.83,
+    1.99,
+    2.2,
+    2.32,
+    2.34,
+    2.29,
+    2.23,
+    2.08,
+    1.92,
+    1.87,
+    1.98,
+    2.05,
+    1.98,
+    1.95,
+    2.12,
+    2.58,
+    3.11,
+    3.54,
+    3.59,
+    3.38,
+    3.05,
+    2.64,
+    2.19,
+    1.78,
+    1.59,
+    1.55,
+    1.59,
+    1.65,
+    1.68,
+    1.67,
+    1.63,
+    1.5,
+    1.35,
+    1.35
+   ],
+   "station_median": [
+    6.48,
+    6.04,
+    4.86,
+    4.53,
+    6.71,
+    6.48,
+    7.6,
+    5.81,
+    4.47,
+    4.47,
+    3.35,
+    4.69,
+    5.37,
+    4.7,
+    5.14,
+    3.13,
+    4.7,
+    3.35,
+    3.58,
+    5.81,
+    3.58,
+    5.14,
+    2.91,
+    2.35,
+    4.13,
+    4.62,
+    5.81,
+    4.47,
+    3.8,
+    4.69,
+    4.02,
+    2.68,
+    2.24,
+    2.01,
+    2.24,
+    2.46,
+    1.51,
+    1.57,
+    2.46,
+    2.46,
+    2.68,
+    1.12,
+    1.57,
+    1.56,
+    1.79,
+    0.89,
+    1.12,
+    1.12,
+    1.34,
+    1.57,
+    1.12,
+    2.68,
+    2.91,
+    3.79,
+    3.35,
+    3.77,
+    1.34,
+    1.57,
+    1.56,
+    0.89,
+    0.67,
+    1.57,
+    1.12,
+    0.67,
+    1.56,
+    1.34,
+    1.12,
+    0.67,
+    0.89,
+    0.0,
+    0.22,
+    0.89
+   ],
+   "stations": {
+    "MFR": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 29,
+     "peak_hour": 1
+    },
+    "SIY": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 56,
+     "peak_hour": 6
+    },
+    "3S8": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 28,
+     "peak_hour": 4
+    },
+    "BUCO3": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 53,
+     "peak_hour": 0
+    },
+    "SQFO3": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 60,
+     "peak_hour": 25
+    },
+    "ARFO3": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 47,
+     "peak_hour": 21
+    }
+   },
+   "late_outside_km2": 81.1947375,
+   "inside_km2": 1.8239625,
+   "alternatives": {
+    "M5 (HRRR box)": {
+     "cut": 29,
+     "earlier_h": 0,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "HRRR box >=6h": {
+     "cut": 29,
+     "earlier_h": 0,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station MFR": {
+     "cut": 29,
+     "earlier_h": 0,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station SIY": {
+     "cut": 56,
+     "earlier_h": -27,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station 3S8": {
+     "cut": 28,
+     "earlier_h": 1,
+     "outside_km2": 6.50835,
+     "inside_km2": 0.0001125,
+     "outside_share_of_late": 0.08015728851885259,
+     "inside_share_of_inside": 6.167889964843027e-05
+    },
+    "station BUCO3": {
+     "cut": 53,
+     "earlier_h": -24,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station SQFO3": {
+     "cut": 60,
+     "earlier_h": -31,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station ARFO3": {
+     "cut": 47,
+     "earlier_h": -18,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station median": {
+     "cut": 56,
+     "earlier_h": -27,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    }
+   }
+  },
+  "palisades_2025": {
+   "run": "palisades_2025_M5_72h_ens",
+   "hours": 72,
+   "hold_from_run": 35,
+   "m5_cut": 35,
+   "peak_hour": 13,
+   "box_mean_20ft": [
+    6.99,
+    6.11,
+    6.28,
+    6.56,
+    6.67,
+    7.6,
+    6.91,
+    6.28,
+    5.7,
+    9.75,
+    8.49,
+    9.1,
+    9.71,
+    8.68,
+    8.61,
+    7.83,
+    7.55,
+    8.05,
+    7.78,
+    7.23,
+    6.82,
+    7.06,
+    7.68,
+    9.02,
+    7.11,
+    6.47,
+    5.39,
+    5.5,
+    4.29,
+    4.48,
+    4.2,
+    4.34,
+    4.95,
+    4.8,
+    4.4,
+    4.12,
+    3.12,
+    2.86,
+    3.04,
+    2.94,
+    2.89,
+    3.02,
+    3.69,
+    3.23,
+    3.3,
+    3.17,
+    3.19,
+    3.66,
+    4.03,
+    3.97,
+    3.42,
+    3.18,
+    3.28,
+    2.7,
+    2.46,
+    2.31,
+    2.76,
+    2.9,
+    3.59,
+    3.48,
+    2.93,
+    3.37,
+    3.29,
+    3.09,
+    3.5,
+    3.48,
+    3.25,
+    2.89,
+    2.65,
+    2.5,
+    2.71,
+    2.61
+   ],
+   "running3": [
+    6.99,
+    6.55,
+    6.46,
+    6.32,
+    6.5,
+    6.95,
+    7.06,
+    6.93,
+    6.3,
+    7.25,
+    7.98,
+    9.12,
+    9.1,
+    9.16,
+    9.0,
+    8.37,
+    8.0,
+    7.81,
+    7.79,
+    7.69,
+    7.28,
+    7.04,
+    7.19,
+    7.92,
+    7.94,
+    7.53,
+    6.32,
+    5.79,
+    5.06,
+    4.76,
+    4.32,
+    4.34,
+    4.5,
+    4.7,
+    4.72,
+    4.44,
+    3.88,
+    3.37,
+    3.01,
+    2.95,
+    2.96,
+    2.95,
+    3.2,
+    3.31,
+    3.41,
+    3.24,
+    3.22,
+    3.34,
+    3.63,
+    3.89,
+    3.81,
+    3.52,
+    3.29,
+    3.05,
+    2.81,
+    2.49,
+    2.51,
+    2.66,
+    3.08,
+    3.32,
+    3.34,
+    3.26,
+    3.2,
+    3.25,
+    3.29,
+    3.36,
+    3.41,
+    3.21,
+    2.93,
+    2.68,
+    2.62,
+    2.61
+   ],
+   "station_median": [
+    6.49,
+    6.48,
+    6.48,
+    8.94,
+    8.05,
+    8.27,
+    8.72,
+    7.38,
+    10.96,
+    9.62,
+    9.39,
+    9.84,
+    7.6,
+    7.6,
+    6.48,
+    7.83,
+    5.59,
+    5.81,
+    7.15,
+    6.48,
+    8.05,
+    9.61,
+    8.28,
+    8.27,
+    8.05,
+    8.05,
+    7.38,
+    7.6,
+    8.05,
+    6.93,
+    5.37,
+    6.04,
+    6.04,
+    6.93,
+    5.81,
+    4.92,
+    5.13,
+    5.36,
+    3.8,
+    3.58,
+    3.35,
+    4.47,
+    2.24,
+    3.13,
+    4.47,
+    2.68,
+    2.01,
+    2.24,
+    2.46,
+    2.01,
+    2.68,
+    4.47,
+    4.25,
+    3.8,
+    4.7,
+    3.58,
+    3.13,
+    3.35,
+    4.02,
+    2.46,
+    2.01,
+    3.36,
+    3.35,
+    2.68,
+    4.69,
+    4.25,
+    3.58,
+    3.58,
+    4.92,
+    2.46,
+    3.13,
+    3.35
+   ],
+   "stations": {
+    "SMO": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 31,
+     "peak_hour": 11
+    },
+    "VNY": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 72,
+     "peak_hour": 10
+    },
+    "LAX": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 30,
+     "peak_hour": 8
+    },
+    "MBUC1": {
+     "missing": false,
+     "coverage": 0.56,
+     "cut": 69,
+     "peak_hour": 13
+    },
+    "TPGC1": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 35,
+     "peak_hour": 22
+    },
+    "BVRC1": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 36,
+     "peak_hour": 11
+    }
+   },
+   "late_outside_km2": 44.5285125,
+   "inside_km2": 80.0530875,
+   "alternatives": {
+    "M5 (HRRR box)": {
+     "cut": 35,
+     "earlier_h": 0,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "HRRR box >=6h": {
+     "cut": 35,
+     "earlier_h": 0,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station SMO": {
+     "cut": 31,
+     "earlier_h": 4,
+     "outside_km2": 2.597175,
+     "inside_km2": 4.3014375,
+     "outside_share_of_late": 0.05832611183676976,
+     "inside_share_of_inside": 0.053732312323369155
+    },
+    "station VNY": {
+     "cut": 72,
+     "earlier_h": -37,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station LAX": {
+     "cut": 30,
+     "earlier_h": 5,
+     "outside_km2": 3.2657625,
+     "inside_km2": 5.4316125,
+     "outside_share_of_late": 0.0733409295897769,
+     "inside_share_of_inside": 0.06785013132691478
+    },
+    "station MBUC1": {
+     "cut": 69,
+     "earlier_h": -34,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station TPGC1": {
+     "cut": 35,
+     "earlier_h": 0,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station BVRC1": {
+     "cut": 36,
+     "earlier_h": -1,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station median": {
+     "cut": 38,
+     "earlier_h": -3,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    }
+   }
+  },
+  "marshall_2021": {
+   "run": "marshall_M3_14h_hrrr_g0_road0_E0_H3E3F1_ens8",
+   "hours": 14,
+   "hold_from_run": 6,
+   "m5_cut": 6,
+   "peak_hour": 2,
+   "box_mean_20ft": [
+    12.08,
+    12.54,
+    12.98,
+    11.93,
+    10.24,
+    4.13,
+    2.74,
+    4.54,
+    4.47,
+    3.71,
+    3.77,
+    4.57,
+    4.79,
+    3.8
+   ],
+   "running3": [
+    12.08,
+    12.31,
+    12.53,
+    12.48,
+    11.71,
+    8.77,
+    5.7,
+    3.8,
+    3.92,
+    4.24,
+    3.98,
+    4.02,
+    4.38,
+    4.39
+   ],
+   "station_median": [
+    9.97,
+    7.53,
+    7.04,
+    8.05,
+    7.6,
+    6.59,
+    5.59,
+    5.03,
+    4.69,
+    4.81,
+    5.38,
+    3.77,
+    3.69,
+    3.1
+   ],
+   "stations": {
+    "BTAC2": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 13,
+     "peak_hour": 0
+    },
+    "CEKC2": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 6,
+     "peak_hour": 0
+    },
+    "ESPC2": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 12,
+     "peak_hour": 0
+    },
+    "BJC": {
+     "missing": false,
+     "coverage": 0.64,
+     "cut": 12,
+     "peak_hour": 1
+    },
+    "BDU": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 7,
+     "peak_hour": 3
+    },
+    "EIK": {
+     "missing": false,
+     "coverage": 0.64,
+     "cut": 11,
+     "peak_hour": 0
+    }
+   },
+   "late_outside_km2": 0.0,
+   "inside_km2": 16.7365125,
+   "alternatives": {
+    "M5 (HRRR box)": {
+     "cut": 6,
+     "earlier_h": 0,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "HRRR box >=6h": {
+     "cut": 6,
+     "earlier_h": 0,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station BTAC2": {
+     "cut": 13,
+     "earlier_h": -7,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station CEKC2": {
+     "cut": 6,
+     "earlier_h": 0,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station ESPC2": {
+     "cut": 12,
+     "earlier_h": -6,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station BJC": {
+     "cut": 12,
+     "earlier_h": -6,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station BDU": {
+     "cut": 7,
+     "earlier_h": -1,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station EIK": {
+     "cut": 11,
+     "earlier_h": -5,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station median": {
+     "cut": 9,
+     "earlier_h": -3,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    }
+   }
+  },
+  "tubbs_2017": {
+   "run": "tubbs_M3_44h_hrrr_g0_road0_E0_H3E3F1_ens8",
+   "hours": 44,
+   "hold_from_run": 17,
+   "m5_cut": 17,
+   "peak_hour": 4,
+   "box_mean_20ft": [
+    6.05,
+    6.66,
+    6.86,
+    7.59,
+    7.55,
+    6.86,
+    6.46,
+    5.57,
+    3.85,
+    3.26,
+    2.71,
+    3.13,
+    3.66,
+    4.07,
+    4.51,
+    3.8,
+    2.77,
+    2.53,
+    2.17,
+    2.31,
+    1.91,
+    1.38,
+    1.25,
+    1.5,
+    1.56,
+    1.48,
+    1.42,
+    1.54,
+    1.6,
+    1.78,
+    1.86,
+    1.83,
+    1.85,
+    1.81,
+    1.64,
+    1.07,
+    0.92,
+    0.99,
+    1.06,
+    1.66,
+    2.58,
+    3.22,
+    3.64,
+    3.35
+   ],
+   "running3": [
+    6.05,
+    6.35,
+    6.52,
+    7.04,
+    7.33,
+    7.33,
+    6.96,
+    6.3,
+    5.3,
+    4.23,
+    3.28,
+    3.03,
+    3.17,
+    3.62,
+    4.08,
+    4.13,
+    3.69,
+    3.03,
+    2.49,
+    2.34,
+    2.13,
+    1.86,
+    1.51,
+    1.38,
+    1.44,
+    1.51,
+    1.49,
+    1.48,
+    1.52,
+    1.64,
+    1.75,
+    1.82,
+    1.85,
+    1.83,
+    1.77,
+    1.51,
+    1.21,
+    0.99,
+    0.99,
+    1.24,
+    1.77,
+    2.49,
+    3.15,
+    3.4
+   ],
+   "station_median": [
+    6.16,
+    5.81,
+    6.71,
+    6.68,
+    5.37,
+    5.02,
+    5.14,
+    3.58,
+    2.68,
+    2.23,
+    2.57,
+    3.41,
+    3.16,
+    3.8,
+    2.93,
+    3.24,
+    2.98,
+    2.91,
+    2.6,
+    2.52,
+    2.16,
+    1.56,
+    1.12,
+    1.12,
+    1.12,
+    1.34,
+    0.89,
+    0.95,
+    0.87,
+    0.56,
+    0.48,
+    0.75,
+    0.45,
+    0.22,
+    0.38,
+    0.89,
+    0.93,
+    1.31,
+    1.47,
+    2.39,
+    3.1,
+    3.42,
+    3.17,
+    3.57
+   ],
+   "stations": {
+    "RSAC1": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 12,
+     "peak_hour": 4
+    },
+    "HWKC1": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 8,
+     "peak_hour": 4
+    },
+    "BGGC1": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 44,
+     "peak_hour": 2
+    },
+    "STS": {
+     "missing": false,
+     "coverage": 0.55,
+     "cut": 11,
+     "peak_hour": 4
+    },
+    "O69": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 44,
+     "peak_hour": 3
+    },
+    "DVO": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 43,
+     "peak_hour": 0
+    }
+   },
+   "late_outside_km2": 1.1077875,
+   "inside_km2": 120.6046125,
+   "alternatives": {
+    "M5 (HRRR box)": {
+     "cut": 17,
+     "earlier_h": 0,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "HRRR box >=6h": {
+     "cut": 17,
+     "earlier_h": 0,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station RSAC1": {
+     "cut": 12,
+     "earlier_h": 5,
+     "outside_km2": 12.7803375,
+     "inside_km2": 4.56345,
+     "outside_share_of_late": 11.536813242611963,
+     "inside_share_of_inside": 0.037838105072473906
+    },
+    "station HWKC1": {
+     "cut": 8,
+     "earlier_h": 9,
+     "outside_km2": 21.271275,
+     "inside_km2": 8.35155,
+     "outside_share_of_late": 19.201584238854473,
+     "inside_share_of_inside": 0.06924735154718896
+    },
+    "station BGGC1": {
+     "cut": 44,
+     "earlier_h": -27,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station STS": {
+     "cut": 11,
+     "earlier_h": 6,
+     "outside_km2": 14.517,
+     "inside_km2": 5.28165,
+     "outside_share_of_late": 13.104498832131615,
+     "inside_share_of_inside": 0.043793101196689305
+    },
+    "station O69": {
+     "cut": 44,
+     "earlier_h": -27,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station DVO": {
+     "cut": 43,
+     "earlier_h": -26,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station median": {
+     "cut": 44,
+     "earlier_h": -27,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    }
+   }
+  },
+  "east_troublesome_2020": {
+   "run": "et_M3_43h_hrrr_g0_road0_E0_H3E3F1_ens8",
+   "hours": 43,
+   "hold_from_run": 27,
+   "m5_cut": 27,
+   "peak_hour": 0,
+   "box_mean_20ft": [
+    8.5,
+    8.0,
+    6.7,
+    5.27,
+    4.21,
+    4.03,
+    4.21,
+    4.14,
+    4.35,
+    4.75,
+    4.95,
+    5.08,
+    5.27,
+    4.95,
+    4.78,
+    5.12,
+    4.85,
+    4.64,
+    5.5,
+    6.22,
+    7.27,
+    7.57,
+    7.5,
+    7.06,
+    6.2,
+    5.26,
+    4.27,
+    2.8,
+    2.06,
+    1.8,
+    1.88,
+    1.98,
+    2.11,
+    2.29,
+    2.34,
+    2.51,
+    2.66,
+    2.67,
+    2.65,
+    2.58,
+    2.55,
+    2.45,
+    2.66
+   ],
+   "running3": [
+    8.5,
+    8.25,
+    7.74,
+    6.66,
+    5.39,
+    4.5,
+    4.15,
+    4.12,
+    4.23,
+    4.41,
+    4.68,
+    4.93,
+    5.1,
+    5.1,
+    5.0,
+    4.95,
+    4.92,
+    4.87,
+    5.0,
+    5.46,
+    6.33,
+    7.02,
+    7.45,
+    7.38,
+    6.92,
+    6.17,
+    5.24,
+    4.11,
+    3.04,
+    2.22,
+    1.91,
+    1.89,
+    1.99,
+    2.13,
+    2.25,
+    2.38,
+    2.5,
+    2.61,
+    2.66,
+    2.63,
+    2.59,
+    2.53,
+    2.55
+   ],
+   "station_median": [
+    7.14,
+    7.81,
+    6.99,
+    4.98,
+    3.94,
+    2.41,
+    2.15,
+    2.24,
+    2.35,
+    1.93,
+    2.91,
+    3.58,
+    4.3,
+    3.5,
+    3.79,
+    2.61,
+    3.58,
+    3.35,
+    5.93,
+    6.23,
+    8.81,
+    7.62,
+    8.37,
+    7.47,
+    6.92,
+    4.2,
+    4.74,
+    4.19,
+    3.58,
+    2.68,
+    2.79,
+    3.35,
+    2.83,
+    2.68,
+    2.66,
+    2.75,
+    1.83,
+    1.45,
+    1.34,
+    1.55,
+    1.79,
+    1.56,
+    2.24
+   ],
+   "stations": {
+    "ESPC2": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 43,
+     "peak_hour": 16
+    },
+    "PCPC2": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 25,
+     "peak_hour": 1
+    },
+    "WICC2": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 43,
+     "peak_hour": 20
+    },
+    "GNB": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 28,
+     "peak_hour": 24
+    },
+    "20V": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 31,
+     "peak_hour": 23
+    },
+    "0CO": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 43,
+     "peak_hour": 15
+    }
+   },
+   "late_outside_km2": 33.89175,
+   "inside_km2": 318.58965,
+   "alternatives": {
+    "M5 (HRRR box)": {
+     "cut": 27,
+     "earlier_h": 0,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "HRRR box >=6h": {
+     "cut": 27,
+     "earlier_h": 0,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station ESPC2": {
+     "cut": 43,
+     "earlier_h": -16,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station PCPC2": {
+     "cut": 25,
+     "earlier_h": 2,
+     "outside_km2": 10.864125,
+     "inside_km2": 16.2525375,
+     "outside_share_of_late": 0.3205536745668193,
+     "inside_share_of_inside": 0.051014015992044935
+    },
+    "station WICC2": {
+     "cut": 43,
+     "earlier_h": -16,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station GNB": {
+     "cut": 28,
+     "earlier_h": -1,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station 20V": {
+     "cut": 31,
+     "earlier_h": -4,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station 0CO": {
+     "cut": 43,
+     "earlier_h": -16,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station median": {
+     "cut": 29,
+     "earlier_h": -2,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    }
+   }
+  },
+  "camp_2018": {
+   "run": "camp_M3_24h_hrrr_g0_road0_E0_F1_ens8",
+   "hours": 24,
+   "hold_from_run": null,
+   "m5_cut": 24,
+   "peak_hour": 4,
+   "box_mean_20ft": [
+    5.4,
+    6.01,
+    6.91,
+    6.84,
+    6.14,
+    5.74,
+    5.75,
+    4.96,
+    5.08,
+    5.05,
+    4.62,
+    4.88,
+    4.89,
+    5.0,
+    4.75,
+    4.64,
+    4.47,
+    4.6,
+    4.42,
+    4.38,
+    4.02,
+    3.77,
+    3.65,
+    3.45
+   ],
+   "running3": [
+    5.4,
+    5.7,
+    6.11,
+    6.59,
+    6.63,
+    6.24,
+    5.88,
+    5.49,
+    5.26,
+    5.03,
+    4.92,
+    4.85,
+    4.8,
+    4.92,
+    4.88,
+    4.8,
+    4.62,
+    4.57,
+    4.5,
+    4.47,
+    4.27,
+    4.06,
+    3.82,
+    3.62
+   ],
+   "station_median": [
+    3.13,
+    2.68,
+    4.25,
+    4.92,
+    5.81,
+    6.93,
+    6.04,
+    6.26,
+    5.14,
+    3.58,
+    5.59,
+    4.47,
+    3.13,
+    2.68,
+    2.68,
+    3.36,
+    2.68,
+    2.24,
+    1.34,
+    1.34,
+    0.67,
+    1.56,
+    1.12,
+    1.34
+   ],
+   "stations": {
+    "JBGC1": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 24,
+     "peak_hour": 23
+    },
+    "CICC1": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 19,
+     "peak_hour": 12
+    },
+    "CSTC1": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 24,
+     "peak_hour": 8
+    },
+    "CIC": {
+     "missing": false,
+     "coverage": 0.96,
+     "cut": 12,
+     "peak_hour": 9
+    },
+    "OVE": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 18,
+     "peak_hour": 7
+    },
+    "BAB": {
+     "missing": false,
+     "coverage": 1.0,
+     "cut": 13,
+     "peak_hour": 7
+    }
+   },
+   "late_outside_km2": 46.915425,
+   "inside_km2": 421.3879875,
+   "alternatives": {
+    "M5 (HRRR box)": {
+     "cut": 24,
+     "earlier_h": 0,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "HRRR box >=6h": {
+     "cut": 24,
+     "earlier_h": 0,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station JBGC1": {
+     "cut": 24,
+     "earlier_h": 0,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station CICC1": {
+     "cut": 19,
+     "earlier_h": 5,
+     "outside_km2": 30.0708,
+     "inside_km2": 57.8480625,
+     "outside_share_of_late": 0.6409576381328742,
+     "inside_share_of_inside": 0.1372798091450103
+    },
+    "station CSTC1": {
+     "cut": 24,
+     "earlier_h": 0,
+     "outside_km2": 0.0,
+     "inside_km2": 0.0
+    },
+    "station CIC": {
+     "cut": 12,
+     "earlier_h": 12,
+     "outside_km2": 78.20032499999999,
+     "inside_km2": 183.6610875,
+     "outside_share_of_late": 1.6668361205296551,
+     "inside_share_of_inside": 0.43584794286524364
+    },
+    "station OVE": {
+     "cut": 18,
+     "earlier_h": 6,
+     "outside_km2": 38.46645,
+     "inside_km2": 71.3327625,
+     "outside_share_of_late": 0.8199105091768859,
+     "inside_share_of_inside": 0.1692804840574626
+    },
+    "station BAB": {
+     "cut": 13,
+     "earlier_h": 11,
+     "outside_km2": 75.0583125,
+     "inside_km2": 161.22555,
+     "outside_share_of_late": 1.5998642770474742,
+     "inside_share_of_inside": 0.38260594697185096
+    },
+    "station median": {
+     "cut": 14,
+     "earlier_h": 10,
+     "outside_km2": 69.1731,
+     "inside_km2": 130.8853125,
+     "outside_share_of_late": 1.474421259106147,
+     "inside_share_of_inside": 0.3106052293434207
+    }
+   }
+  }
+ },
+ "by_alternative": {
+  "HRRR box >=6h": {
+   "target": {
+    "eaton_2025": true,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": 0,
+    "tubbs_2017": 0,
+    "east_troublesome_2020": 0
+   },
+   "controls_ok": true,
+   "lead": false
+  },
+  "station 0CO": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": -16
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station 20V": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": -4
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station 3S8": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station ARFO3": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station BAB": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station BDU": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": -1,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station BGGC1": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": -27,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station BJC": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": -6,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station BTAC2": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": -7,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station BUCO3": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station BUR": {
+   "target": {
+    "eaton_2025": true,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station BVRC1": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station CEKC1": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station CEKC2": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": 0,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station CIC": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station CICC1": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station CSTC1": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station DVO": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": -26,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station EIK": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": -5,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station EMT": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station ESPC2": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": -6,
+    "tubbs_2017": null,
+    "east_troublesome_2020": -16
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station GNB": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": -1
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station HNGC1": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station HWKC1": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": 9,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station JBGC1": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station LAX": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station MBUC1": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station MFR": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station MWS": {
+   "target": {
+    "eaton_2025": true,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station O69": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": -27,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station OVE": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station PCPC2": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": 2
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station RSAC1": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": 5,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station SIY": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station SMO": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station SQFO3": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station SRXC1": {
+   "target": {
+    "eaton_2025": true,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station STS": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": 6,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station TPGC1": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station VNY": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": null
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station WICC2": {
+   "target": {
+    "eaton_2025": false,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": null,
+    "tubbs_2017": null,
+    "east_troublesome_2020": -16
+   },
+   "controls_ok": false,
+   "lead": false
+  },
+  "station median": {
+   "target": {
+    "eaton_2025": true,
+    "almeda_2020": false,
+    "palisades_2025": false
+   },
+   "control_shift_h": {
+    "marshall_2021": -3,
+    "tubbs_2017": -27,
+    "east_troublesome_2020": -2
+   },
+   "controls_ok": false,
+   "lead": false
+  }
+ },
+ "verdict": "no lead -> drop the event-end framing; the late over-burn points at fuel moisture/curing or suppression (no data in this model)"
+}

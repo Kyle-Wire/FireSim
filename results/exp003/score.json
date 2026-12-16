@@ -1,0 +1,465 @@
+{
+ "experiment": "FireSim/EXP-2026-003",
+ "fires": {
+  "marshall_2021": {
+   "run": "marshall_M3_14h_hrrr_g0_road0_E0_H3E3F1_ens8",
+   "n_inside": 2172,
+   "destroyed": 1192,
+   "auc": {
+    "lit_share": 0.7418889535680043,
+    "arrival_h": 0.48083995343103686,
+    "flame_kw_m": null,
+    "n100": 0.5917810916312833,
+    "edge_in_m": 0.5396298452266812,
+    "road_m": 0.4167742432543487,
+    "stream_m": 0.6080810847829065,
+    "canopy30": 0.5238220791672373,
+    "burn90": 0.5316895801944939
+   },
+   "missing": {
+    "flame_kw_m": "flame intensity at arrival is not saved in the M5 runs"
+   },
+   "medians": {
+    "lit_share": 0.375,
+    "arrival_h": 14.0,
+    "n100": 21.0,
+    "edge_in_m": 223.77102068517337,
+    "road_m": 1226.6064551733712,
+    "stream_m": 277.44178187323405,
+    "canopy30": 0.0,
+    "burn90": 0.25
+   }
+  },
+  "east_troublesome_2020": {
+   "run": "et_M3_43h_hrrr_g0_road0_E0_H3E3F1_ens8",
+   "n_inside": 1187,
+   "destroyed": 613,
+   "auc": {
+    "lit_share": 0.5270688508563016,
+    "arrival_h": 0.48253718787479183,
+    "flame_kw_m": null,
+    "n100": 0.45062552932683836,
+    "edge_in_m": 0.6699615190046098,
+    "road_m": null,
+    "stream_m": 0.5031972762048758,
+    "canopy30": 0.4910121013351825,
+    "burn90": 0.5252911652863906
+   },
+   "missing": {
+    "flame_kw_m": "flame intensity at arrival is not saved in the M5 runs",
+    "road_m": "no features in the fire's box"
+   },
+   "medians": {
+    "lit_share": 0.0,
+    "arrival_h": 43.0,
+    "n100": 3.0,
+    "edge_in_m": 1154.758268977251,
+    "stream_m": 343.0408250771104,
+    "canopy30": 0.20555555555555557,
+    "burn90": 1.0
+   }
+  },
+  "tubbs_2017": {
+   "run": "tubbs_M3_44h_hrrr_g0_road0_E0_H3E3F1_ens8",
+   "n_inside": 7097,
+   "destroyed": 5185,
+   "auc": {
+    "lit_share": 0.5129032794954871,
+    "arrival_h": 0.5454847423570567,
+    "flame_kw_m": null,
+    "n100": 0.6253458338544966,
+    "edge_in_m": 0.649812179484593,
+    "road_m": 0.3988289965825139,
+    "stream_m": 0.5334958017777384,
+    "canopy30": 0.4719183111889382,
+    "burn90": 0.41707920941886595
+   },
+   "missing": {
+    "flame_kw_m": "flame intensity at arrival is not saved in the M5 runs"
+   },
+   "medians": {
+    "lit_share": 0.875,
+    "arrival_h": 44.0,
+    "n100": 11.0,
+    "edge_in_m": 490.15673832970333,
+    "road_m": 2430.9641262269743,
+    "stream_m": 1305.4135106419094,
+    "canopy30": 0.03888888888888889,
+    "burn90": 0.4166666666666667
+   }
+  },
+  "camp_2018": {
+   "run": "camp_M3_24h_hrrr_g0_road0_E0_F1_ens8",
+   "n_inside": 20749,
+   "destroyed": 16479,
+   "auc": {
+    "lit_share": 0.49388443854381125,
+    "arrival_h": 0.47290882455891275,
+    "flame_kw_m": null,
+    "n100": 0.7176670741116399,
+    "edge_in_m": 0.6334903282625123,
+    "road_m": 0.6129184784609125,
+    "stream_m": 0.46919667682934196,
+    "canopy30": 0.6208701216920322,
+    "burn90": 0.42165656723275513
+   },
+   "missing": {
+    "flame_kw_m": "flame intensity at arrival is not saved in the M5 runs"
+   },
+   "medians": {
+    "lit_share": 0.75,
+    "arrival_h": 15.780714162190755,
+    "n100": 13.0,
+    "edge_in_m": 3928.9772906414614,
+    "road_m": 16370.297425511255,
+    "stream_m": 493.873238910655,
+    "canopy30": 0.2833333333333333,
+    "burn90": 0.7708333333333334
+   }
+  },
+  "almeda_2020": {
+   "run": "almeda_2020_M5_72h_ens",
+   "n_inside": 2723,
+   "destroyed": 2399,
+   "auc": {
+    "lit_share": 0.4689447506419856,
+    "arrival_h": 0.6063431779702448,
+    "flame_kw_m": null,
+    "n100": 0.6961246712879338,
+    "edge_in_m": 0.5384355106808907,
+    "road_m": 0.5657115361853448,
+    "stream_m": 0.5190807383734992,
+    "canopy30": 0.47026538835625953,
+    "burn90": 0.31684240861675905
+   },
+   "missing": {
+    "flame_kw_m": "flame intensity at arrival is not saved in the M5 runs"
+   },
+   "medians": {
+    "lit_share": 0.25,
+    "arrival_h": 72.0,
+    "n100": 35.0,
+    "edge_in_m": 145.90440410334742,
+    "road_m": 426.6306414090685,
+    "stream_m": 180.65159632417152,
+    "canopy30": 0.0,
+    "burn90": 0.08333333333333333
+   }
+  },
+  "eaton_2025": {
+   "run": "eaton_2025_M5_72h_ens",
+   "n_inside": 13148,
+   "destroyed": 9382,
+   "auc": {
+    "lit_share": 0.47480777815124453,
+    "arrival_h": 0.5104436518873838,
+    "flame_kw_m": null,
+    "n100": 0.5468445270901569,
+    "edge_in_m": 0.6579662154612288,
+    "road_m": 0.4900972223621622,
+    "stream_m": 0.595632216491665,
+    "canopy30": 0.5466526222290048,
+    "burn90": 0.4872634097926301
+   },
+   "missing": {
+    "flame_kw_m": "flame intensity at arrival is not saved in the M5 runs"
+   },
+   "medians": {
+    "lit_share": 1.0,
+    "arrival_h": 72.0,
+    "n100": 37.0,
+    "edge_in_m": 390.7708044013254,
+    "road_m": 2936.0309604956747,
+    "stream_m": 1950.6206685060083,
+    "canopy30": 0.0,
+    "burn90": 0.14583333333333334
+   }
+  },
+  "palisades_2025": {
+   "run": "palisades_2025_M5_72h_ens",
+   "n_inside": 10484,
+   "destroyed": 6749,
+   "auc": {
+    "lit_share": 0.4744200886124634,
+    "arrival_h": 0.5431637351004254,
+    "flame_kw_m": null,
+    "n100": 0.5779913053706405,
+    "edge_in_m": 0.3465845403642525,
+    "road_m": 0.31684884448149686,
+    "stream_m": 0.701117702399463,
+    "canopy30": 0.47531956244001045,
+    "burn90": 0.3602008369329543
+   },
+   "missing": {
+    "flame_kw_m": "flame intensity at arrival is not saved in the M5 runs"
+   },
+   "medians": {
+    "lit_share": 0.5,
+    "arrival_h": 72.0,
+    "n100": 20.0,
+    "edge_in_m": 546.7321639333454,
+    "road_m": 6195.69066646345,
+    "stream_m": 7808.183875562623,
+    "canopy30": 0.0,
+    "burn90": 0.0625
+   }
+  }
+ },
+ "missing_runs": [],
+ "summary": {
+  "lit_share": {
+   "fires": 7,
+   "pooled_auc": 0.5277025914098997,
+   "oriented_auc": 0.5277025914098997,
+   "sign": "+",
+   "same_sign": 3,
+   "lofo_auc": {
+    "marshall_2021": 0.25811104643199567,
+    "east_troublesome_2020": 0.5270688508563016,
+    "tubbs_2017": 0.5129032794954871,
+    "camp_2018": 0.49388443854381125,
+    "almeda_2020": 0.4689447506419856,
+    "eaton_2025": 0.47480777815124453,
+    "palisades_2025": 0.4744200886124634
+   },
+   "lofo_ge_060": 0
+  },
+  "arrival_h": {
+   "fires": 7,
+   "pooled_auc": 0.5202458961685503,
+   "oriented_auc": 0.5202458961685503,
+   "sign": "+",
+   "same_sign": 4,
+   "lofo_auc": {
+    "marshall_2021": 0.48083995343103686,
+    "east_troublesome_2020": 0.48253718787479183,
+    "tubbs_2017": 0.5454847423570567,
+    "camp_2018": 0.47290882455891275,
+    "almeda_2020": 0.6063431779702448,
+    "eaton_2025": 0.5104436518873838,
+    "palisades_2025": 0.5431637351004254
+   },
+   "lofo_ge_060": 1
+  },
+  "flame_kw_m": {
+   "fires": 0
+  },
+  "n100": {
+   "fires": 7,
+   "pooled_auc": 0.6009114332389985,
+   "oriented_auc": 0.6009114332389985,
+   "sign": "+",
+   "same_sign": 6,
+   "lofo_auc": {
+    "marshall_2021": 0.5917810916312833,
+    "east_troublesome_2020": 0.45062552932683836,
+    "tubbs_2017": 0.6253458338544966,
+    "camp_2018": 0.7176670741116399,
+    "almeda_2020": 0.6961246712879338,
+    "eaton_2025": 0.5468445270901569,
+    "palisades_2025": 0.5779913053706405
+   },
+   "lofo_ge_060": 3,
+   "pass": {
+    "pooled": false,
+    "sign": true,
+    "gate": true,
+    "lofo": false
+   }
+  },
+  "edge_in_m": {
+   "fires": 7,
+   "pooled_auc": 0.576554305497824,
+   "oriented_auc": 0.576554305497824,
+   "sign": "+",
+   "same_sign": 6,
+   "lofo_auc": {
+    "marshall_2021": 0.5396298452266812,
+    "east_troublesome_2020": 0.6699615190046098,
+    "tubbs_2017": 0.649812179484593,
+    "camp_2018": 0.6334903282625123,
+    "almeda_2020": 0.5384355106808907,
+    "eaton_2025": 0.6579662154612288,
+    "palisades_2025": 0.3465845403642525
+   },
+   "lofo_ge_060": 4,
+   "pass": {
+    "pooled": false,
+    "sign": true,
+    "gate": true,
+    "lofo": false
+   }
+  },
+  "road_m": {
+   "fires": 6,
+   "pooled_auc": 0.4668632202211298,
+   "oriented_auc": 0.5331367797788702,
+   "sign": "-",
+   "same_sign": 4,
+   "lofo_auc": {
+    "marshall_2021": 0.5832257567456514,
+    "tubbs_2017": 0.6011710034174861,
+    "camp_2018": 0.3870815215390875,
+    "almeda_2020": 0.43428846381465525,
+    "eaton_2025": 0.5099027776378378,
+    "palisades_2025": 0.6831511555185031
+   },
+   "lofo_ge_060": 2,
+   "pass": {
+    "pooled": false,
+    "sign": false,
+    "gate": false,
+    "lofo": false
+   }
+  },
+  "stream_m": {
+   "fires": 7,
+   "pooled_auc": 0.56140021383707,
+   "oriented_auc": 0.56140021383707,
+   "sign": "+",
+   "same_sign": 6,
+   "lofo_auc": {
+    "marshall_2021": 0.6080810847829065,
+    "east_troublesome_2020": 0.5031972762048758,
+    "tubbs_2017": 0.5334958017777384,
+    "camp_2018": 0.46919667682934196,
+    "almeda_2020": 0.5190807383734992,
+    "eaton_2025": 0.595632216491665,
+    "palisades_2025": 0.701117702399463
+   },
+   "lofo_ge_060": 2,
+   "pass": {
+    "pooled": false,
+    "sign": true,
+    "gate": true,
+    "lofo": false
+   }
+  },
+  "canopy30": {
+   "fires": 7,
+   "pooled_auc": 0.5142657409155236,
+   "oriented_auc": 0.5142657409155236,
+   "sign": "+",
+   "same_sign": 3,
+   "lofo_auc": {
+    "marshall_2021": 0.5238220791672373,
+    "east_troublesome_2020": 0.4910121013351825,
+    "tubbs_2017": 0.4719183111889382,
+    "camp_2018": 0.37912987830796785,
+    "almeda_2020": 0.47026538835625953,
+    "eaton_2025": 0.5466526222290048,
+    "palisades_2025": 0.47531956244001045
+   },
+   "lofo_ge_060": 0,
+   "pass": {
+    "pooled": false,
+    "sign": false,
+    "gate": false,
+    "lofo": false
+   }
+  },
+  "burn90": {
+   "fires": 7,
+   "pooled_auc": 0.4371461682106927,
+   "oriented_auc": 0.5628538317893073,
+   "sign": "-",
+   "same_sign": 5,
+   "lofo_auc": {
+    "marshall_2021": 0.46831041980550614,
+    "east_troublesome_2020": 0.47470883471360936,
+    "tubbs_2017": 0.582920790581134,
+    "camp_2018": 0.5783434327672449,
+    "almeda_2020": 0.683157591383241,
+    "eaton_2025": 0.51273659020737,
+    "palisades_2025": 0.6397991630670457
+   },
+   "lofo_ge_060": 2,
+   "pass": {
+    "pooled": false,
+    "sign": true,
+    "gate": true,
+    "lofo": false
+   }
+  }
+ },
+ "residual_table": {
+  "path": "residuals_inside.csv",
+  "check": "ok",
+  "gate_inputs": [
+   "arrival_h",
+   "n100",
+   "edge_in_m",
+   "stream_m",
+   "canopy30",
+   "burn90"
+  ],
+  "left_out_of_gate": {
+   "road_m": "missing on some fires"
+  }
+ },
+ "gate": {
+  "n": 57560,
+  "groups": 1828,
+  "tiled": false,
+  "typical": 0.46592500000000003,
+  "bar": 0.04659250000000001,
+  "inputs": {
+   "arrival_h": {
+    "rho": -0.3523406581803783,
+    "fam_p": 0.002,
+    "uses_obs": false,
+    "gain": -0.028865786858663922,
+    "lo": -0.04489727360837332,
+    "hi": -0.005397904668873767,
+    "status": "real but small: fixing it buys less than the bar"
+   },
+   "n100": {
+    "rho": -0.3304095694144236,
+    "fam_p": 0.002,
+    "uses_obs": false,
+    "gain": -0.008833733214997808,
+    "lo": -0.0203789522059451,
+    "hi": 0.003732219038545279,
+    "status": "real but small: fixing it buys less than the bar"
+   },
+   "edge_in_m": {
+    "rho": -0.20379325358336914,
+    "fam_p": 0.002,
+    "uses_obs": false,
+    "gain": -0.016500091170718822,
+    "lo": -0.020632693200117402,
+    "hi": 0.013237760509934204,
+    "status": "real but small: fixing it buys less than the bar"
+   },
+   "stream_m": {
+    "rho": -0.014849741132612232,
+    "fam_p": 0.01,
+    "uses_obs": false,
+    "gain": -0.0061848299702189635,
+    "lo": -0.01931103477047979,
+    "hi": 0.0041272161239830395,
+    "status": "real but small: fixing it buys less than the bar"
+   },
+   "canopy30": {
+    "rho": -0.00805735018419235,
+    "fam_p": 0.464,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "burn90": {
+    "rho": 0.20057787878297229,
+    "fam_p": 0.002,
+    "uses_obs": false,
+    "gain": -0.026167483790442536,
+    "lo": -0.03626315910648017,
+    "hi": 0.006039279154905698,
+    "status": "real but small: fixing it buys less than the bar"
+   }
+  },
+  "leads": [],
+  "planted_power": 1.0,
+  "note": null
+ },
+ "leads": [],
+ "verdict": "no lead -> H4 dropped as the next lever; house rule waits for better inputs (town fuel map)"
+}

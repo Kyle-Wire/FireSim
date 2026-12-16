@@ -1,0 +1,393 @@
+{
+ "fire": "marshall_2021",
+ "amendment": {
+  "rule": "green-tree rule on developed land only; amendment 2: NLCD 21 counts as developed only within 100 m of a FEMA building (12 Dec 2026, before any scoring)",
+  "developed_km2": {
+   "amendment_1": 181.26,
+   "amended": 174.8
+  },
+  "fuel_code_changed_by_amendment_2_km2": 0.09,
+  "trees_over_lawn_km2": {
+   "as_written": 13.13,
+   "amendment_1": 10.11,
+   "amendment_2": 9.94,
+   "amended": 10.09
+  },
+  "green_trees_km2": {
+   "as_written": 2.72,
+   "amendment_1": 1.01,
+   "amendment_2": 0.97,
+   "amended": 1.01
+  },
+  "green_trees_over_100m_from_a_building_km2": {
+   "as_written": 1.79,
+   "amendment_1": 0.08,
+   "amendment_2": 0.04,
+   "amended": 0.04
+  },
+  "all_green_km2": {
+   "as_written": 10.28,
+   "amendment_1": 8.57,
+   "amendment_2": 8.54,
+   "amended": 15.86
+  },
+  "forest_km2": {
+   "amendment_1": 3.02,
+   "amended": 3.45
+  },
+  "forest_with_landfire_timber_km2": 2.31,
+  "forest_where_landfire_has_no_timber_km2": 1.14,
+  "trees_over_shrubs_not_developed_km2": 6.08,
+  "fuel_code_changed_km2": 22.12
+ },
+ "amendment_3": {
+  "R1 alone": {
+   "class_changed_km2": 0.92,
+   "fuel_code_changed_km2": 0.92,
+   "green_changed_km2": 0.37,
+   "any_change_km2": 0.92,
+   "any_change_share": 0.0031,
+   "class_moves_km2": {
+    "Woody, unknown height (away from creeks) -> Trees over shrubs": 0.44,
+    "Green lawn / turf -> Forest away from buildings (LANDFIRE timber)": 0.14,
+    "Dry short grass / vacant -> Trees over lawn / litter": 0.09,
+    "Dry short grass / vacant -> Forest away from buildings (LANDFIRE timber)": 0.07,
+    "Creekside shrub thicket -> Trees over shrubs": 0.07,
+    "Tall dry grass -> Forest away from buildings (LANDFIRE timber)": 0.05,
+    "Green lawn / turf -> Trees over lawn / litter": 0.04,
+    "Tall dry grass -> Trees over lawn / litter": 0.02,
+    "Pasture / hay -> Forest away from buildings (LANDFIRE timber)": 0.0,
+    "Pasture / hay -> Trees over lawn / litter": 0.0
+   }
+  },
+  "R2 alone": {
+   "class_changed_km2": 0.01,
+   "fuel_code_changed_km2": 0.01,
+   "green_changed_km2": 0.0,
+   "any_change_km2": 0.01,
+   "any_change_share": 0.0,
+   "class_moves_km2": {
+    "Grass under orchard / vineyard (CDL) -> Dry short grass / vacant": 0.01
+   }
+  },
+  "R3 alone": {
+   "class_changed_km2": 5.38,
+   "fuel_code_changed_km2": 4.07,
+   "green_changed_km2": 7.77,
+   "any_change_km2": 7.77,
+   "any_change_share": 0.0258,
+   "class_moves_km2": {
+    "Dry short grass / vacant -> Green lawn / turf": 5.2,
+    "Tall dry grass -> Green lawn / turf": 0.17
+   }
+  },
+  "R1-R3": {
+   "class_changed_km2": 6.26,
+   "fuel_code_changed_km2": 4.95,
+   "green_changed_km2": 8.07,
+   "any_change_km2": 8.63,
+   "any_change_share": 0.0287,
+   "class_moves_km2": {
+    "Dry short grass / vacant -> Green lawn / turf": 5.16,
+    "Woody, unknown height (away from creeks) -> Trees over shrubs": 0.44,
+    "Tall dry grass -> Green lawn / turf": 0.17,
+    "Green lawn / turf -> Forest away from buildings (LANDFIRE timber)": 0.14,
+    "Dry short grass / vacant -> Trees over lawn / litter": 0.09,
+    "Dry short grass / vacant -> Forest away from buildings (LANDFIRE timber)": 0.07,
+    "Creekside shrub thicket -> Trees over shrubs": 0.07,
+    "Tall dry grass -> Forest away from buildings (LANDFIRE timber)": 0.05,
+    "Green lawn / turf -> Trees over lawn / litter": 0.04,
+    "Tall dry grass -> Trees over lawn / litter": 0.02,
+    "Grass under orchard / vineyard (CDL) -> Dry short grass / vacant": 0.01,
+    "Pasture / hay -> Forest away from buildings (LANDFIRE timber)": 0.0
+   }
+  },
+  "WOODY fuel alone": {
+   "class_changed_km2": 0.0,
+   "fuel_code_changed_km2": 15.91,
+   "green_changed_km2": 0.0,
+   "any_change_km2": 15.91,
+   "any_change_share": 0.0529,
+   "class_moves_km2": {}
+  },
+  "R1-R3 and WOODY": {
+   "class_changed_km2": 6.26,
+   "fuel_code_changed_km2": 20.43,
+   "green_changed_km2": 8.07,
+   "any_change_km2": 22.49,
+   "any_change_share": 0.0748,
+   "class_moves_km2": {
+    "Dry short grass / vacant -> Green lawn / turf": 5.16,
+    "Woody, unknown height (away from creeks) -> Trees over shrubs": 0.44,
+    "Tall dry grass -> Green lawn / turf": 0.17,
+    "Green lawn / turf -> Forest away from buildings (LANDFIRE timber)": 0.14,
+    "Dry short grass / vacant -> Trees over lawn / litter": 0.09,
+    "Dry short grass / vacant -> Forest away from buildings (LANDFIRE timber)": 0.07,
+    "Creekside shrub thicket -> Trees over shrubs": 0.07,
+    "Tall dry grass -> Forest away from buildings (LANDFIRE timber)": 0.05,
+    "Green lawn / turf -> Trees over lawn / litter": 0.04,
+    "Tall dry grass -> Trees over lawn / litter": 0.02,
+    "Grass under orchard / vineyard (CDL) -> Dry short grass / vacant": 0.01,
+    "Pasture / hay -> Forest away from buildings (LANDFIRE timber)": 0.0
+   }
+  }
+ },
+ "amendment_5": {
+  "rule": "H1 and H2 undone, orchard counted as grass; built-up cells flagged 'hard share uncertain' (12 Dec 2026)",
+  "hard_share_uncertain_km2": 142.88,
+  "of_which_mapped_as_plants_km2": 82.81,
+  "of_which_roof_km2": 16.48,
+  "of_which_pavement_km2": 43.6
+ },
+ "map_area_km2": 300.8,
+ "grid": {
+  "crs": "EPSG:5070",
+  "x0": -786345.0000000009,
+  "y1": 1928865.0000000037,
+  "rows10": 1818,
+  "cols10": 2004,
+  "row0_in_fire_grid": 0,
+  "col0_in_fire_grid": 0
+ },
+ "classes_whole_area": {
+  "Roof": {
+   "km2": 16.8,
+   "share": 0.0558
+  },
+  "Pavement": {
+   "km2": 43.91,
+   "share": 0.146
+  },
+  "Water": {
+   "km2": 5.24,
+   "share": 0.0174
+  },
+  "Green lawn / turf": {
+   "km2": 10.59,
+   "share": 0.0352
+  },
+  "Dry short grass / vacant": {
+   "km2": 82.53,
+   "share": 0.2744
+  },
+  "Tall dry grass": {
+   "km2": 9.69,
+   "share": 0.0322
+  },
+  "Woody, unknown height (away from creeks)": {
+   "km2": 15.47,
+   "share": 0.0514
+  },
+  "Creekside shrub thicket": {
+   "km2": 1.29,
+   "share": 0.0043
+  },
+  "Trees over shrubs": {
+   "km2": 20.41,
+   "share": 0.0678
+  },
+  "Trees over lawn / litter": {
+   "km2": 10.09,
+   "share": 0.0335
+  },
+  "Grass under orchard / vineyard (CDL)": {
+   "km2": 0.0,
+   "share": 0.0
+  },
+  "Pasture / hay": {
+   "km2": 81.07,
+   "share": 0.2695
+  },
+  "Yard rule (unknown, town)": {
+   "km2": 0.02,
+   "share": 0.0001
+  },
+  "LANDFIRE code kept (unknown)": {
+   "km2": 0.27,
+   "share": 0.0009
+  },
+  "Forest away from buildings (LANDFIRE timber)": {
+   "km2": 3.45,
+   "share": 0.0115
+  }
+ },
+ "classes_in_100m_town_edge_band": {
+  "Roof": {
+   "km2": 0.47,
+   "share": 0.0057
+  },
+  "Pavement": {
+   "km2": 0.82,
+   "share": 0.0098
+  },
+  "Water": {
+   "km2": 2.07,
+   "share": 0.0248
+  },
+  "Green lawn / turf": {
+   "km2": 4.22,
+   "share": 0.0504
+  },
+  "Dry short grass / vacant": {
+   "km2": 29.2,
+   "share": 0.3493
+  },
+  "Tall dry grass": {
+   "km2": 3.43,
+   "share": 0.0411
+  },
+  "Woody, unknown height (away from creeks)": {
+   "km2": 3.06,
+   "share": 0.0366
+  },
+  "Creekside shrub thicket": {
+   "km2": 0.5,
+   "share": 0.006
+  },
+  "Trees over shrubs": {
+   "km2": 3.8,
+   "share": 0.0454
+  },
+  "Trees over lawn / litter": {
+   "km2": 1.99,
+   "share": 0.0237
+  },
+  "Grass under orchard / vineyard (CDL)": {
+   "km2": 0.0,
+   "share": 0.0
+  },
+  "Pasture / hay": {
+   "km2": 32.81,
+   "share": 0.3924
+  },
+  "Yard rule (unknown, town)": {
+   "km2": 0.0,
+   "share": 0.0
+  },
+  "LANDFIRE code kept (unknown)": {
+   "km2": 0.11,
+   "share": 0.0013
+  },
+  "Forest away from buildings (LANDFIRE timber)": {
+   "km2": 1.11,
+   "share": 0.0133
+  }
+ },
+ "flags_share": {
+  "mixed": 0.0965,
+  "green": 0.0527,
+  "no_lidar": 0.0317,
+  "lidar_stale": 0.0163,
+  "hard_share_uncertain": 0.475
+ },
+ "green_share_by_ndvi_cut": {
+  "0.35": 0.055296764900740404,
+  "0.4": 0.0534361980478176,
+  "0.45": 0.05059033190026138
+ },
+ "fbfm40_30m_km2": {
+  "91": {
+   "landfire": 114.29,
+   "ours": 63.44
+  },
+  "93": {
+   "landfire": 16.95,
+   "ours": 0.0
+  },
+  "98": {
+   "landfire": 5.94,
+   "ours": 5.39
+  },
+  "99": {
+   "landfire": 1.36,
+   "ours": 0.0
+  },
+  "101": {
+   "landfire": 16.25,
+   "ours": 60.59
+  },
+  "102": {
+   "landfire": 98.39,
+   "ours": 111.49
+  },
+  "103": {
+   "landfire": 0.0,
+   "ours": 0.0
+  },
+  "104": {
+   "landfire": 0.01,
+   "ours": 9.58
+  },
+  "121": {
+   "landfire": 7.57,
+   "ours": 0.0
+  },
+  "122": {
+   "landfire": 10.74,
+   "ours": 0.0
+  },
+  "147": {
+   "landfire": 3.48,
+   "ours": 1.24
+  },
+  "161": {
+   "landfire": 8.02,
+   "ours": 6.41
+  },
+  "165": {
+   "landfire": 4.11,
+   "ours": 41.51
+  },
+  "181": {
+   "landfire": 0.0,
+   "ours": 0.0
+  },
+  "182": {
+   "landfire": 4.08,
+   "ours": 0.06
+  },
+  "183": {
+   "landfire": 4.51,
+   "ours": 0.11
+  },
+  "185": {
+   "landfire": 1.04,
+   "ours": 0.01
+  },
+  "186": {
+   "landfire": 1.19,
+   "ours": 0.02
+  },
+  "188": {
+   "landfire": 2.87,
+   "ours": 0.96
+  },
+  "189": {
+   "landfire": 0.0,
+   "ours": 0.0
+  }
+ },
+ "burnable_share": {
+  "landfire": 0.5395,
+  "ours_10m": 0.7802,
+  "ours_30m": 0.7712,
+  "town_edge_100m": {
+   "landfire": 0.8202,
+   "ours_10m": 0.9589,
+   "ours_30m": 0.9716
+  }
+ },
+ "thicket_green_wet_share": 0.0003,
+ "lidar_points": 4110108311,
+ "footprints": {
+  "used": 68329,
+  "dropped_not_in_2020": 1729
+ },
+ "roof_km2": {
+  "all": 18.44,
+  "seen_by_2009_lidar": 9.32
+ },
+ "naip_bare_cut": 0.0219,
+ "naip_paved_median": -0.0899,
+ "naip_grass_median": 0.1337
+}

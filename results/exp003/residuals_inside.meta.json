@@ -1,0 +1,51 @@
+{
+ "schema": "physlib-residual-table/1",
+ "engine": "FireSim",
+ "commit": "unknown",
+ "run": "M5 saved runs (a52_score.m5_run), population B inside the final perimeter",
+ "bucket": "DEV",
+ "y": "resid",
+ "y_def": "model minus observed: S1 p (0.7121 x lit share, clipped 0.005-0.995) minus destroyed (0/1)",
+ "unit": "probability",
+ "obs": "destroyed",
+ "pred": "p_s1",
+ "groups": "group",
+ "inputs": {
+  "arrival_h": {
+   "unit": "h",
+   "meaning": "M5 runs",
+   "uses_obs": false,
+   "cap": null
+  },
+  "n100": {
+   "unit": "buildings",
+   "meaning": "M5 buildings.npz",
+   "uses_obs": false,
+   "cap": null
+  },
+  "edge_in_m": {
+   "unit": "m",
+   "meaning": "final.geojson (observed outline; a forecast would need the model's own)",
+   "uses_obs": false,
+   "cap": null
+  },
+  "stream_m": {
+   "unit": "m",
+   "meaning": "NHD flowlines (named)",
+   "uses_obs": false,
+   "cap": null
+  },
+  "canopy30": {
+   "unit": "%",
+   "meaning": "LANDFIRE CC",
+   "uses_obs": false,
+   "cap": null
+  },
+  "burn90": {
+   "unit": "share",
+   "meaning": "LANDFIRE FBFM40",
+   "uses_obs": false,
+   "cap": null
+  }
+ }
+}
