@@ -1,9 +1,9 @@
 # FireSim — Model Development Status
 
-Last Updated: 16 Dec 2026 (Pinelands cycle: EXP-2026-011 to 013 done, 014 proposed)
+Last Updated: 16 Dec 2026 (Pinelands cycle closed: EXP-2026-011 to 016 done, 017 proposed)
 Current Champion Commit: M5 on `claude/project-thread-duioh2` (tip 10c464f; FireSim 0.1.0)
 Current Model Version: 0.1.0
-Active Experiment: none running. EXP-2026-014 (M5 row on Jones Road) proposed; needs THE-COW for LANDFIRE fuels
+Active Experiment: none running. EXP-2026-017 (Cruz crown rate C1 on Jones Road, T3) proposed; needs the coordinator
 Current Development Priority: (EXP-002/003: ranking inside the burned area, and no house-rule lead on open layers) Kyle's levers #1-3 (town fuel map, ember tuning, valley wind), then the A42 exam only when a candidate is ready
 
 Rules: `MODEL_SPECIFIC_RULES.md`, `README.md`, `docs/FAST-LOOP.md`, climate-home-inspection `docs/standards/MODEL-DEV-STANDARD.md`.
@@ -25,7 +25,7 @@ level. Research engine: the report's wildfire section does not use a FireSim sco
 | Synthetic landscapes | Numerically Verified | Medium | area median 2.1 % from the 5 m reference |
 | Ember and house ignition, closed cases | Numerically Verified | Medium | all pass; real houses below |
 | Town (burnable WUI) fuel front | Physically Benchmarked (one comparison) | Low-medium | 93 min/km vs 37-111 published; fire survives 8 of 8 |
-| Real fire perimeters | Limited | Low | blind fires: median overlap 0.20 vs 0.51 needed |
+| Real fire perimeters | Limited | Low | blind fires: median overlap 0.20 vs 0.51 needed; Jones Road (Pinelands) 0.12 at 15.5 h, area 0.12x (EXP-014) |
 | Which houses burn | Limited | Low | blind: no better than chance where the model reached them; Camp AUC 0.675 |
 | Valley wind downscaling (masscons) | Experimental | Low | WD-S1 7 of 8 (turning misses 0.4 deg); does not speed up valley floors |
 
@@ -33,6 +33,7 @@ level. Research engine: the report's wildfire section does not use a FireSim sco
 
 - **FR-E1 Fire reach and size**: the model starts small and ends big; Eaton over-burns ~2x in every ember setting (not embers).
 - **FR-E2 House ranking**: Almeda's house ranking runs backwards; town ground missed on 6 of 7 fires (compressor A14).
+- **FR-E4 Pinelands under-spread**: on Jones Road M5 burns 0.12 of the area by 07:47Z and 0.37 by 40 h; the crown rate (R91) is 4-7 m/min against about 27 m/min observed, no cell goes active (EXP-014 to 016).
 - **FR-E3 Wind**: HRRR runs 10-15 deg clockwise of stations at Almeda and gusts are under-read; not a frame bug (checked 11 Dec).
 
 ## Cycle 1 under the standard (11-16 Dec 2026), closed
@@ -65,6 +66,16 @@ Region coastal-nj (Jones Road, Ocean County), burlington-nj, camden-nj (P03). Ta
   - At night HRRR runs 10-25 RH points drier than Miller Air Park.
   - The run was moderate wind (4-7 m/s) in a drought: a fuel fire, not a wind-event fire.
   - Valley wind (WS-1) does not apply to the flat Pinelands.
+- **M5 regional baseline (EXP-014, run FIRE-NJC-20261216-0001, THE-COW, 200 s).** LANDFIRE LF 2024 fuels, HRRR, 4 ASOS stations, 54,736 building centroids.
+  - **FAIL.** At 07:47Z 23 Apr: area ratio 0.12, Jaccard 0.12 (line 0.6-1.6 and 0.45). Final scar: ratio 0.37, Jaccard 0.28. Seeds agree within 3 %.
+  - Direction is right (77 vs 61 deg) but the fire stops 0.8 km out instead of 4.3 km. It diverges from the reported acres by hour 3-6.
+  - The early VIIRS outline (18:36Z) is inflated by the 375 m pixel buffer; only the 07:47Z outline and the final scar are scored.
+- **Why (EXP-015, 016; no new run).**
+  - Burned ground is shrub, not timber: SH8 66 %, GR5 11 %, SH9 9 %; canopy on 70 % (CBD 0.09, CBH 1.5 m).
+  - Moisture is not the lever: HRRR humidity moves the head-fire bound by 1.00x. Swapping the fuel code moves it 1.10x.
+  - Active crown fire 0 % in every hour. M5's crown rate (Rothermel 1991) is 4-7 m/min at the observed wind; the crowning index at CBD 0.09 is 14 m/s against 2-4 m/s.
+  - So the rate is the block, not the threshold. The Cruz 2005 rate is in M5 as C1 (A25, not kept: East Troublesome overran outside its fitted range).
+- **Next.** EXP-017: compressor read of crown and surface terms, then C1 on Jones Road (T3, coordinator). A lead goes to Berkeley 2014 and Wharton 2022 before any keep rule.
 - **Limits.** There is no house-loss test in the region: Jones Road destroyed one commercial building, and Warren Grove 2007 destroyed 5 homes. The Pinelands case scores spread, reach and arrival time, not which houses burn.
 - **Reachable from the cloud.** VIIRS, GOES-19, HRRR, Global Hourly stations, Sentinel-2, 3DEP lidar (`NJ_South_Jersey_FEMA_2018`), Overture.
 - **THE-COW only.** LANDFIRE, WFIGS, MTBS and NJ state GIS (the NJ licence is unchecked: quarantine).
@@ -108,9 +119,9 @@ None recorded.
 
 ## 10. Next Priorities
 
-1. EXP-2026-014: M5 baseline row on Jones Road (THE-COW: LANDFIRE fuels, run id via tools/os, under 1 CPU h; coordinator approval, T3).
+1. EXP-2026-017: compressor read on the Jones Road residual, then the Cruz crown rate (C1) on Jones Road (T3, ~4 CPU min; needs the coordinator).
 2. EXP-011 A1: grow the Pinelands pool (300-1,000 acre fires from lists) before any regional TEST look.
-3. Pinelands fuel check before physics: LANDFIRE fuel vs 2018 lidar canopy/shrub and prescribed-burn history (frozen WUI rules ab81c29 and the blind-label method for the towns at the fire edge: Waretown, Barnegat).
+3. Inputs still unchecked (lower after EXP-015): live fuel moisture (L2 assumed), and the Pinelands fuel check: LANDFIRE fuel vs 2018 lidar canopy/shrub and prescribed-burn history (frozen WUI rules ab81c29 and the blind-label method for the towns at the fire edge: Waretown, Barnegat).
 4. Western levers stay open as vd-western-fires: WS-1 (valley wind) unrun; A42 exam only after a candidate clears the fast loop and an independent verifier.
 
 ## 11. Agent Instructions

@@ -1,0 +1,11 @@
+# Confidence (0-100) per result, with the evidence
+
+## 16 Dec 2026
+- EXP-014 FAIL (M5 under-spreads Jones Road about 8x at 15.5 h): **85**. Three seeds within 3 %; the 07:47Z outline agrees with NJFFS
+  acres interpolated to that time (41 vs about 40 km2). Not higher: one fire, one ignition point, live moisture assumed (L2).
+- Direction right, reach wrong: **75**. Centroid bearing 77 vs 61 deg; a single fire.
+- EXP-015 moisture is not the lever: **70**. HRRR vs station moisture moves the head-rate bound 1.00x; but the bound is a weak measure.
+- EXP-015 burned ground is LANDFIRE SH8 shrub under thin canopy: **90** for what LANDFIRE says; **40** that LANDFIRE is right on the ground
+  (no lidar or field check yet).
+- EXP-016 M5's R91 crown rate is far too slow at Pinelands winds (4-7 vs about 27 m/min): **80**. The observed pace rests on the reported
+  Route 9 crossing time (about 22:45Z) and the outline's far edge; the model numbers are M5's own functions.

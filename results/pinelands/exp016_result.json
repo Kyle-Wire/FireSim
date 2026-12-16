@@ -1,0 +1,804 @@
+{
+ "experiment": "FireSim/EXP-2026-016",
+ "observed_mean_head_pace_m_min": 27.3,
+ "r_active_crit_at_cbd": {
+  "0.05": 60.0,
+  "0.09": 33.3,
+  "0.15": 20.0,
+  "0.2": 15.0
+ },
+ "station_wind20_m_s": 3.88,
+ "hours_0_6_r_active_p90wind": [
+  6.31,
+  6.66,
+  6.08,
+  6.97,
+  6.81,
+  5.86,
+  4.18
+ ],
+ "block": "rate",
+ "rows": [
+  {
+   "hour": 0,
+   "moisture": "M5 stations",
+   "wind": "M5 median",
+   "wind20_m_s": 3.6,
+   "r_active": 5.49,
+   "crowning_index_m_s": {
+    "0.05": 21.42,
+    "0.09": 14.08,
+    "0.15": 9.73,
+    "0.2": 7.87
+   }
+  },
+  {
+   "hour": 0,
+   "moisture": "M5 stations",
+   "wind": "station mean",
+   "wind20_m_s": 3.88,
+   "r_active": 6.01,
+   "crowning_index_m_s": {
+    "0.05": 21.42,
+    "0.09": 14.08,
+    "0.15": 9.73,
+    "0.2": 7.87
+   }
+  },
+  {
+   "hour": 0,
+   "moisture": "HRRR",
+   "wind": "M5 median",
+   "wind20_m_s": 3.6,
+   "r_active": 4.77,
+   "crowning_index_m_s": {
+    "0.05": 23.67,
+    "0.09": 15.58,
+    "0.15": 10.79,
+    "0.2": 8.74
+   }
+  },
+  {
+   "hour": 0,
+   "moisture": "HRRR",
+   "wind": "station mean",
+   "wind20_m_s": 3.88,
+   "r_active": 5.22,
+   "crowning_index_m_s": {
+    "0.05": 23.67,
+    "0.09": 15.58,
+    "0.15": 10.79,
+    "0.2": 8.74
+   }
+  },
+  {
+   "hour": 1,
+   "moisture": "M5 stations",
+   "wind": "M5 median",
+   "wind20_m_s": 4.12,
+   "r_active": 6.55,
+   "crowning_index_m_s": {
+    "0.05": 21.24,
+    "0.09": 13.97,
+    "0.15": 9.65,
+    "0.2": 7.8
+   }
+  },
+  {
+   "hour": 1,
+   "moisture": "M5 stations",
+   "wind": "station mean",
+   "wind20_m_s": 3.88,
+   "r_active": 6.08,
+   "crowning_index_m_s": {
+    "0.05": 21.24,
+    "0.09": 13.97,
+    "0.15": 9.65,
+    "0.2": 7.8
+   }
+  },
+  {
+   "hour": 1,
+   "moisture": "HRRR",
+   "wind": "M5 median",
+   "wind20_m_s": 4.12,
+   "r_active": 6.03,
+   "crowning_index_m_s": {
+    "0.05": 22.53,
+    "0.09": 14.82,
+    "0.15": 10.25,
+    "0.2": 8.3
+   }
+  },
+  {
+   "hour": 1,
+   "moisture": "HRRR",
+   "wind": "station mean",
+   "wind20_m_s": 3.88,
+   "r_active": 5.59,
+   "crowning_index_m_s": {
+    "0.05": 22.53,
+    "0.09": 14.82,
+    "0.15": 10.25,
+    "0.2": 8.3
+   }
+  },
+  {
+   "hour": 2,
+   "moisture": "M5 stations",
+   "wind": "M5 median",
+   "wind20_m_s": 3.69,
+   "r_active": 5.77,
+   "crowning_index_m_s": {
+    "0.05": 21.12,
+    "0.09": 13.89,
+    "0.15": 9.59,
+    "0.2": 7.76
+   }
+  },
+  {
+   "hour": 2,
+   "moisture": "M5 stations",
+   "wind": "station mean",
+   "wind20_m_s": 3.88,
+   "r_active": 6.13,
+   "crowning_index_m_s": {
+    "0.05": 21.12,
+    "0.09": 13.89,
+    "0.15": 9.59,
+    "0.2": 7.76
+   }
+  },
+  {
+   "hour": 2,
+   "moisture": "HRRR",
+   "wind": "M5 median",
+   "wind20_m_s": 3.69,
+   "r_active": 5.59,
+   "crowning_index_m_s": {
+    "0.05": 21.62,
+    "0.09": 14.22,
+    "0.15": 9.82,
+    "0.2": 7.95
+   }
+  },
+  {
+   "hour": 2,
+   "moisture": "HRRR",
+   "wind": "station mean",
+   "wind20_m_s": 3.88,
+   "r_active": 5.93,
+   "crowning_index_m_s": {
+    "0.05": 21.62,
+    "0.09": 14.22,
+    "0.15": 9.82,
+    "0.2": 7.95
+   }
+  },
+  {
+   "hour": 3,
+   "moisture": "M5 stations",
+   "wind": "M5 median",
+   "wind20_m_s": 4.02,
+   "r_active": 6.62,
+   "crowning_index_m_s": {
+    "0.05": 20.63,
+    "0.09": 13.56,
+    "0.15": 9.36,
+    "0.2": 7.57
+   }
+  },
+  {
+   "hour": 3,
+   "moisture": "M5 stations",
+   "wind": "station mean",
+   "wind20_m_s": 3.88,
+   "r_active": 6.33,
+   "crowning_index_m_s": {
+    "0.05": 20.63,
+    "0.09": 13.56,
+    "0.15": 9.36,
+    "0.2": 7.57
+   }
+  },
+  {
+   "hour": 3,
+   "moisture": "HRRR",
+   "wind": "M5 median",
+   "wind20_m_s": 4.02,
+   "r_active": 5.99,
+   "crowning_index_m_s": {
+    "0.05": 22.15,
+    "0.09": 14.57,
+    "0.15": 10.07,
+    "0.2": 8.15
+   }
+  },
+  {
+   "hour": 3,
+   "moisture": "HRRR",
+   "wind": "station mean",
+   "wind20_m_s": 3.88,
+   "r_active": 5.73,
+   "crowning_index_m_s": {
+    "0.05": 22.15,
+    "0.09": 14.57,
+    "0.15": 10.07,
+    "0.2": 8.15
+   }
+  },
+  {
+   "hour": 4,
+   "moisture": "M5 stations",
+   "wind": "M5 median",
+   "wind20_m_s": 3.85,
+   "r_active": 6.32,
+   "crowning_index_m_s": {
+    "0.05": 20.55,
+    "0.09": 13.51,
+    "0.15": 9.32,
+    "0.2": 7.54
+   }
+  },
+  {
+   "hour": 4,
+   "moisture": "M5 stations",
+   "wind": "station mean",
+   "wind20_m_s": 3.88,
+   "r_active": 6.37,
+   "crowning_index_m_s": {
+    "0.05": 20.55,
+    "0.09": 13.51,
+    "0.15": 9.32,
+    "0.2": 7.54
+   }
+  },
+  {
+   "hour": 4,
+   "moisture": "HRRR",
+   "wind": "M5 median",
+   "wind20_m_s": 3.85,
+   "r_active": 5.99,
+   "crowning_index_m_s": {
+    "0.05": 21.35,
+    "0.09": 14.04,
+    "0.15": 9.7,
+    "0.2": 7.84
+   }
+  },
+  {
+   "hour": 4,
+   "moisture": "HRRR",
+   "wind": "station mean",
+   "wind20_m_s": 3.88,
+   "r_active": 6.04,
+   "crowning_index_m_s": {
+    "0.05": 21.35,
+    "0.09": 14.04,
+    "0.15": 9.7,
+    "0.2": 7.84
+   }
+  },
+  {
+   "hour": 5,
+   "moisture": "M5 stations",
+   "wind": "M5 median",
+   "wind20_m_s": 3.43,
+   "r_active": 5.45,
+   "crowning_index_m_s": {
+    "0.05": 20.67,
+    "0.09": 13.59,
+    "0.15": 9.38,
+    "0.2": 7.59
+   }
+  },
+  {
+   "hour": 5,
+   "moisture": "M5 stations",
+   "wind": "station mean",
+   "wind20_m_s": 3.88,
+   "r_active": 6.31,
+   "crowning_index_m_s": {
+    "0.05": 20.67,
+    "0.09": 13.59,
+    "0.15": 9.38,
+    "0.2": 7.59
+   }
+  },
+  {
+   "hour": 5,
+   "moisture": "HRRR",
+   "wind": "M5 median",
+   "wind20_m_s": 3.43,
+   "r_active": 5.28,
+   "crowning_index_m_s": {
+    "0.05": 21.14,
+    "0.09": 13.9,
+    "0.15": 9.6,
+    "0.2": 7.77
+   }
+  },
+  {
+   "hour": 5,
+   "moisture": "HRRR",
+   "wind": "station mean",
+   "wind20_m_s": 3.88,
+   "r_active": 6.12,
+   "crowning_index_m_s": {
+    "0.05": 21.14,
+    "0.09": 13.9,
+    "0.15": 9.6,
+    "0.2": 7.77
+   }
+  },
+  {
+   "hour": 6,
+   "moisture": "M5 stations",
+   "wind": "M5 median",
+   "wind20_m_s": 2.46,
+   "r_active": 3.68,
+   "crowning_index_m_s": {
+    "0.05": 20.91,
+    "0.09": 13.75,
+    "0.15": 9.49,
+    "0.2": 7.68
+   }
+  },
+  {
+   "hour": 6,
+   "moisture": "M5 stations",
+   "wind": "station mean",
+   "wind20_m_s": 3.88,
+   "r_active": 6.21,
+   "crowning_index_m_s": {
+    "0.05": 20.91,
+    "0.09": 13.75,
+    "0.15": 9.49,
+    "0.2": 7.68
+   }
+  },
+  {
+   "hour": 6,
+   "moisture": "HRRR",
+   "wind": "M5 median",
+   "wind20_m_s": 2.46,
+   "r_active": 3.5,
+   "crowning_index_m_s": {
+    "0.05": 21.66,
+    "0.09": 14.25,
+    "0.15": 9.84,
+    "0.2": 7.97
+   }
+  },
+  {
+   "hour": 6,
+   "moisture": "HRRR",
+   "wind": "station mean",
+   "wind20_m_s": 3.88,
+   "r_active": 5.91,
+   "crowning_index_m_s": {
+    "0.05": 21.66,
+    "0.09": 14.25,
+    "0.15": 9.84,
+    "0.2": 7.97
+   }
+  },
+  {
+   "hour": 7,
+   "moisture": "M5 stations",
+   "wind": "M5 median",
+   "wind20_m_s": 2.45,
+   "r_active": 3.48,
+   "crowning_index_m_s": {
+    "0.05": 21.68,
+    "0.09": 14.26,
+    "0.15": 9.85,
+    "0.2": 7.97
+   }
+  },
+  {
+   "hour": 7,
+   "moisture": "M5 stations",
+   "wind": "station mean",
+   "wind20_m_s": 3.88,
+   "r_active": 5.9,
+   "crowning_index_m_s": {
+    "0.05": 21.68,
+    "0.09": 14.26,
+    "0.15": 9.85,
+    "0.2": 7.97
+   }
+  },
+  {
+   "hour": 7,
+   "moisture": "HRRR",
+   "wind": "M5 median",
+   "wind20_m_s": 2.45,
+   "r_active": 3.61,
+   "crowning_index_m_s": {
+    "0.05": 21.12,
+    "0.09": 13.89,
+    "0.15": 9.59,
+    "0.2": 7.76
+   }
+  },
+  {
+   "hour": 7,
+   "moisture": "HRRR",
+   "wind": "station mean",
+   "wind20_m_s": 3.88,
+   "r_active": 6.13,
+   "crowning_index_m_s": {
+    "0.05": 21.12,
+    "0.09": 13.89,
+    "0.15": 9.59,
+    "0.2": 7.76
+   }
+  },
+  {
+   "hour": 8,
+   "moisture": "M5 stations",
+   "wind": "M5 median",
+   "wind20_m_s": 2.79,
+   "r_active": 3.94,
+   "crowning_index_m_s": {
+    "0.05": 21.99,
+    "0.09": 14.46,
+    "0.15": 10.0,
+    "0.2": 8.09
+   }
+  },
+  {
+   "hour": 8,
+   "moisture": "M5 stations",
+   "wind": "station mean",
+   "wind20_m_s": 3.88,
+   "r_active": 5.79,
+   "crowning_index_m_s": {
+    "0.05": 21.99,
+    "0.09": 14.46,
+    "0.15": 10.0,
+    "0.2": 8.09
+   }
+  },
+  {
+   "hour": 8,
+   "moisture": "HRRR",
+   "wind": "M5 median",
+   "wind20_m_s": 2.79,
+   "r_active": 4.33,
+   "crowning_index_m_s": {
+    "0.05": 20.56,
+    "0.09": 13.51,
+    "0.15": 9.33,
+    "0.2": 7.54
+   }
+  },
+  {
+   "hour": 8,
+   "moisture": "HRRR",
+   "wind": "station mean",
+   "wind20_m_s": 3.88,
+   "r_active": 6.36,
+   "crowning_index_m_s": {
+    "0.05": 20.56,
+    "0.09": 13.51,
+    "0.15": 9.33,
+    "0.2": 7.54
+   }
+  },
+  {
+   "hour": 9,
+   "moisture": "M5 stations",
+   "wind": "M5 median",
+   "wind20_m_s": 2.2,
+   "r_active": 2.92,
+   "crowning_index_m_s": {
+    "0.05": 22.66,
+    "0.09": 14.91,
+    "0.15": 10.31,
+    "0.2": 8.35
+   }
+  },
+  {
+   "hour": 9,
+   "moisture": "M5 stations",
+   "wind": "station mean",
+   "wind20_m_s": 3.88,
+   "r_active": 5.55,
+   "crowning_index_m_s": {
+    "0.05": 22.66,
+    "0.09": 14.91,
+    "0.15": 10.31,
+    "0.2": 8.35
+   }
+  },
+  {
+   "hour": 9,
+   "moisture": "HRRR",
+   "wind": "M5 median",
+   "wind20_m_s": 2.2,
+   "r_active": 3.32,
+   "crowning_index_m_s": {
+    "0.05": 20.71,
+    "0.09": 13.61,
+    "0.15": 9.4,
+    "0.2": 7.6
+   }
+  },
+  {
+   "hour": 9,
+   "moisture": "HRRR",
+   "wind": "station mean",
+   "wind20_m_s": 3.88,
+   "r_active": 6.3,
+   "crowning_index_m_s": {
+    "0.05": 20.71,
+    "0.09": 13.61,
+    "0.15": 9.4,
+    "0.2": 7.6
+   }
+  },
+  {
+   "hour": 0,
+   "moisture": "M5 stations",
+   "wind": "M5 p90",
+   "wind20_m_s": 4.03,
+   "r_active": 6.31,
+   "crowning_index_m_s": {
+    "0.05": 21.42,
+    "0.09": 14.08,
+    "0.15": 9.73,
+    "0.2": 7.87
+   }
+  },
+  {
+   "hour": 0,
+   "moisture": "HRRR",
+   "wind": "M5 p90",
+   "wind20_m_s": 4.03,
+   "r_active": 5.48,
+   "crowning_index_m_s": {
+    "0.05": 23.67,
+    "0.09": 15.58,
+    "0.15": 10.79,
+    "0.2": 8.74
+   }
+  },
+  {
+   "hour": 1,
+   "moisture": "M5 stations",
+   "wind": "M5 p90",
+   "wind20_m_s": 4.17,
+   "r_active": 6.66,
+   "crowning_index_m_s": {
+    "0.05": 21.24,
+    "0.09": 13.97,
+    "0.15": 9.65,
+    "0.2": 7.8
+   }
+  },
+  {
+   "hour": 1,
+   "moisture": "HRRR",
+   "wind": "M5 p90",
+   "wind20_m_s": 4.17,
+   "r_active": 6.13,
+   "crowning_index_m_s": {
+    "0.05": 22.53,
+    "0.09": 14.82,
+    "0.15": 10.25,
+    "0.2": 8.3
+   }
+  },
+  {
+   "hour": 2,
+   "moisture": "M5 stations",
+   "wind": "M5 p90",
+   "wind20_m_s": 3.85,
+   "r_active": 6.08,
+   "crowning_index_m_s": {
+    "0.05": 21.12,
+    "0.09": 13.89,
+    "0.15": 9.59,
+    "0.2": 7.76
+   }
+  },
+  {
+   "hour": 2,
+   "moisture": "HRRR",
+   "wind": "M5 p90",
+   "wind20_m_s": 3.85,
+   "r_active": 5.88,
+   "crowning_index_m_s": {
+    "0.05": 21.62,
+    "0.09": 14.22,
+    "0.15": 9.82,
+    "0.2": 7.95
+   }
+  },
+  {
+   "hour": 3,
+   "moisture": "M5 stations",
+   "wind": "M5 p90",
+   "wind20_m_s": 4.19,
+   "r_active": 6.97,
+   "crowning_index_m_s": {
+    "0.05": 20.63,
+    "0.09": 13.56,
+    "0.15": 9.36,
+    "0.2": 7.57
+   }
+  },
+  {
+   "hour": 3,
+   "moisture": "HRRR",
+   "wind": "M5 p90",
+   "wind20_m_s": 4.19,
+   "r_active": 6.31,
+   "crowning_index_m_s": {
+    "0.05": 22.15,
+    "0.09": 14.57,
+    "0.15": 10.07,
+    "0.2": 8.15
+   }
+  },
+  {
+   "hour": 4,
+   "moisture": "M5 stations",
+   "wind": "M5 p90",
+   "wind20_m_s": 4.09,
+   "r_active": 6.81,
+   "crowning_index_m_s": {
+    "0.05": 20.55,
+    "0.09": 13.51,
+    "0.15": 9.32,
+    "0.2": 7.54
+   }
+  },
+  {
+   "hour": 4,
+   "moisture": "HRRR",
+   "wind": "M5 p90",
+   "wind20_m_s": 4.09,
+   "r_active": 6.46,
+   "crowning_index_m_s": {
+    "0.05": 21.35,
+    "0.09": 14.04,
+    "0.15": 9.7,
+    "0.2": 7.84
+   }
+  },
+  {
+   "hour": 5,
+   "moisture": "M5 stations",
+   "wind": "M5 p90",
+   "wind20_m_s": 3.65,
+   "r_active": 5.86,
+   "crowning_index_m_s": {
+    "0.05": 20.67,
+    "0.09": 13.59,
+    "0.15": 9.38,
+    "0.2": 7.59
+   }
+  },
+  {
+   "hour": 5,
+   "moisture": "HRRR",
+   "wind": "M5 p90",
+   "wind20_m_s": 3.65,
+   "r_active": 5.68,
+   "crowning_index_m_s": {
+    "0.05": 21.14,
+    "0.09": 13.9,
+    "0.15": 9.6,
+    "0.2": 7.77
+   }
+  },
+  {
+   "hour": 6,
+   "moisture": "M5 stations",
+   "wind": "M5 p90",
+   "wind20_m_s": 2.76,
+   "r_active": 4.18,
+   "crowning_index_m_s": {
+    "0.05": 20.91,
+    "0.09": 13.75,
+    "0.15": 9.49,
+    "0.2": 7.68
+   }
+  },
+  {
+   "hour": 6,
+   "moisture": "HRRR",
+   "wind": "M5 p90",
+   "wind20_m_s": 2.76,
+   "r_active": 3.98,
+   "crowning_index_m_s": {
+    "0.05": 21.66,
+    "0.09": 14.25,
+    "0.15": 9.84,
+    "0.2": 7.97
+   }
+  },
+  {
+   "hour": 7,
+   "moisture": "M5 stations",
+   "wind": "M5 p90",
+   "wind20_m_s": 2.84,
+   "r_active": 4.1,
+   "crowning_index_m_s": {
+    "0.05": 21.68,
+    "0.09": 14.26,
+    "0.15": 9.85,
+    "0.2": 7.97
+   }
+  },
+  {
+   "hour": 7,
+   "moisture": "HRRR",
+   "wind": "M5 p90",
+   "wind20_m_s": 2.84,
+   "r_active": 4.26,
+   "crowning_index_m_s": {
+    "0.05": 21.12,
+    "0.09": 13.89,
+    "0.15": 9.59,
+    "0.2": 7.76
+   }
+  },
+  {
+   "hour": 8,
+   "moisture": "M5 stations",
+   "wind": "M5 p90",
+   "wind20_m_s": 3.29,
+   "r_active": 4.76,
+   "crowning_index_m_s": {
+    "0.05": 21.99,
+    "0.09": 14.46,
+    "0.15": 10.0,
+    "0.2": 8.09
+   }
+  },
+  {
+   "hour": 8,
+   "moisture": "HRRR",
+   "wind": "M5 p90",
+   "wind20_m_s": 3.29,
+   "r_active": 5.23,
+   "crowning_index_m_s": {
+    "0.05": 20.56,
+    "0.09": 13.51,
+    "0.15": 9.33,
+    "0.2": 7.54
+   }
+  },
+  {
+   "hour": 9,
+   "moisture": "M5 stations",
+   "wind": "M5 p90",
+   "wind20_m_s": 2.33,
+   "r_active": 3.1,
+   "crowning_index_m_s": {
+    "0.05": 22.66,
+    "0.09": 14.91,
+    "0.15": 10.31,
+    "0.2": 8.35
+   }
+  },
+  {
+   "hour": 9,
+   "moisture": "HRRR",
+   "wind": "M5 p90",
+   "wind20_m_s": 2.33,
+   "r_active": 3.52,
+   "crowning_index_m_s": {
+    "0.05": 20.71,
+    "0.09": 13.61,
+    "0.15": 9.4,
+    "0.2": 7.6
+   }
+  }
+ ],
+ "note": "r_active = Rothermel 1991 crown rate (3.34 x FM10 at 0.4 x 20-ft wind, RP-29 eq. 7) as M5 computes it; crowning index = 20-ft wind for 3.0/CBD"
+}

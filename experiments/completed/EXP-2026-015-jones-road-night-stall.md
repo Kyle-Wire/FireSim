@@ -24,3 +24,23 @@ Champion commit: M5   Candidate: none (diagnosis). Region coastal-nj, hazard fir
 5. **Cost.** Under 10 CPU min; no new fire run, no GPU, no TEST/SEALED fire. Standing approval 12 Dec (T0-T2, CPU < 1 h, DEV).
 
 ## Result (append only, never edit the lines above)
+2026-12-16, script added in c9f148a (after the proposal eb05401), THE-COW CPU, about 3 min. `scripts/pine_night.py`,
+`results/pinelands/exp015_result.json`, chart `results/pinelands/60_jones_road_night.png`. No new fire run.
+One fix before reading the verdict: the script's first lever logic did not match line 4 ("only (iii)"); it was corrected to the
+written line and rerun (same numbers, commit 08c4b8f).
+
+- **Fuels inside the 07:47Z outline (41.3 km2).** LANDFIRE LF 2024 codes: SH8 (148, humid-climate shrub, high load) 66 %, GR5 (105) 11 %,
+  SH9 (149) 9 %, SH4 (144) 6 %, TL6 (186) 2.5 %. Canopy on 70 % of cells: CC 45 %, CH 11 m, CBH 1.5 m, CBD 0.09 kg/m3 (medians).
+  **Prediction (b) was wrong:** the burned ground is shrub under a thin pine canopy, not timber litter.
+- **Moisture.** M5's 1-h moisture (stations, IDW at the ignition) runs 6-8 % in the afternoon and climbs to 13-16 % by 04-07Z; HRRR's
+  stays 6-11 % (HRRR is 12-25 RH points drier at night, as EXP-013 found). Early on HRRR is the wetter one (12 % at 16:15Z).
+- **Head-fire reach bound (90th-percentile M5 head rate x time, 0-15.5 h).** (i) M5 6.71 km, (ii) HRRR moisture 6.70 km, (iii) (ii) with
+  all outline cells SH9: 7.39 km. Observed reach (farthest outline cell from the ignition): 10.66 km. The M5 run itself reached 2.5 km.
+- **Crown fire.** Active crown share 0.000 in every hour, every variant; passive 13-59 %.
+- **Verdict by line 4: no lever shown.** M5's own bound is already 0.63 of the observed reach (inside 0.5-2x), so the measure cannot
+  separate the levers: a bad operationalisation (an upper bound that ignores how the solver actually propagates). Read as data:
+  **moisture-first is dropped** (HRRR moves the bound by 1.00x, under the 1.5x line); swapping the fuel code moves it 1.10x.
+- **Learned.** Neither dead fuel moisture nor the fuel code explains the shortfall. The two real gaps are (1) the head rate itself:
+  the fire averaged about 27 m/min to Route 9 (10.7 km by about 22:45Z), against an M5 90th-percentile surface rate of 10-12 m/min and no
+  active crown fire; and (2) the run reaches only 2.5 km of that 6.7 km bound. Also: the divergence starts in the afternoon (hours 3-6), not
+  only at night. Next: EXP-2026-016, can M5's crown fire reach that pace at all.

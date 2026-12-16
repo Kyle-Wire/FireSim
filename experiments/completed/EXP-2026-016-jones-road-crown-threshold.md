@@ -19,3 +19,18 @@ Champion commit: M5   Candidate: none (sandbox). Region coastal-nj, hazard fire,
 5. **Cost.** Seconds of CPU. Standing approval 12 Dec (T0-T2, CPU < 1 h, DEV).
 
 ## Result (append only, never edit the lines above)
+2026-12-16, script fcde657 (after the proposal 08c4b8f), seconds of CPU. `results/pinelands/exp016_result.json`,
+chart `results/pinelands/61_jones_road_crown.png`.
+
+- **M5's active crown rate (Rothermel 1991, 3.34 x FM10 at 0.4 x the 20-ft wind)** at the 90th-percentile wind on the outline, hours 0-6:
+  6.3, 6.7, 6.1, 7.0, 6.8, 5.9, 4.2 m/min (station moisture); HRRR moisture changes it under 10 %. At the station mean wind (3.9 m/s at 20 ft): 5.5-6.3.
+- **Crowning index** (20-ft wind needed to go active): 13.6-14.9 m/s at CBD 0.09, 9.4-10.3 at 0.15, 7.6-8.4 at 0.20, 20.6-22.7 at 0.05.
+  The wind was 2.3-4.2 m/s (90th percentile).
+- **Verdict: "rate is the block"** (line: active rate >= 20 m/min in hours 0-6). Even if every cell went active, M5's crown rate would be
+  4-6 times slower than the observed mean pace (27 m/min) and slower than its own SH8 surface rate. The prediction (8-16 m/min, crowning
+  index above 8 m/s) was right on the index and too high on the rate.
+- **Learned.** The threshold (CBD) is not what holds M5 back on Jones Road: the Rothermel 1991 crown rate is far too slow at Pinelands
+  winds, and so is the SH8 surface rate. M5 already carries the Cruz, Alexander and Wakimoto 2005 crown rate as setting C1 (PROTOCOL-FIRE A25,
+  not kept: East Troublesome ran at the right pace for 12 h, then overran, almost all torching cell-hours outside Cruz's fitted range,
+  1-h moisture under 7 % and CBD under 0.12). Jones Road's CBD (0.09) is under that range too. Next: EXP-2026-017 (proposed, T3, needs the
+  coordinator): C1 on Jones Road, with its fitted-range share reported, and the compressor read of the crown and surface terms first.
