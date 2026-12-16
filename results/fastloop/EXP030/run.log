@@ -1,0 +1,35 @@
+20:09:08 [start] EXP-2026-030 run FIRE-VDWESTER-20261216-0001 at fda85ff pid 379794, one thread, cap 14400 core-s, used 0
+20:09:08 [1/9] east_troublesome_2020 seed 0 start (budget left 14400 core-s)
+20:28:35 [1/9] east_troublesome_2020 seed 0 done in 1167 s (core-h so far 0.32) no H3o line
+{
+ "saved_m5": "/mnt/c/Users/kylew/Desktop/FireSim/runs/et_M3_43h_hrrr_g0_road0_E0_H3E3F1_ens8",
+ "check": "/mnt/c/Users/kylew/Desktop/FireSim/runs/fastloop/EXP030/east_troublesome_2020/M5chk/seed0",
+ "arrival_identical": true,
+ "cells_burned": [
+  422387,
+  422387
+ ],
+ "houses_n": [
+  5648,
+  5648
+ ],
+ "house_p_identical": true,
+ "max_abs_house_p_diff": 0.0,
+ "PASS": true
+}
+20:28:40 off-switch check passed
+20:28:40 [2/9] east_troublesome_2020 seed 0 start (budget left 13233 core-s)
+20:44:41 [2/9] east_troublesome_2020 seed 0 done in 961 s (core-h so far 0.59) H3o: wind-event cut hour 27, operational-period start hour 16
+20:44:41 [3/9] east_troublesome_2020 seed 1 start (budget left 12272 core-s)
+21:01:35 [3/9] east_troublesome_2020 seed 1 done in 1014 s (core-h so far 0.87) H3o: wind-event cut hour 27, operational-period start hour 16
+21:01:35 [4/9] east_troublesome_2020 seed 2 start (budget left 11258 core-s)
+21:11:31 [4/9] east_troublesome_2020 seed 2 done in 596 s (core-h so far 1.04) H3o: wind-event cut hour 27, operational-period start hour 16
+21:11:31 [5/9] east_troublesome_2020 seed 3 start (budget left 10662 core-s)
+21:20:22 [5/9] east_troublesome_2020 seed 3 done in 531 s (core-h so far 1.19) H3o: wind-event cut hour 27, operational-period start hour 16
+merged ['seed0', 'seed1'] seeds [0, 1] A8 3.185956989085664 AUC 0.5001415455487142
+merged ['merge1', 'seed2'] seeds [0, 1, 2] A8 3.1883805222273702 AUC 0.5000395684147542
+merged ['merge2', 'seed3'] seeds [0, 1, 2, 3] A8 3.1939970806591456 AUC 0.4997413576791677
+21:20:27 east_troublesome_2020 ensemble of 4
+21:20:27 [6/9] almeda_2020 seed 0 start (budget left 10131 core-s)
+21:20:28 [6/9] almeda_2020 seed 0 FAILED rc=1: rasterio.errors.RasterioIOError: /mnt/c/Users/kylew/Desktop/FireSim/data/almeda_2020/a37/landfire/LF2016_FBFM40.tif: No such file or directory
+21:20:28 core-hours used 1.186 of 4
