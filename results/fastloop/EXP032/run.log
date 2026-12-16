@@ -1,0 +1,5 @@
+21:27:42 [start] EXP-2026-032 run FIRE-VDWESTER-20261216-0002 at 79a78ea pid 405587, one thread, cap 10800 core-s, used 0
+21:27:42 [1/8] C1CS1 seed 0 start (budget left 10800 core-s)
+23:22:48 [1/8] C1CS1 seed 0 CUT by the 115 min wall cap: stopped by --max-minutes 115.0 at simulated hour 23.9 of seed 0
+23:22:48 C1CS1 not complete: not scored
+23:22:48 core-hours used 1.918 of 3

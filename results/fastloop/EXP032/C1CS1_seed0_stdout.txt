@@ -1,0 +1,62 @@
+fuel disturbance F1: {"burnable_cells": 3254816, "ads_mapped_burnable": 2021680, "rule_found": 1882343, "no_rule": 139337, "fuel_model_changed": 1263089, "changed_share_of_burnable": 0.38807, "tsd_over_10y_put_in_oldest_class": 1695298, "severity_cells": {"low": 262430, "moderate": 1026242, "high": 593671}, "tsd_class_cells": {"1": 0, "2": 11, "3": 1882332}, "from_to": {"183->121": 694979, "165->121": 177533, "165->122": 119428, "161->121": 96274, "122->161": 53322, "165->183": 28298, "183->122": 27206, "122->121": 23083, "165->161": 18210, "183->161": 5251}, "rules_used": 990, "ads_polygons": 8146, "ads_years": [2000, 2020]}
+/mnt/c/Users/kylew/Desktop/FireSim/wt-yugfdn/firesim/real.py:253: RuntimeWarning: Mean of empty slice
+  rows.append(dict(station=s["id"], hrrr_mean=float(hs.mean()), station_mean=float(ss.mean()), ratio=float(hs.mean() / max(ss.mean(), 1e-9)), dir_diff_deg=float(np.mean(dd))))
+/home/kylew/miniforge3/envs/windsim/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/kylew/miniforge3/envs/windsim/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+HRRR against station: {'station': 'ESPC2', 'hrrr_mean': 4.315180624360105, 'station_mean': 2.6926362790697675, 'ratio': 1.6025857847577103, 'dir_diff_deg': -37.58669452317402}
+HRRR against station: {'station': 'PCPC2', 'hrrr_mean': nan, 'station_mean': nan, 'ratio': nan, 'dir_diff_deg': nan}
+HRRR against station: {'station': 'WICC2', 'hrrr_mean': 4.495960097849822, 'station_mean': 3.867415813953489, 'ratio': 1.1625230681502023, 'dir_diff_deg': -14.240855370301789}
+HRRR against station: {'station': 'GNB', 'hrrr_mean': 3.6570663630380054, 'station_mean': 4.393209272861423, 'ratio': 0.8324361840964734, 'dir_diff_deg': 1.4779531338855925}
+HRRR against station: {'station': '20V', 'hrrr_mean': 4.412982913886152, 'station_mean': 4.914770019562818, 'ratio': 0.8979022205150301, 'dir_diff_deg': -32.08579032315765}
+HRRR against station: {'station': '0CO', 'hrrr_mean': nan, 'station_mean': nan, 'ratio': nan, 'dir_diff_deg': nan}
+road rule R1 on: 36793 thin cells, L_cross 0.0 m
+grid 4761 x 7143 at 10.0 m, grid north is -6.0 deg clockwise of true north
+hour  0: wind 20 ft mean 8.5 max 16.4 m/s, temp 63 F, RH 15 %, dead moisture 3.9/4.8/5.9 %
+hour  3: wind 20 ft mean 5.3 max 13.9 m/s, temp 55 F, RH 18 %, dead moisture 4.4/5.5/6.4 %
+hour  6: wind 20 ft mean 4.2 max 15.7 m/s, temp 48 F, RH 21 %, dead moisture 5.1/6.3/7.1 %
+hour  9: wind 20 ft mean 4.8 max 18.1 m/s, temp 44 F, RH 26 %, dead moisture 6.0/7.4/8.0 %
+hour 12: wind 20 ft mean 5.3 max 20.0 m/s, temp 44 F, RH 26 %, dead moisture 5.8/7.2/7.8 %
+hour 15: wind 20 ft mean 5.1 max 19.5 m/s, temp 44 F, RH 26 %, dead moisture 5.9/7.3/7.9 %
+hour 18: wind 20 ft mean 5.5 max 16.5 m/s, temp 51 F, RH 21 %, dead moisture 4.9/6.1/6.9 %
+hour 21: wind 20 ft mean 7.6 max 13.1 m/s, temp 59 F, RH 20 %, dead moisture 4.7/5.9/6.7 %
+hour 24: wind 20 ft mean 6.2 max 12.7 m/s, temp 58 F, RH 23 %, dead moisture 5.1/6.4/7.1 %
+hour 27: wind 20 ft mean 2.8 max 6.3 m/s, temp 39 F, RH 53 %, dead moisture 10.7/13.3/12.7 %
+hour 30: wind 20 ft mean 1.9 max 7.1 m/s, temp 31 F, RH 64 %, dead moisture 12.6/15.6/14.6 %
+hour 33: wind 20 ft mean 2.3 max 8.7 m/s, temp 26 F, RH 69 %, dead moisture 14.0/17.4/16.0 %
+hour 36: wind 20 ft mean 2.7 max 11.5 m/s, temp 22 F, RH 70 %, dead moisture 14.4/17.9/16.4 %
+hour 39: wind 20 ft mean 2.6 max 12.4 m/s, temp 19 F, RH 74 %, dead moisture 15.6/19.4/17.6 %
+hour 42: wind 20 ft mean 2.7 max 13.5 m/s, temp 26 F, RH 60 %, dead moisture 11.9/14.8/13.9 %
+buildings 5648
+thin canopy: crown_lb r91c, shrub_rate None (EXP-2026-025)
+crown rate: cruz05 (protocol A25 C1)
+held-edge rule H3 on: flame under 2.44 m does not carry fire from hour 27
+ember source E3: by fireline intensity before hour 27, by fuel consumed from it on
+  seed 0 hour  0:      3 s, area 123.0 km2, embers 0, spot fires 0
+  seed 0 hour  1:    105 s, area 226.8 km2, embers 67312, spot fires 9906
+  seed 0 hour  2:    276 s, area 308.0 km2, embers 104664, spot fires 14818
+  seed 0 hour  3:    444 s, area 369.3 km2, embers 139799, spot fires 18623
+  seed 0 hour  4:    652 s, area 421.2 km2, embers 168213, spot fires 21992
+  seed 0 hour  5:    892 s, area 463.0 km2, embers 189237, spot fires 24617
+  seed 0 hour  6:   1126 s, area 488.0 km2, embers 195934, spot fires 25241
+  seed 0 hour  7:   1331 s, area 511.2 km2, embers 201737, spot fires 25818
+  seed 0 hour  8:   1527 s, area 533.4 km2, embers 208027, spot fires 26482
+  seed 0 hour  9:   1715 s, area 551.9 km2, embers 211914, spot fires 26835
+  seed 0 hour 10:   1912 s, area 569.9 km2, embers 215633, spot fires 27134
+  seed 0 hour 11:   2117 s, area 591.0 km2, embers 220196, spot fires 27625
+  seed 0 hour 12:   2356 s, area 613.1 km2, embers 225517, spot fires 28087
+  seed 0 hour 13:   2606 s, area 646.1 km2, embers 237973, spot fires 29488
+  seed 0 hour 14:   2895 s, area 689.1 km2, embers 264339, spot fires 32147
+  seed 0 hour 15:   3212 s, area 725.8 km2, embers 278605, spot fires 33434
+  seed 0 hour 16:   3556 s, area 783.1 km2, embers 306388, spot fires 36728
+  seed 0 hour 17:   3918 s, area 830.3 km2, embers 326216, spot fires 38432
+  seed 0 hour 18:   4246 s, area 857.9 km2, embers 334957, spot fires 38924
+  seed 0 hour 19:   4636 s, area 903.4 km2, embers 356179, spot fires 40482
+  seed 0 hour 20:   5065 s, area 962.0 km2, embers 385753, spot fires 42725
+  seed 0 hour 21:   5470 s, area 1030.1 km2, embers 421733, spot fires 45550
+  seed 0 hour 22:   5888 s, area 1105.3 km2, embers 463603, spot fires 48881
+  seed 0 hour 23:   6293 s, area 1174.2 km2, embers 494941, spot fires 52115
+stopped by --max-minutes 115.0 at simulated hour 23.9 of seed 0
+partial result for seed 0 written (result_partial.json, arrival_seed0_partial.npz)
+no seed finished; seed 0 partial written
