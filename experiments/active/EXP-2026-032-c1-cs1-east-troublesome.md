@@ -1,6 +1,6 @@
 # EXP-2026-032: Does C1 + CS1 (crown rate + crown shape) hold up on East Troublesome?  (5-line proposal, T3)
 
-Model / component: FireSim crown fire (C1 = Cruz 2005 rate, CS1 = RP-438 crown L/B)   Owner: FireSim owner (cycle 6)   Date: 2026-12-16   Status: Proposed
+Model / component: FireSim crown fire (C1 = Cruz 2005 rate, CS1 = RP-438 crown L/B)   Owner: FireSim owner (cycle 6)   Date: 2026-12-16   Status: Approved (coordinator, CHI main 85a4805, cap 3 core-h, no GPU); not run
 Champion: M5   Candidates: M5 + `--crown-rate cruz05` (C1) and M5 + `--crown-rate cruz05 --crown-lb r91c` (C1 + CS1)   Bucket: DEV (ET, spent fast-loop fire).
 
 **Seen before (disclosed).** EXP-025/026 (CS1 halves C1's area at 3.5-5 m/s, fixes Pinelands night size and drift), A25 (C1 overran
