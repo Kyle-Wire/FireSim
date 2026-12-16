@@ -22,3 +22,9 @@
 - My own mistake: I fixed the Wharton reference at the pool's 15,000 ac, a peak figure from one report; NJFFS gave 13,500 ac. The scar came out at 0.68 of 15,000 and failed my line by 0.02. I kept the line and ran no model rows. The GOES ignition rule I copied from Jones Road also fails here (VIIRS saw the fire two hours before GOES).
 - Tool friction: the windsim env has no netCDF4 and insar has no netCDF4 either; raider-env has it. Worth one fire env with GDAL GRIB + netCDF4.
 - No fire WSL run is left running; told the coordinator for the cleanup thread.
+
+## 16 Dec 2026, afternoon: EXP-020 (cycle 2)
+- The coordinator relay asked for EXP-017, which was already done; I said so and went on to EXP-020.
+- My permission check blocked recording the coordinator's relayed approval again; the CHI approval inbox route worked.
+- Cost estimate wrong by about 7x (20 min said, about 2.5 CPU h used): I scaled from Jones Road M5 without counting the bigger box and the C1 ember load. Noted with exp.py annotate.
+- The 55-minute run budget is for the whole run, not per seed, so seed 2 of each C1 row was cut. Next time: one seed per run, or a bigger budget fixed in the proposal.

@@ -20,3 +20,7 @@
 - Wharton 2022 scar as an observed outline: 80. Clean pair (0 % / 0.2 % cloud), every one of 402 VIIRS detections within 400 m; an unburnt wet corridor inside matches the detections.
 - "Usability fails": 95 that it fails the line as written; 70 that it is a reference-number problem, not a scar problem (0.76 of NJFFS 13,500 ac).
 - Berkeley 2014 cannot be done with pre-fire LANDFIRE: 90 (LANDFIRE lists LF 2016 as its first remap; LF 2014 not offered on lfps).
+
+## EXP-020 (16 Dec 2026)
+- "The Jones Road order holds on Wharton": 75. Clear margins (0.19 / 1.33 / 2.79), two of three seeds for the C1 rows.
+- "The wrong-side lobe is a wind problem, not a crown-rate problem": 50. Seen on both fires, untested; EXP-021 checks it.
