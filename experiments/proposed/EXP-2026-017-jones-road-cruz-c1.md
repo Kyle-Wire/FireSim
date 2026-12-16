@@ -19,4 +19,15 @@ Champion commit: M5   Candidate: C1 (an existing switch; off = M5 bit for bit). 
    Drop C1 for the Pinelands if the 07:47Z area ratio stays under 0.3.
 5. **Cost.** About 4 CPU min for 3 seeds (EXP-014 took 200 s); the compressor read under 10 min. No GPU, no TEST/SEALED fire.
 
+## Amendment A1 (16 Dec 2026, before the C1 run; nothing of C1 seen)
+- **Approval.** `exp.py approve FireSim/EXP-2026-017 --by coordinator --ref "coordinator approval 16 Dec, CPU"` (recorded on Kyle's OK to write it).
+- **Compressor read: deferred, not run.** Read against gridzip-lab's fire compressor (`physics/fire_a46.py` pattern: a term library across
+  seven fires, a planted check, a within-fire shuffled null, a "5 of 7 fires" lead rule). On one fire that rule cannot be met, and the Jones Road
+  residual is a reach residual (cells the model never reached), which depends on the path the fire took more than on any per-cell term.
+  So a one-fire read could not name a crown term in a way that counts. It runs when Berkeley 2014 and Wharton 2022 (DEV) have M5 rows.
+  C1 is an existing switch with a fixed published rate (A25), not a tuned term, so the "compressor before tuning" rule is not bypassed;
+  nothing is fitted here.
+- **Run.** As section 3, run id from `tools/os/runs.py`, `--crown-rate cruz05` added to EXP-014's command, the cell share outside Cruz's
+  fitted range read from the run's stdout if printed, else reported as not measured.
+
 ## Result (append only, never edit the lines above)
