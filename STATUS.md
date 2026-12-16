@@ -1,9 +1,9 @@
 # FireSim — Model Development Status
 
-Last Updated: 16 Dec 2026 (Pinelands cycle 4 closed: EXP-2026-025 and 026 done)
+Last Updated: 16 Dec 2026 (Pinelands cycle 5 closed: EXP-2026-027 to 029 done, 030 proposed)
 Current Champion Commit: M5 on `claude/project-thread-duioh2` (tip 10c464f; FireSim 0.1.0)
 Current Model Version: 0.1.0
-Active Experiment: none running. Candidate: C1 + CS1 (crown-fire shape, `--crown-rate cruz05 --crown-lb r91c`), night PARTIAL on both DEV fires. Next (cycle 5): day-2 behaviour
+Active Experiment: none running. Candidates: C1 + CS1 (crown shape, night) and H3o (`--hold-op 6`, held edge from the next morning shift, day 2), both behind options. Next: EXP-030, H3o no-harm check on the western DEV fires
 Current Development Priority: (EXP-002/003: ranking inside the burned area, and no house-rule lead on open layers) Kyle's levers #1-3 (town fuel map, ember tuning, valley wind), then the A42 exam only when a candidate is ready
 
 Rules: `MODEL_SPECIFIC_RULES.md`, `README.md`, `docs/FAST-LOOP.md`, climate-home-inspection `docs/standards/MODEL-DEV-STANDARD.md`.
@@ -36,6 +36,7 @@ level. Research engine: the report's wildfire section does not use a FireSim sco
 - **FR-E4 Pinelands spread**: on Jones Road M5 burns 0.12 of the area by 07:47Z and 0.37 by 40 h; the crown rate (R91) is 4-7 m/min against about 27 m/min observed, no cell goes active (EXP-014 to 016). With Cruz C1 it overruns 1.9x by 07:47Z and 4.6x by 40 h (EXP-017); C1 + H2 gets the size (1.07, 1.84) but not the shape (Jaccard 0.38, EXP-018).
 - **FR-E5 Light-wind drift (cycle 3)**: below about 5 m/s C1 + H2 spreads 35-70 deg off the wind. In made-up scenes H2 alone causes it (whole cells held under 2.44 m, so the fire percolates through torching cells; EXP-022). On Wharton C1 without the hold also drifts (-34 deg overnight, EXP-023): the real fuel layout adds to it. Held flanks (H2f) fix the direction but remove the brake (EXP-024, dropped).
 - **FR-E5 update (cycle 4)**: with the crown-fire shape CS1 the light-wind drift is gone on Wharton (+3.4 deg, C1 -34) and the night size is inside 0.6-1.6 on both fires (EXP-026). What is left: day 2 (Jones 3.1x over by 40 h; Wharton stalls from 00Z) and the first-evening growth (Wharton model 18 km2 by 01Z vs 11.6 km2 observed at 05:54Z).
+- **FR-E6 Day 2 (cycle 5)**: on Jones Road the real fire stopped on open fuel after 07:47Z 23 Apr with unchanged wind speed and drought humidity; a sea breeze turned the wind 267 -> 112 deg; barriers are a quarter of the edge (EXP-027). 87 % of the model's day-2 overrun is connected open fuel, mostly the west flank under the sea breeze; the hold H3 starts only at hour 35 (EXP-028). H3o (hold also from the next 06:00 solar, hour 19) gives final 1.79 / J 0.435 (was 3.13 / 0.31), night identical (EXP-029, 2 seeds). What is left is SH8 flame over 2.44 m under the sea breeze. Wharton's cut is hour 8, so its day-2 stall is the hold itself.
 - **FR-E3 Wind**: HRRR runs 10-15 deg clockwise of stations at Almeda and gusts are under-read; not a frame bug (checked 11 Dec).
 
 ## Cycle 1 under the standard (11-16 Dec 2026), closed
@@ -126,6 +127,21 @@ Region coastal-nj (Jones Road, Ocean County), burlington-nj, camden-nj (P03). Ta
   held; the H3 hold starts only at 35 h there. (2) First-evening growth at Wharton (model 18 km2 by 01Z). (3) Grow the pool (EXP-011 A1)
   before any TEST look, and run C1 + CS1 on a third DEV fire once one exists (do not tune on two). (4) CS1 on the western DEV fires
   (A25 C1 overran East Troublesome) as a cross-check before it could become a champion change.
+
+## Pinelands cycle 5 (16 Dec 2026; thread "Fix fire day-2 growth in the Pinelands"), closed
+- **EXP-027 (T0, cloud, FIRE-NJC-20261216-5001): S.** Why the real Jones fire stopped on day 2. Wind day-2 afternoon / night 1 = 1.00 (3.0 m/s), min RH 34 %: not weather.
+  Major road or water within 150 m on 24 % of the 07:47Z edge; open edges grew past more often (+0.14, line 0.15): not barriers. 85 % of later
+  VIIRS detections inside the 07:47Z outline. NJFFS 30 -> 50 % contained that day: suppression is the working cause. Sea breeze turned the wind
+  267 -> 112 deg (coastal ASOS agree). Gate: distance to water/streams is a LEAD on this one fire (gain 0.106, bar 0.10, 29 tiles). Chart 76.
+- **EXP-028 (T0, saved EXP-026 arrivals, export FIRE-NJC-20261216-0007): suppression residual.** Model-only day-2 area 111 km2: 0.87 connected open
+  fuel, 0.13 across a road/water line; 70 km2 under the sea-breeze afternoon (west flank becomes a head). H3 on from hour 35 stops all growth. Chart 77.
+- **EXP-029 (T3, THE-COW, FIRE-NJC-20261216-0008): H3o PASS on 2 seeds** (seed 2 cut by the 55 min wall budget on a loaded box). Held edge
+  (flame < 2.44 m = 8 ft, Andrews and Rothermel 1982 Table 1) also from the first 06:00 local mean solar time >= 12 h after ignition
+  (`firesim/suppression.py`, `--hold-op 6`; default M5 bit for bit). Jones final 1.79 / J 0.435 (C1 + CS1 3.13 / 0.31), 07:47Z identical per seed.
+  It is a suppression proxy, not physics. Chart 78.
+- **Next (cycle 6).** (1) EXP-030: H3o on the western fast-loop fires (ET is the risk case; Marshall and Camp unchanged by construction), proposal in
+  `experiments/proposed/`. (2) Repeat the water-edge gate lead on a second fire before any stream/wet-fuel change. (3) A 3rd Jones seed for EXP-029
+  when the box is quiet. (4) Grow the Pinelands pool (EXP-011 A1) before any TEST look. (5) First-evening growth at Wharton (model 18 km2 by 01Z).
 
 ## 4. Active Research
 
