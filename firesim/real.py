@@ -17,6 +17,8 @@ import numpy as np
 from . import weather as wx
 from .landscape import fields
 
+HOLD_FLANK_LB = 1e6   # EXP-2026-024 H2f: a held cell spreads as a pure head (ellipse breadth 0); geometry, not a fitted constant
+
 
 def _utc(s):
     return datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
@@ -69,11 +71,16 @@ class Fire:
         self._cache = {}; self._coarse = {}
         self.ember_level = None; self.l_cross = None; self.l_hold = None; self.crown_rate = "r91"; self.lb_form = "r91"; self.thin = np.zeros(self.fuel.shape, bool); self.fuel_road = self.fuel
 
-    def use_hold(self, l_hold, from_hour=0):
+    def use_hold(self, l_hold, from_hour=0, form="cell"):
         """Protocol A22 held-edge rule H2: in any hour a cell whose head-fire flame length is under l_hold (m) does not
         carry fire (PMS 437: under 4 ft direct attack by hand, under 8 ft with equipment). A24 (H3): only in hours
-        from `from_hour` on (the end of the wind event, scripts/wind_event.py); never in the ignition hour."""
-        self.l_hold = float(l_hold); self.hold_from = max(int(from_hour), 1 if from_hour else 0); self._cache = {}; self._coarse = {}
+        from `from_hour` on (the end of the wind event, scripts/wind_event.py); never in the ignition hour.
+        form "cell" (M5): the whole cell is held (rate 0). form "flank" (EXP-2026-024, H2f): a held cell keeps its head rate
+        along its heading but loses its flanks and back (length-to-breadth 1e6, so levelset.ellipse_abc gives b = 0,
+        a = c = R/2); embers from it stay off as in "cell"."""
+        if form not in ("cell", "flank"):
+            raise ValueError(form)
+        self.l_hold = float(l_hold); self.hold_from = max(int(from_hour), 1 if from_hour else 0); self.hold_form = form; self._cache = {}; self._coarse = {}
 
     def use_fuel_disturbance(self, kind, data_root):
         """Protocol A32 setting F1: "ads" puts LANDFIRE's insect-and-disease fuel rules on the cells the USFS aerial
@@ -276,7 +283,7 @@ class Fire:
         """The same fields on the 30 m fuel grid, a few hours kept (embers and houses look back and ahead an hour,
         and rebuilding the fields each time was half of a run's wall time)."""
         h = min(h, self.hours - 1)
-        key = (h, wind_scale, wind_turn, moist_add, crown, self.l_cross, self.ember_level, self.l_hold, self.crown_rate, getattr(self, "lb_form", "r91"))
+        key = (h, wind_scale, wind_turn, moist_add, crown, self.l_cross, self.ember_level, self.l_hold, self.crown_rate, getattr(self, "lb_form", "r91"), getattr(self, "hold_form", "cell"))
         if key not in self._coarse:
             sp, to = self.wind(h, wind_scale, wind_turn)
             m = self.moist[h]; m = (m[0] + moist_add, m[1] + moist_add, m[2] + moist_add, m[3], m[4])
@@ -289,7 +296,11 @@ class Fire:
                 F = road_gate(F, self.thin, self.l_cross)
             if self.l_hold is not None and h >= getattr(self, "hold_from", 0):   # A22: a weak edge is held for this hour (A24: after the wind event)
                 weak = (F["rate"] > 0) & ~(F["flame"] >= self.l_hold)
-                F["rate"] = np.where(weak, 0.0, F["rate"]); F["fli"] = np.where(weak, 0.0, F["fli"]); F["fli_ember"] = np.where(weak, 0.0, F["fli_ember"]); F["hpa_ember"] = np.where(weak, 0.0, F["hpa_ember"]); F["kind"] = np.where(weak, 0, F["kind"])
+                if getattr(self, "hold_form", "cell") == "flank":   # EXP-2026-024 H2f: head kept, flanks and back held
+                    F["lb"] = np.where(weak, HOLD_FLANK_LB, F["lb"])
+                else:
+                    F["rate"] = np.where(weak, 0.0, F["rate"])
+                F["fli"] = np.where(weak, 0.0, F["fli"]); F["fli_ember"] = np.where(weak, 0.0, F["fli_ember"]); F["hpa_ember"] = np.where(weak, 0.0, F["hpa_ember"]); F["kind"] = np.where(weak, 0, F["kind"])
             if len(self._coarse) >= 4:
                 self._coarse.pop(next(iter(self._coarse)))
             f32 = lambda a: np.asarray(a).astype(np.float32)
