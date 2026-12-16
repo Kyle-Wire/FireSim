@@ -39,7 +39,14 @@ def stream_tif(url, tmpdir):
     ns = {}
     start = code.index("class Stream"); end = code.index("def main(")
     exec("import zlib, struct\nfrom pathlib import Path\nimport requests\n" + code[start:end], ns)
-    return ns["stream_tif"](url, tmpdir)
+    for i in range(5):                       # ScienceBase gives a transient 502 now and then (seen 16 Dec)
+        try:
+            return ns["stream_tif"](url, tmpdir)
+        except Exception as e:               # noqa: BLE001
+            print("  stream retry", i, e, flush=True); time.sleep(30 * (i + 1))
+            for t in tmpdir.glob("*"):
+                t.unlink()
+    raise RuntimeError("ScienceBase stream failed 5 times: " + url)
 
 
 def landfire(out, bb):
