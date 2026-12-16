@@ -1,6 +1,6 @@
 # EXP-2026-020: M5, C1 and C1 + H2 rows on Wharton 2022, with its reference fixed from the fire service figure  (short proposal, T0 + T3)
 
-Model / component: FireSim spread (M5; switches C1, H2)   Owner (thread): FireSim owner (Pinelands cycle 2)   Date: 2026-12-16   Status: Proposed (T0 inputs under standing approval; T3 rows need the coordinator)
+Model / component: FireSim spread (M5; switches C1, H2)   Owner (thread): FireSim owner (Pinelands cycle 2)   Date: 2026-12-16   Status: Approved (inputs: standing approval 12 Dec; rows: coordinator 16 Dec 14:16Z, CHI approval inbox b3741ca)
 Champion: M5   Candidates: C1, C1 + H2 (existing switches). Region burlington-nj (coastal-nj catalog), hazard fire, bucket DEV (pool P06).
 
 **What is already seen (disclosed, EXP-019 result).** The Wharton 2022 scar (Sentinel-2 6 Jun -> 11 Jul, 4,148 ha), all 402 VIIRS
