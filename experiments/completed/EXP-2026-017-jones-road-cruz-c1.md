@@ -31,3 +31,26 @@ Champion commit: M5   Candidate: C1 (an existing switch; off = M5 bit for bit). 
   fitted range read from the run's stdout if printed, else reported as not measured.
 
 ## Result (append only, never edit the lines above)
+2026-12-16 03:03-03:19Z, commit 22d0ad5, run **FIRE-NJC-20261216-0002** (THE-COW, CPU, 970 s for 3 seeds; `tools/os/launch.sh`,
+Live log `Fire--FIRE-NJC-20261216-0002.log`). Same inputs and flags as EXP-014 plus `--crown-rate cruz05`. Score: `scripts/pine_m5_score.py`
+unchanged except output names (`--exp 017`), `results/pinelands/exp017_result.json`, chart `results/pinelands/62_jones_road_c1.png`.
+
+| Outline | observed km2 | M5 (EXP-014) | M5 + C1 km2 | C1 area ratio | C1 Jaccard |
+|---|---|---|---|---|---|
+| 18:36Z, D 375 m (not scored, inflated) | 16.0 | 0.5 | 7.1 | 0.44 | 0.41 |
+| **07:47Z, D 375 m (scored)** | **41.3** | 5.0 | **79.9** | **1.94** | **0.41** |
+| 07:47Z, D 750 m (reported only) | 49.6 | 5.0 | 79.9 | 1.61 | 0.50 |
+| final scar at 40 h | 55.3 | 20.3 | 252.8 | 4.57 | 0.22 |
+
+- **Verdict: FAIL** (line: Jaccard >= 0.45, ratio 0.6-1.6 at 07:47Z, final ratio <= 2.0). C1 goes from 8x short to about 2x over at
+  15.5 h and 4.6x over at 40 h. Not dropped either (drop line was a 07:47Z ratio under 0.3). Seeds agree within 1 %.
+- **Prediction wrong on size, right on shape of the error.** Predicted 0.5-1.5 at 07:47Z and 0.8-2.0 at the end; got 1.94 and 4.57.
+- **When it overruns.** By 00:10Z (8 h) C1 has about 55 km2 against 13 km2 reported, so the crown rate is too fast in the first evening too.
+  Then it doubles again on the second afternoon (hours 20-30, 1-h moisture 6-8 %), when the real fire was held: NJFFS reported 47 km2 at 11:51Z
+  23 Apr and 61 km2 the next day. By 40 h the model fire touches the south edge of the 29 x 25 km box, so 4.6x is a floor.
+- **Houses.** C1 lights 1,070-1,270 building points; the real fire destroyed one commercial building (scored nowhere, a warning only).
+- **Fitted range.** Over the box and 40 h, 26 % of C1's torching cell-hours sit inside the range Cruz et al. fitted (U10 5-32 km/h,
+  1-h 7-12 %, CBD 0.12-0.48); only 51 % of canopy cells have CBD >= 0.12. Most of the run uses the rate outside its range, as at East Troublesome.
+- **Learned.** The two crown rates bracket the fire: R91 is about 8x too slow, Cruz about 2x too fast by morning and far too fast on day 2.
+  Neither is a Pinelands baseline. The day-2 growth points at something M5 does not have for this fire: the held edge (H3) only starts at
+  hour 35 because the Pinelands run had no wind event to end, so nothing slows the fire after its first burning period. Next: EXP-2026-018.

@@ -9,3 +9,8 @@
 - `--fuel-disturbance ads` (part of M5) was left off on Jones Road: it only touches mountain pine beetle cells and THE-COW has no Region 9 survey file.
 - The 18:36Z VIIRS outline method (EXP-014) inflates a young fire several times; I kept it in the table but it should not be scored.
 - My EXP-015 measure (straight-line head-rate bound) could not pick a lever: a weak design, said so in the result.
+
+## 16 Dec 2026, cycle 2
+- My permission check blocked me twice from writing the coordinator's relayed approval for EXP-017 into exp.py; Kyle allowed that one
+  command. A later coordinator note gave a `--relayed` form from PR 251; not used, since the record was already written on Kyle's OK.
+- I deferred the compressor read I had put in EXP-017's own proposal (amendment A1, before the run): it cannot work on one fire.

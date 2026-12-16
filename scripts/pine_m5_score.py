@@ -65,7 +65,7 @@ def on_model_grid(mask20, T, arr):
     return m
 
 
-def main(run, seeds):
+def main(run, seeds, exp="014", label="M5", png="59_jones_road_m5.png"):
     run = Path(run); obs, T = outlines(); rows = []; grids = {}
     arrs = {s: np.load(run / f"arrival_seed{s}.npz") for s in seeds}
     for (name, D), (m20, mins) in obs.items():
@@ -98,16 +98,16 @@ def main(run, seeds):
                      model={s: bearing(arrs[s]["arrival_min"] <= mins747) for s in seeds},
                      note="bearing (deg from grid north, clockwise) and distance (km) from the ignition to the burned-area centroid at 07:47Z")
     hourly = {s: [round(float((arrs[s]["arrival_min"] <= h * 60).sum() * 9e-4), 2) for h in range(0, 41)] for s in seeds}
-    result = dict(experiment="FireSim/EXP-2026-014", run_dir=str(run), seeds=seeds, verdict=verdict,
+    result = dict(experiment=f"FireSim/EXP-2026-{exp}", label=label, run_dir=str(run), seeds=seeds, verdict=verdict,
                   pass_line="07:47Z, D375, median Jaccard >= 0.45 and area ratio 0.6-1.6", medians=med, rows=rows, direction=direction,
                   hourly_km2=hourly, reported_acres=REPORTED)
-    for p in (run / "score.json", OUT / "exp014_result.json"):
+    for p in (run / "score.json", OUT / f"exp{exp}_result.json"):
         p.write_text(json.dumps(result, indent=1, default=str) + "\n")
     print(json.dumps(dict(verdict=verdict, medians=med, direction=direction), indent=1, default=str))
-    chart(arrs, seeds, grids, hourly, med, verdict)
+    chart(arrs, seeds, grids, hourly, med, verdict, exp, label, png)
 
 
-def chart(arrs, seeds, grids, hourly, med, verdict):
+def chart(arrs, seeds, grids, hourly, med, verdict, exp="014", label="M5", png="59_jones_road_m5.png"):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     from datetime import timedelta
     a = arrs[seeds[0]]["arrival_min"]
@@ -123,7 +123,7 @@ def chart(arrs, seeds, grids, hourly, med, verdict):
     ax[0].text(0.01, 0.01, "blue = observed only, orange = model (seed 0) only, grey = both\n30 m grid, 29 x 25 km box", transform=ax[0].transAxes, fontsize=8, va="bottom")
     t = [T0 + timedelta(hours=h) for h in range(41)]
     for s in seeds:
-        ax[3].plot(t, hourly[s], color="tab:orange", alpha=0.8, label="M5 model (modelled), seeds 0-2" if s == seeds[0] else None)
+        ax[3].plot(t, hourly[s], color="tab:orange", alpha=0.8, label=f"{label} model (modelled), seeds 0-2" if s == seeds[0] else None)
     rt = [datetime.fromisoformat(d).replace(tzinfo=timezone.utc) for d, _ in REPORTED]
     ax[3].plot(rt, [v * HA_PER_AC / 100 for _, v in REPORTED], "ks--", label="NJFFS reported acres (observed, incident)")
     for name, tp in PASSES:
@@ -131,11 +131,11 @@ def chart(arrs, seeds, grids, hourly, med, verdict):
     ax[3].axhline(med["final scar D0"]["observed_km2"], color="tab:blue", ls=":", label="Sentinel-2 final scar 55.2 km2 (observed)")
     ax[3].set_ylabel("burned area, km2"); ax[3].set_xlabel("UTC, 22-24 Apr 2025"); ax[3].legend(fontsize=8, loc="upper left"); ax[3].grid(alpha=0.3)
     ax[3].tick_params(axis="x", labelrotation=30, labelsize=8)
-    fig.suptitle(f"EXP-2026-014: FireSim M5 (0.1.0, unchanged) on Jones Road 2025, Pinelands NJ. Exploratory, DEV fire. Verdict at 07:47Z: {verdict}", fontsize=12)
+    fig.suptitle(f"EXP-2026-{exp}: FireSim {label} on Jones Road 2025, Pinelands NJ. Exploratory, DEV fire. Verdict at 07:47Z: {verdict}", fontsize=12)
     fig.text(0.01, 0.005, "Sources: LANDFIRE LF 2024 fuels, HRRR f00, IEM ASOS; observed outlines from Sentinel-2 dNBR (9/29 Apr) and VIIRS 375 m (EXP-2026-012); NJFFS acres as reported. Model = modelled, outlines = observed.", fontsize=8)
-    fig.tight_layout(rect=(0, 0.03, 1, 0.95)); fig.savefig(OUT / "59_jones_road_m5.png", dpi=110); print("chart", OUT / "59_jones_road_m5.png")
+    fig.tight_layout(rect=(0, 0.03, 1, 0.95)); fig.savefig(OUT / png, dpi=110); print("chart", OUT / png)
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
-    a = ap.parse_args(); main(a.run, a.seeds)
+    ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2]); ap.add_argument("--exp", default="014"); ap.add_argument("--label", default="M5 (0.1.0, unchanged)"); ap.add_argument("--png", default="59_jones_road_m5.png")
+    a = ap.parse_args(); main(a.run, a.seeds, a.exp, a.label, a.png)

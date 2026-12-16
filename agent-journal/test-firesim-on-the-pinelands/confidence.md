@@ -9,3 +9,7 @@
   (no lidar or field check yet).
 - EXP-016 M5's R91 crown rate is far too slow at Pinelands winds (4-7 vs about 27 m/min): **80**. The observed pace rests on the reported
   Route 9 crossing time (about 22:45Z) and the outline's far edge; the model numbers are M5's own functions.
+
+## 16 Dec 2026, cycle 2
+- EXP-017 C1 overruns Jones Road (1.9x at 15.5 h, 4.6x+ at 40 h): **85**. Three seeds within 1 %; the final number is a floor (box edge).
+- "Day-2 overrun is the late hold (H3 at hour 35)": **45**. A reading of the timing, not tested; EXP-018 tests it.
