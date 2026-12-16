@@ -35,3 +35,15 @@ Champion commit: M5 (unchanged)   Candidate: the Almeda rules as frozen after EX
 5. **Cost.** About 1-2 CPU h on THE-COW for the build (lidar metrics), which is over the 1 h standing approval, so the coordinator is asked. Draw and chips take under 0.2 h, then labelling in the cloud. No GPU, and no burn perimeter or damage data.
 
 ## Result (append only, never edit the lines above)
+
+Amendment A1 (written 2026-12-16 01:0xZ, after the build at 43d9832 and before any draw; the map was not used to judge any class):
+- **Why.** As written, the floors put 45 points (roof, pavement, yard rule outside town) on less than 0.1 km2. That gives them almost no weight. Meanwhile about 60 % of the woody area is in town, where only about 11 woody points would land. The woody check would carry an effective n of about 20 (±0.21).
+- **New quotas.** Still 390 points, seed 7010, same pass line:
+  - 40 built-up woody;
+  - 130 built-up other;
+  - 60 in the town-edge band;
+  - 160 for the rest, with floors outside town of 5 each for roof and pavement and 15 for woody; the other floors stay as written.
+  Scoring stays area-weighted, so the shift does not tilt any score. Expected woody effective n is about 34 (±0.16).
+- **Reading notes, before scoring.**
+  - The frozen lidar roof rule finds 62 % of Marshall's mapped roof cells, against 93 % at Almeda. The rule needs 90 % single returns, and Marshall roofs give 72-86 %. Footprints fill much of the gap. Nothing was changed, because the rules are frozen.
+  - The town-edge band is 83 km2 (28 % of the map) and 83 % grass, so its 0.70 check is mostly a grass check.
