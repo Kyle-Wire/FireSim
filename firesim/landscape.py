@@ -36,9 +36,27 @@ def _coeffs(fuel, moist):
 CONIFER_TIMBER = (161, 162, 163, 164, 165, 181, 183, 184, 185, 187, 188)
 
 
+# EXP-2026-025 AS: Scott and Burgan 2005 shrub models SH1-SH9
+SHRUB = tuple(range(141, 150))
+
+
+def anderson15(u20_m_s, m1h, height_m, wooded):
+    """Shrubland head rate, m/min: Anderson, Cruz, Fernandes et al. 2015, Int. J. Wildland Fire 24: 443-460, eq. 5 with the
+    eq. 3 coefficients (a 5.6715, b 0.9102, c 0.2227, k_d 0.0762; R0 5 m/min). U10 open wind km/h = 20-ft wind x 1.15 x 3.6
+    (GTR-266 p. 16); wind reduction w_f 0.35 for woodland with a shrub understorey, 0.67 for heath and shrubland; M_d % = 1-h
+    dead moisture; h = shrub height m (here the fuel bed depth). Opened 16 Dec 2026."""
+    a, b, c, k, r0 = 5.6715, 0.9102, 0.2227, 0.0762, 5.0
+    u10 = np.asarray(u20_m_s, float) * 1.15 * 3.6
+    wf = np.where(wooded, 0.35, 0.67)
+    hf = np.power(np.maximum(height_m, 1e-3), c) * np.exp(-k * m1h * 100.0)
+    low = (r0 + 0.2 * (a * np.power(5.0 * wf, b) - r0) * u10) * hf
+    high = a * np.power(wf * np.maximum(u10, 0.0), b) * hf
+    return np.where(u10 < 5.0, low, high)
+
+
 def fields(fuel_number, moist, wind_20ft, wind_to, slope_tan, upslope, canopy_cover=None, canopy_height=None,
            cbh=None, cbd=None, crown_ratio=0.4, fmc=100.0, z_max=8.0, crown=True, crown_rate="r91", green=None,
-           green_moist=(1.20, 1.20), curing=None, lb_form="r91"):
+           green_moist=(1.20, 1.20), curing=None, lb_form="r91", crown_lb="surface", shrub_rate=None):
     """All inputs (ny, nx) arrays or scalars; wind_20ft in m/s. moist: (1h, 10h, 100h, herb, woody) fractions.
     Returns dict of (ny, nx) arrays: rate (head, m/min), heading (rad), lb, flame (m), fli (kW/m), kind (0 none,
     1 surface, 2 passive crown, 3 active crown), plus r0 and midflame wind.
@@ -49,7 +67,11 @@ def fields(fuel_number, moist, wind_20ft, wind_to, slope_tan, upslope, canopy_co
     green: protocol A47 setting LF1, a boolean (ny, nx) mask of cells whose live herb and woody moisture are green_moist
     instead of moist[3:5] (Scott and Burgan dynamic curing then cures less herb load). None or all-false: as before.
     curing: protocol A52 fix F2 (C1), grass curing in % per cell; the no-wind rate of GR and GS cells is multiplied by
-    `curing.phi_c` (0 below 20 %). None: as before (bit-identical)."""
+    `curing.phi_c` (0 below 20 %). None: as before (bit-identical).
+    crown_lb (EXP-2026-025 CS1): "surface" (M5) keeps the surface length-to-breadth in torching cells; "r91c" uses
+    max(surface lb, 1 + 0.125 V) there, V the 20-ft open wind in mi/h (Rothermel 1991, INT-RP-438, eq. 10), capped at z_max.
+    shrub_rate (EXP-2026-025 AS): None (M5); "anderson15" gives shrub cells (SH1-SH9) the surface head rate of Anderson et al.
+    2015 (Int. J. Wildland Fire 24: 443-460) eq. 5 with the eq. 3 coefficients; flat ground (slope not applied)."""
     fn = np.asarray(fuel_number)
     shp = fn.shape
     bc = lambda v: np.broadcast_to(np.asarray(v, float), shp)
@@ -102,6 +124,10 @@ def fields(fuel_number, moist, wind_20ft, wind_to, slope_tan, upslope, canopy_co
     else:                       # M5: Rothermel 1991
         lb = np.minimum(1.0 + 0.25 * (ue_ft * FT / 60.0) / MPH, z_max)
     rate = rate_ft * FT
+    if shrub_rate == "anderson15":
+        rate = np.where(np.isin(fn, SHRUB) & (rate > 0), anderson15(U20, moist[0], depth * FT, cc > 0), rate)
+    elif shrub_rate is not None:
+        raise ValueError(shrub_rate)
     hpa_si = hpa * BTU_FT2_TO_KJ_M2
     fli = hpa_si * rate / 60.0                              # kW/m
     kind = np.where(rate > 0, 1, 0)
@@ -157,6 +183,10 @@ def fields(fuel_number, moist, wind_20ft, wind_to, slope_tan, upslope, canopy_co
         # A28: the heat per unit area the cell releases (its fuel mass consumed times H), kJ/m2, with no rate in it
         hpa_ember = np.where(torch, hpa_si + load * H_CANOPY * cfb, hpa_si)
         kind = np.where(active, 3, np.where(torch & (cfb > 0), 2, kind))
+        if crown_lb == "r91c":
+            lb = np.where(kind >= 2, np.minimum(np.maximum(lb, 1.0 + 0.125 * U20 / MPH), z_max), lb)
+        elif crown_lb != "surface":
+            raise ValueError(crown_lb)
     flame = 0.45 * np.power(np.maximum(i_final / 3.4613, 0.0), 0.46) * FT     # Byram, surface form (GTR-371 sec. 4.5)
     return dict(rate=r_final, heading=heading, lb=lb, flame=flame, fli=i_final, kind=kind, r0=r0 * FT, midflame=Umid,
                 rate_surface=rate, fli_ember=i_ember, hpa_ember=hpa_ember)

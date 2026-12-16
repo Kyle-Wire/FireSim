@@ -1,0 +1,172 @@
+{
+ "fire": "Wharton State Forest 2022 (Mullica River)",
+ "ignition": [
+  39.71533,
+  -74.69217
+ ],
+ "dist_m": [
+  200,
+  5000
+ ],
+ "step_m": 30,
+ "layers": {
+  "fbfm40": "/home/kylew/sparc-data/archive/sources/firesim.fire-inputs.wharton.2022/landfire/LF2020_FBFM40.tif",
+  "cc": "/home/kylew/sparc-data/archive/sources/firesim.fire-inputs.wharton.2022/landfire/LF2020_CC.tif",
+  "ch": "/home/kylew/sparc-data/archive/sources/firesim.fire-inputs.wharton.2022/landfire/LF2020_CH.tif",
+  "cbh": "/home/kylew/sparc-data/archive/sources/firesim.fire-inputs.wharton.2022/landfire/LF2020_CBH.tif",
+  "cbd": "/home/kylew/sparc-data/archive/sources/firesim.fire-inputs.wharton.2022/landfire/LF2020_CBD.tif"
+ },
+ "units": {
+  "cc": 0.01,
+  "ch": 0.1,
+  "cbh": 0.1,
+  "cbd": 0.01
+ },
+ "source": "LANDFIRE LF 2020 (ScienceBase), as staged for EXP-2026-020",
+ "paths": {
+  "C1 path 76-110 deg": {
+   "bearings": [
+    76.0,
+    110.0
+   ],
+   "n_samples": 2898,
+   "fuel_shares": {
+    "SH8": 0.678,
+    "SH4": 0.076,
+    "SH3": 0.053,
+    "SH9": 0.051,
+    "NB1 urban": 0.028,
+    "TL3": 0.024
+   },
+   "fuel_mode": "SH8",
+   "cc": {
+    "median_burnable": 0.45,
+    "median_where_canopy": 0.45,
+    "share_zero": 0.129
+   },
+   "ch": {
+    "median_burnable": 15.0,
+    "median_where_canopy": 15.0,
+    "share_zero": 0.129
+   },
+   "cbh": {
+    "median_burnable": 2.0,
+    "median_where_canopy": 2.1,
+    "share_zero": 0.129
+   },
+   "cbd": {
+    "median_burnable": 0.11,
+    "median_where_canopy": 0.11,
+    "share_zero": 0.129
+   }
+  },
+  "observed 141 deg (136-146)": {
+   "bearings": [
+    136.0,
+    146.0
+   ],
+   "n_samples": 966,
+   "fuel_shares": {
+    "SH8": 0.425,
+    "SH3": 0.231,
+    "NB8 water": 0.139,
+    "GR5": 0.076,
+    "SH9": 0.055,
+    "NB1 urban": 0.022
+   },
+   "fuel_mode": "SH8",
+   "cc": {
+    "median_burnable": 0.45,
+    "median_where_canopy": 0.45,
+    "share_zero": 0.168
+   },
+   "ch": {
+    "median_burnable": 15.0,
+    "median_where_canopy": 15.0,
+    "share_zero": 0.168
+   },
+   "cbh": {
+    "median_burnable": 1.8,
+    "median_where_canopy": 2.0,
+    "share_zero": 0.168
+   },
+   "cbd": {
+    "median_burnable": 0.08,
+    "median_where_canopy": 0.08,
+    "share_zero": 0.168
+   }
+  },
+  "observed 141 deg ray": {
+   "bearings": [
+    141.0,
+    141.0
+   ],
+   "n_samples": 161,
+   "fuel_shares": {
+    "SH8": 0.54,
+    "SH3": 0.211,
+    "GR5": 0.075,
+    "TL3": 0.075,
+    "NB8 water": 0.062,
+    "NB1 urban": 0.025
+   },
+   "fuel_mode": "SH8",
+   "cc": {
+    "median_burnable": 0.45,
+    "median_where_canopy": 0.45,
+    "share_zero": 0.088
+   },
+   "ch": {
+    "median_burnable": 15.0,
+    "median_where_canopy": 15.0,
+    "share_zero": 0.088
+   },
+   "cbh": {
+    "median_burnable": 1.8,
+    "median_where_canopy": 2.0,
+    "share_zero": 0.088
+   },
+   "cbd": {
+    "median_burnable": 0.08,
+    "median_where_canopy": 0.08,
+    "share_zero": 0.088
+   }
+  },
+  "C1 centre ray 93 deg": {
+   "bearings": [
+    93.0,
+    93.0
+   ],
+   "n_samples": 161,
+   "fuel_shares": {
+    "SH8": 0.733,
+    "SH9": 0.062,
+    "GR5": 0.056,
+    "SH3": 0.037,
+    "TL6": 0.037,
+    "NB1 urban": 0.031
+   },
+   "fuel_mode": "SH8",
+   "cc": {
+    "median_burnable": 0.55,
+    "median_where_canopy": 0.55,
+    "share_zero": 0.146
+   },
+   "ch": {
+    "median_burnable": 15.0,
+    "median_where_canopy": 15.0,
+    "share_zero": 0.146
+   },
+   "cbh": {
+    "median_burnable": 1.8,
+    "median_where_canopy": 2.1,
+    "share_zero": 0.146
+   },
+   "cbd": {
+    "median_burnable": 0.11,
+    "median_where_canopy": 0.12,
+    "share_zero": 0.146
+   }
+  }
+ }
+}

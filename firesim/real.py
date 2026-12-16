@@ -156,6 +156,11 @@ class Fire:
         """Protocol A25 setting C1: "cruz05" uses the Cruz et al. 2005 crown fire rate once a cell torches."""
         self.crown_rate = str(name); self._cache = {}; self._coarse = {}
 
+    def use_thin_canopy(self, crown_lb="surface", shrub_rate=None):
+        """EXP-2026-025: crown_lb "r91c" = crown-fire length-to-breadth (Rothermel 1991 RP-438 eq. 10) in torching cells (CS1);
+        shrub_rate "anderson15" = Anderson et al. 2015 shrubland rate in SH cells (AS). Defaults are M5."""
+        self.crown_lb = str(crown_lb); self.shrub_rate = shrub_rate; self._cache = {}; self._coarse = {}
+
     def use_roads(self, l_cross):
         """Protocol A8 road rule R1: thin non-burnable lines burn as the fuel beside them when its flame >= l_cross (m)."""
         from .landscape import thin_barriers
@@ -283,14 +288,16 @@ class Fire:
         """The same fields on the 30 m fuel grid, a few hours kept (embers and houses look back and ahead an hour,
         and rebuilding the fields each time was half of a run's wall time)."""
         h = min(h, self.hours - 1)
-        key = (h, wind_scale, wind_turn, moist_add, crown, self.l_cross, self.ember_level, self.l_hold, self.crown_rate, getattr(self, "lb_form", "r91"), getattr(self, "hold_form", "cell"))
+        key = (h, wind_scale, wind_turn, moist_add, crown, self.l_cross, self.ember_level, self.l_hold, self.crown_rate, getattr(self, "lb_form", "r91"), getattr(self, "hold_form", "cell"), getattr(self, "crown_lb", "surface"), getattr(self, "shrub_rate", None))
         if key not in self._coarse:
             sp, to = self.wind(h, wind_scale, wind_turn)
             m = self.moist[h]; m = (m[0] + moist_add, m[1] + moist_add, m[2] + moist_add, m[3], m[4])
             F = fields(self.fuel_road, m, sp, to, self.tan, self.upslope, self.cc, self.ch, self.cbh, self.cbd, crown=crown, crown_rate=self.crown_rate,
                        **({} if getattr(self, "curing", None) is None else dict(curing=self.curing)),
                        **({} if getattr(self, "ag_green", None) is None else dict(green=self.ag_green)),   # FAST-LOOP FL9 AG1
-                       **({} if getattr(self, "lb_form", "r91") == "r91" else dict(lb_form=self.lb_form)))   # FAST-LOOP LB1
+                       **({} if getattr(self, "lb_form", "r91") == "r91" else dict(lb_form=self.lb_form)),   # FAST-LOOP LB1
+                       **({} if getattr(self, "crown_lb", "surface") == "surface" else dict(crown_lb=self.crown_lb)),   # EXP-2026-025 CS1
+                       **({} if getattr(self, "shrub_rate", None) is None else dict(shrub_rate=self.shrub_rate)))   # EXP-2026-025 AS
             if self.l_cross is not None:
                 from .landscape import road_gate
                 F = road_gate(F, self.thin, self.l_cross)

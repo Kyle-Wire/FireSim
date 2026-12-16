@@ -25,6 +25,8 @@ ap.add_argument("--wind-scale", type=float, default=1.0); ap.add_argument("--cel
 ap.add_argument("--ember-wind", default="surface", choices=["surface", "80", "850", "blend"], help="protocol A10: wind that carries embers (HRRR only for 80 m and 850 hPa)")
 ap.add_argument("--loft-mw", type=float, default=20.0, help="protocol A11, with --ember-wind blend: fireline intensity (MW/m) at which embers ride the 850 hPa wind fully")
 ap.add_argument("--windsim", nargs="+", help="protocol A15, wind option W3: WindSim terrain_wind.npz files (one per inflow bearing); needs --wind hrrr")
+ap.add_argument("--crown-lb", default="surface", choices=("surface", "r91c"), help="EXP-2026-025 CS1: r91c = crown-fire length-to-breadth 1 + 0.125 V (RP-438 eq. 10) in torching cells; surface = M5")
+ap.add_argument("--shrub-rate", default=None, choices=("anderson15",), help="EXP-2026-025 AS: Anderson et al. 2015 shrubland rate in SH1-SH9 cells; default off = M5")
 ap.add_argument("--crown-rate", default="r91", choices=("r91", "cruz05", "cruz05c"), help="protocol A25: crown fire rate once a cell torches; r91 = Rothermel 1991 with Scott and Reinhardt (default), cruz05 = Cruz, Alexander and Wakimoto 2005 (setting C1); cruz05c = A26 setting C2, conifer timber only, inputs held to the fitted range")
 ap.add_argument("--ember-source", default="fli", choices=("fli", "fuel", "mass", "fuel-after-event"), help="protocol A27/A28/A31: what sets how many embers a burned cell throws; fli = its fireline intensity (default), fuel = the fuel it consumes at the surface rate (E1), mass = the heat per area it releases at the fixed rate --r-ref (E2), fuel-after-event = fli before the wind-event cut hour (A17/A24 rule), fuel from it on (E3)")
 ap.add_argument("--r-ref", type=float, help="protocol A28 setting E2: the reference rate (m/min) that turns heat per area into the ember-count intensity")
@@ -102,6 +104,9 @@ if a.urban_fuel == "fm9n":                                      # A44 U1b: ember
 if a.lb_form != "r91":
     fire.lb_form = a.lb_form; fire._cache = {}; fire._coarse = {}
     print(f"fire shape: {a.lb_form} (FAST-LOOP LB1)", flush=True)
+if a.crown_lb != "surface" or a.shrub_rate is not None:
+    fire.use_thin_canopy(a.crown_lb, a.shrub_rate); prov = fire.provider(**kw)
+    print(f"thin canopy: crown_lb {a.crown_lb}, shrub_rate {a.shrub_rate} (EXP-2026-025)", flush=True)
 if a.crown_rate != "r91":
     fire.use_crown_rate(a.crown_rate); prov = fire.provider(**kw)
     print(f"crown rate: {a.crown_rate} (protocol A25 C1)", flush=True)
@@ -198,7 +203,7 @@ for seed in range(a.seed_start, a.seed_start + a.seeds):
                     else:
                         outl.append(dict(source=name, hours=mins / 60, reached=False))
                 json.dump(dict(stopped=str(e), stop_hours=tz / 60, seed=0, embers=live["embers"], spot_fires=live["spots"], hourly=live.get("hourly", []),
-                               outlines=outl, commit=commit, crown_rate=a.crown_rate, lb_form=a.lb_form, fuel_disturbance=a.fuel_disturbance, fuel_disturbance_stats=fuel_dist, house_survival=a.house_survival, neighbour_kernel=a.neighbour_kernel, urban_fuel=a.urban_fuel, urban_fuel_stats=urban, creek_fuel=creek, ign_snap=ign_snap, ag_green=ag, ember_source=a.ember_source, ember_cut=ember_cut, r_ref=a.r_ref, hold_flame=a.hold_flame, hold_form=a.hold_form, hold_from=getattr(fire, "hold_from", None), cell=fire.cell, wind_source=a.wind, gust_share=a.gust_share, wind_scale=a.wind_scale), open(os.path.join(a.out, "result_partial.json"), "w"), indent=1)
+                               outlines=outl, commit=commit, crown_rate=a.crown_rate, crown_lb=a.crown_lb, shrub_rate=a.shrub_rate, lb_form=a.lb_form, fuel_disturbance=a.fuel_disturbance, fuel_disturbance_stats=fuel_dist, house_survival=a.house_survival, neighbour_kernel=a.neighbour_kernel, urban_fuel=a.urban_fuel, urban_fuel_stats=urban, creek_fuel=creek, ign_snap=ign_snap, ag_green=ag, ember_source=a.ember_source, ember_cut=ember_cut, r_ref=a.r_ref, hold_flame=a.hold_flame, hold_form=a.hold_form, hold_from=getattr(fire, "hold_from", None), cell=fire.cell, wind_source=a.wind, gust_share=a.gust_share, wind_scale=a.wind_scale), open(os.path.join(a.out, "result_partial.json"), "w"), indent=1)
                 print("partial result for seed 0 written (result_partial.json, arrival_seed0_partial.npz)", flush=True)
             raise SystemExit("no seed finished; seed 0 partial written")
         stopped = f"{e}; scored on the {seed - a.seed_start} seed(s) that finished, {a.seeds} were asked for"; a.seeds = seed - a.seed_start
@@ -234,7 +239,7 @@ for mins, dr, dc in fire.detections():                     # A11 first-night che
     det.append(dict(hours=round(mins / 60, 2), detections=int(len(dr)), share_on_modelled_fire=float(near.mean()), model_km2=float(b.sum() * fire.res ** 2 / 1e6)))
     print("detections", det[-1], flush=True)
 res = dict(fire=fire.cfg["name"], role=fire.cfg["role"], candidate=a.candidate, firesim=__version__, commit=commit, dirty=dirty, seeds=a.seeds, seed_start=a.seed_start, stopped_early=stopped,
-           hours=T / 60, cell=fire.cell, wind_scale=a.wind_scale, wind_source=a.wind, gust_share=a.gust_share, road_cross=a.road_cross, hold_flame=a.hold_flame, hold_form=a.hold_form, hold_from=getattr(fire, 'hold_from', None), crown_rate=a.crown_rate, lb_form=a.lb_form, fuel_disturbance=a.fuel_disturbance, fuel_disturbance_stats=fuel_dist, house_survival=a.house_survival, neighbour_kernel=a.neighbour_kernel, urban_fuel=a.urban_fuel, urban_fuel_stats=urban, creek_fuel=creek, ign_snap=ign_snap, ag_green=ag, ember_source=a.ember_source, ember_cut=ember_cut, r_ref=a.r_ref, windsim=[os.path.basename(os.path.dirname(os.path.dirname(os.path.abspath(p)))) for p in a.windsim] if a.windsim else None,
+           hours=T / 60, cell=fire.cell, wind_scale=a.wind_scale, wind_source=a.wind, gust_share=a.gust_share, road_cross=a.road_cross, hold_flame=a.hold_flame, hold_form=a.hold_form, hold_from=getattr(fire, 'hold_from', None), crown_rate=a.crown_rate, crown_lb=a.crown_lb, shrub_rate=a.shrub_rate, lb_form=a.lb_form, fuel_disturbance=a.fuel_disturbance, fuel_disturbance_stats=fuel_dist, house_survival=a.house_survival, neighbour_kernel=a.neighbour_kernel, urban_fuel=a.urban_fuel, urban_fuel_stats=urban, creek_fuel=creek, ign_snap=ign_snap, ag_green=ag, ember_source=a.ember_source, ember_cut=ember_cut, r_ref=a.r_ref, windsim=[os.path.basename(os.path.dirname(os.path.dirname(os.path.abspath(p)))) for p in a.windsim] if a.windsim else None,
            windsim_hours=dict(used=fire._ws.hours_used, kept_hrrr=fire._ws.hours_kept) if a.windsim else None, ember_wind=a.ember_wind, loft_mw=a.loft_mw if blend else None, hrrr_vs_stations=wind_check, params=params, convergence_deg=fire.convergence,
            weather=[dict(hour=h, temp_f=fire.met[h][0], rh=fire.met[h][1], stick=fire.met[h][2], moist=fire.moist[h]) for h in range(fire.hours)],
            runs=stats, perimeters=per, detections=det, seconds=round(time.time() - t_start, 1))
