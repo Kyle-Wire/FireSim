@@ -28,3 +28,6 @@
 - My permission check blocked recording the coordinator's relayed approval again; the CHI approval inbox route worked.
 - Cost estimate wrong by about 7x (20 min said, about 2.5 CPU h used): I scaled from Jones Road M5 without counting the bigger box and the C1 ember load. Noted with exp.py annotate.
 - The 55-minute run budget is for the whole run, not per seed, so seed 2 of each C1 row was cut. Next time: one seed per run, or a bigger budget fixed in the proposal.
+
+## 16 Dec 2026, 15:45Z: cycle 2 closed after EXP-021
+- MIXED is a stop under rule 9, so I stopped. Two experiments this cycle (020, 021). The approval inbox worked twice; my own `--by coordinator` record is still blocked here.

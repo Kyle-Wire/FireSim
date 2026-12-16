@@ -24,3 +24,8 @@
 ## EXP-020 (16 Dec 2026)
 - "The Jones Road order holds on Wharton": 75. Clear margins (0.19 / 1.33 / 2.79), two of three seeds for the C1 rows.
 - "The wrong-side lobe is a wind problem, not a crown-rate problem": 50. Seen on both fires, untested; EXP-021 checks it.
+
+## EXP-021 (16 Dec 2026)
+- HRRR direction matches the stations: 85 (41 and 33 hours, median 12 and 11 deg).
+- The model leaves a weak wind at Wharton overnight: 70 (one seed, one interval carries most of it; observed and HRRR agree there).
+- Day-2 westward growth at Wharton is real fire spread: 40 (could be burnouts; not checked).
