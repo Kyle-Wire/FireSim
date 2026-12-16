@@ -1,6 +1,6 @@
 # EXP-2026-033: Are rebuilt Almeda and Marshall inputs faithful to the lost ones?  (5-line proposal, T2)
 
-Model / component: FireSim fast-loop inputs (no model change)   Owner: FireSim owner (cycle 6)   Date: 2026-12-16   Status: Proposed
+Model / component: FireSim fast-loop inputs (no model change)   Owner: FireSim owner (cycle 6)   Date: 2026-12-16   Status: Approved (standing, CHI main 9d74923, cap 1 core-h); running
 Champion: M5 at c978737   Bucket: DEV (Almeda 2020, Marshall 2021, spent fast-loop fires).
 
 **Seen before (disclosed).** The two input folders vanished on THE-COW around 14 Dec (not in the cleanup log). `data/MANIFEST.json`
