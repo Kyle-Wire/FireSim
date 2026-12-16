@@ -1,6 +1,6 @@
 # EXP-2026-019: M5, C1 and C1 + H2 rows on Berkeley 2014 and Wharton 2022 (the other DEV Pinelands fires)  (short proposal, T0 + T3)
 
-Model / component: FireSim spread (M5; switches C1, H2)   Owner (thread): FireSim owner (Pinelands cycle)   Date: 2026-12-16   Status: Approved (coordinator, 16 Dec 03:49Z, CPU)
+Model / component: FireSim spread (M5; switches C1, H2)   Owner (thread): FireSim owner (Pinelands cycle)   Date: 2026-12-16   Status: Done: no verdict (Wharton 2022 outlines fail the A1 usability line; Berkeley 2014 withdrawn in A1)
 Champion commit: M5   Candidates: C1, C1 + H2 (existing switches). Region coastal-nj / burlington-nj, hazard fire, bucket DEV.
 
 1. **Question.** On Jones Road, R91 is about 8x short and C1 + H2 gets the size right but not the shape (EXP-014, 017, 018). Does the same
@@ -39,3 +39,23 @@ Seen: only file listings (which archives exist), no data values.
   cannot pass in this experiment; Wharton's rows decide whether the order (R91 short, C1 over, C1 + H2 near size) holds on a second fire.
 
 ## Result (append only, never edit the lines above)
+
+### Result, 16 Dec 2026 (outline step only; no model was run)
+Script `scripts/wharton22_outlines.py` (viirs, goes, s2, score), outputs `results/pinelands/wharton22_*` and chart
+`65_wharton22_outlines.png`. Observed data only.
+- Sentinel-2 pair chosen by the A1 rule: **6 Jun 2022 -> 11 Jul 2022** (clouds 0.0 % and 0.2 % of the box).
+- Scar (dNBR >= 0.10, components touched by detections within 400 m): **4,148 ha = 10,250 ac**, 86 components.
+- **Usability line 1 FAILS: 0.68 of the 15,000 ac fixed in A1** (line 0.7-1.3). Line 2 passes: 402 of 402 VIIRS
+  detections lie within 400 m of the scar.
+- Ignition rule also fails as written: GOES-16 first sees a fire pixel at 19:56Z on 19 Jun, but VIIRS already had
+  detections at 17:35Z and 18:26Z (2 and 3 pixels). The GOES rule would put ignition after the fire was already seen.
+- VIIRS passes with detections: 19 Jun 17:35Z, 18:26Z (day); **20 Jun 05:54Z, 06:45Z, 07:35Z (night, 53/122/24)**; 20 Jun
+  17:17-18:57Z (day); 21 Jun 06:26Z, 07:16Z.
+- **By A1, Wharton 2022 is scored on nothing and EXP-019 ends without a verdict.** M5, C1 and C1 + H2 were not run on it.
+- Not used for the verdict, recorded for the next proposal: news reports give **13,500 ac** at 95 % containment from the
+  NJ Forest Fire Service (the 15,000 ac in the pool is a peak figure from one report). Against 13,500 the scar is 0.76.
+  The A1 line stays as written; any second try fixes its reference acreage and ignition source before reading again.
+- Reading: the scar is clean and the detections all sit on it, so the observed fire is fine as a second DEV fire;
+  what failed is my reference number and the GOES ignition rule copied from Jones Road. That is a follow-up
+  (EXP-020: fix the reference acreage to the NJFFS figure and the ignition to "first VIIRS or GOES pixel on the scar,
+  minus 1 min", then fetch LF 2020 fuels and run the three rows), needing new approval.

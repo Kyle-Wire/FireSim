@@ -16,3 +16,9 @@
 - I deferred the compressor read I had put in EXP-017's own proposal (amendment A1, before the run): it cannot work on one fire.
 - Tool note: `tools/os/launch.sh` started from `wsl.exe -e bash -lc ...` dies with no output when that shell exits (run 0003's first start).
   Starting it under `setsid` fixed it. Worth a line in CHI CHANGE-REQUESTS.md (tool bug).
+
+## 16 Dec 2026, 04:05Z: EXP-019 and cycle close
+- Berkeley 2014 had no usable pre-fire inputs (LANDFIRE starts at LF 2016; HRRR at Jul 2014), so I withdrew it in A1 before reading anything.
+- My own mistake: I fixed the Wharton reference at the pool's 15,000 ac, a peak figure from one report; NJFFS gave 13,500 ac. The scar came out at 0.68 of 15,000 and failed my line by 0.02. I kept the line and ran no model rows. The GOES ignition rule I copied from Jones Road also fails here (VIIRS saw the fire two hours before GOES).
+- Tool friction: the windsim env has no netCDF4 and insar has no netCDF4 either; raider-env has it. Worth one fire env with GDAL GRIB + netCDF4.
+- No fire WSL run is left running; told the coordinator for the cleanup thread.
