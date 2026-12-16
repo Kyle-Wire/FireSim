@@ -1,10 +1,9 @@
 # FireSim — Model Development Status
 
-Last Updated: 11 Dec 2026 (standard put in place; fire is the one model Kyle left running on 11 Dec, so its thread keeps
-this file current)
+Last Updated: 16 Dec 2026 (cycle 1 under the standard closed: EXP-2026-001 to 010)
 Current Champion Commit: M5 on `claude/project-thread-duioh2` (tip 10c464f; FireSim 0.1.0)
 Current Model Version: 0.1.0
-Active Experiment: none (EXP-2026-008 finished 12 Dec ~17:10Z: FAIL 5 of 8; Almeda town fuel map overall 0.82 by area, green/dry and Bear Creek strip pass, orchard and woody miss; town hard surface is the main error; map not used by any run)
+Active Experiment: EXP-2026-010 (Marshall town fuel map, frozen rules, blind label check) PAUSED before the draw: THE-COW data folders marshall_2021 and almeda_2020 went missing ~14 Dec; Kyle card restore / re-download (coordinator OK for ~3 h fetch + 2 h CPU rebuild) / hold
 Current Development Priority: (EXP-002/003: ranking inside the burned area, and no house-rule lead on open layers) Kyle's levers #1-3 (town fuel map, ember tuning, valley wind), then the A42 exam only when a candidate is ready
 
 Rules: `MODEL_SPECIFIC_RULES.md`, `README.md`, `docs/FAST-LOOP.md`, climate-home-inspection `docs/standards/MODEL-DEV-STANDARD.md`.
@@ -35,6 +34,18 @@ level. Research engine: the report's wildfire section does not use a FireSim sco
 - **FR-E1 Fire reach and size**: the model starts small and ends big; Eaton over-burns ~2x in every ember setting (not embers).
 - **FR-E2 House ranking**: Almeda's house ranking runs backwards; town ground missed on 6 of 7 fires (compressor A14).
 - **FR-E3 Wind**: HRRR runs 10-15 deg clockwise of stations at Almeda and gusts are under-read; not a frame bug (checked 11 Dec).
+
+## Cycle 1 under the standard (11-16 Dec 2026), closed
+- M5 stays champion. No candidate was kept.
+- **Embers.** Ember setting #17 passed the seed re-test (EXP-001), then failed the fast loop (EXP-006). One global ember setting (H5) is dropped.
+- **House error.** It is ranking inside the burned area, coin-flip on 6 of 7 fires (EXP-002). No open layer ranks it (EXP-003).
+- **Eaton late over-burn.** Neither low-wind no-stop nor strong wind explains it (EXP-004). The event-end idea moves only Eaton (EXP-005).
+- **Town fuel map (lever #1).**
+  - Almeda map built (2009 lidar). Two blind label checks failed: EXP-007, and EXP-008 at 5 of 8. Overall 0.82 by area, green/dry 0.78, Bear Creek strip 0.75; orchard, woody and town hard surface missed.
+  - The pavement fix was withdrawn before labelling (EXP-009). Town cells are flagged "hard share uncertain" (amendment 5, rules frozen ab81c29).
+  - Marshall map built with frozen rules (43d9832). Its blind check, EXP-010, is paused (data folders missing).
+- **Spent labels.** The 007 and 008 points (690) are spent.
+- **Next cycle.** First EXP-010, once Kyle rules on the data. If it passes: the `use_wui_fuel` switch (off = M5 bit for bit) and a Marshall fast-loop proposal. If it fails: the WUI lever is reported as blocked by open-input mapping accuracy, and the next lever is #3 valley wind (WS-1 station check, rule already fixed in FAST-LOOP.md).
 
 ## 4. Active Research
 
