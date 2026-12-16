@@ -1,6 +1,6 @@
 # EXP-2026-026: C1 + crown-fire shape (CS1) on the two Pinelands DEV fires  (5-line proposal, T3, coordinator approval)
 
-Model / component: FireSim crown fire (A25 C1 + EXP-025 CS1)   Owner: FireSim owner (Pinelands cycle 4)   Date: 2026-12-16   Status: Proposed
+Model / component: FireSim crown fire (A25 C1 + EXP-025 CS1)   Owner: FireSim owner (Pinelands cycle 4)   Date: 2026-12-16   Status: Done: PARTIAL (night size and direction fixed; Jones Jaccard 0.446 vs 0.45)
 Champion: M5 (default path bit-identical)   Bucket: DEV (Jones Road 2025, Wharton 2022; both spent on M5, C1, C1 + H2). THE-COW CPU.
 
 **Seen before this proposal (disclosed).** EXP-025 sandbox (result appended there): C1 + CS1 burns about half of C1's 12 h area at

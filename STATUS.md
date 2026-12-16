@@ -1,9 +1,9 @@
 # FireSim — Model Development Status
 
-Last Updated: 16 Dec 2026 (Pinelands cycle 3 closed: EXP-2026-022 to 024 done)
+Last Updated: 16 Dec 2026 (Pinelands cycle 4 closed: EXP-2026-025 and 026 done)
 Current Champion Commit: M5 on `claude/project-thread-duioh2` (tip 10c464f; FireSim 0.1.0)
 Current Model Version: 0.1.0
-Active Experiment: none running. Next (cycle 4): the Wharton real-fuel read along C1's path (T0, THE-COW), then a thin-canopy crown rate with no hold
+Active Experiment: none running. Candidate: C1 + CS1 (crown-fire shape, `--crown-rate cruz05 --crown-lb r91c`), night PARTIAL on both DEV fires. Next (cycle 5): day-2 behaviour
 Current Development Priority: (EXP-002/003: ranking inside the burned area, and no house-rule lead on open layers) Kyle's levers #1-3 (town fuel map, ember tuning, valley wind), then the A42 exam only when a candidate is ready
 
 Rules: `MODEL_SPECIFIC_RULES.md`, `README.md`, `docs/FAST-LOOP.md`, climate-home-inspection `docs/standards/MODEL-DEV-STANDARD.md`.
@@ -35,6 +35,7 @@ level. Research engine: the report's wildfire section does not use a FireSim sco
 - **FR-E2 House ranking**: Almeda's house ranking runs backwards; town ground missed on 6 of 7 fires (compressor A14).
 - **FR-E4 Pinelands spread**: on Jones Road M5 burns 0.12 of the area by 07:47Z and 0.37 by 40 h; the crown rate (R91) is 4-7 m/min against about 27 m/min observed, no cell goes active (EXP-014 to 016). With Cruz C1 it overruns 1.9x by 07:47Z and 4.6x by 40 h (EXP-017); C1 + H2 gets the size (1.07, 1.84) but not the shape (Jaccard 0.38, EXP-018).
 - **FR-E5 Light-wind drift (cycle 3)**: below about 5 m/s C1 + H2 spreads 35-70 deg off the wind. In made-up scenes H2 alone causes it (whole cells held under 2.44 m, so the fire percolates through torching cells; EXP-022). On Wharton C1 without the hold also drifts (-34 deg overnight, EXP-023): the real fuel layout adds to it. Held flanks (H2f) fix the direction but remove the brake (EXP-024, dropped).
+- **FR-E5 update (cycle 4)**: with the crown-fire shape CS1 the light-wind drift is gone on Wharton (+3.4 deg, C1 -34) and the night size is inside 0.6-1.6 on both fires (EXP-026). What is left: day 2 (Jones 3.1x over by 40 h; Wharton stalls from 00Z) and the first-evening growth (Wharton model 18 km2 by 01Z vs 11.6 km2 observed at 05:54Z).
 - **FR-E3 Wind**: HRRR runs 10-15 deg clockwise of stations at Almeda and gusts are under-read; not a frame bug (checked 11 Dec).
 
 ## Cycle 1 under the standard (11-16 Dec 2026), closed
@@ -106,6 +107,26 @@ Region coastal-nj (Jones Road, Ocean County), burlington-nj, camden-nj (P03). Ta
 - **Reachable from the cloud.** VIIRS, GOES-19, HRRR, Global Hourly stations, Sentinel-2, 3DEP lidar (`NJ_South_Jersey_FEMA_2018`), Overture.
 - **THE-COW only.** LANDFIRE, WFIGS, MTBS and NJ state GIS (the NJ licence is unchecked: quarantine).
 
+## Pinelands cycle 4 (16 Dec 2026; thread "Tune the crown fire rate for Pinelands canopy"), closed
+- **EXP-025 (T2 sandbox, cloud, FIRE-NEUTRAL-20261216-0001, cloud-local id): the middle is crown SHAPE, not crown rate.** One-cell
+  values first: C1's head in thin canopy (CBD 0.09) is 10-12 m/min (passive branch), near the observed pace, but a torching cell kept the
+  surface length-to-breadth from the sheltered midflame wind (lb 1.3-1.5: near-circles). CS1 gives torching cells lb = max(surface,
+  1 + 0.125 V), V = 20-ft wind mi/h (Rothermel 1991 INT-RP-438 eq. 10). In 8 scenes it burns 0.54 / 0.52 of C1 at 3.5 / 5 m/s with
+  the same forward reach and on the wind: PASS. The Anderson et al. 2015 shrubland rate (AS) burns 2.8x C1: DROPPED. Chart 73.
+  Cost 4.7 core-h (cap amended to 5; I had first written the cost as wall time).
+- **EXP-026 (T3, THE-COW, FIRE-NJC-20261216-0006, FIRE-BUR-20261216-0009): PARTIAL.** C1 + CS1, seeds 0-2: Jones 07:47Z ratio 1.10,
+  Jaccard 0.446 (line 0.45, not rounded up), final 3.14 (C1 4.57); Wharton night 1.54, Jaccard 0.42 (C1 2.79 / 0.28), overnight
+  bearing +3.4 deg (C1 -34), second lobe now south-east along the river. Prediction (written before the sandbox) right on every line.
+  Charts 74, 75. Side read (LF 2020): C1 ran along a denser SH8 band (CBD 0.11) while the real fire went through SH8/SH3/water (CBD 0.08).
+- **Learned.** The Pinelands night error was the shape of crown cells: round crown runs made the fire wide and let it wander along the
+  denser canopy band. With CS1, C1's own head rate is about right at night. Day 2 is now the biggest error on both fires.
+- **Code.** `landscape.fields(crown_lb="surface"|"r91c", shrub_rate=None|"anderson15")`, `Fire.use_thin_canopy`, `run_fire.py
+  --crown-lb/--shrub-rate`; defaults are M5 bit for bit (`tests/test_thin_canopy.py`). CS1 is a candidate behind its option, not kept.
+- **Next (cycle 5).** (1) Day 2 on Jones Road: why C1 + CS1 doubles again on the second afternoon (hours 20-30) when the real fire was
+  held; the H3 hold starts only at 35 h there. (2) First-evening growth at Wharton (model 18 km2 by 01Z). (3) Grow the pool (EXP-011 A1)
+  before any TEST look, and run C1 + CS1 on a third DEV fire once one exists (do not tune on two). (4) CS1 on the western DEV fires
+  (A25 C1 overran East Troublesome) as a cross-check before it could become a champion change.
+
 ## 4. Active Research
 
 Stages 1-4 under the standard (11 Dec): `docs/STANDARD-STAGES-1-4.md`, chart `results/standard/46_m5_scorecard.png`.
@@ -145,7 +166,7 @@ None recorded.
 
 ## 10. Next Priorities
 
-1. Cycle 4: Wharton real-fuel read along C1's off-wind path (T0, THE-COW); then a thin-canopy crown rate with no hold, sandbox then both DEV fires (cycle 3 result above).
+1. Cycle 5: day-2 behaviour with C1 + CS1 (Jones overrun after 20 h, Wharton stall and burnouts), first-evening growth at Wharton; CS1 on the western DEV fires as a cross-check (cycle 4 result above).
 2. EXP-011 A1: grow the Pinelands pool (300-1,000 acre fires from lists) before any regional TEST look.
 3. Inputs still unchecked (lower after EXP-015): live fuel moisture (L2 assumed), and the Pinelands fuel check: LANDFIRE fuel vs 2018 lidar canopy/shrub and prescribed-burn history (frozen WUI rules ab81c29 and the blind-label method for the towns at the fire edge: Waretown, Barnegat).
 4. Western levers stay open as vd-western-fires: WS-1 (valley wind) unrun; A42 exam only after a candidate clears the fast loop and an independent verifier.
