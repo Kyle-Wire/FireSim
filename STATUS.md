@@ -1,9 +1,9 @@
 # FireSim — Model Development Status
 
-Last Updated: 16 Dec 2026 (Pinelands cycle 5 closed: EXP-2026-027 to 029 done, 030 proposed)
+Last Updated: 16 Dec 2026 (cycle 6: EXP-2026-030 to 032 done, 033 rebuild check next)
 Current Champion Commit: M5 on `claude/project-thread-duioh2` (tip 10c464f; FireSim 0.1.0)
 Current Model Version: 0.1.0
-Active Experiment: none running. Candidates: C1 + CS1 (crown shape, night) and H3o (`--hold-op 6`, held edge from the next morning shift, day 2), both behind options. Next: EXP-030, H3o no-harm check on the western DEV fires
+Active Experiment: EXP-033 (rebuilt Almeda/Marshall inputs, faithfulness check). Candidates: C1 + CS1 stays a Pinelands-only night candidate behind its options; H3o DROPPED (EXP-030), code kept behind `--hold-op`
 Current Development Priority: (EXP-002/003: ranking inside the burned area, and no house-rule lead on open layers) Kyle's levers #1-3 (town fuel map, ember tuning, valley wind), then the A42 exam only when a candidate is ready
 
 Rules: `MODEL_SPECIFIC_RULES.md`, `README.md`, `docs/FAST-LOOP.md`, climate-home-inspection `docs/standards/MODEL-DEV-STANDARD.md`.
@@ -143,6 +143,21 @@ Region coastal-nj (Jones Road, Ocean County), burlington-nj, camden-nj (P03). Ta
   `experiments/proposed/`. (2) Repeat the water-edge gate lead on a second fire before any stream/wet-fuel change. (3) A 3rd Jones seed for EXP-029
   when the box is quiet. (4) Grow the Pinelands pool (EXP-011 A1) before any TEST look. (5) First-evening growth at Wharton (model 18 km2 by 01Z).
 
+## Cycle 6 (16 Dec 2026; thread "Check the fire crew brake on western fires")
+- **EXP-030 (T3, THE-COW, FIRE-VDWESTER-20261216-0001): H3o FAIL on East Troublesome.** Off-switch identical. ET seeds 0-3: house bits
+  0.8245 -> 0.8451 (+0.021, rule 0.005), AUC 0.516 -> 0.500, area 0.447 -> 0.362, J 0.382 -> 0.327; hold from hour 16 vs cut 27. H3o dropped;
+  Pinelands day 2 scored report-only. Almeda not run: its and Marshall's inputs are missing on THE-COW. Chart 80.
+- **EXP-031 (T0, cloud, FIRE-BUR-20261216-5001): water lead SIGN ONLY on Wharton 2022.** 55 % of the 05:54Z edge within 150 m of water; stop
+  0.71 there vs 0.40 open; `d_water_m` gain 0.048 < bar; the 150 m indicator is a LEAD (0.148). A step, not a slope; outer-edge-only
+  sensitivity shows the step on both fires (post hoc). No water-edge term; register the step form before a third fire. Chart 79.
+- **EXP-032 (T3, THE-COW, FIRE-VDWESTER-20261216-0002): C1 + CS1 on ET NO VERDICT.** Seed 0 cut by the wall cap at hour 23.9 of 43: area
+  1.44 and +55 km2/h (ceiling 1.6). A full test is ~80 core-h: not proposed. CS1 and C1 stay Pinelands-only.
+- **Learned.** Both Pinelands fixes (crown shape, crew brake) are regional: they fit a moderate-wind thin-canopy fire and break or overrun a
+  western wind-event fire. A switch by fire type would be tuned on one fire per type, so nothing is kept.
+- **Next.** (1) EXP-033: rebuild Almeda + Marshall inputs (open data, 0.2 GB) and check M5 seed 0 bit for bit. (2) Grow the Pinelands pool
+  (EXP-011 A1) so a third DEV fire exists; then test the water step form and C1 + CS1 there. (3) A crown rate by canopy density or wind
+  range, sandbox first.
+
 ## 4. Active Research
 
 Stages 1-4 under the standard (11 Dec): `docs/STANDARD-STAGES-1-4.md`, chart `results/standard/46_m5_scorecard.png`.
@@ -182,7 +197,7 @@ None recorded.
 
 ## 10. Next Priorities
 
-1. Cycle 5: day-2 behaviour with C1 + CS1 (Jones overrun after 20 h, Wharton stall and burnouts), first-evening growth at Wharton; CS1 on the western DEV fires as a cross-check (cycle 4 result above).
+1. Cycle 6 next steps above: EXP-033 rebuild check, then the Pinelands pool (item 2) so fixes are tested on a third fire; first-evening growth at Wharton.
 2. EXP-011 A1: grow the Pinelands pool (300-1,000 acre fires from lists) before any regional TEST look.
 3. Inputs still unchecked (lower after EXP-015): live fuel moisture (L2 assumed), and the Pinelands fuel check: LANDFIRE fuel vs 2018 lidar canopy/shrub and prescribed-burn history (frozen WUI rules ab81c29 and the blind-label method for the towns at the fire edge: Waretown, Barnegat).
 4. Western levers stay open as vd-western-fires: WS-1 (valley wind) unrun; A42 exam only after a candidate clears the fast loop and an independent verifier.
