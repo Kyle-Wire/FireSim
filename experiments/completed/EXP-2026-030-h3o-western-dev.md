@@ -1,6 +1,6 @@
 # EXP-2026-030: Does H3o hurt the western DEV fires?  (5-line proposal, T3; next cycle)
 
-Model / component: FireSim held edge H3/H3o   Owner: FireSim owner (next cycle)   Date: 2026-12-16   Status: Approved (coordinator, CHI main 827511e, cap 4 core-h, no GPU); not run
+Model / component: FireSim held edge H3/H3o   Owner: FireSim owner (next cycle)   Date: 2026-12-16   Status: Done: FAIL on East Troublesome; H3o dropped
 Champion: M5   Candidate: H3o (`--hold-after-event --hold-op 6`), alone on M5 and with C1 + CS1 on Pinelands   Bucket: DEV only.
 
 **Seen before (disclosed).** EXP-027-029. H3o start hours worked out from the configs only (no run): Marshall 19 h of a 14 h run (no effect),
@@ -29,3 +29,29 @@ Their A24 cuts are in the saved run logs on THE-COW (Eaton 56 h, EXP-005); not r
 - **Order inside the cap.** Off-switch check, ET x4, Almeda x4. Eaton (one 4-seed row, report only) runs only if the measured cost so far
   is <= 2.5 core-hours and the remaining budget covers it; otherwise it is deferred and said so. The pass line does not change.
 - **Wall cap per run.** 115 min as frozen; a run cut by the wall cap is reported as cut, not scored as if finished.
+
+## Result (append only), 16 Dec 2026
+Approval CHI main 827511e, recorded on THE-COW from the inbox (propose, approve --from-inbox, gate, finish). Run FIRE-VDWESTER-20261216-0001,
+model code c978737, one thread a run. Files `results/fastloop/EXP030/` (RESULT.md, score.json, offswitch.json, cost.tsv, h3o_lines.tsv,
+runner and scoring scripts). Cost 1.19 of 4 core-hours, no GPU, no wall-cap cut.
+
+| East Troublesome, seeds 0-3 (modelled) | M5 (saved fast loop) | M5 + H3o |
+|---|---|---|
+| house bits (S1) | 0.8245 | 0.8451 (+0.021; rule allows +0.005) |
+| house AUC | 0.516 | 0.500 |
+| area ratio at 72 h | 0.447 | 0.362 (floor 0.35) |
+| Jaccard | 0.382 | 0.327 |
+| seeds alive | 4/4 | 4/4 |
+
+- **Off-switch check: PASS.** M5 at c978737 = saved M5 seed 0 (422,387 cells, all 5,648 house probabilities identical).
+- **H3o hours (every seed): wind-event cut 27, operational-period start 16.** The hold starts 11 h early (the proposal's 16 h, right).
+- **Pass line: FAIL.** ET's area stays above 0.35 but its house bits worsen by 0.021 (> 0.005). **H3o is dropped**; Pinelands day 2 is
+  scored report-only from now on. The code stays behind `--hold-op` (off = M5 bit for bit).
+- **Deviations.** Almeda not run: its inputs (`FireSim/data/almeda_2020/`) and Marshall's are missing on THE-COW (the ~14 Dec loss already
+  in project notes; not in the cleanup log). The verdict needs only ET. Eaton (report only) skipped. ET was scored with fl_score.py's
+  per-fire `one()` (`score_one.py`) because `main()` needs all three fires; not independently checked.
+- **Prediction.** ET area falls (right: 0.45 -> 0.36) and bits worse (right). Almeda and Eaton: not read.
+- **Learned.** A clock-based crew brake cannot be one rule for both fire types: on a western wind-event fire the real fire kept running
+  after the first morning (crews could not hold it), so holding weak edges from hour 16 takes away real burned ground and the houses in
+  it. On the moderate-wind Pinelands fire it was right. Splitting the rule by fire type would be tuned on one fire per type: not done.
+  Confidence 70 in the drop (one fire, four seeds agree, the rule is explicit).
