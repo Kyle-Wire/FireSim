@@ -45,7 +45,7 @@ level. Research engine: the report's wildfire section does not use a FireSim sco
   - The pavement fix was withdrawn before labelling (EXP-009). Town cells are flagged "hard share uncertain" (amendment 5, rules frozen ab81c29).
   - Marshall map built with frozen rules (43d9832). Its blind check, EXP-010, is paused (data folders missing).
 - **Spent labels.** The 007 and 008 points (690) are spent.
-- **Next cycle.** First EXP-010, once Kyle rules on the data. If it passes: the `use_wui_fuel` switch (off = M5 bit for bit) and a Marshall fast-loop proposal. If it fails: the WUI lever is reported as blocked by open-input mapping accuracy, and the next lever is #3 valley wind (WS-1 station check, rule already fixed in FAST-LOOP.md).
+- **Next (new fire agent).** A NJ Pinelands case under the company operating system (first release region PA/NJ/NY, Kyle 16 Dec). Reuse the frozen WUI rules (ab81c29) and the blind-label method with the lessons from EXP-007 to 009. The Marshall and Almeda map data were deleted on THE-COW; their tables, pictures and scripts stay in git. Valley wind (lever #3, WS-1) is still unrun.
 
 ## 4. Active Research
 
