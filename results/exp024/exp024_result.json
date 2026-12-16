@@ -1,0 +1,225 @@
+{
+ "experiment": "FireSim/EXP-2026-024",
+ "summary": [
+  {
+   "row": "C1",
+   "u10": 2.0,
+   "med_abs_err": 9.9,
+   "died": 0,
+   "med_km2": 1.2,
+   "control_err": -0.2,
+   "edge_runs": 0
+  },
+  {
+   "row": "C1",
+   "u10": 3.5,
+   "med_abs_err": 3.8,
+   "died": 0,
+   "med_km2": 24.71,
+   "control_err": 0.8,
+   "edge_runs": 0
+  },
+  {
+   "row": "C1",
+   "u10": 5.0,
+   "med_abs_err": 1.4,
+   "died": 0,
+   "med_km2": 41.05,
+   "control_err": -0.9,
+   "edge_runs": 0
+  },
+  {
+   "row": "C1",
+   "u10": 7.0,
+   "med_abs_err": 1.3,
+   "died": 0,
+   "med_km2": 46.48,
+   "control_err": -0.6,
+   "edge_runs": 8
+  },
+  {
+   "row": "C1+H2",
+   "u10": 2.0,
+   "med_abs_err": 34.6,
+   "died": 6,
+   "med_km2": 0.07,
+   "control_err": null,
+   "edge_runs": 0
+  },
+  {
+   "row": "C1+H2",
+   "u10": 3.5,
+   "med_abs_err": 36.0,
+   "died": 0,
+   "med_km2": 6.93,
+   "control_err": 0.8,
+   "edge_runs": 0
+  },
+  {
+   "row": "C1+H2",
+   "u10": 5.0,
+   "med_abs_err": 32.9,
+   "died": 0,
+   "med_km2": 6.61,
+   "control_err": -0.9,
+   "edge_runs": 0
+  },
+  {
+   "row": "C1+H2",
+   "u10": 7.0,
+   "med_abs_err": 1.7,
+   "died": 0,
+   "med_km2": 36.69,
+   "control_err": -0.6,
+   "edge_runs": 7
+  },
+  {
+   "row": "C1+H2f",
+   "u10": 2.0,
+   "med_abs_err": 4.3,
+   "died": 0,
+   "med_km2": 0.37,
+   "control_err": 0.2,
+   "edge_runs": 0
+  },
+  {
+   "row": "C1+H2f",
+   "u10": 3.5,
+   "med_abs_err": 4.8,
+   "died": 0,
+   "med_km2": 22.64,
+   "control_err": 0.8,
+   "edge_runs": 0
+  },
+  {
+   "row": "C1+H2f",
+   "u10": 5.0,
+   "med_abs_err": 2.0,
+   "died": 0,
+   "med_km2": 33.83,
+   "control_err": -0.9,
+   "edge_runs": 1
+  },
+  {
+   "row": "C1+H2f",
+   "u10": 7.0,
+   "med_abs_err": 1.2,
+   "died": 0,
+   "med_km2": 44.77,
+   "control_err": -0.6,
+   "edge_runs": 8
+  },
+  {
+   "row": "R91",
+   "u10": 2.0,
+   "med_abs_err": 3.9,
+   "died": 0,
+   "med_km2": 1.06,
+   "control_err": -0.2,
+   "edge_runs": 0
+  },
+  {
+   "row": "R91",
+   "u10": 3.5,
+   "med_abs_err": 3.5,
+   "died": 0,
+   "med_km2": 2.04,
+   "control_err": 1.8,
+   "edge_runs": 0
+  },
+  {
+   "row": "R91",
+   "u10": 5.0,
+   "med_abs_err": 1.8,
+   "died": 0,
+   "med_km2": 3.76,
+   "control_err": -0.4,
+   "edge_runs": 0
+  },
+  {
+   "row": "R91",
+   "u10": 7.0,
+   "med_abs_err": 1.9,
+   "died": 0,
+   "med_km2": 8.15,
+   "control_err": 0.1,
+   "edge_runs": 0
+  },
+  {
+   "row": "R91+H2",
+   "u10": 2.0,
+   "med_abs_err": 18.9,
+   "died": 7,
+   "med_km2": 0.07,
+   "control_err": null,
+   "edge_runs": 0
+  },
+  {
+   "row": "R91+H2",
+   "u10": 3.5,
+   "med_abs_err": 34.8,
+   "died": 6,
+   "med_km2": 0.07,
+   "control_err": null,
+   "edge_runs": 0
+  },
+  {
+   "row": "R91+H2",
+   "u10": 5.0,
+   "med_abs_err": 34.6,
+   "died": 6,
+   "med_km2": 0.07,
+   "control_err": null,
+   "edge_runs": 0
+  },
+  {
+   "row": "R91+H2",
+   "u10": 7.0,
+   "med_abs_err": 35.6,
+   "died": 3,
+   "med_km2": 0.13,
+   "control_err": null,
+   "edge_runs": 0
+  },
+  {
+   "row": "R91+H2f",
+   "u10": 2.0,
+   "med_abs_err": 3.3,
+   "died": 0,
+   "med_km2": 0.36,
+   "control_err": 0.2,
+   "edge_runs": 0
+  },
+  {
+   "row": "R91+H2f",
+   "u10": 3.5,
+   "med_abs_err": 2.6,
+   "died": 0,
+   "med_km2": 0.66,
+   "control_err": 0.4,
+   "edge_runs": 0
+  },
+  {
+   "row": "R91+H2f",
+   "u10": 5.0,
+   "med_abs_err": 2.5,
+   "died": 0,
+   "med_km2": 1.07,
+   "control_err": 0.1,
+   "edge_runs": 0
+  },
+  {
+   "row": "R91+H2f",
+   "u10": 7.0,
+   "med_abs_err": 0.8,
+   "died": 0,
+   "med_km2": 3.47,
+   "control_err": 0.1,
+   "edge_runs": 0
+  }
+ ],
+ "area_ratio_c1h2f_to_c1_at_3p5": 0.916,
+ "error_ok": true,
+ "control_ok": true,
+ "verdict": "DROP (no brake)"
+}

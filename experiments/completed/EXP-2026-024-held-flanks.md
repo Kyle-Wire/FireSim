@@ -1,6 +1,6 @@
 # EXP-2026-024: a held edge that never blocks the head (H2f, "held flanks")  (5-line proposal, T2 sandbox, standing approval 12 Dec)
 
-Model / component: FireSim held-edge rule (A22 H2), new form H2f behind an option   Owner: FireSim owner (Pinelands cycle 3)   Date: 2026-12-16   Status: Proposed
+Model / component: FireSim held-edge rule (A22 H2), new form H2f behind an option   Owner: FireSim owner (Pinelands cycle 3)   Date: 2026-12-16   Status: Done: DROPPED (direction fixed, no brake)
 Champion: M5 (default path bit-identical)   Bucket: none (EXP-022's synthetic scenes). Cloud CPU, run id region-neutral.
 
 **Seen before this proposal (disclosed).** EXP-022: H2 holds the whole cell when its head flame is under 2.44 m, so in light wind the
@@ -26,3 +26,27 @@ that is still running. Embers from held cells stay off, as H2. No solver change;
    3.5 m/s <= 0.7 of C1's AND engine control within 5 deg. Then it earns a real-fire row (T3, coordinator) on both DEV fires.
    Drop H2f if its error is > 15 deg at 3.5 m/s or its area > 0.9 of C1's (no brake).
 5. **Cost.** 72 runs, about 20 CPU min in the cloud; no GPU, no real fire data. Chart: EXP-022's chart with the H2f rows added.
+
+## Result (append only), 16 Dec 2026
+Approval: coordinator inbox file on CHI main 5fc2371 (standing approval 12 Dec), `exp.py approve --from-inbox` (cloud SPARC_LIVE_DIR).
+Run FIRE-NEUTRAL-20261216-0002 through `tools/os/launch.sh` in the cloud (manifest cloud-local), 72 runs, rc=0, about 20 CPU min.
+Code: `Fire.use_hold(..., form="flank")`, `run_fire.py --hold-form flank`, default `cell` unchanged (`tests/test_hold_form.py`, 3 pass).
+Output `results/exp024/`, scorer `sandbox/held_flanks_score.py`, chart `results/pinelands/72_held_flanks.png`.
+
+| row | median abs bearing error, deg at 2.0 / 3.5 / 5.0 / 7.0 m/s | median 12 h area, km2, at 2.0 / 3.5 / 5.0 / 7.0 |
+|---|---|---|
+| C1 | 9.9 / 3.8 / 1.4 / 1.3 | 1.2 / 24.7 / 41.1 / 46.5 |
+| C1 + H2 | 35 / 36 / 33 / 1.7 | 0.07 / 6.9 / 6.6 / 36.7 |
+| **C1 + H2f** | **4.3 / 4.8 / 2.0 / 1.3** | **0.37 / 22.6 / 33.8 / 44.8** |
+| R91 + H2f | 3.3 / 2.6 / 2.5 / 0.9 | 0.36 / 0.66 / 1.07 / 3.5 (R91 + H2 died in 6 of 8 at 3.5) |
+
+- Direction: PASS (4.8 and 2.0 deg at 3.5 and 5 m/s, line <= 15). Engine control within 5 deg: PASS.
+- Brake: FAIL. At 3.5 m/s C1 + H2f burns 0.92 of C1 (line <= 0.7; drop line > 0.9). **Verdict by the pass line: DROP H2f.**
+- Prediction: direction right, size wrong (I said <= 0.7 of C1). In light wind with C1, 56 % of cells torch and pass 2.44 m, and the
+  rest still carry the head; holding only flanks removes almost nothing. It brakes only at 2 m/s (0.37 vs 1.2 km2).
+- Learned: a flame-line hold cannot give both the brake and the direction in this fuel. H2's "brake" in light wind was mostly the
+  blocking that caused the drift. The size problem at night is C1's crown rate (2.8x at Wharton, 1.9x at Jones Road by morning),
+  and should be fixed there, not by a suppression rule. H2f is kept in the code behind its option (default off) for the record.
+
+**Next (cycle 4):** EXP-023's real-fuel read at Wharton (T0, THE-COW), then a crown-rate form between R91 and C1 for thin Pinelands
+canopy (CBD 0.09, below Cruz's fitted 0.12) with no hold, scored on both DEV fires' night outlines.
