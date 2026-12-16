@@ -13,3 +13,5 @@
 ## 16 Dec 2026, cycle 2
 - EXP-017 C1 overruns Jones Road (1.9x at 15.5 h, 4.6x+ at 40 h): **85**. Three seeds within 1 %; the final number is a floor (box edge).
 - "Day-2 overrun is the late hold (H3 at hour 35)": **45**. A reading of the timing, not tested; EXP-018 tests it.
+- EXP-018 C1 + H2 has the right size but the wrong shape on Jones Road: **75**. Three seeds; but one fire, whose direction may be its weather.
+- "C1 + H2 is the Pinelands lead": **30**. One fire, Jaccard under the line; needs Berkeley and Wharton (EXP-019).

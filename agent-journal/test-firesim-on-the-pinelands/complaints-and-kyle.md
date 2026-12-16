@@ -14,3 +14,5 @@
 - My permission check blocked me twice from writing the coordinator's relayed approval for EXP-017 into exp.py; Kyle allowed that one
   command. A later coordinator note gave a `--relayed` form from PR 251; not used, since the record was already written on Kyle's OK.
 - I deferred the compressor read I had put in EXP-017's own proposal (amendment A1, before the run): it cannot work on one fire.
+- Tool note: `tools/os/launch.sh` started from `wsl.exe -e bash -lc ...` dies with no output when that shell exits (run 0003's first start).
+  Starting it under `setsid` fixed it. Worth a line in CHI CHANGE-REQUESTS.md (tool bug).

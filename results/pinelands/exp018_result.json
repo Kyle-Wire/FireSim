@@ -1,0 +1,389 @@
+{
+ "experiment": "FireSim/EXP-2026-018",
+ "label": "M5 + C1 + H2 from hour 0",
+ "run_dir": "/home/kylew/sparc-data/scratch/FIRE-NJC-20261216-0003",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "verdict": "FAIL",
+ "pass_line": "07:47Z, D375, median Jaccard >= 0.45 and area ratio 0.6-1.6",
+ "medians": {
+  "18:36Z 22 Apr D375": {
+   "jaccard": 0.346,
+   "area_ratio": 0.36,
+   "observed_km2": 16.03,
+   "model_km2": 5.77
+  },
+  "18:36Z 22 Apr D750": {
+   "jaccard": 0.279,
+   "area_ratio": 0.285,
+   "observed_km2": 20.28,
+   "model_km2": 5.77
+  },
+  "07:47Z 23 Apr D375": {
+   "jaccard": 0.378,
+   "area_ratio": 1.067,
+   "observed_km2": 41.26,
+   "model_km2": 44.02
+  },
+  "07:47Z 23 Apr D750": {
+   "jaccard": 0.45,
+   "area_ratio": 0.889,
+   "observed_km2": 49.55,
+   "model_km2": 44.02
+  },
+  "final scar D0": {
+   "jaccard": 0.305,
+   "area_ratio": 1.837,
+   "observed_km2": 55.28,
+   "model_km2": 101.53
+  }
+ },
+ "rows": [
+  {
+   "outline": "18:36Z 22 Apr",
+   "D_m": 375,
+   "seed": 0,
+   "hours": 2.35,
+   "observed_km2": 16.03,
+   "model_km2": 5.84,
+   "area_ratio": 0.364,
+   "jaccard": 0.346,
+   "hit_share": 0.351
+  },
+  {
+   "outline": "18:36Z 22 Apr",
+   "D_m": 375,
+   "seed": 1,
+   "hours": 2.35,
+   "observed_km2": 16.03,
+   "model_km2": 5.46,
+   "area_ratio": 0.341,
+   "jaccard": 0.333,
+   "hit_share": 0.335
+  },
+  {
+   "outline": "18:36Z 22 Apr",
+   "D_m": 375,
+   "seed": 2,
+   "hours": 2.35,
+   "observed_km2": 16.03,
+   "model_km2": 5.77,
+   "area_ratio": 0.36,
+   "jaccard": 0.353,
+   "hit_share": 0.355
+  },
+  {
+   "outline": "18:36Z 22 Apr",
+   "D_m": 750,
+   "seed": 0,
+   "hours": 2.35,
+   "observed_km2": 20.28,
+   "model_km2": 5.84,
+   "area_ratio": 0.288,
+   "jaccard": 0.281,
+   "hit_share": 0.283
+  },
+  {
+   "outline": "18:36Z 22 Apr",
+   "D_m": 750,
+   "seed": 1,
+   "hours": 2.35,
+   "observed_km2": 20.28,
+   "model_km2": 5.46,
+   "area_ratio": 0.269,
+   "jaccard": 0.264,
+   "hit_share": 0.265
+  },
+  {
+   "outline": "18:36Z 22 Apr",
+   "D_m": 750,
+   "seed": 2,
+   "hours": 2.35,
+   "observed_km2": 20.28,
+   "model_km2": 5.77,
+   "area_ratio": 0.285,
+   "jaccard": 0.279,
+   "hit_share": 0.281
+  },
+  {
+   "outline": "07:47Z 23 Apr",
+   "D_m": 375,
+   "seed": 0,
+   "hours": 15.54,
+   "observed_km2": 41.26,
+   "model_km2": 46.0,
+   "area_ratio": 1.115,
+   "jaccard": 0.374,
+   "hit_share": 0.575
+  },
+  {
+   "outline": "07:47Z 23 Apr",
+   "D_m": 375,
+   "seed": 1,
+   "hours": 15.54,
+   "observed_km2": 41.26,
+   "model_km2": 43.18,
+   "area_ratio": 1.047,
+   "jaccard": 0.384,
+   "hit_share": 0.568
+  },
+  {
+   "outline": "07:47Z 23 Apr",
+   "D_m": 375,
+   "seed": 2,
+   "hours": 15.54,
+   "observed_km2": 41.26,
+   "model_km2": 44.02,
+   "area_ratio": 1.067,
+   "jaccard": 0.378,
+   "hit_share": 0.567
+  },
+  {
+   "outline": "07:47Z 23 Apr",
+   "D_m": 750,
+   "seed": 0,
+   "hours": 15.54,
+   "observed_km2": 49.55,
+   "model_km2": 46.0,
+   "area_ratio": 0.928,
+   "jaccard": 0.45,
+   "hit_share": 0.598
+  },
+  {
+   "outline": "07:47Z 23 Apr",
+   "D_m": 750,
+   "seed": 1,
+   "hours": 15.54,
+   "observed_km2": 49.55,
+   "model_km2": 43.18,
+   "area_ratio": 0.872,
+   "jaccard": 0.45,
+   "hit_share": 0.581
+  },
+  {
+   "outline": "07:47Z 23 Apr",
+   "D_m": 750,
+   "seed": 2,
+   "hours": 15.54,
+   "observed_km2": 49.55,
+   "model_km2": 44.02,
+   "area_ratio": 0.889,
+   "jaccard": 0.444,
+   "hit_share": 0.581
+  },
+  {
+   "outline": "final scar",
+   "D_m": 0,
+   "seed": 0,
+   "hours": 40.0,
+   "observed_km2": 55.28,
+   "model_km2": 98.65,
+   "area_ratio": 1.785,
+   "jaccard": 0.333,
+   "hit_share": 0.695
+  },
+  {
+   "outline": "final scar",
+   "D_m": 0,
+   "seed": 1,
+   "hours": 40.0,
+   "observed_km2": 55.28,
+   "model_km2": 101.53,
+   "area_ratio": 1.837,
+   "jaccard": 0.305,
+   "hit_share": 0.662
+  },
+  {
+   "outline": "final scar",
+   "D_m": 0,
+   "seed": 2,
+   "hours": 40.0,
+   "observed_km2": 55.28,
+   "model_km2": 118.15,
+   "area_ratio": 2.137,
+   "jaccard": 0.276,
+   "hit_share": 0.679
+  }
+ ],
+ "direction": {
+  "observed": [
+   60.62972804117097,
+   4.2571770700950955
+  ],
+  "model": {
+   "0": [
+    71.6757294948152,
+    2.793121035676641
+   ],
+   "1": [
+    69.0986344943134,
+    2.5662715483581833
+   ],
+   "2": [
+    70.85346487141925,
+    2.6235087949380542
+   ]
+  },
+  "note": "bearing (deg from grid north, clockwise) and distance (km) from the ignition to the burned-area centroid at 07:47Z"
+ },
+ "hourly_km2": {
+  "0": [
+   0.07,
+   0.84,
+   4.16,
+   8.88,
+   21.13,
+   32.32,
+   39.73,
+   42.53,
+   43.72,
+   44.97,
+   45.66,
+   45.78,
+   45.85,
+   45.91,
+   45.95,
+   45.98,
+   46.01,
+   46.5,
+   46.53,
+   46.55,
+   47.93,
+   51.58,
+   55.14,
+   57.84,
+   58.83,
+   59.51,
+   66.24,
+   76.18,
+   86.64,
+   90.99,
+   94.24,
+   97.15,
+   97.93,
+   98.46,
+   98.57,
+   98.64,
+   98.64,
+   98.64,
+   98.64,
+   98.65,
+   98.65
+  ],
+  "1": [
+   0.07,
+   0.79,
+   3.92,
+   8.33,
+   19.01,
+   30.26,
+   36.99,
+   39.55,
+   40.91,
+   42.26,
+   42.92,
+   43.04,
+   43.06,
+   43.1,
+   43.13,
+   43.16,
+   43.2,
+   43.67,
+   43.69,
+   43.71,
+   45.05,
+   48.15,
+   50.76,
+   55.29,
+   56.71,
+   57.88,
+   65.94,
+   77.86,
+   87.92,
+   93.03,
+   96.44,
+   99.94,
+   100.85,
+   101.24,
+   101.4,
+   101.51,
+   101.51,
+   101.51,
+   101.51,
+   101.53,
+   101.53
+  ],
+  "2": [
+   0.07,
+   0.86,
+   4.43,
+   8.14,
+   18.46,
+   30.08,
+   37.52,
+   40.21,
+   41.61,
+   42.97,
+   43.66,
+   43.8,
+   43.84,
+   43.91,
+   43.96,
+   43.99,
+   44.04,
+   44.58,
+   44.61,
+   44.64,
+   45.97,
+   49.33,
+   53.84,
+   59.06,
+   61.8,
+   66.16,
+   79.16,
+   93.22,
+   104.4,
+   109.18,
+   112.86,
+   116.25,
+   117.46,
+   117.85,
+   117.98,
+   118.09,
+   118.1,
+   118.1,
+   118.1,
+   118.12,
+   118.15
+  ]
+ },
+ "reported_acres": [
+  [
+   "2025-04-22T18:08",
+   150
+  ],
+  [
+   "2025-04-22T21:07",
+   1200
+  ],
+  [
+   "2025-04-23T00:10",
+   3200
+  ],
+  [
+   "2025-04-23T02:46",
+   8500
+  ],
+  [
+   "2025-04-23T11:51",
+   11500
+  ],
+  [
+   "2025-04-24T14:20",
+   15000
+  ]
+ ]
+}
