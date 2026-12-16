@@ -1,6 +1,6 @@
 # EXP-2026-019: M5, C1 and C1 + H2 rows on Berkeley 2014 and Wharton 2022 (the other DEV Pinelands fires)  (short proposal, T0 + T3)
 
-Model / component: FireSim spread (M5; switches C1, H2)   Owner (thread): FireSim owner (Pinelands cycle)   Date: 2026-12-16   Status: Proposed (needs the coordinator: T3)
+Model / component: FireSim spread (M5; switches C1, H2)   Owner (thread): FireSim owner (Pinelands cycle)   Date: 2026-12-16   Status: Approved (coordinator, 16 Dec 03:49Z, CPU)
 Champion commit: M5   Candidates: C1, C1 + H2 (existing switches). Region coastal-nj / burlington-nj, hazard fire, bucket DEV.
 
 1. **Question.** On Jones Road, R91 is about 8x short and C1 + H2 gets the size right but not the shape (EXP-014, 017, 018). Does the same
@@ -14,5 +14,28 @@ Champion commit: M5   Candidates: C1, C1 + H2 (existing switches). Region coasta
 4. **Pass line.** "C1 + H2 is the Pinelands lead" if on at least 2 of the 3 DEV fires the scored night outline has Jaccard >= 0.45 and area
    ratio 0.6-1.6, and the final ratio is <= 2.0. Otherwise no crown-rate change is proposed from the Pinelands until the pool grows (EXP-011 A1).
 5. **Cost.** T0 outlines about 1 h CPU (scene search and scar); T3 runs about 40 CPU min for both fires. No GPU, no TEST/SEALED fire.
+
+## Amendment A1 (16 Dec 2026, before any Wharton 2022 or Berkeley 2014 detection, scene or scar is read)
+Seen: only file listings (which archives exist), no data values.
+- **Approval.** `exp.py approve FireSim/EXP-2026-019 --by coordinator --ref "coordinator approval 16 Dec 03:49Z, CPU"`.
+- **Berkeley 2014 is withdrawn from this experiment (inputs fail the rule "fuels before the fire").** The LANDFIRE services offer LF 2016
+  as the earliest version (LF 2014 / LF 1.4.0 is not distributed); LF 2016 Remap maps circa-2016 ground, after the April 2014 fires. HRRR starts
+  30 Jul 2014, and the pool notes Berkeley as several fires. It stays DEV for a later case with a pre-fire fuel source.
+- **Wharton 2022 (P06, 19 Jun 2022) inputs.** LANDFIRE **LF 2020** (LF 2.2.0, disturbance 2017-2020; LF 2022 is not distributed and
+  LF 2023/2024 include the fire itself) from ScienceBase national zips, streamed and clipped as FireSim `data/_scripts/fetch_landfire_sb.py`;
+  LF 2020 Elev; HRRR f00; IEM ASOS stations within 40 km (nearest 4 with data); Microsoft building centroids. Live moisture: Scott and Burgan
+  scenario **L3** (herbaceous 90 %, woody 120 %), an assumption for a leafed-out June; not measured. Run length 40 h, seeds 0-2.
+- **Observed outlines (method fixed now, as EXP-012/014).** VIIRS 375 m from the FIRMS yearly US files (S-NPP and NOAA-20, 2022; the NOAA
+  EFIRE archive on AWS starts in 2024). Search box 39.45-39.90 N, 74.95-74.35 W, 18-26 Jun 2022. Sentinel-2 L2A dNBR >= 0.10 from the clearest
+  scene before 19 Jun and the clearest after 22 Jun (both within 30 days, cloud < 30 % on the fire box), the scar = burned components touched by
+  detections within 400 m. Usability: scar 0.7-1.3 of the 15,000 ac in the pool, and >= 90 % of detections on or within 400 m of it.
+  Scored outlines: the first night VIIRS pass after ignition (D 375 m) and the final scar at 40 h, as EXP-014. If the scar fails usability,
+  Wharton is scored on nothing and the experiment ends without a verdict.
+- **Ignition.** Time: the first GOES-16 FDC CONUS fire pixel in the box on 19 Jun, minus 1 min (Jones Road's rule). Place: the centroid of
+  the first VIIRS pass's detections on the scar, radius 150 m.
+- **Rows.** M5, M5 + C1, M5 + C1 + H2 (H2 = `--hold-flame 2.44` without `--hold-after-event`), as EXP-014/017/018.
+- **Pass line, amended for two fires.** "C1 + H2 is the Pinelands lead" if on **both** Jones Road and Wharton 2022 the scored night outline
+  has Jaccard >= 0.45 and area ratio 0.6-1.6 and the final ratio <= 2.0. Jones Road already fails it (EXP-018, Jaccard 0.38), so the lead
+  cannot pass in this experiment; Wharton's rows decide whether the order (R91 short, C1 over, C1 + H2 near size) holds on a second fire.
 
 ## Result (append only, never edit the lines above)
