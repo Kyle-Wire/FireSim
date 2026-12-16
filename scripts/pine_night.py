@@ -86,8 +86,15 @@ def main(data):
     verdict = {}
     for name, r in (("i_m5", ri), ("ii_hrrr", rii), ("iii_hrrr_fastest_code", riii)):
         verdict[name] = dict(reach_km=round(r, 2), ratio_to_observed=round(r / obs_reach, 2), within_0p5_2=bool(0.5 <= r / obs_reach <= 2))
-    lever = ("moisture (HRRR humidity)" if verdict["ii_hrrr"]["within_0p5_2"] and not verdict["i_m5"]["within_0p5_2"] else
-             "fuel map" if verdict["iii_hrrr_fastest_code"]["within_0p5_2"] else "physics (crown/spotting): compressor first")
+    w = {k: v["within_0p5_2"] for k, v in verdict.items()}         # the line as written in the proposal (section 4)
+    if w["ii_hrrr"] and not w["i_m5"]:
+        lever = "moisture (HRRR humidity)"
+    elif w["iii_hrrr_fastest_code"] and not w["i_m5"] and not w["ii_hrrr"]:
+        lever = "fuel map"
+    elif not any(w.values()):
+        lever = "physics (crown/spotting): compressor first"
+    else:
+        lever = "none shown: M5's own head-rate bound is already within 0.5-2x, so the measure cannot pick a lever"
     if verdict["ii_hrrr"]["reach_km"] / max(verdict["i_m5"]["reach_km"], 1e-9) < 1.5:
         drop = "moisture-first dropped (HRRR moves reach < 1.5x)"
     else:
