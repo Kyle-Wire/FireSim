@@ -1,6 +1,6 @@
 # EXP-2026-027: Why did Jones Road stop on day 2? Observed edge, weather and spotting read  (5-line proposal, T0)
 
-Model / component: FireSim day-2 spread (FR-E4/FR-E5 follow-up)   Owner: FireSim owner (Pinelands cycle 5)   Date: 2026-12-16   Status: Proposed
+Model / component: FireSim day-2 spread (FR-E4/FR-E5 follow-up)   Owner: FireSim owner (Pinelands cycle 5)   Date: 2026-12-16   Status: Done: S (neither B nor W by the pass line); water edge is a single-fire gate lead
 Champion: M5 (no model change)   Candidate: C1 + CS1 (`--crown-rate cruz05 --crown-lb r91c`, EXP-026)   Bucket: DEV (Jones Road 2025, already spent on every row).
 
 **Seen before this proposal (disclosed).** EXP-012 progress: VIIRS outline 4,951 ha at 07:47Z 23 Apr, 5,012 ha by 18:17Z 23 Apr and
@@ -35,3 +35,37 @@ table is 25-33 % on 23 Apr daytime (hours 20-30). No observed-edge, road, water 
    under drought weather) and the next step is a suppression or burnout read, not physics.
 5. **Cost.** Under 0.3 core-hours on the cloud (about 30 HRRR fields with byte ranges, one Overture bbox query). No GPU, no TEST or
    SEALED fire. Run id from `tools/os/runs.py` (coastal-nj).
+
+## Result (append only), 16 Dec 2026
+Approval: CHI main e541552 (`registry/approvals/FireSim/EXP-2026-027.json`, standing approval 12 Dec), recorded with `exp.py propose` +
+`approve --from-inbox` on the cloud host; run FIRE-NJC-20261216-5001 (cloud numbering). `scripts/pine_day2_stop.py fetch|score`,
+about 0.1 core-hours. Outputs `results/pinelands/exp027_result.json`, edge table `exp027_edge.csv` + `exp027_edge.meta.json`
+(physlib sidecar), gate `exp027_gate.json`, chart `76_jones_day2_stop.png`.
+
+**Deviation.** The "built" class found no edge points (no 150 m disk on the 07:47Z edge reaches 10 Overture buildings/ha); the line was
+kept as written, so B is roads + water only. Overture water includes stream lines and ponds (3,728 features), not only open water.
+
+| read | value | line / prediction |
+|---|---|---|
+| HRRR fire-centre wind, night 1 (17Z-07Z) vs day-2 afternoon (15Z-22Z) | 3.0 vs 3.0 m/s (ratio 1.00); min RH 30 vs 34 % | W lead if ratio < 0.8 or min RH >= 40: **not W** (predicted) |
+| edge share within 150 m of a major road / water / built / open | 0.15 / 0.09 / 0.00 / 0.76 (barrier 0.24) | >= 0.50 predicted: **wrong** |
+| barrier share on the day-2 downwind half | 0.03 | >= 0.60 predicted: **wrong** |
+| grew past: open vs barrier (2 km tile bootstrap, 29 tiles) | 0.28 vs 0.14, gap +0.14 (90 % +0.01 to +0.26) | B lead needs gap >= 0.15 and share >= 0.5: **not B** |
+| VIIRS detections after 07:47Z inside the 07:47Z outline / within 375 m | 0.85 / 1.00 (92 detections) | >= 0.70 predicted: right |
+
+- **Pass line: S.** Neither weather (W) nor barriers (B) explains the day-2 stop. Three quarters of the 07:47Z edge was open fuel and most of
+  it did not move under unchanged wind speed and drought humidity (ASOS min RH 20-31 % on the afternoon). With NJFFS at 30 % then 50 %
+  containment that day, suppression on open edges is the working hypothesis. F (fuel beyond the edge) is not read (LANDFIRE, THE-COW).
+- **Seen in the data, not registered (report only).** The wind turned: night 1 from 267 deg, day-2 afternoon from 112 deg (HRRR), and the
+  coastal ASOS confirm a sea breeze (KMJX 130-160, KNEL 130-140, KBLM 90-170 deg at 4-6 m/s; inland KWRI stayed NW). The night-1 head
+  (east, toward the Parkway and Route 9) became the back; the day-2 head faced the burned interior and the west flank.
+- **Gate (physlib.residuals.gate, 29 tiles, planted power 1.0).** `d_water_m` is a LEAD: closer to water or a stream, the edge stopped more
+  (rho -0.11, family p 0.002, gain 0.106 vs bar 0.10, 90 % 0.045-0.161). `barrier` is real but small (gain -0.03). Road distance, building
+  density and downwind side: not found. One fire only: under the PROTOCOL-FIRE rule a lead must repeat on other fires before it moves the model.
+- **Prediction: wrong on B** (said B would be the largest share; it is a quarter), right on W and on the interior detections. Confidence 60
+  that suppression on open fuel, not physics, stopped day 2 (one fire, outline edge partly a detection gap: the D375 07:47Z outline leaves
+  some pre-07:47Z burned ground out, which inflates "grew past").
+
+**Next (EXP-028, T0, THE-COW, saved C1 + CS1 arrivals of EXP-026).** Where does the model put its 128 km2 of day-2 growth: in the sea-breeze
+head direction (WNW) over open pine, across the Parkway/Route 9 or the bay-side towns (spotting), or across streams and wetlands (the
+water lead)? That splits the 3.1x overrun into the part no free-spread model should match (suppression) and the parts physics can fix.
