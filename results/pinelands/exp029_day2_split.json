@@ -1,0 +1,78 @@
+{
+ "experiment": "FireSim/EXP-2026-028",
+ "run": "FIRE-NJC-20261216-0008",
+ "seeds": [
+  0,
+  1
+ ],
+ "rows": [
+  {
+   "seed": 0,
+   "model_day2_km2": 56.3841,
+   "model_only_day2_km2": 46.245599999999996,
+   "crossed_share": 0.0874007473143391,
+   "connected_open_share": 0.9125992526856609,
+   "by_phase_km2": {
+    "07:47-15Z NW-N wind": 11.1069,
+    "15-23Z sea breeze": 32.1966,
+    "23-08Z S wind, night 2": 2.9421
+   },
+   "rate_20_35_km2_per_h": 3.20694,
+   "rate_35_40_km2_per_h": 0.0009,
+   "sh8_model_only": 0.760839950179044,
+   "sh8_real_day2": 0.4760405960945529,
+   "fuel_top_model_only": {
+    "148": 0.761,
+    "149": 0.171,
+    "105": 0.038,
+    "91": 0.01
+   },
+   "fuel_top_real_day2": {
+    "148": 0.476,
+    "149": 0.21,
+    "105": 0.178,
+    "91": 0.03
+   }
+  },
+  {
+   "seed": 1,
+   "model_day2_km2": 52.3116,
+   "model_only_day2_km2": 42.980399999999996,
+   "crossed_share": 0.037356562526174725,
+   "connected_open_share": 0.9626434374738253,
+   "by_phase_km2": {
+    "07:47-15Z NW-N wind": 11.9538,
+    "15-23Z sea breeze": 27.7101,
+    "23-08Z S wind, night 2": 3.3165
+   },
+   "rate_20_35_km2_per_h": 2.88828,
+   "rate_35_40_km2_per_h": 0.00017999999999999998,
+   "sh8_model_only": 0.760679286372393,
+   "sh8_real_day2": 0.4760405960945529,
+   "fuel_top_model_only": {
+    "148": 0.761,
+    "149": 0.169,
+    "105": 0.041,
+    "186": 0.009
+   },
+   "fuel_top_real_day2": {
+    "148": 0.476,
+    "149": 0.21,
+    "105": 0.178,
+    "91": 0.03
+   }
+  }
+ ],
+ "median": {
+  "crossed_share": 0.06237865492025691,
+  "connected_open_share": 0.937621345079743,
+  "model_only_day2_km2": 44.613,
+  "rate_20_35": 3.0476099999999997,
+  "rate_35_40": 0.00054,
+  "pre_seabreeze_share": 0.25914707938455694,
+  "sh8_gap_points": 28.47190221811656
+ },
+ "barrier_cells": 277163,
+ "components": 615,
+ "verdict": "suppression residual"
+}

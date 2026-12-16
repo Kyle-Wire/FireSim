@@ -1,6 +1,6 @@
 # EXP-2026-029: Start the held edge at the next operational period (H3o) on Jones Road  (5-line proposal, T3)
 
-Model / component: FireSim held-edge rule H3 (A22/A24)   Owner: FireSim owner (Pinelands cycle 5)   Date: 2026-12-16   Status: Proposed
+Model / component: FireSim held-edge rule H3 (A22/A24)   Owner: FireSim owner (Pinelands cycle 5)   Date: 2026-12-16   Status: Done: PASS on 2 seeds (candidate; western DEV check EXP-030 before keep)
 Champion: M5 (default bit for bit; new flag `--hold-op`)   Candidate: C1 + CS1 + H3o   Bucket: DEV (Jones Road 2025, spent).
 
 **Seen before this proposal (disclosed).** EXP-027 and EXP-028 in full. From the saved EXP-026 C1 + CS1 arrivals (T0, no rerun), the area
@@ -27,3 +27,26 @@ time set for one set of tactical actions in the Incident Action Plan, usually no
    ratio and Jaccard equal EXP-026's to 3 decimals. Before H3o is kept it must also not worsen the seven western DEV fires (EXP-030,
    separate approval). Drop H3o if the final ratio stays above 2.5.
 5. **Cost.** About 0.4 core-hours (EXP-026 Jones took 1,391 s wall for 3 seeds at one thread), cap 1 core-hour. No GPU, no TEST/SEALED.
+
+## Result (append only), 16 Dec 2026
+Approval CHI main b12d38e (coordinator, ref cmsg_013HE6sc1CeGVyUp17zsv9UmBFiiWv6cGNds8nYVE6tC1V), recorded on THE-COW. Run
+FIRE-NJC-20261216-0008 (launch.sh, rc=0, one thread), EXP-026's Jones command exactly plus `--hold-op 6`; log: "H3o: wind-event cut hour 35,
+operational-period start hour 19". Outputs committed in f2bbc8b (`exp029_runs/`, `exp029_result.json`, chart `78_jones_road_h3o.png`);
+day-2 split by the EXP-028 script in `exp029_day2_split.json`.
+
+**Deviation.** THE-COW was loaded (load 36 on 24 cores), so the 55-minute wall budget stopped seed 2 at hour 26.5 with no arrival file.
+Scored on seeds 0-1 (median = mean of two); not rerun (it would pass the 1 core-hour cap). Cost 3,300 s on one thread, 0.92 core-hours.
+
+| row | 07:47Z D375 ratio / Jaccard (seed 0, seed 1) | final 40 h ratio / Jaccard (median) | model-only day-2 km2 / sea-breeze km2 |
+|---|---|---|---|
+| C1 + CS1 (EXP-026, same seeds) | 1.044 / 0.436, 1.107 / 0.446 | 3.13 / 0.31 | 111 / 70 |
+| C1 + CS1 + H3o | 1.044 / 0.436, 1.107 / 0.446 (identical) | **1.79 / 0.435** | 45 / 30 |
+
+- **Pass line: PASS (2 seeds).** Final ratio 1.79 (0.6-2.0), Jaccard 0.435 (>= 0.40), 07:47Z rows identical per seed to 3 decimals (they
+  are bit-identical: the hold starts after the pass). Not kept yet: EXP-030 (seven western DEV fires) must show it does no harm.
+- **Prediction:** final ratio 1.1-2.0 right, Jaccard 0.40-0.55 right, 07:47Z identical right; sea-breeze run under a third of 70 km2
+  wrong (30 km2, 0.43). What still runs on day 2 is flame over 2.44 m: 76 % of the model-only ground is SH8 (real day-2 ground 48 %),
+  so the remaining overrun is SH8 torching under the sea breeze, which a weak-edge hold leaves alone by design.
+- **Learned.** The day-2 overrun is mostly a suppression-timing question: M5's hold waited for a wind event that never comes on a moderate-
+  wind fire. Starting it at the next morning shift halves the final overrun without touching night 1. Confidence 60 (two seeds within
+  1.5 %, one fire; Wharton unchanged by construction since its cut is hour 8).
