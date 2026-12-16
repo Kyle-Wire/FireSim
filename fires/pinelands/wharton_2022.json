@@ -1,0 +1,80 @@
+{
+ "name": "Wharton State Forest 2022 (Mullica River)",
+ "role": "DEV (Pinelands pool P06)",
+ "folder": "firesim.fire-inputs.wharton.2022",
+ "region_id": "burlington-nj",
+ "ignition_utc": "2022-06-19T17:34:00Z",
+ "ignition_source": "EXP-2026-020 3.: first VIIRS or GOES fire pixel on the scar (VIIRS 17:35Z 19 Jun 2022) minus 1 min; GOES-16 first sees it at 19:56Z",
+ "ignition": {
+  "lat": 39.71533,
+  "lon": -74.69217,
+  "radius_m": 150.0,
+  "source": "centroid of the 2 VIIRS detections at 2022-06-19T17:35Z (results/pinelands/wharton22_viirs.csv)"
+ },
+ "hours": 40,
+ "box": [
+  -74.841,
+  39.5682,
+  -74.5194,
+  39.8105
+ ],
+ "box_note": "Sentinel-2 dNBR scar (EXP-019) bounding box plus 8 km",
+ "landfire": {
+  "fbfm40": "landfire/LF2020_FBFM40.tif",
+  "cc": "landfire/LF2020_CC.tif",
+  "ch": "landfire/LF2020_CH.tif",
+  "cbh": "landfire/LF2020_CBH.tif",
+  "cbd": "landfire/LF2020_CBD.tif",
+  "elev": "landfire/LF2020_Elev.tif",
+  "units": {
+   "cc": 0.01,
+   "ch": 0.1,
+   "cbh": 0.1,
+   "cbd": 0.01
+  },
+  "units_source": "LANDFIRE LF 2020 encodings, as LF 2024: CC %, CH m x 10, CBH m x 10, CBD kg/m3 x 100 (FireSim data/marshall_2021)"
+ },
+ "live_moisture": [
+  0.9,
+  1.2
+ ],
+ "live_moisture_note": "Scott and Burgan 2005 (RMRS-GTR-153) live scenario L3 (herbaceous 90 %, woody 120 %): an assumption for a leafed-out June, not a measurement. Fixed before any run (EXP-2026-020 3.).",
+ "stations": [
+  {
+   "id": "KACY",
+   "kind": "asos",
+   "lat": 39.4576,
+   "lon": -74.5772,
+   "file": "weather/asos_ACY_main.csv"
+  },
+  {
+   "id": "KVAY",
+   "kind": "asos",
+   "lat": 39.9429,
+   "lon": -74.8457,
+   "file": "weather/asos_VAY_main.csv"
+  },
+  {
+   "id": "KWRI",
+   "kind": "asos",
+   "lat": 40.0156,
+   "lon": -74.5917,
+   "file": "weather/asos_WRI_main.csv"
+  },
+  {
+   "id": "KNEL",
+   "kind": "asos",
+   "lat": 40.0334,
+   "lon": -74.3536,
+   "file": "weather/asos_NEL_main.csv"
+  }
+ ],
+ "buildings": {
+  "file": "buildings/ms_v2_centroids.gpkg",
+  "layer": "buildings",
+  "area_m2": 150.0,
+  "note": "Microsoft US Building Footprints v2 centroids (ODbL); not scored"
+ },
+ "perimeters": [],
+ "perimeters_note": "scored on the EXP-019 VIIRS-pass outlines by scripts/pine_m5_score.py --fire wharton22"
+}
