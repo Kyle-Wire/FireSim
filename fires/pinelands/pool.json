@@ -1,20 +1,261 @@
 {
-  "schema": "firesim-fire-pool/1",
-  "written": "2026-12-16",
-  "region_note": "NJ Pinelands. Ocean County = coastal-nj, Burlington County = burlington-nj, Camden County = camden-nj (northeast-1). Not opened: no detection, perimeter or damage read for any fire except P08 before the draw.",
-  "rule": "Large (>= ~1,000 ac) Pinelands fires since VIIRS 375 m (2012). P08 Jones Road is DEV by owner's choice (Kyle 16 Dec). P03 is the only fire in a release-wave county and is never DEV. The rest are drawn by seed 7011 with scripts/pine_pool_draw.py.",
-  "sources": [
-    "NJ State Hazard Mitigation Plan 2024, Section 4.12 Wildfire (nj.gov/njoem/mitigation/pdf/2024-mit/SHMP_FEMA_V2_PDF/17_Section_4_12_Wildfire.pdf), opened 16 Dec 2026",
-    "Wikipedia, Jones Road Fire (en.wikipedia.org/wiki/Jones_Road_Fire), opened 16 Dec 2026"
-  ],
-  "fires": [
-    {"id": "P01", "name": "Wharton State Forest fire", "start": "2014-04-06", "county": "Burlington", "region_id": "burlington-nj", "acres_reported": 1600, "weather_note": "before the HRRR archive on AWS (from 2014-07-30): RAP or ERA5"},
-    {"id": "P02", "name": "Berkeley Township fires", "start": "2014-04-24", "county": "Ocean", "region_id": "coastal-nj", "acres_reported": 1535, "weather_note": "before HRRR archive; reported as multiple fires"},
-    {"id": "P03", "name": "Waterford Township fire", "start": "2014-04-26", "county": "Camden", "region_id": "camden-nj", "acres_reported": 1000, "weather_note": "before HRRR archive", "never_dev": true},
-    {"id": "P04", "name": "Woodmansie wildfire", "start": "2015-09-07", "county": "Burlington/Ocean", "region_id": "burlington-nj", "acres_reported": 1012},
-    {"id": "P05", "name": "Penn State Forest fire", "start": "2019-03-30", "county": "Burlington", "region_id": "burlington-nj", "acres_reported": 10000},
-    {"id": "P06", "name": "Wharton State Forest campfire fire (Mullica River / Spring Hill area)", "start": "2022-06-19", "county": "Burlington/Atlantic", "region_id": "burlington-nj", "acres_reported": 15000},
-    {"id": "P07", "name": "Route 539 fire", "start": "2023-04-11", "county": "Ocean", "region_id": "coastal-nj", "acres_reported": 3859},
-    {"id": "P08", "name": "Jones Road fire", "start": "2025-04-22", "county": "Ocean", "region_id": "coastal-nj", "acres_reported": 15300, "bucket_fixed": "DEV"}
-  ]
+ "schema": "firesim-fire-pool/1",
+ "written": "2026-12-16",
+ "region_note": "NJ Pinelands. Ocean County = coastal-nj, Burlington County = burlington-nj, Camden County = camden-nj (northeast-1). Not opened: no detection, perimeter or damage read for any fire except P08 before the draw.",
+ "rule": "Large (>= ~1,000 ac) Pinelands fires since VIIRS 375 m (2012). P08 Jones Road is DEV by owner's choice (Kyle 16 Dec). P03 is the only fire in a release-wave county and is never DEV. The rest are drawn by seed 7011 with scripts/pine_pool_draw.py.",
+ "sources": [
+  "NJ State Hazard Mitigation Plan 2024, Section 4.12 Wildfire (nj.gov/njoem/mitigation/pdf/2024-mit/SHMP_FEMA_V2_PDF/17_Section_4_12_Wildfire.pdf), opened 16 Dec 2026",
+  "Wikipedia, Jones Road Fire (en.wikipedia.org/wiki/Jones_Road_Fire), opened 16 Dec 2026"
+ ],
+ "fires": [
+  {
+   "id": "P01",
+   "name": "Wharton State Forest fire",
+   "start": "2014-04-06",
+   "county": "Burlington",
+   "region_id": "burlington-nj",
+   "acres_reported": 1600,
+   "weather_note": "before the HRRR archive on AWS (from 2014-07-30): RAP or ERA5"
+  },
+  {
+   "id": "P02",
+   "name": "Berkeley Township fires",
+   "start": "2014-04-24",
+   "county": "Ocean",
+   "region_id": "coastal-nj",
+   "acres_reported": 1535,
+   "weather_note": "before HRRR archive; reported as multiple fires"
+  },
+  {
+   "id": "P03",
+   "name": "Waterford Township fire",
+   "start": "2014-04-26",
+   "county": "Camden",
+   "region_id": "camden-nj",
+   "acres_reported": 1000,
+   "weather_note": "before HRRR archive",
+   "never_dev": true
+  },
+  {
+   "id": "P04",
+   "name": "Woodmansie wildfire",
+   "start": "2015-09-07",
+   "county": "Burlington/Ocean",
+   "region_id": "burlington-nj",
+   "acres_reported": 1012
+  },
+  {
+   "id": "P05",
+   "name": "Penn State Forest fire",
+   "start": "2019-03-30",
+   "county": "Burlington",
+   "region_id": "burlington-nj",
+   "acres_reported": 10000
+  },
+  {
+   "id": "P06",
+   "name": "Wharton State Forest campfire fire (Mullica River / Spring Hill area)",
+   "start": "2022-06-19",
+   "county": "Burlington/Atlantic",
+   "region_id": "burlington-nj",
+   "acres_reported": 15000
+  },
+  {
+   "id": "P07",
+   "name": "Route 539 fire",
+   "start": "2023-04-11",
+   "county": "Ocean",
+   "region_id": "coastal-nj",
+   "acres_reported": 3859
+  },
+  {
+   "id": "P08",
+   "name": "Jones Road fire",
+   "start": "2025-04-22",
+   "county": "Ocean",
+   "region_id": "coastal-nj",
+   "acres_reported": 15300,
+   "bucket_fixed": "DEV"
+  },
+  {
+   "id": "P09",
+   "name": "Woodland fire near Route 72",
+   "start": "2016-06-12",
+   "county": "Burlington/Ocean",
+   "region_id": "burlington-nj",
+   "acres_reported": 357,
+   "amendment": "A1",
+   "sources": [
+    "whyy.org/articles/major-wildfire-near-route-72-now-80-contained (13 Jun 2016, 80 % contained)"
+   ],
+   "flag": "one source; acres at 80 % containment"
+  },
+  {
+   "id": "P10",
+   "name": "Oswego Lake fire (Washington Township)",
+   "start": "2018-04-22",
+   "county": "Burlington",
+   "region_id": "burlington-nj",
+   "acres_reported": 800,
+   "amendment": "A1",
+   "sources": [
+    "whyy.org/articles/more-than-800-acres-of-forest-burning-in-pine-barrens (23 Apr 2018)"
+   ],
+   "flag": "one source; 'more than 800 acres', not final"
+  },
+  {
+   "id": "P11",
+   "name": "Winslow Wildlife Management Area fire",
+   "start": "2020-05-19",
+   "county": "Camden/Gloucester",
+   "region_id": "camden-nj",
+   "acres_reported": 2107,
+   "amendment": "A1",
+   "sources": [
+    "nj1015.com/how-recent-destructive-wildfires-compare-with-others-nj-has-seen/"
+   ],
+   "never_dev": true,
+   "flag": "one source"
+  },
+  {
+   "id": "P12",
+   "name": "Bass River State Forest fire (Little Egg Harbor)",
+   "start": "2021-05-16",
+   "county": "Ocean/Burlington",
+   "region_id": "coastal-nj",
+   "acres_reported": 617,
+   "amendment": "A1",
+   "sources": [
+    "6abc.com/wildfire-consumes-900-acres-in-south-jersey/10649099/ (900 ac first, 617 ac latest)"
+   ],
+   "flag": "one source"
+  },
+  {
+   "id": "P13",
+   "name": "Brendan T. Byrne State Forest fire (Pemberton)",
+   "start": "2021-05-17",
+   "county": "Burlington",
+   "region_id": "burlington-nj",
+   "acres_reported": 407,
+   "amendment": "A1",
+   "sources": [
+    "cbsnews.com/philadelphia/news/brendan-t-byrne-state-forest-wildfire (about 407 ac, not final)"
+   ],
+   "flag": "one source"
+  },
+  {
+   "id": "P14",
+   "name": "Pasadena Road fire, Brendan T. Byrne State Forest",
+   "start": "2022-06-26",
+   "county": "Burlington/Ocean",
+   "region_id": "burlington-nj",
+   "acres_reported": 315,
+   "amendment": "A1",
+   "sources": [
+    "cbsnews.com/philadelphia/news/brendan-t-byrne-state-forest-wildfire-new-jersey-burlington-ocean-counties (27 Jun 2022)",
+    "newjersey.news12.com/nj-firefighters-fully-contain-ocean-burlington-forest-fire (no acres)"
+   ]
+  },
+  {
+   "id": "P15",
+   "name": "Governor's Branch fire (Stafford Forge WMA)",
+   "start": "2023-03-07",
+   "county": "Ocean",
+   "region_id": "coastal-nj",
+   "acres_reported": 418,
+   "amendment": "A1",
+   "sources": [
+    "cbsnews.com/philadelphia/news/forest-wildfire-in-little-egg-harbor-township-fully-contained",
+    "fox29.com/news/nj-forest-fire-service-crews-battle-more-than-125-acres-of-wildfire-in-ocean-county"
+   ]
+  },
+  {
+   "id": "P16",
+   "name": "Allen Road fire, Bass River State Forest",
+   "start": "2023-05-31",
+   "county": "Burlington/Ocean",
+   "region_id": "burlington-nj",
+   "acres_reported": 5475,
+   "amendment": "A1",
+   "sources": [
+    "6abc.com/bass-river-state-forest-wildfire-contained-new-jersey-fire-service/13339038/ (5,475 ac, 100 % contained 3 Jun 2023)",
+    "whyy.org/articles/allen-road-wildfire-bass-river-state-forest-new-jersey (title only)"
+   ],
+   "flag": "start date approximate (page says it began 'Thursday'; news12 reported 5,000 ac on 1 Jun); larger than ~1,000 ac and missed by the first list"
+  },
+  {
+   "id": "P17",
+   "name": "City Line Road fire, Browns Mills (Brendan T. Byrne State Forest)",
+   "start": "2023-06-09",
+   "county": "Burlington",
+   "region_id": "burlington-nj",
+   "acres_reported": 850,
+   "amendment": "A1",
+   "sources": [
+    "whyy.org/articles/two-wildfires-burn-hundreds-of-acres-in-new-jersey (10 Jun 2023)",
+    "fox29.com/news/crews-fully-contain-forest-fire-in-new-jersey-pinelands-2nd-blaze-mostly-contained (1.3 sq mi)"
+   ]
+  },
+  {
+   "id": "P18",
+   "name": "Kettle Run Road fire (Evesham Township)",
+   "start": "2023-06-09",
+   "county": "Burlington",
+   "region_id": "burlington-nj",
+   "acres_reported": 600,
+   "amendment": "A1",
+   "sources": [
+    "whyy.org/articles/two-wildfires-burn-hundreds-of-acres-in-new-jersey (600 ac, 10 Jun 2023)",
+    "fox29.com/news/crews-fully-contain-forest-fire-in-new-jersey-pinelands-2nd-blaze-mostly-contained (just over 1 sq mi)"
+   ]
+  },
+  {
+   "id": "P19",
+   "name": "County Line wildfire, Wharton State Forest",
+   "start": "2024-04-23",
+   "county": "Camden/Burlington",
+   "region_id": "camden-nj",
+   "acres_reported": 510,
+   "amendment": "A1",
+   "sources": [
+    "cbsnews.com/philadelphia/news/new-jersey-wildfire-wharton-state-forest-shamong-waterford (510 ac, 100 % contained)"
+   ],
+   "never_dev": true,
+   "flag": "one source"
+  },
+  {
+   "id": "P20",
+   "name": "Shotgun fire (Colliers Mills WMA)",
+   "start": "2024-11-06",
+   "county": "Ocean",
+   "region_id": "coastal-nj",
+   "acres_reported": 350,
+   "amendment": "A1",
+   "sources": [
+    "cbsnews.com/newyork/news/nj-wildfire-jackson-today-forest-fire-service (350 ac, 90 %)",
+    "abc7ny.com/15518414 (about 300 ac)",
+    "inquirer.com/news/new-jersey/new-jersey-forest-fires-evesham-ocean-county-wharton-20241107.html"
+   ]
+  },
+  {
+   "id": "P21",
+   "name": "Bethany Run wildfire (Evesham/Voorhees)",
+   "start": "2024-11-07",
+   "county": "Burlington/Camden",
+   "region_id": "camden-nj",
+   "acres_reported": 360,
+   "amendment": "A1",
+   "sources": [
+    "cbsnews.com/newyork/news/roads-closed-evesham-township-new-jersey-wildfire (360 ac, 90 %, final NJFFS update)",
+    "inquirer.com/news/new-jersey/new-jersey-forest-fires-evesham-ocean-county-wharton-20241107.html (300 ac)"
+   ],
+   "never_dev": true
+  }
+ ],
+ "amendment_A1": {
+  "experiment": "FireSim/EXP-2026-034",
+  "written": "2026-12-17",
+  "rule": "fires >= 300 ac reported, start 2016-2025, Pinelands counties (Atlantic, Burlington, Camden, Cape May, Cumberland, Gloucester, Ocean), wildfire, not P01-P08, from news and state lists only; Camden County fires never DEV; drawn by scripts/pine_pool_draw_a1.py seed 7111",
+  "searched": "web news and NJ lists opened 17 Dec 2026; excluded below 300 ac: Colliers Mill Jul 2020 (204), Acorn Hill Jun 2023 (200), Pheasant Run Nov 2024 (133), Halloween Nov 2024 (137); same fire as P05: Spring Hill 2019 (11,638 ac, nj1015)"
+ }
 }
