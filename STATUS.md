@@ -160,6 +160,22 @@ Region coastal-nj (Jones Road, Ocean County), burlington-nj, camden-nj (P03). Ta
   (EXP-011 A1) so a third DEV fire exists; then test the water step form and C1 + CS1 there. (3) A crown rate by canopy density or wind
   range, sandbox first.
 
+## Pinelands cycle 7 (17 Dec 2026; thread "Improve Pinelands fire, cycle 7"), closed
+- **EXP-034 (T0, cloud): pool A1 PASS.** 13 Pinelands fires of 315-5,475 ac (2016-2024) from news lists only, rule pushed before the search
+  (dfbb166). Seed 7111: DEV **P14 Pasadena Road 2022** (315 ac); TEST P09, P10, P11, P13, P17, P19, P20; SEALED P12, P15, P16, P18, P21.
+  Totals DEV 4 / TEST 10 / SEALED 7: the test-size check passes (line 5), so a regional TEST look is now possible (Kyle's call).
+- **EXP-035 (T0, cloud): P14 NOT USABLE.** Sentinel-2 scar 163 ha (ratio 1.28) tied by GOES-16 (first pixel 22:26Z 26 Jun) but in two patches
+  about 600 m apart, over the 500 m one-fire line. No model row on P14; C1 + CS1 stays at two fires. Chart 81.
+- **EXP-036 (T1, cloud): wind-range crown rate DROPPED.** Against the observed-fire 10 % wind rule (Cruz and Alexander 2019, dry fuel,
+  U10 30-80 km/h) C1's head is 1.22 (agrees, line 0.74-1.35), R91 0.35, C1 held at its fitted wind 0.69. CBD moves C1 1.4x through the
+  active switch. Chart 82.
+- **Learned.** The East Troublesome overrun is not C1's head rate. Small Pinelands fires split into pieces at 20 m; a one-fire rule for small
+  fires has to be written before the next small DEV case.
+- **Next.** (1) T0 on THE-COW: split the saved EXP-032 C1 + CS1 ET partial run's area growth into head reach, flank width and spot-started area
+  vs M5 (no new run). (2) Pool amendment A2: one-fire rule for small fires (pieces tied by VIIRS or GOES within 1 km), before any other small
+  DEV case. (3) Marshall's seed-0 check and P14-style LF2020 inputs both wait on Kyle's LANDFIRE 2020 download. (4) A Pinelands TEST look
+  (C1 + CS1 vs M5 on the 10 TEST fires) needs a frozen candidate and Kyle's OK; the water step form is still unregistered.
+
 ## 4. Active Research
 
 Stages 1-4 under the standard (11 Dec): `docs/STANDARD-STAGES-1-4.md`, chart `results/standard/46_m5_scorecard.png`.
@@ -199,8 +215,8 @@ None recorded.
 
 ## 10. Next Priorities
 
-1. Cycle 6 next steps above: EXP-033 rebuild check, then the Pinelands pool (item 2) so fixes are tested on a third fire; first-evening growth at Wharton.
-2. EXP-011 A1: grow the Pinelands pool (300-1,000 acre fires from lists) before any regional TEST look.
+1. Cycle 7 next steps above: ET area-growth split (T0, saved run), pool A2 one-fire rule, Marshall after Kyle's LF2020 download.
+2. EXP-011 A1 done (EXP-034, TEST 10): a regional TEST look needs a frozen candidate and Kyle's OK.
 3. Inputs still unchecked (lower after EXP-015): live fuel moisture (L2 assumed), and the Pinelands fuel check: LANDFIRE fuel vs 2018 lidar canopy/shrub and prescribed-burn history (frozen WUI rules ab81c29 and the blind-label method for the towns at the fire edge: Waretown, Barnegat).
 4. Western levers stay open as vd-western-fires: WS-1 (valley wind) unrun; A42 exam only after a candidate clears the fast loop and an independent verifier.
 
