@@ -1,6 +1,6 @@
 # EXP-2026-036: Is C1's strong-wind overrun a head-rate extrapolation? Crown head rates by wind and canopy against the 10 % wind rule  (short proposal, T1)
 
-Model / component: FireSim crown fire (R91 = M5, C1 = Cruz 2005, a wind-range form C1w)   Owner: Improve Pinelands fire, cycle 7   Date: 2026-12-17   Status: Proposed
+Model / component: FireSim crown fire (R91 = M5, C1 = Cruz 2005, a wind-range form C1w)   Owner: Improve Pinelands fire, cycle 7   Date: 2026-12-17   Status: Done: C1 agrees with the 10 % rule (1.22), C1w does not (0.69): wind-range rate DROPPED
 Champion: M5 (no code change; one-cell `landscape.fields` values only)   Bucket: none (no fire data).
 
 **Seen before (disclosed).** EXP-032: C1 + CS1 on East Troublesome cut at h23.9 with area 1.44 and growing (M5 0.45). EXP-017: 26 % of
@@ -25,3 +25,18 @@ above that. Limit: its conifer data include Cruz et al. 2005's own fires, so it 
 5. **Cost.** Seconds of CPU. Standing approval (T1, CPU < 1 h, no fire data).
 
 ## Result (append only, never edit the lines above)
+2026-12-17 ~03:45Z, `python sandbox/crown_rate_range.py results/exp036`, cloud, 2 s CPU. Files `results/exp036/exp036_result.json`,
+chart `results/exp036/82_crown_rate_vs_wind_rule.png` (modelled one-cell values against the observed-fire rule).
+- **Zone (1-h 4-7 %, U10 30-80 km/h, torching): 325 cells** (SH8 and TU5; TU1 never torches at CBH 3 m, CC 0.5).
+- **C1 / rule: median 1.22 (10-90 % 0.85-1.66): AGREES** (line 0.74-1.35). SH8 1.21, TU5 1.23.
+- **R91 / rule: 0.35 (0.18-0.43): does not agree** (about 3x slow, as on Jones Road at night).
+- **C1w / rule: 0.69 (0.31-1.29): does not agree**; holding the wind at 32 km/h makes the head flat with wind, under the rule above ~45 km/h.
+- **Verdict (by the line):** C1 agrees and C1w does not, so **the wind-range rate idea is DROPPED**. C1's head rate is not what runs away on
+  a western wind-event fire, as far as an observed-fire rule with ~50 % scatter can say (and the rule's conifer data share fires with C1's fit).
+- **Prediction.** C1 0.9-1.3 right (1.22), R91 0.3-0.6 right, C1w 0.5-0.8 right; "CBD moves C1 < 25 %" WRONG: CBD 0.30 vs 0.05 gives 1.41x
+  in the zone, through the passive/active switch (CAC = rate x CBD / 3), not the 0.19 exponent. Pinelands night (1-h 8 %, report only):
+  C1 12-38 m/min vs rule 33-50 and R91 4-8.
+- **Learned.** By canopy density the C1 head moves mostly at the active switch; by wind it tracks the rule. So the East Troublesome overrun
+  (EXP-032) should be looked for in how the area grows (flank and back spread of crown cells, spotting, no night slowdown), not the head rate.
+- **Next.** T0 on THE-COW's saved EXP-032 partial run (C1 + CS1 ET seed 0, 23.9 h): split its area growth by hour into head-direction reach
+  vs flank width and spot-started area, against M5's saved seed 0; no new run. Proposal next cycle.
