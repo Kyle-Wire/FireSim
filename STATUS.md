@@ -1,9 +1,9 @@
 # FireSim — Model Development Status
 
-Last Updated: 16 Dec 2026 (cycle 6: EXP-2026-030 to 032 done, 033 rebuild check next)
+Last Updated: 17 Dec 2026 (cycle 8 closed for Kyle's 17 Dec pause: EXP-2026-037, 038)
 Current Champion Commit: M5 on `claude/project-thread-duioh2` (tip 10c464f; FireSim 0.1.0)
 Current Model Version: 0.1.0
-Active Experiment: none running (cycle 6 closed 17 Dec). Candidates: C1 + CS1 stays a Pinelands-only night candidate behind its options; H3o DROPPED (EXP-030), code kept behind `--hold-op`
+Active Experiment: none running (cycle 8 closed 17 Dec; model work PAUSED by Kyle 17 Dec 03:04Z to reorganize). Candidates: C1 + CS1 stays a Pinelands-only night candidate behind its options; H3o DROPPED (EXP-030), code kept behind `--hold-op`
 Current Development Priority: (EXP-002/003: ranking inside the burned area, and no house-rule lead on open layers) Kyle's levers #1-3 (town fuel map, ember tuning, valley wind), then the A42 exam only when a candidate is ready
 
 Rules: `MODEL_SPECIFIC_RULES.md`, `README.md`, `docs/FAST-LOOP.md`, climate-home-inspection `docs/standards/MODEL-DEV-STANDARD.md`.
@@ -176,6 +176,25 @@ Region coastal-nj (Jones Road, Ocean County), burlington-nj, camden-nj (P03). Ta
   DEV case. (3) Marshall's seed-0 check and P14-style LF2020 inputs both wait on Kyle's LANDFIRE 2020 download. (4) A Pinelands TEST look
   (C1 + CS1 vs M5 on the 10 TEST fires) needs a frozen candidate and Kyle's OK; the water step form is still unregistered.
 
+## Cycle 8 (17 Dec 2026; thread "Find why fire overruns East Troublesome"), closed for the pause
+- **EXP-037 (T0, THE-COW, FIRE-VDWESTER-20261217-0002, 0.02 core-h): SPOT-LED.** New `firesim/growth_split.py` (origin of each burned
+  cell by steepest descent on the arrival grid; head/flank/back from the gradient vs the model heading), passed a planted test first
+  (spot IoU 0.995-0.999, no false spot area). On EXP-032's C1 + CS1 ET seed 0: 518 of 552 km2 outside the 23.7 h FEDS outline is
+  spot-started (94 %); main head 0.7 %, flank + back 5.5 % (both dropped as levers). 19,378 spot roots vs M5's 799. Chart 83.
+- **EXP-038 (T2 sandbox, cloud, 0.33 core-h): FAIL by its line, cause found.** Western timber scenes, 6 and 9 m/s, 3 h: C1 + CS1 with
+  C1-intensity embers burns 5x (6 m/s) to over 28x (9 m/s) the no-ember area. Ember count and throw from the R91 intensity (EC1) or the
+  count from fli_ember (E1, existing A27 form) bring area to 1.0-1.25x no embers. The pass line also asked for main-front reach >= 0.9
+  of no embers; EC1 (0.35) and E1 (0.77) miss it at 9 m/s because spots carry the head (whole-fire reach 1.13x / 1.01x). Chart 84.
+- **Learned.** The ET overrun is the ember coupling to C1's crown intensity (priors set with R91 intensities), not C1's head rate
+  (EXP-036) or its flanks (EXP-037). Nothing kept; no model code changed.
+- **Blockers by kind (for the reorganization).** Model structure: ember intensity coupling (sandbox-confirmed). Inputs: Marshall and the
+  2021-22 Pinelands fires wait on Kyle's LANDFIRE 2020 download; crew actions (suppression) have no input. Data: only 2 usable Pinelands DEV
+  fires; TEST 10 exists but needs a frozen candidate and Kyle's OK. Transfer: every fix so far fit one regime (Pinelands) and failed or
+  overran the other (ET).
+- **Next when work resumes (none started).** (1) Fresh-scene re-test of EC1/E1 with reach on the whole fire, registered first. (2) On a pass,
+  one ET T3 row (C1 + CS1 + EC1/E1, seed 0 to 23.7 h) and the Jones Road night check: a fix must pass both regimes before it is kept.
+  (3) Marshall seed-0 check after the LF2020 download.
+
 ## 4. Active Research
 
 Stages 1-4 under the standard (11 Dec): `docs/STANDARD-STAGES-1-4.md`, chart `results/standard/46_m5_scorecard.png`.
@@ -215,7 +234,7 @@ None recorded.
 
 ## 10. Next Priorities
 
-1. Cycle 7 next steps above: ET area-growth split (T0, saved run), pool A2 one-fire rule, Marshall after Kyle's LF2020 download.
+1. PAUSED (Kyle, 17 Dec). When resumed: cycle 8 next steps above (EC1/E1 re-test, then ET + Jones Road rows), pool A2 one-fire rule, Marshall after Kyle's LF2020 download.
 2. EXP-011 A1 done (EXP-034, TEST 10): a regional TEST look needs a frozen candidate and Kyle's OK.
 3. Inputs still unchecked (lower after EXP-015): live fuel moisture (L2 assumed), and the Pinelands fuel check: LANDFIRE fuel vs 2018 lidar canopy/shrub and prescribed-burn history (frozen WUI rules ab81c29 and the blind-label method for the towns at the fire edge: Waretown, Barnegat).
 4. Western levers stay open as vd-western-fires: WS-1 (valley wind) unrun; A42 exam only after a candidate clears the fast loop and an independent verifier.
