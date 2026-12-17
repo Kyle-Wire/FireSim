@@ -1,0 +1,32 @@
+23:52:35 START wrc
+OR BP -> ['almeda_2020']
+    streamed OR/BP_OR.tif 1075 MB in 29 s
+OR CFL -> ['almeda_2020']
+    streamed OR/CFL_OR.tif 1045 MB in 29 s
+OR RPS -> ['almeda_2020']
+    streamed OR/RPS_OR.tif 1125 MB in 31 s
+CO BP -> ['marshall_2021']
+    streamed CO/BP_CO.tif 1141 MB in 31 s
+CO CFL -> ['marshall_2021']
+    streamed CO/CFL_CO.tif 1015 MB in 28 s
+CO RPS -> ['marshall_2021']
+    streamed CO/RPS_CO.tif 1192 MB in 34 s
+  almeda_2020 BP RDS-2020-0016-2 BP from RDS-2020-0016-2_Oregon.zip (member streamed by HTTP range, CRC checked, clipped, temp deleted); CRS EPSG:5070; 1256x1212 px @ 30.0 m; dtype float32; valid 1.000; range 0.0..0.029269931837916374
+  almeda_2020 CFL RDS-2020-0016-2 CFL from RDS-2020-0016-2_Oregon.zip (member streamed by HTTP range, CRC checked, clipped, temp deleted); CRS EPSG:5070; 1256x1212 px @ 30.0 m; dtype float32; valid 1.000; range 0.0..216.51063537597656
+  almeda_2020 RPS RDS-2020-0016-2 RPS from RDS-2020-0016-2_Oregon.zip (member streamed by HTTP range, CRC checked, clipped, temp deleted); CRS EPSG:5070; 1256x1212 px @ 30.0 m; dtype float32; valid 1.000; range 0.0..2.904104709625244
+  marshall_2021 BP RDS-2020-0016-2 BP from RDS-2020-0016-2_Colorado.zip (member streamed by HTTP range, CRC checked, clipped, temp deleted); CRS EPSG:5070; 1031x973 px @ 30.0 m; dtype float32; valid 1.000; range 0.0..0.017588460817933083
+  marshall_2021 CFL RDS-2020-0016-2 CFL from RDS-2020-0016-2_Colorado.zip (member streamed by HTTP range, CRC checked, clipped, temp deleted); CRS EPSG:5070; 1031x973 px @ 30.0 m; dtype float32; valid 1.000; range 0.0..178.5266571044922
+  marshall_2021 RPS RDS-2020-0016-2 RPS from RDS-2020-0016-2_Colorado.zip (member streamed by HTTP range, CRC checked, clipped, temp deleted); CRS EPSG:5070; 1031x973 px @ 30.0 m; dtype float32; valid 1.000; range 0.0..1.7301652431488037
+23:56:00 END rc=0 wrc
+23:56:00 START sb
+FBFM40 streamed in 1 s []
+Traceback (most recent call last):
+  File "C:\Users\kylew\Desktop\FireSim\wt-yugfdn\results\fastloop\EXP033\rebuild\fetch_landfire_sb_newuri.py", line 120, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\kylew\Desktop\FireSim\wt-yugfdn\results\fastloop\EXP033\rebuild\fetch_landfire_sb_newuri.py", line 96, in main
+    src_path = [t for t in tifs if t.name.lower().endswith(f"_{L.lower()}_conus.tif") or L.lower() in t.name.lower()][0]
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+23:56:02 END rc=0 sb
+23:56:02 CHAIN2_DONE

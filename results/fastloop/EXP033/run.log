@@ -1,0 +1,19 @@
+00:08:18 [1/2] almeda_2020 seed 0 start
+00:13:27 [1/2] almeda_2020 seed 0 rc=0 in 309 s
+{
+ "saved_m5": "/mnt/c/Users/kylew/Desktop/FireSim/runs/almeda_2020_M5_72h_ens",
+ "check": "/mnt/c/Users/kylew/Desktop/FireSim/runs/fastloop/EXP033/almeda_2020/M5chk/seed0",
+ "arrival_identical": true,
+ "cells_burned": [
+  1,
+  1
+ ],
+ "houses_n": [
+  14976,
+  14976
+ ],
+ "house_p_identical": true,
+ "max_abs_house_p_diff": 0.0,
+ "PASS": true
+}
+00:13:33 [2/2] identical=yes; core-hours 0.086
