@@ -32,6 +32,8 @@ ap.add_argument("--ember-source", default="fli", choices=("fli", "fuel", "mass",
 ap.add_argument("--r-ref", type=float, help="protocol A28 setting E2: the reference rate (m/min) that turns heat per area into the ember-count intensity")
 ap.add_argument("--hold-flame", type=float, help="protocol A22 held-edge rule H2: flame length (m) under which a cell does not carry fire in that hour; omitted = rule off")
 ap.add_argument("--hold-form", default="cell", choices=("cell", "flank"), help="EXP-2026-024: cell = M5's H2/H3 (a held cell does not burn); flank = H2f (a held cell keeps its head rate, loses flanks and back)")
+ap.add_argument("--hold-op", type=float, help="EXP-2026-029 H3o: with --hold-after-event, the hold starts at the earlier of the wind-event cut and the first local mean solar time of this hour (e.g. 6) at least --hold-op-min hours after ignition (the next operational period); omitted = A24 cut only (M5)")
+ap.add_argument("--hold-op-min", type=float, default=12.0, help="EXP-2026-029: hours after ignition before the operational-period start can apply")
 ap.add_argument("--hold-after-event", action="store_true", help="protocol A24 rule H3: --hold-flame only from the end of the wind event (A17's cut on the HRRR box wind)")
 ap.add_argument("--fuel-disturbance", choices=("ads",), help="protocol A32 setting F1: ads = LANDFIRE's insect-and-disease fuel rules (Fuel Rulesets Database, LF 2016 Remap) on cells the USFS aerial detection survey maps as mountain pine beetle mortality; omitted = fuels as LANDFIRE maps them")
 ap.add_argument("--urban-fuel", choices=("fm9", "fm9n"), help="protocol A43 setting U1: fm9 = FBFM 91 cells on LANDFIRE Developed-Low/-Medium/-Open Space burn as Anderson FM9; A44 setting U1b: fm9n = the same, but embers cannot light those cells (FlamMap's convention, Moran et al. 2025); omitted = towns non-burnable (M5)")
@@ -115,6 +117,11 @@ if a.hold_flame is not None:                                   # after `burnable
     if a.hold_after_event:                                     # A24: H3, the rule waits for the end of the wind event
         from wind_event import cut_hour
         hold_from = cut_hour([float(fire.wind(h)[0].mean()) for h in range(fire.hours)])[0]
+        if a.hold_op is not None:                              # EXP-2026-029 H3o: crews hold weak edges from the next operational period
+            from firesim.suppression import op_start_hour
+            op = op_start_hour(fire.t0, float(fire.cfg["ignition"]["lon"]), a.hold_op, a.hold_op_min)
+            print(f"H3o: wind-event cut hour {hold_from}, operational-period start hour {op}", flush=True)
+            hold_from = min(hold_from, op)
     fire.use_hold(a.hold_flame, hold_from, a.hold_form); prov = fire.provider(**kw)
     print(f"held-edge rule {'H3' if a.hold_after_event else 'H2'} on: flame under {a.hold_flame} m does not carry fire from hour {fire.hold_from}", flush=True)
 lost = np.zeros(len(bx)); t_sum = np.zeros(len(bx)); causes = np.zeros(5); arr0 = None; stats = []

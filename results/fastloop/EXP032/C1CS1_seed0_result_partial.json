@@ -1,0 +1,236 @@
+{
+ "stopped": "stopped by --max-minutes 115.0 at simulated hour 23.9 of seed 0",
+ "stop_hours": 23.906311373046872,
+ "seed": 0,
+ "embers": 520214,
+ "spot_fires": 54696,
+ "hourly": [
+  {
+   "hour": 0,
+   "km2": 123.0,
+   "embers": 0,
+   "spot_fires": 0
+  },
+  {
+   "hour": 1,
+   "km2": 226.77,
+   "embers": 67312,
+   "spot_fires": 9906
+  },
+  {
+   "hour": 2,
+   "km2": 308.03,
+   "embers": 104664,
+   "spot_fires": 14818
+  },
+  {
+   "hour": 3,
+   "km2": 369.3,
+   "embers": 139799,
+   "spot_fires": 18623
+  },
+  {
+   "hour": 4,
+   "km2": 421.2,
+   "embers": 168213,
+   "spot_fires": 21992
+  },
+  {
+   "hour": 5,
+   "km2": 462.96,
+   "embers": 189237,
+   "spot_fires": 24617
+  },
+  {
+   "hour": 6,
+   "km2": 488.01,
+   "embers": 195934,
+   "spot_fires": 25241
+  },
+  {
+   "hour": 7,
+   "km2": 511.21,
+   "embers": 201737,
+   "spot_fires": 25818
+  },
+  {
+   "hour": 8,
+   "km2": 533.4,
+   "embers": 208027,
+   "spot_fires": 26482
+  },
+  {
+   "hour": 9,
+   "km2": 551.87,
+   "embers": 211914,
+   "spot_fires": 26835
+  },
+  {
+   "hour": 10,
+   "km2": 569.92,
+   "embers": 215633,
+   "spot_fires": 27134
+  },
+  {
+   "hour": 11,
+   "km2": 590.95,
+   "embers": 220196,
+   "spot_fires": 27625
+  },
+  {
+   "hour": 12,
+   "km2": 613.06,
+   "embers": 225517,
+   "spot_fires": 28087
+  },
+  {
+   "hour": 13,
+   "km2": 646.11,
+   "embers": 237973,
+   "spot_fires": 29488
+  },
+  {
+   "hour": 14,
+   "km2": 689.15,
+   "embers": 264339,
+   "spot_fires": 32147
+  },
+  {
+   "hour": 15,
+   "km2": 725.81,
+   "embers": 278605,
+   "spot_fires": 33434
+  },
+  {
+   "hour": 16,
+   "km2": 783.12,
+   "embers": 306388,
+   "spot_fires": 36728
+  },
+  {
+   "hour": 17,
+   "km2": 830.3,
+   "embers": 326216,
+   "spot_fires": 38432
+  },
+  {
+   "hour": 18,
+   "km2": 857.92,
+   "embers": 334957,
+   "spot_fires": 38924
+  },
+  {
+   "hour": 19,
+   "km2": 903.38,
+   "embers": 356179,
+   "spot_fires": 40482
+  },
+  {
+   "hour": 20,
+   "km2": 961.96,
+   "embers": 385753,
+   "spot_fires": 42725
+  },
+  {
+   "hour": 21,
+   "km2": 1030.12,
+   "embers": 421733,
+   "spot_fires": 45550
+  },
+  {
+   "hour": 22,
+   "km2": 1105.34,
+   "embers": 463603,
+   "spot_fires": 48881
+  },
+  {
+   "hour": 23,
+   "km2": 1174.15,
+   "embers": 494941,
+   "spot_fires": 52115
+  }
+ ],
+ "outlines": [
+  {
+   "source": "NASA FEDS",
+   "hours": 12.316666666666666,
+   "observed_km2": 577.7154,
+   "model_km2": 623.8026,
+   "ratio": 1.0797749203154354,
+   "jaccard": 0.6274638641386701
+  },
+  {
+   "source": "NASA FEDS",
+   "hours": 23.683333333333334,
+   "observed_km2": 724.095,
+   "model_km2": 1216.6551,
+   "ratio": 1.6802423715120252,
+   "jaccard": 0.5211193588185377
+  },
+  {
+   "source": "NASA FEDS",
+   "hours": 36.833333333333336,
+   "reached": false
+  }
+ ],
+ "commit": "",
+ "crown_rate": "cruz05",
+ "crown_lb": "r91c",
+ "shrub_rate": null,
+ "lb_form": "r91",
+ "fuel_disturbance": "ads",
+ "fuel_disturbance_stats": {
+  "burnable_cells": 3254816,
+  "ads_mapped_burnable": 2021680,
+  "rule_found": 1882343,
+  "no_rule": 139337,
+  "fuel_model_changed": 1263089,
+  "changed_share_of_burnable": 0.38807,
+  "tsd_over_10y_put_in_oldest_class": 1695298,
+  "severity_cells": {
+   "low": 262430,
+   "moderate": 1026242,
+   "high": 593671
+  },
+  "tsd_class_cells": {
+   "1": 0,
+   "2": 11,
+   "3": 1882332
+  },
+  "from_to": {
+   "183->121": 694979,
+   "165->121": 177533,
+   "165->122": 119428,
+   "161->121": 96274,
+   "122->161": 53322,
+   "165->183": 28298,
+   "183->122": 27206,
+   "122->121": 23083,
+   "165->161": 18210,
+   "183->161": 5251
+  },
+  "rules_used": 990,
+  "ads_polygons": 8146,
+  "ads_years": [
+   2000,
+   2020
+  ]
+ },
+ "house_survival": 0.7121,
+ "neighbour_kernel": "exp",
+ "urban_fuel": null,
+ "urban_fuel_stats": null,
+ "creek_fuel": null,
+ "ign_snap": null,
+ "ag_green": null,
+ "ember_source": "fuel-after-event",
+ "ember_cut": 27,
+ "r_ref": null,
+ "hold_flame": 2.44,
+ "hold_form": "cell",
+ "hold_from": 27,
+ "cell": 10.0,
+ "wind_source": "hrrr",
+ "gust_share": 0.0,
+ "wind_scale": 1.0
+}

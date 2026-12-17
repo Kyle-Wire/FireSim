@@ -1,0 +1,125 @@
+23:28:52 START python -E only.py almeda_2020,marshall_2021 fetch_landfire.py almeda_2020 marshall_2021
+almeda_2020
+  LF2016_FBFM40.tif 1256 1212 valid=1.000
+  LF2016_CC.tif 1256 1212 valid=1.000
+  LF2016_CH.tif 1256 1212 valid=1.000
+  LF2016_CBH.tif 1256 1212 valid=1.000
+  LF2016_CBD.tif 1256 1212 valid=1.000
+  LF2020_Elev.tif 1256 1212 valid=1.000
+  LF2020_SlpD.tif 1256 1212 valid=1.000
+  LF2020_Asp.tif 1256 1212 valid=1.000
+marshall_2021
+  LF2020_Elev.tif 1031 973 valid=1.000
+  LF2020_SlpD.tif 1031 973 valid=1.000
+  LF2020_Asp.tif 1031 973 valid=1.000
+23:30:31 END rc=0 python -E only.py almeda_2020,marshall_2021 fetch_landfire.py almeda_2020 marshall_2021
+23:30:31 START python -E /c/Users/kylew/Desktop/FireSim/data/_scripts/blind_a37_inputs.py landfire almeda_2020
+almeda_2020 (-123.1322, 42.00583, -122.40486, 42.54599)
+  LF2016_FBFM40.tif 2469 2488 valid=1.000
+  LF2016_CC.tif 2469 2488 valid=1.000
+  LF2016_CH.tif 2469 2488 valid=1.000
+  LF2016_CBH.tif 2469 2488 valid=1.000
+  LF2016_CBD.tif 2469 2488 valid=1.000
+  LF2020_Elev.tif 2469 2488 valid=1.000
+  LF2016_EVT.tif 2469 2488 valid=1.000
+  LF2016_EVC.tif 2469 2488 valid=1.000
+  LF2016_EVH.tif 2469 2488 valid=1.000
+23:32:01 END rc=0 python -E /c/Users/kylew/Desktop/FireSim/data/_scripts/blind_a37_inputs.py landfire almeda_2020
+23:32:01 START python -E only.py almeda_2020,marshall_2021 fetch_dem.py almeda_2020 marshall_2021
+almeda_2020 difference); res 9.259e-05 deg; 4062x2791 px; valid 1.000; range 376.7..2193.1 m
+marshall_2021 ifference); res 9.259e-05 deg; 3632x2557 px; valid 1.000; range 1512.9..2837.4 m
+23:32:26 END rc=0 python -E only.py almeda_2020,marshall_2021 fetch_dem.py almeda_2020 marshall_2021
+23:32:26 START python -E only.py almeda_2020,marshall_2021 fetch_viirs.py almeda_2020 marshall_2021
+Traceback (most recent call last):
+  File "C:\Users\kylew\Desktop\FireSim\wt-yugfdn\results\fastloop\EXP033\rebuild\only.py", line 21, in <module>
+    runpy.run_path(str(SCRIPTS / script), run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\kylew\Desktop\FireSim\data\_scripts\fetch_viirs.py", line 111, in <module>
+    main(sys.argv[1:] or list(FIRES))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kylew\Desktop\FireSim\data\_scripts\fetch_viirs.py", line 50, in main
+    a, b = window(s)
+           ~~~~~~^^^
+  File "C:\Users\kylew\Desktop\FireSim\data\_scripts\fetch_viirs.py", line 27, in window
+    t = dt.datetime.fromisoformat(box(slug)["ignition_ref_utc"].replace("Z", "+00:00"))
+                                  ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'ignition_ref_utc'
+23:32:27 END rc=0 python -E only.py almeda_2020,marshall_2021 fetch_viirs.py almeda_2020 marshall_2021
+23:32:27 START python -E only.py almeda_2020,marshall_2021 fetch_weather.py almeda_2020 marshall_2021
+Traceback (most recent call last):
+  File "C:\Users\kylew\Desktop\FireSim\wt-yugfdn\results\fastloop\EXP033\rebuild\only.py", line 21, in <module>
+    runpy.run_path(str(SCRIPTS / script), run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\kylew\Desktop\FireSim\data\_scripts\fetch_weather.py", line 224, in <module>
+    run(s)
+    ~~~^^^
+  File "C:\Users\kylew\Desktop\FireSim\data\_scripts\fetch_weather.py", line 138, in run
+    t_ign = dt.datetime.fromisoformat(box(slug)["ignition_ref_utc"].replace("Z", "+00:00"))
+                                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'ignition_ref_utc'
+23:32:29 END rc=0 python -E only.py almeda_2020,marshall_2021 fetch_weather.py almeda_2020 marshall_2021
+23:32:29 START python -E /c/Users/kylew/Desktop/FireSim/data/_scripts/fetch_weather_ignition.py /c/Users/kylew/Desktop/FireSim/wt-yugfdn/fires/blind/almeda_2020.json
+almeda_2020 [('MFR', 24.46, {'main': 75}), ('SIY', 51.25, {'main': 75}), ('3S8', 66.01, {'main': 75}), ('BUCO3', 14.56, {'main': 75}), ('SQFO3', 29.9, {'main': 75}), ('ARFO3', 36.52, {'main': 75})]
+23:34:17 END rc=0 python -E /c/Users/kylew/Desktop/FireSim/data/_scripts/fetch_weather_ignition.py /c/Users/kylew/Desktop/FireSim/wt-yugfdn/fires/blind/almeda_2020.json
+23:34:17 START python -E /c/Users/kylew/Desktop/FireSim/data/_scripts/fetch_weather_wide.py /c/Users/kylew/Desktop/FireSim/wt-yugfdn/fires/marshall_2021.json 0.75
+marshall_2021: box+0.75 [-106.042,39.134,-104.323,40.781], window 2021-12-30T15Z to 2021-12-31T08Z; candidates ASOS 14, DCP 403
+  [asos 1/14] 0CO: 17 hours
+  [asos 2/14] APA: 17 hours
+  [asos 3/14] BDU: 17 hours
+  [asos 4/14] BJC: 12 hours
+  [asos 5/14] BKF: 17 hours
+  [asos 6/14] C99: 17 hours
+  [asos 7/14] CFO: 17 hours
+  [asos 8/14] DEN: 17 hours
+  [asos 9/14] EIK: 12 hours
+  [asos 10/14] FNL: 17 hours
+  [asos 11/14] GNB: 17 hours
+  [asos 12/14] GXY: 17 hours
+  [asos 13/14] LMO: 17 hours
+  [asos 14/14] MNH: 17 hours
+  [raws 14/403] BAWC2: 17 hours, wind NO
+  [raws 47/403] BTAC2: 17 hours, wind NO
+  [raws 67/403] CEKC2: 17 hours, wind NO
+  [raws 76/403] CHRC2: 17 hours, wind NO
+  [raws 120/403] ESPC2: 17 hours, wind NO
+  [raws 346/403] SODC2: 17 hours, wind NO
+  [raws 347/403] SOPC2: 17 hours, wind NO
+marshall_2021: kept ASOS 14, RAWS 7; failed []
+23:50:17 END rc=0 python -E /c/Users/kylew/Desktop/FireSim/data/_scripts/fetch_weather_wide.py /c/Users/kylew/Desktop/FireSim/wt-yugfdn/fires/marshall_2021.json 0.75
+23:50:17 START python -E fetch_feds_two.py
+almeda_2020 42 ['F13069']
+marshall_2021 3 ['F2391']
+23:50:18 END rc=0 python -E fetch_feds_two.py
+23:50:18 START python -E only.py almeda_2020,marshall_2021 check_hrrr.py almeda_2020 marshall_2021
+almeda_2020 main HRRRv3 {'wrfsfcf00': (76, 76, 108296819), 'wrfprsf00': (76, 76, 359960527), 'wrfnatf00': (76, 76, 569378094)} 78.9 GB
+marshall_2021 main HRRRv4 {'wrfsfcf00': (75, 75, 140916922), 'wrfprsf00': (75, 75, 390949978), 'wrfnatf00': (75, 75, 639532012)} 88.4 GB
+23:50:24 END rc=0 python -E only.py almeda_2020,marshall_2021 check_hrrr.py almeda_2020 marshall_2021
+23:50:24 START python -E only.py almeda_2020,marshall_2021 fetch_wrc.py almeda_2020 marshall_2021
+23:50:24 END rc=0 python -E only.py almeda_2020,marshall_2021 fetch_wrc.py almeda_2020 marshall_2021
+23:50:24 START python -E only.py almeda_2020,marshall_2021 fetch_landfire_sb.py
+Traceback (most recent call last):
+  File "C:\Users\kylew\Desktop\FireSim\wt-yugfdn\results\fastloop\EXP033\rebuild\only.py", line 21, in <module>
+    runpy.run_path(str(SCRIPTS / script), run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\kylew\Desktop\FireSim\data\_scripts\fetch_landfire_sb.py", line 118, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\kylew\Desktop\FireSim\data\_scripts\fetch_landfire_sb.py", line 92, in main
+    tifs = stream_tif(url, TMP)
+  File "C:\Users\kylew\Desktop\FireSim\data\_scripts\fetch_landfire_sb.py", line 43, in stream_tif
+    r.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\kylew\AppData\Roaming\Python\Python314\site-packages\requests\models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://www.sciencebase.gov/catalog/file/get/6a1602c7b66b013d45990b82?name=LF2020_FBFM40_CONUS_20260522.zip
+23:50:50 END rc=0 python -E only.py almeda_2020,marshall_2021 fetch_landfire_sb.py
+23:50:50 CHAIN_DONE

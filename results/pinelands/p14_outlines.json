@@ -1,0 +1,86 @@
+{
+ "experiment": "FireSim/EXP-2026-035",
+ "pre": "20220606",
+ "post": "20220704",
+ "tie": "GOES-16",
+ "goes_first": "2022-06-26T22:26:00Z",
+ "goes_scans_with_fire": 5,
+ "goes_pixels": 6,
+ "scar_ha": 163.4,
+ "reported_ha": 127.47597660000001,
+ "scar_ratio": 1.281810144610416,
+ "components_kept_ha": [
+  62.800000000000004,
+  45.04,
+  42.800000000000004,
+  3.92,
+  3.52,
+  3.04,
+  2.2800000000000002
+ ],
+ "one_fire": false,
+ "usable": false,
+ "largest_components_in_box": [
+  {
+   "ha": 137.8,
+   "lat": 39.8518,
+   "lon": -74.4281,
+   "kept": false
+  },
+  {
+   "ha": 90.1,
+   "lat": 39.8724,
+   "lon": -74.4139,
+   "kept": false
+  },
+  {
+   "ha": 62.8,
+   "lat": 39.8847,
+   "lon": -74.4403,
+   "kept": true
+  },
+  {
+   "ha": 55.7,
+   "lat": 39.8301,
+   "lon": -74.4073,
+   "kept": false
+  },
+  {
+   "ha": 45.0,
+   "lat": 39.8957,
+   "lon": -74.4572,
+   "kept": true
+  },
+  {
+   "ha": 42.8,
+   "lat": 39.8968,
+   "lon": -74.4487,
+   "kept": true
+  },
+  {
+   "ha": 31.0,
+   "lat": 39.8348,
+   "lon": -74.5851,
+   "kept": false
+  },
+  {
+   "ha": 27.8,
+   "lat": 39.9767,
+   "lon": -74.6223,
+   "kept": false
+  },
+  {
+   "ha": 9.8,
+   "lat": 40.0148,
+   "lon": -74.6285,
+   "kept": false
+  },
+  {
+   "ha": 8.6,
+   "lat": 39.8567,
+   "lon": -74.4104,
+   "kept": false
+  }
+ ],
+ "bad_share_in_box": 1.5894039735099336e-05
+}

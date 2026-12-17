@@ -1,0 +1,48 @@
+{
+ "schema": "physlib-residual-table/1",
+ "engine": "FireSim",
+ "commit": "fda85ff",
+ "run": "FIRE-BUR-20261216-5001 (EXP-2026-031, no model run)",
+ "bucket": "DEV",
+ "y": "stop_resid",
+ "y_def": "free-spread null minus observed: 1 where the real fire did NOT grow past this 05:54Z 20 Jun edge point by the final scar (a free-spread model predicts growth everywhere), 0 where it grew",
+ "unit": "indicator (0/1)",
+ "groups": "tile",
+ "coords": [
+  "x_utm18",
+  "y_utm18"
+ ],
+ "inputs": {
+  "barrier": {
+   "unit": "0/1",
+   "meaning": "major road or water within 150 m, or >= 10 buildings/ha within 150 m (Overture 2026-12-16.0)",
+   "uses_obs": false,
+   "cap": null
+  },
+  "d_road_m": {
+   "unit": "m",
+   "meaning": "distance to Overture motorway/trunk/primary/secondary",
+   "uses_obs": false,
+   "cap": null
+  },
+  "d_water_m": {
+   "unit": "m",
+   "meaning": "distance to Overture base water",
+   "uses_obs": false,
+   "cap": null
+  },
+  "built_per_ha": {
+   "unit": "buildings/ha",
+   "meaning": "Overture building count within 150 m",
+   "uses_obs": false,
+   "cap": null
+  },
+  "bearing_deg": {
+   "unit": "deg",
+   "meaning": "bearing of the edge point from the ignition; the outline itself comes from the observation",
+   "uses_obs": true,
+   "cap": null
+  }
+ },
+ "notes": "EXP-027's method on Wharton 2022. Edge points every ~40 m along the D375 05:54Z 20 Jun outline (EXP-020 scorer). Group = 2 km map tile. Day-2 growth includes NJFFS backfiring (cycle 3): deliberate growth out to control lines."
+}

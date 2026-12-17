@@ -1,0 +1,8 @@
+viirs-jpss1 2020 665078 {'almeda_2020': 121}
+viirs-jpss1 2021 670917 {'almeda_2020': 121, 'marshall_2021': 75}
+viirs-jpss1 2022 546431 {'almeda_2020': 121, 'marshall_2021': 0}
+viirs-snpp 2020 672822 {'almeda_2020': 128, 'marshall_2021': 0}
+viirs-snpp 2021 664995 {'almeda_2020': 128, 'marshall_2021': 109}
+viirs-snpp 2022 531089 {'almeda_2020': 128, 'marshall_2021': 0}
+almeda_2020 249 {'viirs-snpp': 128, 'viirs-jpss1': 121}
+marshall_2021 184 {'viirs-snpp': 109, 'viirs-jpss1': 75}

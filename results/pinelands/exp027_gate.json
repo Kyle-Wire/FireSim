@@ -1,0 +1,56 @@
+{
+ "n": 3990,
+ "groups": 29,
+ "tiled": false,
+ "typical": 1.0,
+ "bar": 0.1,
+ "inputs": {
+  "barrier": {
+   "rho": 0.09798716371028736,
+   "fam_p": 0.002,
+   "uses_obs": false,
+   "gain": -0.03203045585876518,
+   "lo": -0.04584485246260537,
+   "hi": 0.13866534562269778,
+   "status": "real but small: fixing it buys less than the bar"
+  },
+  "d_road_m": {
+   "rho": 0.01598439102587074,
+   "fam_p": 1.0,
+   "uses_obs": false,
+   "status": "not found"
+  },
+  "d_water_m": {
+   "rho": -0.11307980723827828,
+   "fam_p": 0.002,
+   "uses_obs": false,
+   "gain": 0.10642165904091128,
+   "lo": 0.04470149481726687,
+   "hi": 0.16104400332926744,
+   "status": "LEAD"
+  },
+  "built_per_ha": {
+   "rho": -0.04077778967330621,
+   "fam_p": 0.1,
+   "uses_obs": false,
+   "status": "not found"
+  },
+  "downwind_day2": {
+   "rho": -0.024561661780805724,
+   "fam_p": 0.992,
+   "uses_obs": false,
+   "status": "not found"
+  },
+  "bearing_deg": {
+   "rho": -0.04960891871229274,
+   "fam_p": 0.03,
+   "uses_obs": true,
+   "status": "built from the measurement: shown, never a lead"
+  }
+ },
+ "leads": [
+  "d_water_m"
+ ],
+ "planted_power": 1.0,
+ "note": null
+}

@@ -1,0 +1,117 @@
+path	status	manifest_bytes	bytes_now	component
+almeda_2020/a37/buildings/overture_points_2026-11-18.0.gpkg	MISMATCH	24723456	24723456	buildings
+almeda_2020/a37/landfire/LF2016_CBD.tif	match	2672933	2672933	landfire
+almeda_2020/a37/landfire/LF2016_CBH.tif	match	4124449	4124449	landfire
+almeda_2020/a37/landfire/LF2016_CC.tif	match	2083180	2083180	landfire
+almeda_2020/a37/landfire/LF2016_CH.tif	match	2588450	2588450	landfire
+almeda_2020/a37/landfire/LF2016_EVC.tif	match	5881451	5881451	landfire
+almeda_2020/a37/landfire/LF2016_EVH.tif	match	5045719	5045719	landfire
+almeda_2020/a37/landfire/LF2016_EVT.tif	match	2732213	2732213	landfire
+almeda_2020/a37/landfire/LF2016_FBFM40.tif	match	2184102	2184102	landfire
+almeda_2020/a37/landfire/LF2020_Elev.tif	match	3853258	3853258	landfire
+almeda_2020/a38/almeda_2020/weather/asos_3S8_main.csv	match	45973	45973	weather
+almeda_2020/a38/almeda_2020/weather/asos_MFR_main.csv	match	23025	23025	weather
+almeda_2020/a38/almeda_2020/weather/asos_SIY_main.csv	match	19295	19295	weather
+almeda_2020/a38/almeda_2020/weather/raws_ARFO3_main.csv	match	6100	6100	weather
+almeda_2020/a38/almeda_2020/weather/raws_BUCO3_main.csv	match	6098	6098	weather
+almeda_2020/a38/almeda_2020/weather/raws_SQFO3_main.csv	match	6735	6735	weather
+almeda_2020/a38/almeda_2020/weather/stations.json	match	6031	6031	weather
+almeda_2020/box.json	match	645	645	notes
+almeda_2020/buildings/RELEASE.md	match	1115	1115	notes
+almeda_2020/buildings/overture_buildings_2026-11-18.0.parquet	match	15185522	15185522	buildings
+almeda_2020/damage/SOURCE.md	match	873	873	notes
+almeda_2020/dem/dem_10m.tif	match	25031110	25031110	dem
+almeda_2020/landfire/LF2016_CBD.tif	match	591785	591785	landfire
+almeda_2020/landfire/LF2016_CBH.tif	match	900331	900331	landfire
+almeda_2020/landfire/LF2016_CC.tif	match	460420	460420	landfire
+almeda_2020/landfire/LF2016_CH.tif	match	584044	584044	landfire
+almeda_2020/landfire/LF2016_EVC.tif	match	5881451	5881451	landfire
+almeda_2020/landfire/LF2016_EVH.tif	match	5045719	5045719	landfire
+almeda_2020/landfire/LF2016_EVT.tif	match	2732213	2732213	landfire
+almeda_2020/landfire/LF2016_FBFM40.tif	match	524584	524584	landfire
+almeda_2020/landfire/LF2020_Asp.tif	match	1428469	1428469	landfire
+almeda_2020/landfire/LF2020_Elev.tif	match	972126	972126	landfire
+almeda_2020/landfire/LF2020_SlpD.tif	match	843834	843834	landfire
+almeda_2020/landfire/VERSION.md	missing	1925		notes
+almeda_2020/perimeters/final.geojson	match	52590	52590	perimeters
+almeda_2020/perimeters/final_candidates.geojson	match	52601	52601	perimeters
+almeda_2020/perimeters/progression_NASA_FEDS_archive.geojson	match	265827	265827	perimeters
+almeda_2020/perimeters/progression_WFIGS_Daily_Perimeters_Public.geojson	match	52694	52694	perimeters
+almeda_2020/viirs/viirs_375m_detections.csv	match	28042	28042	viirs
+almeda_2020/viirs/viirs_375m_detections.geojson	match	99651	99651	viirs
+almeda_2020/viirs/viirs_meta.json	match	1225	1225	viirs
+almeda_2020/weather/HRRR_AVAILABILITY.json	MISMATCH	2125	2125	hrrr
+almeda_2020/weather/asos_3S8_main.csv	match	45973	45973	weather
+almeda_2020/weather/asos_MFR_main.csv	match	23025	23025	weather
+almeda_2020/weather/asos_SIY_main.csv	match	19295	19295	weather
+almeda_2020/weather/hrrr_f00.npz	MISMATCH	5197643	5204477	hrrr
+almeda_2020/weather/raws_BUCO3_main.csv	match	6098	6098	weather
+almeda_2020/weather/raws_PRFO3_main.csv	match	6103	6103	weather
+almeda_2020/weather/raws_SQFO3_main.csv	match	6735	6735	weather
+almeda_2020/weather/stations.json	match	5643	5643	weather
+almeda_2020/wrc/BP.tif	match	3443443	3443443	wrc
+almeda_2020/wrc/CFL.tif	match	4737826	4737826	wrc
+almeda_2020/wrc/RPS.tif	match	4600964	4600964	wrc
+almeda_2020/wrc/VERSION.md	missing	996		notes
+marshall_2021/box.json	MISMATCH	1216	739	notes
+marshall_2021/buildings/RELEASE.md	match	1118	1118	notes
+marshall_2021/buildings/overture_buildings_2026-11-18.0.parquet	match	23175475	23175475	buildings
+marshall_2021/damage/SOURCE.md	match	769	769	notes
+marshall_2021/dem/dem_10m.tif	match	17815240	17815240	dem
+marshall_2021/ignition/SOURCE.md	missing	1349		notes
+marshall_2021/ignition/osm_marshall_mesa.json	missing	1309		notes
+marshall_2021/landfire/LF2016_EVC.tif	MISMATCH	846573	851443	landfire
+marshall_2021/landfire/LF2016_EVH.tif	MISMATCH	612759	617335	landfire
+marshall_2021/landfire/LF2016_EVT.tif	MISMATCH	488385	491945	landfire
+marshall_2021/landfire/LF2020_Asp.tif	match	684369	684369	landfire
+marshall_2021/landfire/LF2020_CBD.tif	missing	190818		landfire
+marshall_2021/landfire/LF2020_CBH.tif	missing	152414		landfire
+marshall_2021/landfire/LF2020_CC.tif	missing	161512		landfire
+marshall_2021/landfire/LF2020_CH.tif	missing	161138		landfire
+marshall_2021/landfire/LF2020_Elev.tif	match	477774	477774	landfire
+marshall_2021/landfire/LF2020_FBFM40.tif	missing	332646		landfire
+marshall_2021/landfire/LF2020_SlpD.tif	match	415480	415480	landfire
+marshall_2021/landfire/VERSION.md	missing	2381		notes
+marshall_2021/perimeters/final.geojson	match	32509	32509	perimeters
+marshall_2021/perimeters/final_candidates.geojson	match	32520	32520	perimeters
+marshall_2021/perimeters/progression_NASA_FEDS_archive.geojson	match	23105	23105	perimeters
+marshall_2021/perimeters/progression_NASA_FEDS_passtimes.geojson	match	24007	24007	perimeters
+marshall_2021/viirs/viirs_375m_detections.csv	match	20774	20774	viirs
+marshall_2021/viirs/viirs_375m_detections.geojson	match	73663	73663	viirs
+marshall_2021/viirs/viirs_meta.json	MISMATCH	1707	1707	viirs
+marshall_2021/weather/HRRR_AVAILABILITY.json	MISMATCH	2125	2125	hrrr
+marshall_2021/weather/asos_BDU_main.csv	MISMATCH	43789	43619	weather
+marshall_2021/weather/asos_BJC_main.csv	MISMATCH	24093	24093	weather
+marshall_2021/weather/asos_EIK_main.csv	MISMATCH	45495	45488	weather
+marshall_2021/weather/hrrr_f00.npz	MISMATCH	321722	318784	hrrr
+marshall_2021/weather/hrrr_f00_pad0.75.npz	MISMATCH	2941634	2944286	hrrr
+marshall_2021/weather/raws_BTAC2_main.csv	match	5692	5692	weather
+marshall_2021/weather/raws_CEKC2_main.csv	MISMATCH	5768	5767	weather
+marshall_2021/weather/raws_ESPC2_main.csv	match	5760	5760	weather
+marshall_2021/weather/stations.json	MISMATCH	5598	5598	weather
+marshall_2021/weather_wide/asos_0CO.csv	match	11126	11126	weather
+marshall_2021/weather_wide/asos_APA.csv	match	4757	4757	weather
+marshall_2021/weather_wide/asos_BDU.csv	match	10019	10019	weather
+marshall_2021/weather_wide/asos_BJC.csv	match	4058	4058	weather
+marshall_2021/weather_wide/asos_BKF.csv	match	4714	4714	weather
+marshall_2021/weather_wide/asos_C99.csv	match	12121	12121	weather
+marshall_2021/weather_wide/asos_CFO.csv	match	5297	5297	weather
+marshall_2021/weather_wide/asos_DEN.csv	match	5098	5098	weather
+marshall_2021/weather_wide/asos_EIK.csv	match	7649	7649	weather
+marshall_2021/weather_wide/asos_FNL.csv	match	4434	4434	weather
+marshall_2021/weather_wide/asos_GNB.csv	match	12414	12414	weather
+marshall_2021/weather_wide/asos_GXY.csv	match	4261	4261	weather
+marshall_2021/weather_wide/asos_LMO.csv	match	11057	11057	weather
+marshall_2021/weather_wide/asos_MNH.csv	match	10514	10514	weather
+marshall_2021/weather_wide/raws_BAWC2.csv	match	1432	1432	weather
+marshall_2021/weather_wide/raws_BTAC2.csv	match	1344	1344	weather
+marshall_2021/weather_wide/raws_CEKC2.csv	match	1349	1349	weather
+marshall_2021/weather_wide/raws_CHRC2.csv	match	1425	1425	weather
+marshall_2021/weather_wide/raws_ESPC2.csv	match	1345	1345	weather
+marshall_2021/weather_wide/raws_SODC2.csv	match	1417	1417	weather
+marshall_2021/weather_wide/raws_SOPC2.csv	match	1331	1331	weather
+marshall_2021/weather_wide/stations.json	match	4657	4657	weather
+marshall_2021/wrc/BP.tif	match	2089947	2089947	wrc
+marshall_2021/wrc/CFL.tif	match	2323538	2323538	wrc
+marshall_2021/wrc/RPS.tif	match	2489424	2489424	wrc
+marshall_2021/wrc/VERSION.md	missing	1034		notes

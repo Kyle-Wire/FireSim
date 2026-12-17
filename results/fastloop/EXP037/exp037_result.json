@@ -1,0 +1,181 @@
+{
+ "C1CS1": {
+  "rows": {
+   "all": {
+    "km2": 1216.7,
+    "spot": 1042.8,
+    "spot_jump_lt150": 275.5,
+    "spot_jump_150_1000": 689.4,
+    "spot_jump_gt1000": 77.9,
+    "main_head": 8.7,
+    "main_flank": 28.6,
+    "main_back": 15.4,
+    "main_undef": 121.2,
+    "spot_head": 216.8,
+    "spot_flank": 650.6,
+    "spot_back": 171.0
+   },
+   "outside": {
+    "km2": 551.8,
+    "spot": 517.8,
+    "spot_jump_lt150": 146.4,
+    "spot_jump_150_1000": 324.5,
+    "spot_jump_gt1000": 46.8,
+    "main_head": 3.8,
+    "main_flank": 17.8,
+    "main_back": 12.4,
+    "main_undef": 0.1,
+    "spot_head": 101.0,
+    "spot_flank": 326.3,
+    "spot_back": 87.2
+   },
+   "inside": {
+    "km2": 664.9,
+    "spot": 525.0,
+    "spot_jump_lt150": 129.0,
+    "spot_jump_150_1000": 364.8,
+    "spot_jump_gt1000": 31.1,
+    "main_head": 4.9,
+    "main_flank": 10.9,
+    "main_back": 3.0,
+    "main_undef": 121.1,
+    "spot_head": 115.8,
+    "spot_flank": 324.2,
+    "spot_back": 83.8
+   },
+   "outside_late": {
+    "km2": 429.8,
+    "spot": 409.0,
+    "spot_jump_lt150": 112.9,
+    "spot_jump_150_1000": 261.8,
+    "spot_jump_gt1000": 34.3,
+    "main_head": 2.2,
+    "main_flank": 10.9,
+    "main_back": 7.6,
+    "main_undef": 0.1,
+    "spot_head": 78.0,
+    "spot_flank": 259.7,
+    "spot_back": 68.3
+   },
+   "outside_early": {
+    "km2": 122.0,
+    "spot": 108.8,
+    "spot_jump_lt150": 33.5,
+    "spot_jump_150_1000": 62.7,
+    "spot_jump_gt1000": 12.6,
+    "main_head": 1.5,
+    "main_flank": 6.9,
+    "main_back": 4.8,
+    "main_undef": 0.0,
+    "spot_head": 23.0,
+    "spot_flank": 66.6,
+    "spot_back": 18.9
+   }
+  },
+  "spot_roots": 19378,
+  "roots_by_jump": [
+   8381,
+   10197,
+   800
+  ],
+  "basin_km2_median": null,
+  "file": "/mnt/c/Users/kylew/Desktop/FireSim/runs/fastloop/EXP032/east_troublesome_2020/C1CS1/seed0/arrival_seed0_partial.npz"
+ },
+ "M5": {
+  "rows": {
+   "all": {
+    "km2": 333.8,
+    "spot": 143.4,
+    "spot_jump_lt150": 41.4,
+    "spot_jump_150_1000": 94.0,
+    "spot_jump_gt1000": 8.0,
+    "main_head": 14.7,
+    "main_flank": 40.8,
+    "main_back": 13.7,
+    "main_undef": 121.2,
+    "spot_head": 36.5,
+    "spot_flank": 91.5,
+    "spot_back": 15.0
+   },
+   "outside": {
+    "km2": 35.0,
+    "spot": 12.2,
+    "spot_jump_lt150": 2.4,
+    "spot_jump_150_1000": 9.4,
+    "spot_jump_gt1000": 0.4,
+    "main_head": 2.3,
+    "main_flank": 12.8,
+    "main_back": 7.7,
+    "main_undef": 0.1,
+    "spot_head": 2.5,
+    "spot_flank": 9.3,
+    "spot_back": 0.3
+   },
+   "inside": {
+    "km2": 298.7,
+    "spot": 131.2,
+    "spot_jump_lt150": 39.0,
+    "spot_jump_150_1000": 84.5,
+    "spot_jump_gt1000": 7.7,
+    "main_head": 12.4,
+    "main_flank": 28.0,
+    "main_back": 6.0,
+    "main_undef": 121.1,
+    "spot_head": 34.0,
+    "spot_flank": 82.2,
+    "spot_back": 14.6
+   },
+   "outside_late": {
+    "km2": 25.4,
+    "spot": 12.0,
+    "spot_jump_lt150": 2.2,
+    "spot_jump_150_1000": 9.4,
+    "spot_jump_gt1000": 0.4,
+    "main_head": 1.5,
+    "main_flank": 7.4,
+    "main_back": 4.4,
+    "main_undef": 0.1,
+    "spot_head": 2.5,
+    "spot_flank": 9.2,
+    "spot_back": 0.3
+   },
+   "outside_early": {
+    "km2": 9.6,
+    "spot": 0.2,
+    "spot_jump_lt150": 0.2,
+    "spot_jump_150_1000": 0.0,
+    "spot_jump_gt1000": 0.0,
+    "main_head": 0.8,
+    "main_flank": 5.4,
+    "main_back": 3.3,
+    "main_undef": 0.0,
+    "spot_head": 0.0,
+    "spot_flank": 0.1,
+    "spot_back": 0.0
+   }
+  },
+  "spot_roots": 799,
+  "roots_by_jump": [
+   420,
+   372,
+   7
+  ],
+  "basin_km2_median": null,
+  "file": "/mnt/c/Users/kylew/Desktop/FireSim/runs/fastloop/EXP030/east_troublesome_2020/M5chk/seed0/arrival_seed0.npz"
+ },
+ "T23_h": 23.683333333333334,
+ "T12_h": 12.316666666666666,
+ "observed_23h_km2": 724.1,
+ "c1cs1_outside_shares": {
+  "spot": 0.938,
+  "main_flank_back": 0.055,
+  "main_head": 0.007,
+  "main_undef": 0.0
+ },
+ "verdict": "spot-led",
+ "dropped_under_20pct": [
+  "main_flank_back",
+  "main_head"
+ ],
+ "seconds": 56.6
+}

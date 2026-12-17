@@ -1,0 +1,125 @@
+{
+ "experiment": "FireSim/EXP-2026-031",
+ "run": "FIRE-BUR-20261216-5001",
+ "verdict": "sign only",
+ "sidecar_check": [],
+ "edge": {
+  "n_points": 2121,
+  "n_tiles": 13,
+  "share_by_kind": {
+   "road": 0.0,
+   "water": 0.5469118340405469,
+   "built": 0.0,
+   "open": 0.4530881659594531
+  },
+  "grew_share_all": 0.4328147100424328,
+  "grew_share_by_kind": {
+   "road": null,
+   "water": 0.29310344827586204,
+   "built": null,
+   "open": 0.6014568158168574
+  },
+  "stop_by_water_band": [
+   {
+    "lo": 0,
+    "hi": 150,
+    "n": 1160,
+    "stop": 0.7068965517241379
+   },
+   {
+    "lo": 150,
+    "hi": 500,
+    "n": 672,
+    "stop": 0.3705357142857143
+   },
+   {
+    "lo": 500,
+    "hi": 1000,
+    "n": 216,
+    "stop": 0.38888888888888884
+   },
+   {
+    "lo": 1000,
+    "hi": 2000,
+    "n": 73,
+    "stop": 0.6849315068493151
+   },
+   {
+    "lo": 2000,
+    "hi": 1000000000.0,
+    "n": 0,
+    "stop": null
+   }
+  ]
+ },
+ "area": {
+  "night_km2": 11.5228,
+  "final_km2": 41.4788,
+  "grown_after_km2": 29.956
+ },
+ "layers": {
+  "roads": 365,
+  "buildings": 13477,
+  "water": 581,
+  "release": "2026-12-16.0"
+ },
+ "gate": {
+  "n": 2121,
+  "groups": 13,
+  "tiled": false,
+  "typical": 1.0,
+  "bar": 0.1,
+  "inputs": {
+   "barrier": {
+    "rho": 0.2572464514359623,
+    "fam_p": 0.002,
+    "uses_obs": false,
+    "gain": 0.14817675561215626,
+    "lo": -0.17030626154891745,
+    "hi": 0.16877448944004292,
+    "status": "LEAD"
+   },
+   "d_road_m": {
+    "rho": 0.02406544007704601,
+    "fam_p": 1.0,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "d_water_m": {
+    "rho": -0.21504127003284831,
+    "fam_p": 0.002,
+    "uses_obs": false,
+    "gain": 0.04840143768069549,
+    "lo": -0.19565302054863004,
+    "hi": 0.1629957439216627,
+    "status": "real but small: fixing it buys less than the bar"
+   },
+   "built_per_ha": {
+    "rho": 0.03161661898409791,
+    "fam_p": 1.0,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "bearing_deg": {
+    "rho": -0.27235238970092074,
+    "fam_p": 1.0,
+    "uses_obs": true,
+    "status": "built from the measurement: shown, never a lead"
+   }
+  },
+  "leads": [
+   "barrier"
+  ],
+  "planted_power": 1.0,
+  "note": null
+ },
+ "jones": {
+  "rho": -0.11307980723827828,
+  "fam_p": 0.002,
+  "uses_obs": false,
+  "gain": 0.10642165904091128,
+  "lo": 0.04470149481726687,
+  "hi": 0.16104400332926744,
+  "status": "LEAD"
+ }
+}

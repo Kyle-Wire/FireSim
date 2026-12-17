@@ -1,0 +1,53 @@
+{
+ "P1": {
+  "case": "P1 uniform",
+  "burned_cells": 14069,
+  "truth_cells": 10393,
+  "pred_cells": 10404,
+  "iou": 0.999,
+  "area_ratio": 1.001,
+  "roots_t_gt0": 6,
+  "main_only_false_spot_share": 0.0,
+  "pass": true
+ },
+ "P2": {
+  "case": "P2 patchy",
+  "burned_cells": 12575,
+  "truth_cells": 8161,
+  "pred_cells": 8201,
+  "iou": 0.995,
+  "area_ratio": 1.005,
+  "roots_t_gt0": 6,
+  "main_only_false_spot_share": 0.0,
+  "pass": true
+ },
+ "P3": {
+  "circle_shares_head_flank_back": [
+   0.248,
+   0.505,
+   0.248
+  ],
+  "lb4_offsets": {
+   "east": {
+    "head_mean_m": 1754.0,
+    "back_mean_m": -61.0,
+    "shares": [
+     0.23,
+     0.761,
+     0.009
+    ]
+   },
+   "north": {
+    "head_mean_m": 1754.0,
+    "back_mean_m": -61.0,
+    "shares": [
+     0.23,
+     0.761,
+     0.009
+    ]
+   }
+  },
+  "pass": true
+ },
+ "pass": true
+}
