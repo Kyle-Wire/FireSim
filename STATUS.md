@@ -3,7 +3,7 @@
 Last Updated: 16 Dec 2026 (cycle 6: EXP-2026-030 to 032 done, 033 rebuild check next)
 Current Champion Commit: M5 on `claude/project-thread-duioh2` (tip 10c464f; FireSim 0.1.0)
 Current Model Version: 0.1.0
-Active Experiment: EXP-033 (rebuilt Almeda/Marshall inputs, faithfulness check). Candidates: C1 + CS1 stays a Pinelands-only night candidate behind its options; H3o DROPPED (EXP-030), code kept behind `--hold-op`
+Active Experiment: none running (cycle 6 closed 17 Dec). Candidates: C1 + CS1 stays a Pinelands-only night candidate behind its options; H3o DROPPED (EXP-030), code kept behind `--hold-op`
 Current Development Priority: (EXP-002/003: ranking inside the burned area, and no house-rule lead on open layers) Kyle's levers #1-3 (town fuel map, ember tuning, valley wind), then the A42 exam only when a candidate is ready
 
 Rules: `MODEL_SPECIFIC_RULES.md`, `README.md`, `docs/FAST-LOOP.md`, climate-home-inspection `docs/standards/MODEL-DEV-STANDARD.md`.
@@ -154,7 +154,9 @@ Region coastal-nj (Jones Road, Ocean County), burlington-nj, camden-nj (P03). Ta
   1.44 and +55 km2/h (ceiling 1.6). A full test is ~80 core-h: not proposed. CS1 and C1 stay Pinelands-only.
 - **Learned.** Both Pinelands fixes (crown shape, crew brake) are regional: they fit a moderate-wind thin-canopy fire and break or overrun a
   western wind-event fire. A switch by fire type would be tuned on one fire per type, so nothing is kept.
-- **Next.** (1) EXP-033: rebuild Almeda + Marshall inputs (open data, 0.2 GB) and check M5 seed 0 bit for bit. (2) Grow the Pinelands pool
+- **EXP-033 (T2, THE-COW, FIRE-VDWESTER-20261217-0001): rebuilt inputs.** Almeda 49/54 files match, M5 seed 0 identical (weak: it dies at
+  the start); Marshall 40/62, its LF2020 fuels are behind a ScienceBase captcha (Kyle downloads 5 zips), not run. Data in $SPARC_DATA, catalogued.
+- **Next.** (1) A spreading Almeda seed check (~2 core-h), and Marshall's seed-0 check after Kyle's LF2020 download. (2) Grow the Pinelands pool
   (EXP-011 A1) so a third DEV fire exists; then test the water step form and C1 + CS1 there. (3) A crown rate by canopy density or wind
   range, sandbox first.
 
