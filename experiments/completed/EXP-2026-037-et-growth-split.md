@@ -1,6 +1,6 @@
 # EXP-2026-037: Where does C1 + CS1's East Troublesome overrun come from: head, flanks or spot fires?  (short proposal, T0)
 
-Model / component: FireSim crown fire and embers (diagnostic only, no model change)   Owner: FireSim owner (cycle 8, thread "Find why fire overruns East Troublesome")   Date: 2026-12-17   Status: Proposed
+Model / component: FireSim crown fire and embers (diagnostic only, no model change)   Owner: FireSim owner (cycle 8, thread "Find why fire overruns East Troublesome")   Date: 2026-12-17   Status: Done: SPOT-LED (spot-started 94 % of the overrun outside the 23.7 h outline; head and flanks dropped as levers)
 Champion commit: M5 (`claude/project-thread-duioh2`)   Candidate: the saved EXP-032 C1 + CS1 run (code c978737)   Bucket: DEV (ET, spent fast-loop fire).
 
 **Seen before (disclosed).** EXP-032's partial seed 0 (C1 + CS1, cut at h23.9): area 123 km2 at h0 (start outline), 1,174 km2 at h23;
@@ -31,3 +31,26 @@ rule (1.22), so the head rate is not the suspect. I have not opened either arriv
    approval (T0, CPU < 1 h, DEV, proposal and prediction pushed first).
 
 ## Result (append only, never edit the lines above)
+2026-12-17, run FIRE-VDWESTER-20261217-0002 on THE-COW (57 s, 1 thread, 0.02 of 0.1 core-h; approval CHI main f09eb60), code at e59b907
+(analysis only; model code c978737 made both grids). Files `results/fastloop/EXP037/` (result json, maps npz, chart 83). Planted test
+first, cloud: spot-started IoU 0.999 (uniform) and 0.995 (patchy), area 1.001 / 1.005, false spot area 0 with no spots, circle 25/50/25 %,
+heading side right east and north: PASS (`results/exp037/planted.json`). Modelled, not observed; partial seed 0 only.
+
+| outside the 23.7 h outline (km2) | C1 + CS1 | M5 |
+|---|---|---|
+| total | 551.8 | 35.0 |
+| spot-started (jump < 150 m / 150-1,000 m / > 1 km) | 517.8 (146 / 325 / 47) | 12.2 (2 / 9 / 0.4) |
+| main front head / flank / back | 3.8 / 17.8 / 12.4 | 2.3 / 12.8 / 7.7 |
+| lit after 12.3 h | 429.8 | 25.4 |
+
+- **Verdict (by the line): SPOT-LED.** Spot-started 0.938 of C1 + CS1's outside area; main flank + back 0.055 and head 0.007 are both
+  under 20 %: **dropped as levers for ET**. Inside the outline too, 525 of 665 km2 is spot-started: in this run the main front hardly
+  moves after hour 0 (head 8.7 km2 in all) and the fire travels by spot fires. 19,378 spot roots (M5 799); most jumps 150-1,000 m.
+  Inside spot basins the spread is mostly sideways (spot flank 326 of 518 km2 outside): many spots, each widening.
+- **Prediction.** Spot-led >= 50 %: right (94 %). Flank + back 20-40 %: wrong (5.5 %). Head < 20 %: right. M5 spot share < 30 % of its
+  outside area: wrong (35 %, but on 35 km2). Most outside area after 12.3 h: right (78 %).
+- **Learned.** C1's crown rate multiplies the fireline intensity that sets ember count (`lam = gen x I x cell^2`) and throw distance
+  (`(I/10)^a_i`); the ember priors were set with R91 intensities. So on a crowning western fire C1 floods the landscape with spot
+  fires; its head rate is fine (EXP-036). The suspect is the ember coupling to the crown rate, not the crown rate itself.
+- **Next.** EXP-038 (T2 sandbox, cloud): C1 + CS1 with the ember count and throw taken from the R91 intensity (front keeps C1), against
+  C1 + CS1, C1 + CS1 with no embers, and M5, in a western timber scene at ET-like wind.
