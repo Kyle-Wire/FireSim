@@ -9,7 +9,20 @@
   "P05": "SEALED",
   "P06": "DEV",
   "P07": "TEST",
-  "P08": "DEV"
+  "P08": "DEV",
+  "P09": "TEST",
+  "P10": "TEST",
+  "P11": "TEST",
+  "P12": "SEALED",
+  "P13": "TEST",
+  "P14": "DEV",
+  "P15": "SEALED",
+  "P16": "SEALED",
+  "P17": "TEST",
+  "P18": "SEALED",
+  "P19": "TEST",
+  "P20": "TEST",
+  "P21": "SEALED"
  },
  "names": {
   "P01": "Wharton State Forest fire",
@@ -19,6 +32,38 @@
   "P05": "Penn State Forest fire",
   "P06": "Wharton State Forest campfire fire (Mullica River / Spring Hill area)",
   "P07": "Route 539 fire",
-  "P08": "Jones Road fire"
+  "P08": "Jones Road fire",
+  "P09": "Woodland fire near Route 72",
+  "P10": "Oswego Lake fire (Washington Township)",
+  "P11": "Winslow Wildlife Management Area fire",
+  "P12": "Bass River State Forest fire (Little Egg Harbor)",
+  "P13": "Brendan T. Byrne State Forest fire (Pemberton)",
+  "P14": "Pasadena Road fire, Brendan T. Byrne State Forest",
+  "P15": "Governor's Branch fire (Stafford Forge WMA)",
+  "P16": "Allen Road fire, Bass River State Forest",
+  "P17": "City Line Road fire, Browns Mills (Brendan T. Byrne State Forest)",
+  "P18": "Kettle Run Road fire (Evesham Township)",
+  "P19": "County Line wildfire, Wharton State Forest",
+  "P20": "Shotgun fire (Colliers Mills WMA)",
+  "P21": "Bethany Run wildfire (Evesham/Voorhees)"
+ },
+ "amendment_A1": {
+  "experiment": "FireSim/EXP-2026-034",
+  "seed": 7111,
+  "order": [
+   "P14",
+   "P17",
+   "P09",
+   "P21",
+   "P20",
+   "P15",
+   "P10",
+   "P18",
+   "P11",
+   "P12",
+   "P13",
+   "P16",
+   "P19"
+  ]
  }
 }
